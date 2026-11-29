@@ -4,6 +4,23 @@ function buildSidebar(level, depth) {
   // Inject hamburger button into topbar (mobile only)
   // Runs after DOM is ready; safe to call multiple times
   document.addEventListener('DOMContentLoaded', function() {
+    // Section names link to their overview pages (the separate Overview links were removed)
+    if (!document.getElementById('sb-section-link-css')) {
+      var st = document.createElement('style'); st.id = 'sb-section-link-css';
+      st.textContent = '.sb-section-btn{cursor:default;}' +
+        '.sb-section-link{text-decoration:none;flex:1;min-width:0;}' +
+        '.sb-section-link:hover{text-decoration:underline;}' +
+        '.sb-section-link.active{color:var(--teal-600);}' +
+        '.sb-chev-btn{background:none;border:none;cursor:pointer;padding:2px 4px;margin:-2px -4px -2px 8px;line-height:1;}';
+      document.head.appendChild(st);
+    }
+    // Highlight the section name when its overview page is open
+    document.querySelectorAll('.sb-section-link').forEach(function (a) {
+      var h = a.getAttribute('href') || '';
+      var tail = h.replace(/^(\.\.\/)+/, '');
+      if (tail && location.pathname.replace(/\/$/, '/index.html').endsWith('/' + tail)) a.classList.add('active');
+    });
+
     if (document.getElementById('mob-menu-btn')) return; // already added
 
     // GoatCounter analytics
@@ -77,12 +94,11 @@ function buildSidebar(level, depth) {
   var n5 = `
     <div class="sb-group-title">Course Contents</div>
     <div class="sb-section">
-      <button class="sb-section-btn" onclick="toggleSection('ctx-n5')">
-        <span class="sb-section-title">Engineering contexts</span>
-        <span class="sb-chevron open" id="ctx-n5-chev">›</span>
-      </button>
+      <div class="sb-section-btn">
+        <a class="sb-section-title sb-section-link" href="${d}n5/contexts/index.html" title="Open the Engineering contexts overview">Engineering contexts</a>
+        <button type="button" class="sb-chev-btn" onclick="toggleSection('ctx-n5')" aria-label="Show or hide the Engineering contexts topics"><span class="sb-chevron open" id="ctx-n5-chev">›</span></button>
+      </div>
       <div class="sb-children open" id="ctx-n5-children">
-        <a class="sb-topic" href="${d}n5/contexts/index.html">Overview</a>
         <a class="sb-subtopic" href="${d}n5/contexts/systems-approach/index.html">The systems approach</a>
         <a class="sb-subtopic" href="${d}n5/contexts/energy-efficiency/index.html">Energy and efficiency</a>
         <a class="sb-subtopic" href="${d}n5/contexts/roles-disciplines/index.html">Engineering roles and disciplines</a>
@@ -90,24 +106,22 @@ function buildSidebar(level, depth) {
       </div>
     </div>
     <div class="sb-section">
-      <button class="sb-section-btn" onclick="toggleSection('elec-n5')">
-        <span class="sb-section-title">Electronics &amp; control</span>
-        <span class="sb-chevron open" id="elec-n5-chev">›</span>
-      </button>
+      <div class="sb-section-btn">
+        <a class="sb-section-title sb-section-link" href="${d}n5/electronics/index.html" title="Open the Electronics and control overview">Electronics &amp; control</a>
+        <button type="button" class="sb-chev-btn" onclick="toggleSection('elec-n5')" aria-label="Show or hide the Electronics and control topics"><span class="sb-chevron open" id="elec-n5-chev">›</span></button>
+      </div>
       <div class="sb-children open" id="elec-n5-children">
-        <a class="sb-topic" href="${d}n5/electronics/index.html">Overview</a>
         <a class="sb-subtopic" href="${d}n5/electronics/analogue/index.html">Analogue electronics</a>
         <a class="sb-subtopic" href="${d}n5/electronics/digital/index.html">Digital electronics</a>
         <a class="sb-subtopic" href="${d}n5/electronics/control/index.html">Control systems</a>
       </div>
     </div>
     <div class="sb-section">
-      <button class="sb-section-btn" onclick="toggleSection('mech-n5')">
-        <span class="sb-section-title">Mechanisms &amp; structures</span>
-        <span class="sb-chevron open" id="mech-n5-chev">›</span>
-      </button>
+      <div class="sb-section-btn">
+        <a class="sb-section-title sb-section-link" href="${d}n5/mechanisms/index.html" title="Open the Mechanisms and structures overview">Mechanisms &amp; structures</a>
+        <button type="button" class="sb-chev-btn" onclick="toggleSection('mech-n5')" aria-label="Show or hide the Mechanisms and structures topics"><span class="sb-chevron open" id="mech-n5-chev">›</span></button>
+      </div>
       <div class="sb-children open" id="mech-n5-children">
-        <a class="sb-topic" href="${d}n5/mechanisms/index.html">Overview</a>
         <a class="sb-subtopic" href="${d}n5/mechanisms/drive-systems/index.html">Drive systems</a>
         <a class="sb-subtopic" href="${d}n5/mechanisms/pneumatics/index.html">Pneumatics</a>
         <a class="sb-subtopic" href="${d}n5/mechanisms/structures-forces/index.html">Structures and forces</a>
@@ -125,36 +139,33 @@ function buildSidebar(level, depth) {
   var higher = `
     <div class="sb-group-title">Course Contents</div>
     <div class="sb-section">
-      <button class="sb-section-btn" onclick="toggleSection('ctx-h')">
-        <span class="sb-section-title">Engineering contexts</span>
-        <span class="sb-chevron open" id="ctx-h-chev">›</span>
-      </button>
+      <div class="sb-section-btn">
+        <a class="sb-section-title sb-section-link" href="${d}higher/contexts/index.html" title="Open the Engineering contexts overview">Engineering contexts</a>
+        <button type="button" class="sb-chev-btn" onclick="toggleSection('ctx-h')" aria-label="Show or hide the Engineering contexts topics"><span class="sb-chevron open" id="ctx-h-chev">›</span></button>
+      </div>
       <div class="sb-children open" id="ctx-h-children">
-        <a class="sb-topic" href="${d}higher/contexts/index.html">Overview</a>
         <a class="sb-subtopic" href="${d}higher/contexts/systems-approach/index.html">The systems approach</a>
         <a class="sb-subtopic" href="${d}higher/contexts/energy-efficiency/index.html">Energy and efficiency</a>
         <a class="sb-subtopic" href="${d}higher/contexts/roles-impacts/index.html">Engineering roles and impacts</a>
       </div>
     </div>
     <div class="sb-section">
-      <button class="sb-section-btn" onclick="toggleSection('elec-h')">
-        <span class="sb-section-title">Electronics &amp; control</span>
-        <span class="sb-chevron open" id="elec-h-chev">›</span>
-      </button>
+      <div class="sb-section-btn">
+        <a class="sb-section-title sb-section-link" href="${d}higher/electronics/index.html" title="Open the Electronics and control overview">Electronics &amp; control</a>
+        <button type="button" class="sb-chev-btn" onclick="toggleSection('elec-h')" aria-label="Show or hide the Electronics and control topics"><span class="sb-chevron open" id="elec-h-chev">›</span></button>
+      </div>
       <div class="sb-children open" id="elec-h-children">
-        <a class="sb-topic" href="${d}higher/electronics/index.html">Overview</a>
         <a class="sb-subtopic" href="${d}higher/electronics/analogue/index.html">Analogue electronics</a>
         <a class="sb-subtopic" href="${d}higher/electronics/digital/index.html">Digital electronics</a>
         <a class="sb-subtopic" href="${d}higher/electronics/control/index.html">Programmable control</a>
       </div>
     </div>
     <div class="sb-section">
-      <button class="sb-section-btn" onclick="toggleSection('mech-h')">
-        <span class="sb-section-title">Mechanisms &amp; structures</span>
-        <span class="sb-chevron open" id="mech-h-chev">›</span>
-      </button>
+      <div class="sb-section-btn">
+        <a class="sb-section-title sb-section-link" href="${d}higher/mechanisms/index.html" title="Open the Mechanisms and structures overview">Mechanisms &amp; structures</a>
+        <button type="button" class="sb-chev-btn" onclick="toggleSection('mech-h')" aria-label="Show or hide the Mechanisms and structures topics"><span class="sb-chevron open" id="mech-h-chev">›</span></button>
+      </div>
       <div class="sb-children open" id="mech-h-children">
-        <a class="sb-topic" href="${d}higher/mechanisms/index.html">Overview</a>
         <a class="sb-subtopic" href="${d}higher/mechanisms/drive-systems/index.html">Drive systems</a>
         <a class="sb-subtopic" href="${d}higher/mechanisms/pneumatics/index.html">Pneumatics</a>
         <a class="sb-subtopic" href="${d}higher/mechanisms/structures-forces/index.html">Structures and forces</a>
@@ -171,24 +182,22 @@ function buildSidebar(level, depth) {
 
   var ah = `
     <div class="sb-section">
-      <button class="sb-section-btn" onclick="toggleSection('pm-ah')">
-        <span class="sb-section-title">Project management</span>
-        <span class="sb-chevron open" id="pm-ah-chev">›</span>
-      </button>
+      <div class="sb-section-btn">
+        <a class="sb-section-title sb-section-link" href="${d}ah/project-management/index.html" title="Open the Project management overview">Project management</a>
+        <button type="button" class="sb-chev-btn" onclick="toggleSection('pm-ah')" aria-label="Show or hide the Project management topics"><span class="sb-chevron open" id="pm-ah-chev">›</span></button>
+      </div>
       <div class="sb-children open" id="pm-ah-children">
-        <a class="sb-topic" href="${d}ah/project-management/index.html">Overview</a>
         <a class="sb-subtopic" href="${d}ah/project-management/gantt/index.html">Gantt charts</a>
         <a class="sb-subtopic" href="${d}ah/project-management/critical-path/index.html">Critical path analysis</a>
         <a class="sb-subtopic" href="${d}ah/project-management/cost/index.html">Cost management</a>
       </div>
     </div>
     <div class="sb-section">
-      <button class="sb-section-btn" onclick="toggleSection('elec-ah')">
-        <span class="sb-section-title">Electronics &amp; control</span>
-        <span class="sb-chevron open" id="elec-ah-chev">›</span>
-      </button>
+      <div class="sb-section-btn">
+        <a class="sb-section-title sb-section-link" href="${d}ah/electronics/index.html" title="Open the Electronics and control overview">Electronics &amp; control</a>
+        <button type="button" class="sb-chev-btn" onclick="toggleSection('elec-ah')" aria-label="Show or hide the Electronics and control topics"><span class="sb-chevron open" id="elec-ah-chev">›</span></button>
+      </div>
       <div class="sb-children open" id="elec-ah-children">
-        <a class="sb-topic" href="${d}ah/electronics/index.html">Overview</a>
         <a class="sb-subtopic" href="${d}ah/electronics/kirchhoff/index.html">Kirchhoff's laws</a>
         <a class="sb-subtopic" href="${d}ah/electronics/transistor/index.html">Transistor biasing</a>
         <a class="sb-subtopic" href="${d}ah/electronics/op-amp/index.html">Op-amp oscillators</a>
@@ -197,12 +206,11 @@ function buildSidebar(level, depth) {
       </div>
     </div>
     <div class="sb-section">
-      <button class="sb-section-btn" onclick="toggleSection('mech-ah')">
-        <span class="sb-section-title">Mechanisms &amp; structures</span>
-        <span class="sb-chevron open" id="mech-ah-chev">›</span>
-      </button>
+      <div class="sb-section-btn">
+        <a class="sb-section-title sb-section-link" href="${d}ah/mechanisms/index.html" title="Open the Mechanisms and structures overview">Mechanisms &amp; structures</a>
+        <button type="button" class="sb-chev-btn" onclick="toggleSection('mech-ah')" aria-label="Show or hide the Mechanisms and structures topics"><span class="sb-chevron open" id="mech-ah-chev">›</span></button>
+      </div>
       <div class="sb-children open" id="mech-ah-children">
-        <a class="sb-topic" href="${d}ah/mechanisms/index.html">Overview</a>
         <a class="sb-subtopic" href="${d}ah/mechanisms/shear-bending/index.html">Shear force and bending moments</a>
         <a class="sb-subtopic" href="${d}ah/mechanisms/second-moment/index.html">Second moment of area</a>
         <a class="sb-subtopic" href="${d}ah/mechanisms/beam-deflection/index.html">Beam deflection</a>
