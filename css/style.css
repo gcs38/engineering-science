@@ -430,3 +430,35 @@ a.lc-head:hover .lc-title { color: var(--teal-600); }
 
 /* ── HOME PAGE: no "Choose your level" row ── */
 .home-content { padding-top: 18px; }
+
+/* ── DESKTOP: AUTO-HIDING SIDEBAR ──
+   nav.js adds html.sb-autohide on desktop computers with a mouse.
+   The menu slides in when the mouse moves to the left edge (or over the
+   "Menu" tab) and slides away again when the mouse moves off it.
+   Touch screens and narrow screens keep their existing behaviour. */
+.sb-edge-tab { display: none; }
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+  html.sb-autohide { --sidebar-w: 26px; }
+  html.sb-autohide .sidebar {
+    width: 260px; z-index: 150;
+    transform: translateX(-100%);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+  }
+  html.sb-autohide .sidebar.sb-peek {
+    transform: translateX(0);
+    box-shadow: 6px 0 24px rgba(0,0,0,0.16);
+  }
+  html.sb-autohide .sb-edge-tab {
+    display: flex; align-items: center; justify-content: center;
+    position: fixed; left: 0; top: var(--topbar-h); bottom: 0; width: 26px; z-index: 140;
+    background: var(--teal-50); border: none; border-right: 1px solid var(--teal-100);
+    color: var(--teal-800); cursor: pointer; padding: 0; font: inherit;
+  }
+  html.sb-autohide .sb-edge-tab:hover,
+  html.sb-autohide .sb-edge-tab:focus-visible { background: var(--teal-100); outline: none; }
+  html.sb-autohide .sb-edge-tab span {
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; white-space: nowrap;
+  }
+}
+@media print { .sb-edge-tab { display: none !important; } }

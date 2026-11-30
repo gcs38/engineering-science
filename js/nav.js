@@ -220,3 +220,68 @@ function buildSidebar(level, depth) {
   var map = {n5: n5, higher: higher, ah: ah};
   return map[level] || n5;
 }
+
+/* Desktop auto-hiding sidebar.
+   On computers with a mouse (and a screen wider than 768px) the menu stays
+   out of the way. A "Menu" tab runs down the left edge: moving the mouse to
+   the left edge, or onto the tab, slides the menu in; moving the mouse away
+   slides it out again. Keyboard users can Tab to the menu tab and press
+   Enter. Touch screens and phones keep the existing behaviour. */
+(function () {
+  if (!window.matchMedia) return;
+  var mq = window.matchMedia('(min-width: 769px) and (hover: hover) and (pointer: fine)');
+  var root = document.documentElement;
+  root.classList.add('sb-autohide');
+
+  function setup() {
+    var sb = document.querySelector('.sidebar');
+    if (!sb) { root.classList.remove('sb-autohide'); return; }
+    if (document.getElementById('sb-edge-tab')) return;
+
+    var tab = document.createElement('button');
+    tab.type = 'button';
+    tab.className = 'sb-edge-tab';
+    tab.id = 'sb-edge-tab';
+    tab.setAttribute('aria-label', 'Show the navigation menu');
+    tab.setAttribute('aria-expanded', 'false');
+    tab.innerHTML = '<span>&#9776;&nbsp; Menu</span>';
+    document.body.appendChild(tab);
+
+    var timer = null;
+    function active() { return mq.matches; }
+    function open() {
+      if (!active()) return;
+      clearTimeout(timer);
+      sb.classList.add('sb-peek');
+      tab.setAttribute('aria-expanded', 'true');
+    }
+    function closeSoon(delay) {
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        if (sb.matches(':hover') || sb.contains(document.activeElement)) return;
+        sb.classList.remove('sb-peek');
+        tab.setAttribute('aria-expanded', 'false');
+      }, delay == null ? 350 : delay);
+    }
+
+    tab.addEventListener('mouseenter', open);
+    tab.addEventListener('click', function () {
+      if (sb.classList.contains('sb-peek')) { sb.classList.remove('sb-peek'); tab.setAttribute('aria-expanded', 'false'); }
+      else { open(); var f = sb.querySelector('a, button'); if (f && document.activeElement === tab) f.focus(); }
+    });
+    sb.addEventListener('mouseenter', open);
+    sb.addEventListener('mouseleave', function () { closeSoon(); });
+    sb.addEventListener('focusin', open);
+    sb.addEventListener('focusout', function () { closeSoon(150); });
+    document.addEventListener('mousemove', function (e) {
+      if (e.clientX <= 8 && e.clientY > 52) open();
+    }, { passive: true });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && sb.classList.contains('sb-peek')) { sb.classList.remove('sb-peek'); tab.setAttribute('aria-expanded', 'false'); }
+    });
+    var onChange = function () { if (!mq.matches) sb.classList.remove('sb-peek'); };
+    if (mq.addEventListener) mq.addEventListener('change', onChange); else if (mq.addListener) mq.addListener(onChange);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup);
+  else setup();
+})();
