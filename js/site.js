@@ -524,8 +524,7 @@ function renderTeacherDocs(topicKey, containerId) {
       logoSub.setAttribute('aria-label', 'Scotland');
     }
 
-    // Level tabs: National 5 opens the National 5 menu; Higher opens the Higher menu (with the
-    // under-development warning when arriving from outside Higher); Advanced Higher greyed out
+    // Level tabs: National 5 opens the National 5 menu; Higher opens the Higher menu; Advanced Higher greyed out
     var onHigher = /\/higher\//.test(location.pathname);
     document.querySelectorAll('.level-tab').forEach(function (tab) {
       var href  = tab.getAttribute('href') || '';
@@ -534,7 +533,6 @@ function renderTeacherDocs(topicKey, containerId) {
       if (level === 'higher' || /(^|\/)higher\//.test(href)) {
         tab.setAttribute('href', ESS_ROOT + 'higher/index.html');
         tab.classList.toggle('active', onHigher);
-        if (!onHigher) tab.setAttribute('data-ess-higher-warning', '');
         return;
       }
       if (level === 'ah' || /(^|\/)ah\//.test(href)) {
@@ -598,78 +596,45 @@ function renderTeacherDocs(topicKey, containerId) {
 
 
 /* ============================================================
-   HIGHER: CHECKED / NOT YET CHECKED NOTES
-   Each Higher topic's course notes are either 'checked' (reviewed
-   by a second ESS teacher) or not yet checked.
+   HIGHER: NOTES STILL TO BE CHECKED
+   Every Higher topic's notes have now been checked except those
+   listed in NOTES_TO_CHECK below. For each listed topic the site adds:
+   - a "to be checked" tag beside it in the left-hand menu
+   - a warning at the top of its topic, course notes and answers pages
 
-   HOW TO MARK A TOPIC AS CHECKED:
+   WHEN A TOPIC HAS BEEN CHECKED:
    1. Open js/site.js in Notepad
-   2. Find the topic in NOTES_CHECKED below (e.g. 'higher-digital')
-   3. Change false to true
-   4. Save and push via GitHub Desktop
-   This one change updates, for that topic:
-   - the tick beside it in the left-hand menu
-   - the badge on its Course notes card
-   - the banner at the top of its course notes and answers pages
-   The pop-up and the slim notice on Higher pages explain what the
-   labels mean. When every topic is checked, set
-   HIGHER_IN_DEVELOPMENT = false to remove the pop-up and notice.
+   2. Delete its line from NOTES_TO_CHECK below
+   3. Save and push via GitHub Desktop
    ============================================================ */
-var NOTES_CHECKED = {
-  'higher-systems-approach':  true,
-  'higher-energy-efficiency': true,
-  'higher-roles-impacts':     true,
-  'higher-analogue':          true,
-  'higher-digital':           true,
-  'higher-control':           false,
-  'higher-drive-systems':     false,
-  'higher-pneumatics':        true,
-  'higher-structures-forces': false,
-  'higher-materials':         true
+var NOTES_TO_CHECK = {
+  'higher-drive-systems': true
 };
-var HIGHER_IN_DEVELOPMENT = true;
 
 (function () {
   var css = document.createElement('style');
   css.textContent =
-    '.esschk{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:600;padding:2px 7px;border-radius:20px;margin:6px 0 0 4px;vertical-align:middle;}' +
-    '.esschk-yes{background:#dcfce7;color:#166534;}' +
-    '.esschk-no{background:#fff7ed;color:#9a3412;border:1px solid #fed7aa;}' +
-    '.esschk-tick{color:#16a34a;font-weight:700;margin-left:6px;font-size:12px;}' +
     '.esschk-draft{color:#c2410c;font-size:9.5px;font-weight:600;margin-left:6px;text-transform:uppercase;letter-spacing:.04em;opacity:.85;}' +
-    '.esschk-key{font-size:11px;line-height:1.5;color:#64748b;padding:8px 16px 14px;border-top:1px solid #e2e8f0;margin-top:8px;}' +
-    '.esschk-key b{color:#16a34a;} .esschk-key i{color:#c2410c;font-style:normal;font-weight:600;}' +
-    '.esschk-banner{border-radius:10px;padding:10px 14px;margin:0 0 18px;font-size:13px;line-height:1.55;}' +
-    '.esschk-banner.yes{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;}' +
-    '.esschk-banner.no{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;}' +
-    '@media print{.esschk-banner.yes{display:none!important;}}';
+    '.esschk-banner{border-radius:10px;padding:10px 14px;margin:0 0 18px;font-size:13px;line-height:1.55;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;}';
   document.head.appendChild(css);
 
   function keyFromPath(path) {
-    var m = path.match(/higher\/[a-z-]+\/([a-z-]+)\/(index|course-notes|answers)\.html/);
+    var m = path.match(/higher\/[a-z-]+\/([a-z-]+)\/(index\.html|course-notes\.html|answers\.html)?$/);
     return m ? 'higher-' + m[1] : null;
-  }
-  function notesAvailable(key) {
-    return typeof RESOURCE_STATUS !== 'undefined' && RESOURCE_STATUS[key] && RESOURCE_STATUS[key].notes === 'available';
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    // 1. Left-hand menu: tick or "draft" beside each Higher topic, plus a key
-    var sb = document.getElementById('sidebar'), marked = 0;
+    // 1. Left-hand menu: "to be checked" tag beside each listed topic
+    var sb = document.getElementById('sidebar');
     if (sb) {
       sb.querySelectorAll('a.sb-subtopic').forEach(function (a) {
         var key = keyFromPath(a.getAttribute('href') || '');
-        if (!key || !(key in NOTES_CHECKED) || !notesAvailable(key) || a.querySelector('.esschk-tick,.esschk-draft')) return;
+        if (!key || !NOTES_TO_CHECK[key] || a.querySelector('.esschk-draft')) return;
         var span = document.createElement('span');
-        if (NOTES_CHECKED[key]) { span.className = 'esschk-tick'; span.textContent = '\u2713'; span.title = 'Course notes checked'; }
-        else { span.className = 'esschk-draft'; span.textContent = 'draft'; span.title = 'Course notes not yet checked'; }
-        a.appendChild(span); marked++;
+        span.className = 'esschk-draft'; span.textContent = 'to be checked';
+        span.title = 'These notes have not yet been checked';
+        a.appendChild(span);
       });
-      if (marked && !sb.querySelector('.esschk-key')) {
-        var k = document.createElement('div'); k.className = 'esschk-key';
-        k.innerHTML = '<b>\u2713</b> notes checked<br><i>DRAFT</i> notes not yet checked';
-        sb.appendChild(k);
-      }
     }
 
     // Higher topic pages: explain when the printable notes will appear
@@ -679,94 +644,17 @@ var HIGHER_IN_DEVELOPMENT = true;
       if (ps && pc.querySelector('.rtc-badge-unavailable')) ps.textContent = 'Printable notes will be made available when all of the sections are complete and checked.';
     }
 
+    // 2. Warning at the top of the listed topic's pages
     var key = keyFromPath(location.pathname);
-    if (!key || !(key in NOTES_CHECKED) || !notesAvailable(key)) return;
-    var ok = NOTES_CHECKED[key];
-
-    // 2. Topic page: second badge on the Course notes card
-    var card = document.querySelector('.resource-type-card[data-resource="notes"]');
-    if (card && !card.querySelector('.esschk')) {
-      var b = document.createElement('span');
-      b.className = 'esschk ' + (ok ? 'esschk-yes' : 'esschk-no');
-      b.textContent = ok ? '\u2713 Checked' : 'Not yet checked';
-      card.appendChild(b);
-    }
-
-    // 3. Course notes and answers pages: banner under the title
-    if (/(course-notes|answers)\.html$/.test(location.pathname) && !document.querySelector('.esschk-banner')) {
-      var host = document.querySelector('.notes-wrap') || document.querySelector('.content');
-      if (host) {
-        var ban = document.createElement('div');
-        ban.className = 'esschk-banner ' + (ok ? 'yes' : 'no');
-        ban.innerHTML = ok
-          ? '&#x2705; <strong>Checked.</strong> These notes have been checked by Engineering Science teachers. They have not yet been verified by Qualifications Scotland. If you spot anything that needs to be fixed or could be improved, please tell us using the Feedback button.'
-          : '&#x1F4DD; <strong>Draft &mdash; not yet checked.</strong> These notes are complete and ready to use, but they have not yet been checked by a second Engineering Science teacher or verified by Qualifications Scotland. Please use the Feedback button to tell us about anything that needs to be fixed or could be improved.';
-        var after = host.querySelector('.back-link');
-        if (after && after.nextSibling) host.insertBefore(ban, after.nextSibling); else host.insertBefore(ban, host.firstChild);
-      }
-    }
+    if (!key || !NOTES_TO_CHECK[key] || document.querySelector('.esschk-banner')) return;
+    var host = document.querySelector('.notes-wrap') || document.querySelector('.content');
+    if (!host) return;
+    var ban = document.createElement('div');
+    ban.className = 'esschk-banner';
+    ban.innerHTML = '&#x26A0;&#xFE0F; <strong>To be checked.</strong> These notes are complete and ready to use, but they have not yet been checked by a second Engineering Science teacher. Please use the Feedback button to tell us about anything that needs to be fixed or could be improved.';
+    var after = host.querySelector('.back-link');
+    if (after && after.nextSibling) host.insertBefore(ban, after.nextSibling); else host.insertBefore(ban, host.firstChild);
   });
-})();
-
-(function () {
-  if (!HIGHER_IN_DEVELOPMENT) return;
-  var css = document.createElement('style');
-  css.textContent =
-    '.esshw-overlay{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:2000000;display:flex;align-items:center;justify-content:center;padding:20px;}' +
-    '.esshw-box{background:#fff;border-radius:14px;max-width:480px;width:100%;padding:26px 26px 22px;box-shadow:0 20px 60px rgba(0,0,0,.35);font-family:inherit;max-height:90vh;overflow:auto;}' +
-    '.esshw-box h2{margin:0 0 10px;font-size:18px;color:#9a3412;display:flex;align-items:center;gap:8px;}' +
-    '.esshw-box p{margin:0 0 12px;font-size:14px;line-height:1.6;color:#334155;}' +
-    '.esshw-box ul{margin:0 0 12px 18px;padding:0;font-size:14px;line-height:1.6;color:#334155;}' +
-    '.esshw-box .esshw-small{font-size:12.5px;color:#64748b;}' +
-    '.esshw-btns{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px;}' +
-    '.esshw-btns button{font-family:inherit;font-size:14px;font-weight:600;padding:10px 16px;border-radius:8px;cursor:pointer;}' +
-    '.esshw-back{background:#fff;color:#334155;border:1.5px solid #cbd5e1;}' +
-    '.esshw-go{background:#c2410c;color:#fff;border:1.5px solid #c2410c;}' +
-    '.esshw-go:hover{background:#9a3412;}' +
-    '.esshw-bar{background:#fff7ed;border-bottom:1px solid #fed7aa;color:#9a3412;font-size:12.5px;line-height:1.5;padding:8px 20px;text-align:center;}' +
-    '@media print{.esshw-bar{display:none!important;}}';
-  document.head.appendChild(css);
-
-  function showWarning(url) {
-    if (document.getElementById('esshw-overlay')) return;
-    var o = document.createElement('div');
-    o.className = 'esshw-overlay'; o.id = 'esshw-overlay';
-    o.innerHTML = '<div class="esshw-box" role="dialog" aria-modal="true" aria-labelledby="esshw-title">' +
-      '<h2 id="esshw-title">&#x26A0;&#xFE0F; Higher: notes are still being checked</h2>' +
-      '<p>The Higher section of Engineering Science Scotland is new. Every Higher topic&rsquo;s course notes are labelled to show where they are in our checking process:</p>' +
-      '<ul><li><strong style="color:#9a3412;">Draft (not yet checked)</strong> &mdash; the notes are complete and ready to use, but have not yet been checked by a second teacher.</li>' +
-      '<li><strong style="color:#166534;">&#x2713; Checked</strong> &mdash; the notes have been checked by Engineering Science teachers.</li></ul>' +
-      '<p>None of the Higher notes have yet been verified by Qualifications Scotland. Printable notes will be made available when all of the sections are complete and checked.</p>' +
-      '<p>You&rsquo;ll see the label beside each topic in the menu, on each topic&rsquo;s Course notes card and at the top of the notes. ESS is written by teachers and is not yet endorsed by Qualifications Scotland. Please use the Feedback button to tell us about anything that needs to be fixed or could be improved.</p>' +
-      '<p class="esshw-small">All ESS materials are free for educational use, but must not be used in a profit-making situation without written permission.</p>' +
-      '<div class="esshw-btns"><button type="button" class="esshw-back">Go back</button><button type="button" class="esshw-go">I understand &mdash; continue to Higher</button></div></div>';
-    function close() { o.remove(); document.removeEventListener('keydown', onKey); }
-    function onKey(e) { if (e.key === 'Escape') close(); }
-    o.addEventListener('click', function (e) { if (e.target === o) close(); });
-    o.querySelector('.esshw-back').addEventListener('click', close);
-    o.querySelector('.esshw-go').addEventListener('click', function () { window.location.href = url; });
-    document.addEventListener('keydown', onKey);
-    document.body.appendChild(o);
-    o.querySelector('.esshw-go').focus();
-  }
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[data-ess-higher-warning]');
-    if (!a || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    e.preventDefault();
-    showWarning(a.href);
-  });
-
-  // Slim notice on every Higher page
-  if (/\/higher\//.test(location.pathname)) {
-    document.addEventListener('DOMContentLoaded', function () {
-      var main = document.querySelector('.main');
-      if (!main || document.querySelector('.esshw-bar')) return;
-      var bar = document.createElement('div');
-      bar.className = 'esshw-bar';
-      bar.innerHTML = '&#x26A0;&#xFE0F; <strong>Higher notes are still being checked.</strong> Topics marked <strong>&#x2713; Checked</strong> have been checked by Engineering Science teachers; topics marked <strong>Draft</strong> are ready to use but have not yet been checked. No Higher notes have yet been verified by Qualifications Scotland.';
-      main.insertBefore(bar, main.firstChild);
-    });
-  }
 })();
 
 /* ============================================================
