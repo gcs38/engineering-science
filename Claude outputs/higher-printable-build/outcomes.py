@@ -1,0 +1,45 @@
+TOPICS = {
+    "systems-approach": {
+        "title": "The Systems Approach",
+        "outcomes": [
+            "I can draw and interpret sub-systems diagrams for complex systems, including the system boundary, input types and feedback paths.",
+            "I can describe open-loop control and explain the purpose of an output driver.",
+            "I can describe closed-loop control and explain how feedback is used to keep the output at the desired value.",
+            "I can explain how a comparator (op-amp) gives two-state control, using V+ and V− to state when the output is high or low.",
+            "I can draw a control diagram, including the error detector, control boundary and feedback path, using correct labels.",
+            "I can explain what the error detector does, using error = desired value − actual value.",
+            "I can explain negative and positive feedback, and describe how lag causes overshoot and undershoot (hunting).",
+            "I can describe proportional control using a difference amplifier, and explain the effect of changing the gain.",
+            "I can compare two-state and proportional control and choose a suitable type for a given application.",
+            "I can apply the systems approach to analyse a complex engineering system.",
+        ],
+    },
+    "energy-efficiency": {
+        "title": "Energy and Efficiency",
+        "outcomes": [
+            "I can use the National 5 energy formulae (work done, potential, kinetic, electrical and heat energy) confidently.",
+            "I can calculate the elastic strain energy stored in a spring using E<sub>s</sub> = ½Fx.",
+            "I can combine two or more energy formulae to solve multi-step problems.",
+            "I can carry out an energy audit, calculating the input, useful output and waste energy, and complete an energy audit diagram.",
+            "I can calculate efficiency from energy or from power, as useful out over total in.",
+            "I can calculate power, including rotational power P = 2πnT, converting revs min⁻¹ to revs sec⁻¹.",
+            "I can carry out energy audits and calculate the overall efficiency of complex systems with several stages.",
+            "I can explain why efficiency matters, and describe ways of reducing energy losses.",
+            "I can apply energy and efficiency calculations to evaluate solutions to engineering design challenges.",
+        ],
+    },
+    "roles-impacts": {
+        "title": "Engineering Roles and Impacts",
+        "outcomes": [
+            "I can describe the main engineering disciplines and what engineers in each discipline do.",
+            "I can describe how professional engineers communicate and work as a team within a project, saying who, how and why.",
+            "I can describe the role of an engineer in a given project, relating it to the context.",
+            "I can describe specialist skills and knowledge engineers need, and explain why general skills such as communication do not count.",
+            "I can describe how engineers apply mathematics, naming the process and what it is for.",
+            "I can describe the social and economic impacts of engineering solutions, both positive and negative.",
+            "I can describe the environmental impacts of engineering solutions and explain the idea of sustainability.",
+            "I can explain what an emerging technology is, and describe its likely impacts using cause and effect.",
+            "I can write answers to impact and role questions that would gain the marks.",
+        ],
+    },
+}

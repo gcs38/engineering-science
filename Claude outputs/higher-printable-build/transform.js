@@ -1,0 +1,127 @@
+(a) => {
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const wrap = $('.notes-wrap');
+  const el = (tag, cls, htmlStr) => { const e = document.createElement(tag); if (cls) e.className = cls; if (htmlStr != null) e.innerHTML = htmlStr; return e; };
+
+  /* ---------- topic-specific replacements for interactive widgets ---------- */
+  if (a.key === 'systems-approach') {
+    const lab = $('#ctlLab');
+    if (lab) {
+      const cv = $('#ctlCanvas');
+      const btn = m => $('#ctlLab .ctl-mode[data-mode="' + m + '"]');
+      btn('2').click(); const img2 = cv.toDataURL('image/png'); const r2 = $('#ctlReadout').textContent;
+      btn('p').click(); const imgP = cv.toDataURL('image/png'); const rP = $('#ctlReadout').textContent;
+      btn('2').click();
+      const snap = el('div', 'pc-snap',
+        '<div><img src="' + img2 + '"><b>Two-state control</b> (desired temperature 21 °C). ' + r2 + '</div>' +
+        '<div><img src="' + imgP + '"><b>Proportional control, gain 5</b> (desired temperature 21 °C). ' + rP + '</div>');
+      lab.replaceWith(snap);
+      const h2 = $$('.notes-h2').find(h => /Investigate: two-state/.test(h.textContent));
+      if (h2) {
+        h2.textContent = 'Two-state and proportional control compared';
+        const p = h2.nextElementSibling;
+        if (p && p.matches('.notes-p')) p.innerHTML = 'The graphs below model a room heated by a heater with a little lag. Under <strong>two-state control</strong> the temperature keeps rising for a while after the heater switches off, and keeps falling for a while after it switches back on, so it <strong>hunts</strong> above and below the desired temperature. Under <strong>proportional control</strong> it settles a little <strong>below</strong> the desired temperature, because some error is needed to keep the heater on. A higher gain brings it closer to the desired temperature, but makes it rise faster and overshoot more. The orange graph underneath each one shows the <strong>heater output</strong>: fully on or fully off under two-state control, while under proportional control the power falls as the error gets smaller. <em>In the online notes you can change the gain and desired temperature yourself.</em>';
+      }
+      $$('.key-point').forEach(k => { if (/gain in the explorer only goes up to 10/.test(k.textContent)) k.innerHTML = k.innerHTML.replace('The gain in the explorer only goes up to 10. With a lag, a much higher gain', 'With a lag, a very high gain'); });
+    }
+  }
+
+  if (a.key === 'energy-efficiency') {
+    const se = $('#seLab'); if (se) { const n = se.nextElementSibling; se.remove(); if (n && n.tagName === 'SCRIPT') n.remove(); }
+    const ea = $('#eaLab');
+    if (ea) {
+      const h2 = $$('.notes-h2').find(h => /energy audit builder/.test(h.textContent));
+      if (h2) { const p = h2.nextElementSibling; if (p && p.matches('.notes-p')) p.remove(); h2.remove(); }
+      ea.remove();
+    }
+  }
+
+  if (a.key === 'roles-impacts') {
+    /* Emerging or established? -> tick table (answers are online) */
+    const g = $('#etGrid');
+    if (g) {
+      const names = $$('.et-card .et-name', g).map(n => n.innerHTML);
+      const t = el('table', 'pc-tick', '<tr><th>Technology</th><th style="text-align:center">Emerging</th><th style="text-align:center">Established</th></tr>' +
+        names.map(n => '<tr><td>' + n + '</td><td class="c"><span></span></td><td class="c"><span></span></td></tr>').join(''));
+      g.replaceWith(t);
+      const sc = $('#etScore'); if (sc) sc.remove();
+      const h2 = $$('.notes-h2').find(h => /Emerging or established/.test(h.textContent));
+      const p = h2 && h2.nextElementSibling;
+      if (p && p.matches('.notes-p')) p.innerHTML = 'Decide whether each technology is <strong>emerging</strong> or already <strong>established</strong>, and tick one box. Check your answers in the online notes.';
+    }
+    /* Would it get the mark? -> table of answers to judge */
+    const mk = $('#mkLab');
+    if (mk) {
+      const src = $$('script').map(s => s.textContent).find(s => s.indexOf('mkLab') > -1 && s.indexOf('var D =') > -1);
+      let rows = [];
+      try { rows = eval('(' + src.slice(src.indexOf('var D =') + 7, src.indexOf(']], i = 0') + 2) + ')'); } catch (e) { rows = []; }
+      const t = el('table', 'pc-tick', '<tr><th style="width:4%">#</th><th style="width:38%">Question</th><th>Pupil answer</th><th style="text-align:center">Mark?</th></tr>' +
+        rows.map((r, i) => '<tr><td>' + (i + 1) + '</td><td>' + r[0] + '</td><td>&ldquo;' + r[1] + '&rdquo;</td><td class="c"><span></span> yes &nbsp;<span></span> no</td></tr>').join(''));
+      t.querySelectorAll('td.c').forEach(c => c.style.width = '92px');
+      mk.replaceWith(t);
+      const h1 = $('#section-8'); const p = h1 && h1.nextElementSibling;
+      if (p && p.matches('.notes-p')) p.innerHTML = 'These answers cover the whole unit. Decide whether each one would get the mark, and be ready to explain why. The feedback for each answer is in the online notes.';
+    }
+  }
+
+  /* online-only wording in tasks */
+  $$('.task-q').forEach(q => {
+    if (/^\s*Write your report here\.?\s*$/.test(q.textContent)) q.textContent = 'Write your report in your jotter, or type it in the online notes.';
+        if (/In the explorer, select/.test(q.textContent)) q.innerHTML = q.innerHTML.replace(/In the explorer, select[\s\S]*?from 1 to 10\./, 'Using the control response explorer in the online notes (or the graphs of low and high gain in Section 7), describe what happens to the temperature as the gain is increased.');
+  });
+
+  /* make every link point at the live website, not the build folder */
+  $$('a[href]').forEach(l => {
+    const h = l.getAttribute('href'); if (/^(https?:|mailto:)/.test(h)) return;
+    const page = 'https://engineeringsciencescotland.co.uk/higher/contexts/' + a.key + '/course-notes.html';
+    if (h.charAt(0) === '#') { l.removeAttribute('href'); return; }
+    l.href = new URL(h, page).href;
+  });
+
+  /* ---------- generic clean-up ---------- */
+  ['.topbar', '#sidebar', '.sidebar', '.hero', '.back-link', '.controls-bar', '#storage-status', '.page-nav',
+   '.toc-panel', '.toc-overlay', '.toc-fab', '.answer-label', '.answer-box', '.task-download-row', 'iframe',
+   '.esschk-banner', '.sim-embed-section'].forEach(s => $$(s).forEach(e => e.remove()));
+  // anything fixed to the screen (feedback button, banners, pop-ups)
+  $$('body *').forEach(e => { const cs = getComputedStyle(e); if (cs.position === 'fixed' || cs.position === 'sticky') e.remove(); });
+  // name panel, dev banner, etc. that sit outside the notes
+  $$('body > *').forEach(e => { if (!e.contains(wrap) && e.tagName !== 'SCRIPT' && e.tagName !== 'STYLE') e.remove(); });
+  // remove "click / drag / type" hints left in tasks
+  $$('.hr-collapse, .show-answer, .model-answer, [data-answer]').forEach(e => e.remove());
+
+  /* lone photos -> float right beside the following text */
+  $$('.fig').forEach(f => {
+    const imgs = f.querySelectorAll('img'); if (imgs.length !== 1 || f.querySelector('svg')) return;
+    if (imgs[0].naturalWidth / imgs[0].naturalHeight >= 1.9) return;  // wide infographics stay full width
+    if (f.closest('.fig-row') || f.closest('.assignment')) return;
+    const nx = f.nextElementSibling;
+    if (nx && nx.matches('.notes-p, .notes-ul')) { f.classList.add('pc-float'); return; }
+    const pv = f.previousElementSibling;
+    if (pv && pv.matches('.notes-p')) { f.classList.add('pc-float'); pv.parentNode.insertBefore(f, pv); }
+  });
+
+  $$('.assignment .fig, .assignment figure').forEach(f => { if (f.querySelectorAll('img').length === 1 && !f.querySelector('svg')) f.classList.add('pc-afloat'); });
+
+  /* keep each floated photo with its text (and a heading just above) */
+  $$('.pc-float').forEach(f => {
+    const k = el('div', 'pc-keep'); const nx = f.nextElementSibling; const pv = f.previousElementSibling;
+    f.parentNode.insertBefore(k, f);
+    if (pv && pv.matches('.notes-h2, .notes-h3')) k.appendChild(pv);
+    k.appendChild(f); if (nx && nx.matches('.notes-p, .notes-ul')) k.appendChild(nx);
+  });
+
+  /* ---------- cover page ---------- */
+  const lo = a.outcomes.map((o, i) => '<tr><td class="n">' + (i + 1) + '</td><td>' + o + '</td><td class="b"><span></span></td></tr>').join('');
+  const cover = el('div', 'pc-cover',
+    '<div class="pc-brand"><img src="' + a.logo + '"><div><b>Engineering Science Scotland</b><span>engineeringsciencescotland.co.uk</span></div></div>' +
+    '<div class="pc-kicker">Higher Engineering Science &middot; Engineering Contexts</div>' +
+    '<div class="pc-title">' + a.title + '</div><div class="pc-sub">Course notes</div>' +
+    '<div class="pc-ver">Version: ' + a.version + '</div>' +
+    '<div class="pc-nc"><div>Name<span class="ln" style="width:300px"></span></div><div>Class<span class="ln" style="width:130px"></span></div></div>' +
+    '<div class="pc-lo-h">Learning outcomes</div><div class="pc-lo-i">Tick each box when you feel confident you can do it. Come back to this page before your unit test.</div>' +
+    '<table class="pc-lo"><tr><th colspan="2">BY THE END OF THIS TOPIC&hellip;</th><th>&#10003;</th></tr>' + lo + '</table>' +
+    '<div class="pc-where"><div><strong>Where to write your answers:</strong> if you have access to a device, use the online course notes &mdash; you can type your answers into the answer panels and they are saved as you go. Otherwise, write your answers in your jotter, with the task and question number beside each answer.</div>' +
+    '<div class="qr">' + a.qr + 'Scan for the online<br>course notes</div></div>');
+  wrap.insertBefore(cover, wrap.firstChild);
+}
