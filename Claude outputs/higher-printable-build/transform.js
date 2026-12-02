@@ -65,6 +65,55 @@
     }
   }
 
+  /* ---------- electronics ---------- */
+  // embedded simulators: analogue circuits become a snapshot, empty builders become a short note
+  let si = 0;
+  $$('.sim-embed-section').forEach(sec => {
+    const ifr = sec.querySelector('iframe'); if (!ifr) return;
+    const snap = (a.sims || [])[si++];
+    const title = (sec.querySelector('.sim-embed-title') || {}).textContent || 'Simulator';
+    const link = new URL(ifr.getAttribute('src'), 'https://engineeringsciencescotland.co.uk/higher/' + a.path + '/').href.replace(/\?.*$/, '');
+    let box;
+    if (snap) box = el('div', 'pc-sim', '<img src="' + snap + '"><div class="pc-sim-cap"><b>' + title.trim() + '</b> &mdash; simulator circuit. The investigations that use it need a device: use the online notes.</div>');
+    else box = el('div', 'pc-simnote', '&#x1F5A5;&#xFE0F; <b>' + title.trim() + '</b> &mdash; the tasks that use this simulator need a device. Use the online notes, or open <span class="u">' + link.replace('https://', '') + '</span>.');
+    sec.replaceWith(box);
+  });
+  // analogue: sensor graph buttons -> the graphs themselves (first time), a pointer after that
+  $$('.graph-btn').forEach((b, i) => {
+    const holder = b.parentElement && b.parentElement.children.length === 1 ? b.parentElement : b;
+    if (i === 0) {
+      const base = new URL('../../../n5/electronics/analogue/', location.href).href;
+      holder.replaceWith(el('div', 'pc-graphs', '<div><img src="' + base + 'ldr-graph.png"><span>ORP12 LDR</span></div><div><img src="' + base + 'thermistor-graph.png"><span>Thermistor graph</span></div>'));
+    } else holder.replaceWith(el('div', 'pc-note', 'Use the ORP12 LDR and thermistor graphs in Section 1.'));
+  });
+  $$('.notes-p').forEach(p => { p.innerHTML = p.innerHTML.replace(/Open them with the button below[^.]*?\./, 'They are printed below.'); });
+  // digital: expression builders off; NAND equivalents shown
+  $$('.expr-builder-toggle, .expr-builder-panel, .reveal-btn').forEach(e => e.remove());
+  const rv = $('#neq-reveal');
+  if (rv) { rv.hidden = false; rv.removeAttribute('hidden'); rv.insertBefore(el('div', 'worked-example-title', 'NAND equivalents &mdash; answers to Investigation 1'), rv.firstChild); rv.classList.add('pc-reveal'); }
+
+  // circuit beside its question: move the figure ahead of the question text so the text wraps round it
+  $$('.task-item figure.circuit-figure').forEach(f => {
+    let pv = f.previousElementSibling, first = null;
+    while (pv && pv.matches('.task-q, .task-q-sub, .notes-p, p')) { first = pv; pv = pv.previousElementSibling; }
+    if (first) first.parentNode.insertBefore(f, first);
+  });
+
+  // digital: a gate diagram and its truth table side by side
+  $$('.inv-fig').forEach(f => {
+    const t = f.nextElementSibling;
+    if (t && (t.matches('table') || t.querySelector && t.querySelector('table.tt-answer'))) { const w = el('div', 'pc-side'); f.parentNode.insertBefore(w, f); w.appendChild(f); w.appendChild(t); }
+  });
+
+  // control: pin table floats beside the specification paragraph that introduces it
+  $$('table.pin-table').forEach(t => {
+    const pv = t.previousElementSibling;
+    if (pv && pv.matches('.notes-p')) { const k = el('div', 'pc-keep'); pv.parentNode.insertBefore(k, pv); k.appendChild(t); k.appendChild(pv); }
+  });
+
+  // tall diagrams (flowcharts) need more height to stay readable
+  $$('.notes-wrap svg').forEach(v => { const vb = v.viewBox && v.viewBox.baseVal; if (vb && vb.width && vb.height / vb.width > 1.0 && vb.height > 250) v.classList.add('pc-tall'); });
+
   /* online-only wording in tasks */
   $$('.task-q').forEach(q => {
     if (/^\s*Write your report here\.?\s*$/.test(q.textContent)) q.textContent = 'Write your report in your jotter, or type it in the online notes.';
@@ -74,7 +123,7 @@
   /* make every link point at the live website, not the build folder */
   $$('a[href]').forEach(l => {
     const h = l.getAttribute('href'); if (/^(https?:|mailto:)/.test(h)) return;
-    const page = 'https://engineeringsciencescotland.co.uk/higher/contexts/' + a.key + '/course-notes.html';
+    const page = 'https://engineeringsciencescotland.co.uk/higher/' + a.path + '/course-notes.html';
     if (h.charAt(0) === '#') { l.removeAttribute('href'); return; }
     l.href = new URL(h, page).href;
   });
@@ -115,7 +164,7 @@
   const lo = a.outcomes.map((o, i) => '<tr><td class="n">' + (i + 1) + '</td><td>' + o + '</td><td class="b"><span></span></td></tr>').join('');
   const cover = el('div', 'pc-cover',
     '<div class="pc-brand"><img src="' + a.logo + '"><div><b>Engineering Science Scotland</b><span>engineeringsciencescotland.co.uk</span></div></div>' +
-    '<div class="pc-kicker">Higher Engineering Science &middot; Engineering Contexts</div>' +
+    '<div class="pc-kicker">Higher Engineering Science &middot; ' + a.area + '</div>' +
     '<div class="pc-title">' + a.title + '</div><div class="pc-sub">Course notes</div>' +
     '<div class="pc-ver">Version: ' + a.version + '</div>' +
     '<div class="pc-nc"><div>Name<span class="ln" style="width:300px"></span></div><div>Class<span class="ln" style="width:130px"></span></div></div>' +

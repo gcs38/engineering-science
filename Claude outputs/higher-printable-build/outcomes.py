@@ -1,5 +1,6 @@
 TOPICS = {
     "systems-approach": {
+        "path": "contexts/systems-approach", "area": "Engineering Contexts",
         "title": "The Systems Approach",
         "outcomes": [
             "I can draw and interpret sub-systems diagrams for complex systems, including the system boundary, input types and feedback paths.",
@@ -15,6 +16,7 @@ TOPICS = {
         ],
     },
     "energy-efficiency": {
+        "path": "contexts/energy-efficiency", "area": "Engineering Contexts",
         "title": "Energy and Efficiency",
         "outcomes": [
             "I can use the National 5 energy formulae (work done, potential, kinetic, electrical and heat energy) confidently.",
@@ -29,6 +31,7 @@ TOPICS = {
         ],
     },
     "roles-impacts": {
+        "path": "contexts/roles-impacts", "area": "Engineering Contexts",
         "title": "Engineering Roles and Impacts",
         "outcomes": [
             "I can describe the main engineering disciplines and what engineers in each discipline do.",
@@ -40,6 +43,53 @@ TOPICS = {
             "I can describe the environmental impacts of engineering solutions and explain the idea of sustainability.",
             "I can explain what an emerging technology is, and describe its likely impacts using cause and effect.",
             "I can write answers to impact and role questions that would gain the marks.",
+        ],
+    },
+    "analogue": {
+        "path": "electronics/analogue", "area": "Electronics and Control",
+        "title": "Analogue Electronics",
+        "outcomes": [
+            "I can explain how a voltage divider containing an LDR or thermistor works as a sensor, and say whether V<sub>out</sub> rises or falls.",
+            "I can read resistance values from the ORP12 LDR and thermistor graphs, which use logarithmic scales.",
+            "I can calculate V<sub>out</sub> and design a sensor voltage divider, choosing suitable resistor values.",
+            "I can explain how a BJT acts as a current amplifier, and use h<sub>FE</sub>, I<sub>B</sub> and I<sub>C</sub> in calculations.",
+            "I can carry out transistor circuit calculations, including the base resistor and the 0.7 V base–emitter voltage.",
+            "I can describe the MOSFET as a voltage-operated switch, and compare BJTs and MOSFETs.",
+            "I can describe the properties of an op-amp and explain saturation.",
+            "I can calculate the gain and output voltage of inverting, non-inverting and voltage follower circuits.",
+            "I can explain how a comparator works, including the balance method and window comparators.",
+            "I can calculate the output voltage of difference and summing amplifiers.",
+            "I can choose the right op-amp configuration for an application, and design circuits to meet a specification.",
+        ],
+    },
+    "digital": {
+        "path": "electronics/digital", "area": "Electronics and Control",
+        "title": "Digital Electronics",
+        "outcomes": [
+            "I can describe digital signals and logic levels.",
+            "I can draw the symbols and truth tables for NOT, AND, OR, NAND and NOR gates.",
+            "I can write Boolean expressions using the correct notation.",
+            "I can analyse a logic circuit to produce its Boolean expression and truth table.",
+            "I can write a Boolean expression from a truth table (sum of products).",
+            "I can design a logic circuit from a written specification.",
+            "I can draw the NAND equivalents of the basic gates, and convert a circuit to use NAND gates only.",
+            "I can use logic ICs and their pin-out diagrams to build practical circuits.",
+            "I can design, simulate, test and evaluate a logic solution to a design challenge.",
+        ],
+    },
+    "control": {
+        "path": "electronics/control", "area": "Electronics and Control",
+        "title": "Programmable Control",
+        "outcomes": [
+            "I can compare microcontrollers with hard-wired circuits.",
+            "I can use the correct flowchart symbols, and use infinite and finite loops.",
+            "I can read program code, describe what it does and correct errors in it.",
+            "I can draw flowcharts that monitor several inputs, including inputs that must happen in order.",
+            "I can use variables and arithmetic in a program, for example to count or total.",
+            "I can read analogue inputs and compare them with set values or with each other.",
+            "I can explain mark, space and mark to space ratio, and how PWM controls motor speed.",
+            "I can use variables to change motor speed under program control, for example a soft start.",
+            "I can design, build and test a control program to meet a specification.",
         ],
     },
 }

@@ -20,7 +20,7 @@ ONLY = sys.argv[3:] or list(TOPICS)
 HERE = os.path.dirname(os.path.abspath(__file__))
 CSS = open(os.path.join(HERE, "print.css")).read()
 TRANSFORM = open(os.path.join(HERE, "transform.js")).read()
-BASE_URL = "https://engineeringsciencescotland.co.uk/higher/contexts/{}/course-notes.html"
+BASE_URL = "https://engineeringsciencescotland.co.uk/higher/{}/course-notes.html"
 
 
 def qr_svg(url):
@@ -31,6 +31,18 @@ def qr_svg(url):
     s = renderSVG.drawToString(d)
     s = s[s.find("<svg"):]
     return s
+
+
+def crop_b64(png):
+    from PIL import Image, ImageChops
+    import base64
+    im = Image.open(io.BytesIO(png)).convert("RGB")
+    box = im.convert("L").point(lambda v: 255 if v < 120 else 0).getbbox()
+    if box:
+        pad = 18
+        im = im.crop((max(0, box[0] - pad), max(0, box[1] - pad), min(im.width, box[2] + pad), min(im.height, box[3] + pad)))
+    out = io.BytesIO(); im.save(out, "PNG")
+    return "data:image/png;base64," + base64.b64encode(out.getvalue()).decode()
 
 
 def footer(title, version):
@@ -46,17 +58,25 @@ with sync_playwright() as p:
     br = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
     for key in ONLY:
         t = TOPICS[key]
-        path = os.path.join(SITE, "x", "higher", "contexts", key, "course-notes.html")
+        path = os.path.join(SITE, "x", "higher", t["path"], "course-notes.html")
         pg = br.new_page(viewport={"width": 794, "height": 1123})
         pg.route(re.compile(r"^https?://"), lambda r: r.abort())
         pg.goto("file://" + path, wait_until="load")
         pg.wait_for_timeout(800)
         m = re.search(r"Last updated:\s*([0-9]{1,2} [A-Za-z]+ [0-9]{4})", pg.content())
         version = m.group(1) if m else ""
+        sims = []
+        for i in range(pg.locator("iframe.sim-iframe").count()):
+            f = pg.locator("iframe.sim-iframe").nth(i)
+            if "simulators/hae-" not in (f.get_attribute("src") or ""):
+                sims.append(None); continue
+            f.scroll_into_view_if_needed(); pg.wait_for_timeout(1200)
+            sims.append(crop_b64(f.screenshot()))
         pg.add_style_tag(content=CSS)
         pg.evaluate(TRANSFORM, {
             "key": key, "title": t["title"], "version": version,
-            "outcomes": t["outcomes"], "qr": qr_svg(BASE_URL.format(key)),
+            "outcomes": t["outcomes"], "qr": qr_svg(BASE_URL.format(t["path"])),
+            "path": t["path"], "area": t["area"], "sims": sims,
             "logo": "file://" + os.path.join(SITE, "images", "logo.png"),
         })
         pg.wait_for_timeout(400)

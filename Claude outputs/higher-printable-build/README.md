@@ -1,7 +1,7 @@
 # Higher printable course notes — build scripts
 
 Builds A4 printable PDFs of the Higher Engineering Contexts course notes
-(Systems Approach, Energy and Efficiency, Engineering Roles and Impacts)
+and Electronics and Control (Analogue, Digital, Programmable Control)
 directly from the live course-notes.html pages, in headless Chrome.
 
 - `outcomes.py`  – cover-page titles and "I can…" learning outcomes per topic
