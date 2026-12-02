@@ -1,6 +1,7 @@
 """Build printable A4 PDFs of the Higher Engineering Contexts course notes.
 
-Usage: python3 build.py <site_root_with_x> <out_dir> [topic ...]
+Usage: python3 build.py <repo_folder> <out_dir> [topic ...]
+(pages are served to Chrome from the repo folder as http://ess.local/...)
 Renders each live course-notes.html in headless Chrome, strips the interactive
 parts, adds a cover page (title, name/class, learning outcomes, QR code) and a
 compact print layout, then prints to PDF.
@@ -37,7 +38,10 @@ def crop_b64(png):
     from PIL import Image, ImageChops
     import base64
     im = Image.open(io.BytesIO(png)).convert("RGB")
-    box = im.convert("L").point(lambda v: 255 if v < 120 else 0).getbbox()
+    mask = im.convert("L").point(lambda v: 255 if v < 120 else 0)
+    box = mask.getbbox()
+    if not box or sum(mask.histogram()[255:]) < 400:   # blank or nearly blank: the simulator did not draw
+        return None
     if box:
         pad = 18
         im = im.crop((max(0, box[0] - pad), max(0, box[1] - pad), min(im.width, box[2] + pad), min(im.height, box[3] + pad)))
@@ -54,30 +58,56 @@ def footer(title, version):
     )
 
 
+HOST = "http://ess.local"
+# offline copy of the Tailwind Play CDN script used by the simulators
+TAILWIND = "/opt/npm-tools/node_modules/@zenuml/core/dist/vendor/tailwindcss/tailwindcss.js"
+import mimetypes, urllib.parse
+
+
+def serve(route):
+    u = urllib.parse.urlparse(route.request.url)
+    if u.netloc == "cdn.tailwindcss.com" and os.path.isfile(TAILWIND):
+        return route.fulfill(status=200, body=open(TAILWIND, "rb").read(), headers={"Content-Type": "application/javascript"})
+    if u.netloc != "ess.local":
+        return route.abort()
+    fp = os.path.normpath(os.path.join(SITE, urllib.parse.unquote(u.path).lstrip("/")))
+    if not fp.startswith(os.path.normpath(SITE)) or not os.path.isfile(fp):
+        return route.fulfill(status=404, body="")
+    ct = mimetypes.guess_type(fp)[0] or "application/octet-stream"
+    route.fulfill(status=200, body=open(fp, "rb").read(), headers={"Content-Type": ct})
+
+
 with sync_playwright() as p:
     br = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
     for key in ONLY:
         t = TOPICS[key]
-        path = os.path.join(SITE, "x", "higher", t["path"], "course-notes.html")
+        path = HOST + "/higher/" + t["path"] + "/course-notes.html"
         pg = br.new_page(viewport={"width": 794, "height": 1123})
-        pg.route(re.compile(r"^https?://"), lambda r: r.abort())
-        pg.goto("file://" + path, wait_until="load")
-        pg.wait_for_timeout(800)
+        pg.route(re.compile(r"^https?://"), serve)
+        pg.goto(path, wait_until="load")
+        pg.wait_for_timeout(1500)
         m = re.search(r"Last updated:\s*([0-9]{1,2} [A-Za-z]+ [0-9]{4})", pg.content())
         version = m.group(1) if m else ""
         sims = []
-        for i in range(pg.locator("iframe.sim-iframe").count()):
-            f = pg.locator("iframe.sim-iframe").nth(i)
-            if "simulators/hae-" not in (f.get_attribute("src") or ""):
+        pg.evaluate("""() => document.querySelectorAll('body *').forEach(e => { const p = getComputedStyle(e).position; if (p === 'fixed' || p === 'sticky') e.style.visibility = 'hidden'; })""")
+        BLANK = re.compile(r"/(digital|control|pneumatics|electronics|drive-systems|structures|nodearama|hds-mechanisms-3d|ds-belt-drive-sim|ds-chain-drive-sim|ds-rack-pinion-sim|worm-wheel-sim)\.html")
+        fr = pg.locator(".notes-wrap iframe, .notes-wrap video")
+        for i in range(fr.count()):
+            f = fr.nth(i)
+            src = f.evaluate("e => e.src || ''")
+            if BLANK.search(src):
                 sims.append(None); continue
-            f.scroll_into_view_if_needed(); pg.wait_for_timeout(1200)
-            sims.append(crop_b64(f.screenshot()))
+            try:
+                f.scroll_into_view_if_needed(); pg.wait_for_timeout(2000)
+                sims.append(crop_b64(f.screenshot()))
+            except Exception as ex:
+                print("  snapshot failed", src, ex); sims.append(None)
         pg.add_style_tag(content=CSS)
         pg.evaluate(TRANSFORM, {
             "key": key, "title": t["title"], "version": version,
             "outcomes": t["outcomes"], "qr": qr_svg(BASE_URL.format(t["path"])),
             "path": t["path"], "area": t["area"], "sims": sims,
-            "logo": "file://" + os.path.join(SITE, "images", "logo.png"),
+            "logo": HOST + "/images/logo.png",
         })
         pg.wait_for_timeout(400)
         pg.emulate_media(media="print")

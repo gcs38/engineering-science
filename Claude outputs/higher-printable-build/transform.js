@@ -68,14 +68,16 @@
   /* ---------- electronics ---------- */
   // embedded simulators: analogue circuits become a snapshot, empty builders become a short note
   let si = 0;
-  $$('.sim-embed-section').forEach(sec => {
-    const ifr = sec.querySelector('iframe'); if (!ifr) return;
+  $$('.notes-wrap iframe, .notes-wrap video').forEach(ifr => {
     const snap = (a.sims || [])[si++];
-    const title = (sec.querySelector('.sim-embed-title') || {}).textContent || 'Simulator';
-    const link = new URL(ifr.getAttribute('src'), 'https://engineeringsciencescotland.co.uk/higher/' + a.path + '/').href.replace(/\?.*$/, '');
+    const sec = ifr.closest('.sim-embed-section, .sim-panel') || ifr;
+    if (ifr.tagName === 'VIDEO') { if (snap) { const im = document.createElement('img'); im.src = snap; ifr.replaceWith(im); } else ifr.remove(); return; }
+    const tEl = sec.querySelector('.sim-embed-title, .sim-head');
+    let title = ifr.getAttribute('title') || 'Simulator'; if (tEl) { const c = tEl.cloneNode(true); c.querySelectorAll('a, button').forEach(x => x.remove()); title = c.textContent; } title = title.trim();
+    const link = (ifr.src || '').replace(/^https?:\/\/[^/]+\//, 'engineeringsciencescotland.co.uk/').replace(/\?.*$/, '');
     let box;
-    if (snap) box = el('div', 'pc-sim', '<img src="' + snap + '"><div class="pc-sim-cap"><b>' + title.trim() + '</b> &mdash; simulator circuit. The investigations that use it need a device: use the online notes.</div>');
-    else box = el('div', 'pc-simnote', '&#x1F5A5;&#xFE0F; <b>' + title.trim() + '</b> &mdash; the tasks that use this simulator need a device. Use the online notes, or open <span class="u">' + link.replace('https://', '') + '</span>.');
+    if (snap) box = el('div', 'pc-sim', '<img src="' + snap + '"><div class="pc-sim-cap"><b>' + title + '</b> &mdash; snapshot of the simulator. Tasks that use it need a device: use the online notes.</div>');
+    else box = el('div', 'pc-simnote', '&#x1F5A5;&#xFE0F; <b>' + title + '</b> &mdash; the tasks that use this simulator need a device. Use the online notes, or open <span class="u">' + link + '</span>.');
     sec.replaceWith(box);
   });
   // analogue: sensor graph buttons -> the graphs themselves (first time), a pointer after that
@@ -113,6 +115,15 @@
 
   // tall diagrams (flowcharts) need more height to stay readable
   $$('.notes-wrap svg').forEach(v => { const vb = v.viewBox && v.viewBox.baseVal; if (vb && vb.width && vb.height / vb.width > 1.0 && vb.height > 250) v.classList.add('pc-tall'); });
+
+  // mechanisms: interactive explorers and calculators
+  const dt = $('#dtLab'); if (dt) dt.remove();
+  $$('.notes-h2').forEach(h => { if (/Try it: drive-train calculator/.test(h.textContent)) h.textContent = 'Drive-train calculations'; });
+  $$('.assignment-body > p').forEach(p => { if (/drive-train calculator below/.test(p.textContent)) p.innerHTML = 'Work out each answer yourself, showing your working. You can check your answers with the drive-train calculator in the online notes.'; });
+  const tt = $('#ttWidget');
+  if (tt) { const pv = tt.previousElementSibling; if (pv && /explorer below/.test(pv.textContent)) pv.remove(); tt.remove(); }
+  $$('.key-point').forEach(k => { if (/Add photo/.test(k.textContent)) k.remove(); });
+  $$('[contenteditable], .answer-cell-editable').forEach(c => { c.removeAttribute('data-placeholder'); c.classList.remove('answer-cell-editable'); c.innerHTML = ''; });
 
   /* online-only wording in tasks */
   $$('.task-q').forEach(q => {
