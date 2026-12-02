@@ -608,7 +608,6 @@ function renderTeacherDocs(topicKey, containerId) {
    3. Save and push via GitHub Desktop
    ============================================================ */
 var NOTES_TO_CHECK = {
-  'higher-drive-systems': true
 };
 
 (function () {
