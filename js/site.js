@@ -275,6 +275,30 @@ var TEACHER_DOCS = {
 };
 
 /* ============================================================
+   PRINTABLE COURSE NOTES: THREE VERSIONS
+   Page counts for each topic's three printable PDFs, in the order
+   Full, Condensed (with tasks), Condensed (without tasks).
+   Files in each topic folder:
+     course-notes-full.pdf      Full (space to write answers)
+     course-notes.pdf           Condensed (with tasks)
+     course-notes-no-tasks.pdf  Condensed (without tasks)
+   Remake the PDFs and update the page counts whenever the notes change.
+   ============================================================ */
+var PRINT_VERSIONS = {
+  "systems-approach": [20, 9, 5],
+  "energy-efficiency": [34, 15, 7],
+  "roles-disciplines": [15, 9, 5],
+  "impacts": [19, 9, 5],
+  "analogue": [52, 26, 14],
+  "digital": [27, 15, 9],
+  "control": [32, 20, 13],
+  "drive-systems": [27, 14, 7],
+  "pneumatics": [40, 18, 10],
+  "structures-forces": [27, 16, 12],
+  "materials": [20, 10, 7]
+};
+
+/* ============================================================
    TOPIC PAGE CARDS
    Sets the Available / Not yet available badges on the
    Printable course notes and Answers to course notes cards on each
@@ -301,6 +325,33 @@ document.addEventListener('DOMContentLoaded', function () {
     var key = card.getAttribute('data-doc');
     var doc = docs.find(function (d) { return d.key === key; });
     var badge = card.querySelector('.rtc-badge-unavailable');
+    var pv = (typeof PRINT_VERSIONS !== 'undefined') ? PRINT_VERSIONS[TOPIC] : null;
+    if (key === 'notes_pdf' && pv && doc && doc.status === 'available') {
+      // Three versions of the printable notes, each with its page count
+      var files = ['course-notes-full.pdf', 'course-notes.pdf', 'course-notes-no-tasks.pdf'];
+      var names = ['Full', 'Condensed<br>(with tasks)', 'Condensed<br>(without tasks)'];
+      var box = document.createElement('div');
+      box.className = card.className + ' rtc-print3';
+      box.setAttribute('data-doc', 'notes_pdf');
+      var img = card.querySelector('.rtc-photo');
+      box.innerHTML = (img ? img.outerHTML : '') +
+        '<div class="rtc-title">Printable course notes</div>' +
+        '<div class="rtc-sub">A4 PDFs, ready to print. Choose a version:</div>' +
+        '<div class="rtc-p3-list">' + files.map(function (f, i) {
+          return '<a class="rtc-p3" href="' + f + '" target="_blank" rel="noopener"><span class="rtc-p3-name">' + names[i] + '</span><span class="rtc-p3-pages">' + pv[i] + ' pages</span></a>';
+        }).join('') + '</div>';
+      card.parentNode.replaceChild(box, card);
+      if (!document.getElementById('rtc-p3-style')) {
+        var st = document.createElement('style'); st.id = 'rtc-p3-style';
+        st.textContent = '.rtc-print3{cursor:default;opacity:1!important}.rtc-print3:hover{transform:none}' +
+          '.rtc-p3-list{width:100%;display:flex;flex-direction:column;gap:6px;margin-top:10px}' +
+          '.rtc-p3{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--teal-100);background:var(--teal-50);border-radius:8px;padding:6px 8px;text-decoration:none;color:var(--gray-900);text-align:left;font-size:12px;font-weight:500;line-height:1.3}' +
+          '.rtc-p3:hover{border-color:var(--teal-400);background:#fff}.rtc-p3-name{white-space:nowrap}' +
+          '.rtc-p3-pages{font-size:11px;font-weight:700;color:var(--teal-800);background:#fff;border-radius:20px;padding:2px 8px;white-space:nowrap}';
+        document.head.appendChild(st);
+      }
+      return;
+    }
     if (doc && doc.status === 'available' && doc.page && badge) {
       // A page on this site (e.g. the locked HTML answers)
       card.href = doc.page;

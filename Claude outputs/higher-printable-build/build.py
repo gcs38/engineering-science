@@ -14,6 +14,8 @@ from reportlab.graphics import renderSVG
 
 sys.path.insert(0, os.path.dirname(__file__))
 from outcomes import TOPICS
+if os.environ.get('PC_LEVEL') == 'n5':
+    from outcomes_n5 import TOPICS
 
 SITE = sys.argv[1]
 OUT = sys.argv[2]
@@ -24,7 +26,9 @@ TRANSFORM = open(os.path.join(HERE, "transform.js")).read()
 MODEJS = open(os.path.join(HERE, "mode.js")).read()
 MODE = os.environ.get("PC_MODE", "condensed")
 EXTRA = open(os.path.join(HERE, "print-" + MODE + ".css")).read() if os.path.exists(os.path.join(HERE, "print-" + MODE + ".css")) else ""
-BASE_URL = "https://engineeringsciencescotland.co.uk/higher/{}/course-notes.html"
+LEVEL = os.environ.get("PC_LEVEL", "higher")
+LEVEL_LABEL = {"higher": "Higher", "n5": "National 5"}[LEVEL]
+BASE_URL = "https://engineeringsciencescotland.co.uk/" + LEVEL + "/{}/course-notes.html"
 
 
 def qr_svg(url):
@@ -56,7 +60,7 @@ def footer(title, version):
     return (
         '<div style="font-family:Arial,sans-serif;font-size:7px;color:#64748b;width:100%;'
         'padding:0 12mm;display:flex;justify-content:space-between;">'
-        f'<span>Engineering Science Scotland &middot; Higher &middot; {html.escape(title)} &mdash; Course Notes &middot; Version: {html.escape(version)}</span>'
+        f'<span>Engineering Science Scotland &middot; {LEVEL_LABEL} &middot; {html.escape(title)} &mdash; Course Notes &middot; Version: {html.escape(version)}</span>'
         '<span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span></div>'
     )
 
@@ -84,7 +88,7 @@ with sync_playwright() as p:
     br = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
     for key in ONLY:
         t = TOPICS[key]
-        path = HOST + "/higher/" + t["path"] + "/course-notes.html"
+        path = HOST + "/" + LEVEL + "/" + t["path"] + "/course-notes.html"
         pg = br.new_page(viewport={"width": 794, "height": 1123})
         pg.route(re.compile(r"^https?://"), serve)
         pg.goto(path, wait_until="load")
@@ -92,12 +96,15 @@ with sync_playwright() as p:
         m = re.search(r"Last updated:\s*([0-9]{1,2} [A-Za-z]+ [0-9]{4})", pg.content())
         version = m.group(1) if m else ""
         sims = []
+        qrs = []
         pg.evaluate("""() => document.querySelectorAll('body *').forEach(e => { const p = getComputedStyle(e).position; if (p === 'fixed' || p === 'sticky') e.style.visibility = 'hidden'; })""")
         BLANK = re.compile(r"/(digital|control|pneumatics|electronics|drive-systems|structures|nodearama|hds-mechanisms-3d|ds-belt-drive-sim|ds-chain-drive-sim|ds-rack-pinion-sim|worm-wheel-sim)\.html")
         fr = pg.locator(".notes-wrap iframe, .notes-wrap video")
         for i in range(fr.count()):
             f = fr.nth(i)
             src = f.evaluate("e => e.src || ''")
+            live = re.sub(r"^https?://[^/]+/", "https://engineeringsciencescotland.co.uk/", src)
+            qrs.append(qr_svg(live) if src and "aide-memoire" not in src and f.evaluate("e => e.tagName") == "IFRAME" else None)
             if BLANK.search(src):
                 sims.append(None); continue
             try:
@@ -109,7 +116,8 @@ with sync_playwright() as p:
         pg.evaluate(TRANSFORM, {
             "key": key, "title": t["title"], "version": version,
             "outcomes": t["outcomes"], "qr": qr_svg(BASE_URL.format(t["path"])),
-            "path": t["path"], "area": t["area"], "sims": sims,
+            "path": t["path"], "area": t["area"], "sims": sims, "qrs": qrs,
+            "level": LEVEL, "levelLabel": LEVEL_LABEL,
             "logo": HOST + "/images/logo.png",
         })
         pg.evaluate(MODEJS, {"mode": MODE})

@@ -69,15 +69,15 @@
   // embedded simulators: analogue circuits become a snapshot, empty builders become a short note
   let si = 0;
   $$('.notes-wrap iframe, .notes-wrap video').forEach(ifr => {
-    const snap = (a.sims || [])[si++];
+    const qr = (a.qrs || [])[si]; const snap = (a.sims || [])[si++];
     const sec = ifr.closest('.sim-embed-section, .sim-panel') || ifr;
     if (ifr.tagName === 'VIDEO') { if (snap) { const im = document.createElement('img'); im.src = snap; ifr.replaceWith(im); } else ifr.remove(); return; }
     const tEl = sec.querySelector('.sim-embed-title, .sim-head');
     let title = ifr.getAttribute('title') || 'Simulator'; if (tEl) { const c = tEl.cloneNode(true); c.querySelectorAll('a, button').forEach(x => x.remove()); title = c.textContent; } title = title.trim();
     const link = (ifr.src || '').replace(/^https?:\/\/[^/]+\//, 'engineeringsciencescotland.co.uk/').replace(/\?.*$/, '');
     let box;
-    if (snap) box = el('div', 'pc-sim', '<img src="' + snap + '"><div class="pc-sim-cap"><b>' + title + '</b> &mdash; snapshot of the simulator. Tasks that use it need a device: use the online notes.</div>');
-    else box = el('div', 'pc-simnote', '&#x1F5A5;&#xFE0F; <b>' + title + '</b> &mdash; the tasks that use this simulator need a device. Use the online notes, or open <span class="u">' + link + '</span>.');
+    if (snap) box = el('div', 'pc-sim', '<img src="' + snap + '"><div class="pc-sim-cap">' + (qr ? '<span class="pc-qr">' + qr + '</span>' : '') + '<span><b>' + title + '</b> &mdash; snapshot of the simulator. Tasks that use it need a device: scan the QR code, or use the online notes.</span></div>');
+    else box = el('div', 'pc-simnote', (qr ? '<span class="pc-qr">' + qr + '</span>' : '') + '<span>&#x1F5A5;&#xFE0F; <b>' + title + '</b> &mdash; the tasks that use this simulator need a device. ' + (qr ? 'Scan the QR code to open it, or use the online notes.' : 'Use the online notes, or open <span class="u">' + link + '</span>.') + '</span>');
     sec.replaceWith(box);
   });
   // analogue: sensor graph buttons -> the graphs themselves (first time), a pointer after that
@@ -134,7 +134,7 @@
   /* make every link point at the live website, not the build folder */
   $$('a[href]').forEach(l => {
     const h = l.getAttribute('href'); if (/^(https?:|mailto:)/.test(h)) return;
-    const page = 'https://engineeringsciencescotland.co.uk/higher/' + a.path + '/course-notes.html';
+    const page = 'https://engineeringsciencescotland.co.uk/' + a.level + '/' + a.path + '/course-notes.html';
     if (h.charAt(0) === '#') { l.removeAttribute('href'); return; }
     l.href = new URL(h, page).href;
   });
@@ -175,7 +175,7 @@
   const lo = a.outcomes.map((o, i) => '<tr><td class="n">' + (i + 1) + '</td><td>' + o + '</td><td class="b"><span></span></td></tr>').join('');
   const cover = el('div', 'pc-cover',
     '<div class="pc-brand"><img src="' + a.logo + '"><div><b>Engineering Science Scotland</b><span>engineeringsciencescotland.co.uk</span></div></div>' +
-    '<div class="pc-kicker">Higher Engineering Science &middot; ' + a.area + '</div>' +
+    '<div class="pc-kicker">' + a.levelLabel + ' Engineering Science &middot; ' + a.area + '</div>' +
     '<div class="pc-title">' + a.title + '</div><div class="pc-sub">Course notes</div>' +
     '<div class="pc-ver">Version: ' + a.version + '</div>' +
     '<div class="pc-nc"><div>Name<span class="ln" style="width:300px"></span></div><div>Class<span class="ln" style="width:130px"></span></div></div>' +
