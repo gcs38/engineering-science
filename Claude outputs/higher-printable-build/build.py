@@ -21,6 +21,9 @@ ONLY = sys.argv[3:] or list(TOPICS)
 HERE = os.path.dirname(os.path.abspath(__file__))
 CSS = open(os.path.join(HERE, "print.css")).read()
 TRANSFORM = open(os.path.join(HERE, "transform.js")).read()
+MODEJS = open(os.path.join(HERE, "mode.js")).read()
+MODE = os.environ.get("PC_MODE", "condensed")
+EXTRA = open(os.path.join(HERE, "print-" + MODE + ".css")).read() if os.path.exists(os.path.join(HERE, "print-" + MODE + ".css")) else ""
 BASE_URL = "https://engineeringsciencescotland.co.uk/higher/{}/course-notes.html"
 
 
@@ -102,16 +105,17 @@ with sync_playwright() as p:
                 sims.append(crop_b64(f.screenshot()))
             except Exception as ex:
                 print("  snapshot failed", src, ex); sims.append(None)
-        pg.add_style_tag(content=CSS)
+        pg.add_style_tag(content=CSS + EXTRA)
         pg.evaluate(TRANSFORM, {
             "key": key, "title": t["title"], "version": version,
             "outcomes": t["outcomes"], "qr": qr_svg(BASE_URL.format(t["path"])),
             "path": t["path"], "area": t["area"], "sims": sims,
             "logo": HOST + "/images/logo.png",
         })
+        pg.evaluate(MODEJS, {"mode": MODE})
         pg.wait_for_timeout(400)
         pg.emulate_media(media="print")
-        out = os.path.join(OUT, key + ".pdf")
+        out = os.path.join(OUT, key + "-" + MODE + ".pdf")
         pg.pdf(path=out, format="A4", print_background=True, display_header_footer=True,
                header_template="<span></span>", footer_template=footer(t["title"], version),
                margin={"top": "11mm", "bottom": "13mm", "left": "12mm", "right": "12mm"})
