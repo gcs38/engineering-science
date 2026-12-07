@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://engineeringsciencescotland.goatcounter.com; connect-src 'self' https://engineeringsciencescotland.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Printable notes: menu options — Site development — Engineering Science Scotland</title>
+  <link rel="stylesheet" href="../../css/style.css?v=7">
+  <script data-goatcounter="https://engineeringsciencescotland.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  <style>
+    .dev-page { margin-top: var(--topbar-h); }
+    .dev-hero { background: var(--teal-800); color: var(--white); padding: 28px 40px 26px; }
+    .dev-hero .crumb { font-size: 13px; color: var(--teal-100); margin-bottom: 10px; }
+    .dev-hero .crumb a { color: var(--white); }
+    .dev-hero h1 { font-family: var(--font-display); font-size: 30px; font-weight: 700; margin-bottom: 8px; }
+    .dev-hero p { font-size: 15px; line-height: 1.55; color: var(--teal-100); max-width: 780px; }
+    .footer { margin-left: 0; }
+    .dev-wrap { max-width: 980px; margin: 0 auto; padding: 28px 32px 48px; }
+    .dev-h2 { font-family: var(--font-display); font-size: 20px; font-weight: 700; margin-bottom: 12px; color: var(--gray-900); }
+    .dev-status { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 36px; }
+    .dev-card { background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius-lg); padding: 20px 22px; }
+    .dev-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .dev-card ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .dev-card li { font-size: 14px; line-height: 1.45; color: var(--gray-900); padding-left: 24px; position: relative; }
+    .dev-card li::before { content: ""; position: absolute; left: 0; top: 2px; width: 16px; height: 16px; border-radius: 50%; }
+    .dev-card li.ok::before { background: var(--teal-400) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-4.8' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat; }
+    .dev-card li.wait::before { background: var(--orange-100) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 4.5v4l2.5 1.5' fill='none' stroke='%23C25A00' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat; }
+    .dev-card .note { font-size: 13px; color: var(--gray-600); margin-top: 12px; line-height: 1.5; }
+    .dev-tag { font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px; }
+    .dev-tag.green { background: var(--teal-50); color: var(--teal-800); }
+    .dev-tag.amber { background: var(--orange-50); color: var(--orange-dark); }
+    .dev-todo-intro { font-size: 13px; color: var(--gray-600); margin-bottom: 10px; }
+    .dev-todo { list-style: none; border-top: 1px solid var(--gray-200); }
+    .dev-todo li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 9px 2px; border-bottom: 1px solid var(--gray-200); font-size: 13px; line-height: 1.45; color: var(--gray-600); }
+    .dev-todo .n { flex: 0 0 22px; font-weight: 700; color: var(--gray-400); }
+    .dev-todo .t { flex: 1 1 360px; min-width: 0; }
+    .dev-todo .t strong { color: var(--gray-900); font-weight: 600; }
+    .dev-todo li.first .n { color: var(--orange); }
+    .dev-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: var(--radius-sm); background: var(--orange); color: var(--white); font-weight: 600; font-size: 12.5px; text-decoration: none; white-space: nowrap; }
+    .dev-btn:hover { background: var(--orange-dark); }
+    @media (max-width: 700px) { .dev-status { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 600px) { .dev-hero { padding: 22px 18px; } .dev-wrap { padding: 20px 14px 40px; } }
+  
+
+    .mo-intro { font-size: 14.5px; line-height: 1.6; color: var(--gray-900); max-width: 860px; margin-bottom: 10px; }
+    .mo-opt { margin: 34px 0 10px; }
+    .mo-opt h2 { font-family: var(--font-display); font-size: 21px; font-weight: 700; color: var(--gray-900); margin-bottom: 4px; }
+    .mo-opt h2 span { color: var(--orange); }
+    .mo-opt p.mo-d { font-size: 13.5px; color: var(--gray-600); line-height: 1.5; max-width: 860px; margin-bottom: 12px; }
+    .mo-frame { border: 1px solid var(--gray-200); border-radius: 12px; background: var(--gray-50); overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.05); }
+    .mo-hero { background: var(--white); padding: 22px 30px 18px; border-bottom: 1px solid var(--gray-200); }
+    .mo-hero .hero-label { font-size: 12px; letter-spacing: 1px; font-weight: 600; color: var(--teal-600); text-transform: uppercase; }
+    .mo-hero h3 { font-family: var(--font-display); font-size: 26px; font-weight: 700; color: var(--gray-900); margin: 4px 0 2px; }
+    .mo-hero .sub { font-size: 14px; color: var(--gray-600); }
+    .mo-body { padding: 20px 30px 26px; }
+    .mo-body .tab-note { font-size: 12.5px; color: var(--gray-400); margin-bottom: 14px; }
+    .mo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; align-items: stretch; }
+    .mo-grid.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .mo-grid.seven { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .mo-card { background: var(--white); border: 1px solid var(--gray-200); border-radius: 12px; padding: 18px 14px 16px; text-align: center; text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center; transition: all .15s ease; position: relative; }
+    a.mo-card:hover { border-color: var(--teal-400); background: var(--teal-50); transform: translateY(-2px); }
+    .mo-card.sim { border-color: var(--teal-100); background: var(--teal-50); }
+    .mo-card img.ic { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 2px solid var(--teal-100); margin-bottom: 10px; }
+    .mo-card .t { font-size: 15px; font-weight: 600; color: var(--gray-900); margin-bottom: 4px; }
+    .mo-card .s { font-size: 12.5px; color: var(--gray-400); line-height: 1.45; }
+    .mo-card .b { display: inline-block; font-size: 11.5px; font-weight: 500; background: var(--teal-50); color: var(--teal-600); padding: 2px 9px; border-radius: 20px; margin-top: 8px; }
+    .mo-card .bl { font-size: 11.5px; color: var(--teal-600); text-decoration: underline; margin-top: 5px; }
+    /* option 1: three choices inside one card */
+    .mo-choices { width: 100%; margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .mo-choice { display: flex; justify-content: space-between; align-items: center; gap: 8px; border: 1px solid var(--teal-100); background: var(--teal-50); border-radius: 8px; padding: 6px 9px; text-decoration: none; font-size: 12px; color: var(--gray-900); text-align: left; }
+    .mo-choice:hover { border-color: var(--teal-400); background: #fff; }
+    .mo-choice b { font-weight: 600; }
+    .mo-choice .pg { font-size: 11px; font-weight: 700; color: var(--teal-800); background: #fff; border-radius: 20px; padding: 1px 7px; white-space: nowrap; }
+    /* option 2: separate cards */
+    .mo-pages { font-family: var(--font-display); font-size: 24px; font-weight: 700; color: var(--orange); line-height: 1; margin-top: 8px; }
+    .mo-pages small { font-size: 12px; color: var(--gray-600); font-weight: 600; margin-left: 3px; }
+    .mo-tag { position: absolute; top: 10px; right: 10px; font-size: 10px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: var(--teal-800); background: var(--teal-50); border: 1px solid var(--teal-100); border-radius: 20px; padding: 1px 7px; }
+    /* option 3: card opens a chooser */
+    .mo-card.chooser { cursor: pointer; }
+    .mo-card.chooser.open { border-color: var(--teal-400); background: var(--teal-50); }
+    .mo-pop { display: none; margin-top: 16px; background: #fff; border: 1.5px solid var(--teal-400); border-radius: 12px; padding: 16px 18px; }
+    .mo-pop.open { display: block; }
+    .mo-pop h4 { font-size: 15px; font-weight: 700; color: var(--gray-900); margin-bottom: 10px; }
+    .mo-pop-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .mo-pop a { display: flex; flex-direction: column; border: 1px solid var(--gray-200); border-radius: 10px; padding: 12px 14px; text-decoration: none; color: var(--gray-900); }
+    .mo-pop a:hover { border-color: var(--teal-400); background: var(--teal-50); }
+    .mo-pop a b { font-size: 14px; }
+    .mo-pop a .pp { font-size: 12.5px; font-weight: 700; color: var(--orange); margin: 3px 0 5px; }
+    .mo-pop a span.dd { font-size: 12px; color: var(--gray-600); line-height: 1.45; }
+    .mo-pop .go { margin-top: 8px; font-size: 12px; font-weight: 600; color: var(--teal-600); }
+    @media (max-width: 900px) { .mo-grid.five, .mo-grid.seven { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mo-pop-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<nav class="topbar">
+  <a href="../../index.html" class="logo">
+    <img src="../../images/logo.png" alt="Engineering Science Scotland logo" style="height:34px;width:auto;display:block;">
+    <div class="logo-text">
+      <span class="logo-title">Engineering Science</span>
+      <span class="logo-sub">S C O T L A N D</span>
+    </div>
+  </a>
+  <div class="level-tabs"><a href="../../n5/index.html" class="level-tab" data-level="n5">National 5</a><a href="../../higher/index.html" class="level-tab" data-level="higher">Higher</a><a href="../../ah/mechanisms/index.html" class="level-tab" data-level="ah">Advanced Higher</a></div>
+  <div class="topbar-right">
+    <a href="../../teacher/login.html" class="teacher-btn">
+      <svg viewBox="0 0 16 16" fill="none"><rect x="3" y="7" width="10" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      Teacher area
+    </a>
+  </div>
+</nav>
+<div class="dev-page">
+  <header class="dev-hero">
+    <div class="crumb"><a href="../../index.html">Home</a> &rsaquo; <a href="../index.html">Site development</a> &rsaquo; <a href="index.html">Printable notes trial</a> &rsaquo; Menu options</div>
+    <h1>Printable notes: how should the three versions appear?</h1>
+    <p>Three mock-ups of a topic page, showing different ways of offering the Full, Condensed with tasks and Condensed no tasks versions of the printable notes. They use the Higher Structures and Forces trial PDFs, so the links and page counts are real.</p>
+  </header>
+  <main class="dev-wrap" style="max-width:1180px">
+    <p class="mo-intro">Which option works best for you and your pupils? Use the Feedback button on any page to let us know.</p>
+<section class="mo-opt"><h2><span>Option 1:</span> One card with three choices</h2><p class="mo-d">The Printable course notes card stays where it is, but lists the three versions inside it, each with its page count. Everything is visible at a glance and the page layout does not change.</p><div class="mo-frame"><div class="mo-hero"><div class="hero-label">Higher &middot; Mechanisms and Structures</div><h3>Structures and Forces</h3><div class="sub">Resolving forces, equilibrium, beams, frames and nodal analysis</div></div>
+<div class="mo-body"><p class="tab-note">Resources for this topic.</p><div class="mo-grid five"><a href="#" target="_blank" rel="noopener" class="mo-card "><img class="ic" src="../../images/icons/course-notes.jpg" alt=""><div class="t">Course notes</div><div class="s">Notes, explanations and worked examples aligned to the Qualifications Scotland specification.</div><span class="b">Available</span></a><div class="mo-card "><img class="ic" src="../../images/icons/printable-notes.jpg" alt=""><div class="t">Printable course notes</div><div class="s">A4 PDFs, ready to print. Choose a version:</div><div class="mo-choices"><a class="mo-choice" href="higher-structures-full.pdf" target="_blank"><b>Full</b><span class="pg">51 pages</span></a><a class="mo-choice" href="higher-structures-condensed-with-tasks.pdf" target="_blank"><b>Condensed with tasks</b><span class="pg">27 pages</span></a><a class="mo-choice" href="higher-structures-condensed-no-tasks.pdf" target="_blank"><b>Condensed no tasks</b><span class="pg">17 pages</span></a></div></div><a href="#" target="_blank" rel="noopener" class="mo-card sim"><img class="ic" src="../../images/icons/simulator-structures.jpg" alt=""><div class="t">No Stress simulator</div><div class="s">Build and test beams and structures, and see the forces and reactions.</div><span class="b">Launch NoStressSim V2.4.2</span><span class="bl">Click here for latest version</span></a><a href="#" target="_blank" rel="noopener" class="mo-card sim"><img class="ic" src="../../images/icons/simulator-nodearama.jpg" alt=""><div class="t">NODEarama simulator</div><div class="s">Build frames and trusses, and find the force in every member.</div><span class="b">Launch NODEarama V1.1</span><span class="bl">Click here for latest version</span></a><a href="#" target="_blank" rel="noopener" class="mo-card "><img class="ic" src="../../images/icons/marking.jpg" alt=""><div class="t">Answers to course notes</div><div class="s">Answers to the questions and tasks in the course notes.</div><span class="b">Available</span></a></div></div></div></section><section class="mo-opt"><h2><span>Option 2:</span> Three separate cards</h2><p class="mo-d">Each version gets its own card, with its page count in large type. Very clear, but the topic page has seven cards instead of five, so it runs onto a second row.</p><div class="mo-frame"><div class="mo-hero"><div class="hero-label">Higher &middot; Mechanisms and Structures</div><h3>Structures and Forces</h3><div class="sub">Resolving forces, equilibrium, beams, frames and nodal analysis</div></div>
+<div class="mo-body"><p class="tab-note">Resources for this topic.</p><div class="mo-grid seven"><a href="#" target="_blank" rel="noopener" class="mo-card "><img class="ic" src="../../images/icons/course-notes.jpg" alt=""><div class="t">Course notes</div><div class="s">Notes, explanations and worked examples aligned to the Qualifications Scotland specification.</div><span class="b">Available</span></a><a href="higher-structures-full.pdf" target="_blank" rel="noopener" class="mo-card "><img class="ic" src="../../images/icons/printable-notes.jpg" alt=""><div class="t">Printable notes: Full</div><div class="s">Spacious, with room under each task to write your answers.</div><div class="mo-pages">51<small>pages</small></div><span class="b">Download PDF</span></a><a href="higher-structures-condensed-with-tasks.pdf" target="_blank" rel="noopener" class="mo-card "><img class="ic" src="../../images/icons/printable-notes.jpg" alt=""><div class="t">Printable notes: Condensed with tasks</div><div class="s">Compact notes and tasks. Answers go in your jotter.</div><div class="mo-pages">27<small>pages</small></div><span class="b">Download PDF</span></a><a href="higher-structures-condensed-no-tasks.pdf" target="_blank" rel="noopener" class="mo-card "><img class="ic" src="../../images/icons/printable-notes.jpg" alt=""><div class="t">Printable notes: Condensed no tasks</div><div class="s">Just the facts, for revision.</div><div class="mo-pages">17<small>pages</small></div><span class="b">Download PDF</span></a><a href="#" target="_blank" rel="noopener" class="mo-card sim"><img class="ic" src="../../images/icons/simulator-structures.jpg" alt=""><div class="t">No Stress simulator</div><div class="s">Build and test beams and structures, and see the forces and reactions.</div><span class="b">Launch NoStressSim V2.4.2</span><span class="bl">Click here for latest version</span></a><a href="#" target="_blank" rel="noopener" class="mo-card sim"><img class="ic" src="../../images/icons/simulator-nodearama.jpg" alt=""><div class="t">NODEarama simulator</div><div class="s">Build frames and trusses, and find the force in every member.</div><span class="b">Launch NODEarama V1.1</span><span class="bl">Click here for latest version</span></a><a href="#" target="_blank" rel="noopener" class="mo-card "><img class="ic" src="../../images/icons/marking.jpg" alt=""><div class="t">Answers to course notes</div><div class="s">Answers to the questions and tasks in the course notes.</div><span class="b">Available</span></a></div></div></div></section><section class="mo-opt"><h2><span>Option 3:</span> One card that opens a chooser</h2><p class="mo-d">The page looks the same as now. Clicking the Printable course notes card opens a panel with the three versions, a short description of each and its page count (shown open here; click the card to close and reopen it).</p><div class="mo-frame"><div class="mo-hero"><div class="hero-label">Higher &middot; Mechanisms and Structures</div><h3>Structures and Forces</h3><div class="sub">Resolving forces, equilibrium, beams, frames and nodal analysis</div></div>
+<div class="mo-body"><p class="tab-note">Resources for this topic.</p><div class="mo-grid five"><a href="#" target="_blank" rel="noopener" class="mo-card "><img class="ic" src="../../images/icons/course-notes.jpg" alt=""><div class="t">Course notes</div><div class="s">Notes, explanations and worked examples aligned to the Qualifications Scotland specification.</div><span class="b">Available</span></a><div class="mo-card chooser open"><img class="ic" src="../../images/icons/printable-notes.jpg" alt=""><div class="t">Printable course notes</div><div class="s">A4 PDFs in three versions: Full, Condensed with tasks, Condensed no tasks.</div><span class="b">Choose a version &#9662;</span></div><a href="#" target="_blank" rel="noopener" class="mo-card sim"><img class="ic" src="../../images/icons/simulator-structures.jpg" alt=""><div class="t">No Stress simulator</div><div class="s">Build and test beams and structures, and see the forces and reactions.</div><span class="b">Launch NoStressSim V2.4.2</span><span class="bl">Click here for latest version</span></a><a href="#" target="_blank" rel="noopener" class="mo-card sim"><img class="ic" src="../../images/icons/simulator-nodearama.jpg" alt=""><div class="t">NODEarama simulator</div><div class="s">Build frames and trusses, and find the force in every member.</div><span class="b">Launch NODEarama V1.1</span><span class="bl">Click here for latest version</span></a><a href="#" target="_blank" rel="noopener" class="mo-card "><img class="ic" src="../../images/icons/marking.jpg" alt=""><div class="t">Answers to course notes</div><div class="s">Answers to the questions and tasks in the course notes.</div><span class="b">Available</span></a></div><div class="mo-pop open" id="pop3"><h4>Printable course notes: choose a version</h4><div class="mo-pop-grid">
+<a href="higher-structures-full.pdf" target="_blank"><b>Full</b><span class="pp">51 pages &middot; 26 sheets double-sided</span><span class="dd">Spacious, with lined space under every task question so you can write your answers in the booklet.</span><span class="go">Download PDF &rarr;</span></a>
+<a href="higher-structures-condensed-with-tasks.pdf" target="_blank"><b>Condensed with tasks</b><span class="pp">27 pages &middot; 14 sheets double-sided</span><span class="dd">All the notes and task questions, laid out compactly. Write your answers in your jotter.</span><span class="go">Download PDF &rarr;</span></a>
+<a href="higher-structures-condensed-no-tasks.pdf" target="_blank"><b>Condensed no tasks</b><span class="pp">17 pages &middot; 9 sheets double-sided</span><span class="dd">Just the facts: notes, diagrams, formulae and worked examples. Ideal for revision.</span><span class="go">Download PDF &rarr;</span></a>
+</div></div></div></div></section>
+  </main>
+</div>
+<footer class="footer"><span>Engineering Science Scotland &middot; Site development</span><a href="../index.html">Site development</a></footer>
+<script src="../../js/site.js"></script>
+<script>document.querySelectorAll('.mo-card.chooser').forEach(function(c){c.addEventListener('click',function(){var p=document.getElementById('pop3');var o=p.classList.toggle('open');c.classList.toggle('open',o);});});</script>
+</body>
+</html>
