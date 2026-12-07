@@ -13,6 +13,11 @@
     .tab-note { font-size:12px; color:var(--gray-400); margin-bottom:16px; }
     .rtc-badge-unavailable { display:inline-block; font-size:10px; font-weight:500; background:#fef2f2; color:#b91c1c; padding:2px 7px; border-radius:20px; margin-top:6px; }
     .rtc-photo { width:52px; height:52px; border-radius:50%; object-fit:cover; border:2px solid var(--teal-100); background:var(--teal-50); display:block; margin:0 auto 10px; }
+    .content.has-mindmap { position:relative; overflow:hidden; min-height:calc(100vh - 210px); }
+    .content.has-mindmap > *:not(.mindmap-bg) { position:relative; z-index:1; }
+    .mindmap-bg { position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
+    .mindmap-bg iframe { position:absolute; left:50%; top:50%; width:1587px; height:1123px; border:0; transform-origin:50% 50%; filter:blur(1.6px); opacity:0.5; }
+    @media print { .mindmap-bg { display:none; } }
   </style>
 </head>
 <body>
@@ -26,7 +31,8 @@
       <p class="hero-sub">Gear, belt, chain and worm drives, couplings, bearings, brakes and clutches, torque and power</p>
       <div class="breadcrumb"><a href="../../../../index.html">Home</a> &rsaquo; <a href="../../../../higher/index.html">Higher</a> &rsaquo; <a href="../../../../higher/mechanisms/index.html">Mechanisms and Structures</a> &rsaquo; <span>Drive Systems</span></div>
     </div>
-    <div class="content">
+    <div class="content has-mindmap">
+      <div class="mindmap-bg" aria-hidden="true"><iframe src="aide-memoire.html" title="" tabindex="-1" scrolling="no"></iframe></div>
       <p class="tab-note">Resources for this topic.</p>
       <div class="resource-type-grid">
           <a href="course-notes.html" class="resource-type-card" data-resource="notes">
@@ -65,6 +71,18 @@
 <script>document.getElementById("sidebar").innerHTML=buildSidebar("higher","../../../../");</script>
 <script>
   var TOPIC = 'higher-drive-systems';
+</script>
+<script>
+  (function () {
+    var box = document.querySelector('.mindmap-bg'), frame = box && box.querySelector('iframe');
+    if (!frame) return;
+    function fit() {
+      var s = Math.max(box.clientWidth / 1587, box.clientHeight / 1123);
+      frame.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+    }
+    fit();
+    window.addEventListener('resize', fit);
+  })();
 </script>
 </body>
 </html>
