@@ -10,7 +10,7 @@
   if (mode === 'facts') {
     // notes only: no tasks, no simulator activities, no design challenges or review task
     const cut = id => { const h = document.getElementById(id); if (!h) return; let n = h; const stop = []; while (n) { const nx = n.nextElementSibling; stop.push(n); n = nx; if (n && n.matches('.notes-h1')) break; } stop.forEach(x => x.remove()); };
-    $$('.notes-h1').forEach(h => { if (/Design Challenges|Engineering Challenges|Review and Reflect/i.test(h.textContent)) cut(h.id); });
+    $$('.notes-h1').forEach(h => { if (/Design Challenges|Engineering Challenges|Exam-Style Questions|Review and Reflect/i.test(h.textContent)) cut(h.id); });
     $$('.assignment, .pc-simnote, .pc-sim, .sim-check, .sim-check-row').forEach(e => e.remove());
     // headings left with nothing under them before the next heading
     $$('.notes-h2, .notes-h3').forEach(h => { const n = h.nextElementSibling; if (!n || n.matches('.notes-h1, .notes-h2') || (h.matches('.notes-h3') && n.matches('.notes-h3'))) h.remove(); });

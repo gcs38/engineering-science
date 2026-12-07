@@ -16,6 +16,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 from outcomes import TOPICS
 if os.environ.get('PC_LEVEL') == 'n5':
     from outcomes_n5 import TOPICS
+else:
+    from outcomes_higher import TOPICS
 
 SITE = sys.argv[1]
 OUT = sys.argv[2]

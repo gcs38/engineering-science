@@ -183,5 +183,7 @@
     '<table class="pc-lo"><tr><th colspan="2">BY THE END OF THIS TOPIC&hellip;</th><th>&#10003;</th></tr>' + lo + '</table>' +
     '<div class="pc-where"><div><strong>Where to write your answers:</strong> if you have access to a device, use the online course notes &mdash; you can type your answers into the answer panels and they are saved as you go. Otherwise, write your answers in your jotter, with the task and question number beside each answer.</div>' +
     '<div class="qr">' + a.qr + 'Scan for the online<br>course notes</div></div>');
+  if (a.outcomes.length > 12) cover.classList.add('pc-many');
+  if (a.outcomes.length > 16) cover.classList.add('pc-lots');
   wrap.insertBefore(cover, wrap.firstChild);
 }

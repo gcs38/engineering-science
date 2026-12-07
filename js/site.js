@@ -295,7 +295,17 @@ var PRINT_VERSIONS = {
   "drive-systems": [27, 14, 7],
   "pneumatics": [40, 18, 10],
   "structures-forces": [27, 16, 12],
-  "materials": [20, 10, 7]
+  "materials": [20, 10, 7],
+  "higher-systems-approach": [29, 14, 10],
+  "higher-energy-efficiency": [28, 13, 8],
+  "higher-roles-impacts": [23, 11, 8],
+  "higher-analogue": [72, 34, 18],
+  "higher-digital": [37, 18, 10],
+  "higher-control": [45, 26, 18],
+  "higher-drive-systems": [55, 24, 15],
+  "higher-materials": [48, 25, 16],
+  "higher-pneumatics": [35, 21, 9],
+  "higher-structures-forces": [51, 28, 17]
 };
 
 /* ============================================================
