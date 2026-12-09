@@ -668,7 +668,7 @@ function renderTeacherDocs(topicKey, containerId) {
       sims.id = 'ess-sims-btn';
       sims.href = ESS_ROOT + 'simulators.html';
       sims.innerHTML = '<svg viewBox="0 0 16 16" fill="none"><rect x="1.8" y="3" width="12.4" height="8.4" rx="1.4" stroke="currentColor" stroke-width="1.3"/><path d="M6.7 5.4v3.6l3-1.8-3-1.8z" fill="currentColor"/><path d="M5.5 13.6h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><span class="tb-label">Simulators</span>';
-      right.insertBefore(sims, guide);
+      right.insertBefore(sims, about);   // order: User Guide, Simulators, About ESS, Teacher area
     }
   }
   if (document.readyState === 'loading') {
