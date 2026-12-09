@@ -3,7 +3,7 @@
 <head>
  <meta charset="UTF-8">
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <title>No Pressure Sim V4.0.2</title>
+ <title>No Pressure Sim V4.1</title>
  <script src="https://cdn.tailwindcss.com"></script>
  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
  <style>
@@ -15,42 +15,42 @@
  ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
  ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
  
- .submenu { max-height: 0; overflow: hidden; transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1); opacity: 0; transform: translateY(-6px); }
+.submenu { max-height: 0; overflow: hidden; transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1); opacity: 0; transform: translateY(-6px); }
  .submenu.open { max-height: 1200px; opacity: 1; transform: translateY(0); margin-top: 0.5rem; margin-bottom: 0.75rem; } 
- .rotate-icon { transition: transform 0.3s ease; }
+.rotate-icon { transition: transform 0.3s ease; }
  .rotate-icon.open { transform: rotate(180deg); }
 
  .comp-card { 
-   display:flex; flex-direction:column; align-items:center; justify-content:space-between; 
-   padding:10px 6px 8px; background:linear-gradient(180deg, #ffffff 0%, #f8fafc 100%); 
-   border-radius:16px; border:1px solid #e2e8f0; 
-   box-shadow:0 2px 4px rgba(15,23,42,.03); cursor:grab; transition:all .2s cubic-bezier(0.4, 0, 0.2, 1); 
-   height:108px; user-select:none; position:relative; overflow:hidden; 
- }
+display:flex; flex-direction:column; align-items:center; justify-content:space-between; 
+padding:10px 6px 8px; background:linear-gradient(180deg, #ffffff 0%, #f8fafc 100%); 
+border-radius:16px; border:1px solid #e2e8f0; 
+box-shadow:0 2px 4px rgba(15,23,42,.03); cursor:grab; transition:all .2s cubic-bezier(0.4, 0, 0.2, 1); 
+height:108px; user-select:none; position:relative; overflow:hidden; 
+}
  .comp-card:hover { 
-   border-color:#f97316; box-shadow:0 8px 16px -4px rgba(249,115,22,.18); 
-   background:linear-gradient(180deg, #ffffff 0%, #fff7ed 100%); transform: translateY(-2px);
+border-color:#f97316; box-shadow:0 8px 16px -4px rgba(249,115,22,.18); 
+background:linear-gradient(180deg, #ffffff 0%, #fff7ed 100%); transform: translateY(-2px);
  }
  .comp-card:active { cursor:grabbing; transform: translateY(0) scale(0.97); box-shadow:0 0 0 2px #ea580c; }
  .preview-box { @apply w-full flex-1 border-2 border-slate-700 bg-slate-50 flex items-center justify-center text-xs font-black text-slate-700 rounded-xl mb-1; }
  .card-label { font-size:10.5px; font-weight:700; color:#334155; text-align:center; line-height:1.15; margin-top:4px; letter-spacing: -0.01em; }
  .comp-card:hover .card-label { color: #9a3412; }
  
- .tool-btn { padding:6px; border-radius:50%; color:#64748b; background:transparent; border:none; cursor:pointer; transition:all .15s; display:flex; align-items:center; justify-content:center; }
+.tool-btn { padding:6px; border-radius:50%; color:#64748b; background:transparent; border:none; cursor:pointer; transition:all .15s; display:flex; align-items:center; justify-content:center; }
  .tool-btn:hover { background:#f1f5f9; color:#1e293b; }
  .tool-btn:disabled { opacity:.35; cursor:not-allowed; }
 
  .acc-btn { 
-   width:100%; padding:10px 14px; display:flex; justify-content:space-between; align-items:center; 
-   font-size:13px; font-weight:800; color:#1e293b; background:white; border-radius:14px; 
-   border:1px solid #e2e8f0; cursor:pointer; box-shadow:0 1px 2px rgba(0,0,0,.04); transition:all .2s; 
- }
+width:100%; padding:10px 14px; display:flex; justify-content:space-between; align-items:center; 
+font-size:13px; font-weight:800; color:#1e293b; background:white; border-radius:14px; 
+border:1px solid #e2e8f0; cursor:pointer; box-shadow:0 1px 2px rgba(0,0,0,.04); transition:all .2s; 
+}
  .acc-btn:hover { background:#fff7ed; color:#ea580c; border-color:#fed7aa; }
  .acc-btn[aria-expanded="true"] { background:linear-gradient(135deg, #ea580c 0%, #f97316 55%, #f59e0b 100%); color:#ffffff; border-color:#ea580c; box-shadow:0 4px 12px rgba(234,88,12,.25); }
  .acc-btn[aria-expanded="true"] .cat-badge { background: rgba(255,255,255,0.22); color: #ffffff; }
  .acc-btn[aria-expanded="true"] .rotate-icon { color: #ffedd5; }
  
- @media print {
+@media print {
  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; color-adjust: exact !important; }
  html, body { display: block !important; height: auto !important; width: 100% !important; overflow: visible !important; background: white !important; }
  body > :not(#printArea) { display: none !important; }
@@ -59,116 +59,159 @@
  .print-section { page-break-inside: avoid; margin-bottom: 20px; display: block !important; width: 100%; }
  .print-img { width: 100%; max-height: 350px; object-fit: contain; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid #e2e8f0; }
  }
+ 
+ .overflow-y-auto { -webkit-overflow-scrolling: touch; touch-action: pan-y; }
+ .comp-card { touch-action: pan-y; }
+
+ /* === ANIMATED GUIDED TOUR (Orange / Amber Colourway) === */
+ #tourOverlay { position:fixed; inset:0; z-index:200; pointer-events:auto; opacity:0; transition:opacity .28s ease; }
+ #tourOverlay.show { opacity:1; }
+ #tourOverlay.hidden { display:none; }
+ #tourSpotlight {
+  position:fixed; border-radius:18px; pointer-events:none;
+  box-shadow:0 0 0 9999px rgba(15,23,42,0.58), 0 0 0 3px #f97316, 0 0 28px rgba(249,115,22,0.55);
+  transition:top .42s cubic-bezier(0.22,1,0.36,1), left .42s cubic-bezier(0.22,1,0.36,1), width .42s cubic-bezier(0.22,1,0.36,1), height .42s cubic-bezier(0.22,1,0.36,1), border-radius .35s ease, opacity .25s ease;
+  animation:tourPulse 2s ease-in-out infinite;
+ }
+ @keyframes tourPulse {
+  0%, 100% { box-shadow:0 0 0 9999px rgba(15,23,42,0.58), 0 0 0 3px #f97316, 0 0 22px rgba(249,115,22,0.45); }
+  50% { box-shadow:0 0 0 9999px rgba(15,23,42,0.58), 0 0 0 5px #fbbf24, 0 0 34px rgba(251,191,36,0.75); }
+ }
+ #tourCard {
+  position:fixed; width:420px; max-width:calc(100vw - 24px);
+  background:rgba(255,255,255,0.98); backdrop-filter:blur(12px);
+  border:1.5px solid #fb923c; border-radius:22px;
+  box-shadow:0 20px 50px -12px rgba(15,23,42,0.35);
+  overflow:hidden; z-index:202;
+  transition:top .42s cubic-bezier(0.22,1,0.36,1), left .42s cubic-bezier(0.22,1,0.36,1), transform .35s cubic-bezier(0.22,1,0.36,1), opacity .25s ease;
+ }
+ .tour-dot { width:8px; height:8px; border-radius:9999px; background:#e2e8f0; transition:all .25s ease; }
+ .tour-dot.active { width:24px; background:linear-gradient(90deg,#dc2626,#f97316,#f59e0b); }
+ .tour-dot.done { background:#fb923c; }
+
  </style>
 </head>
-<body class="flex flex-col h-screen">
+<body class="flex flex-col h-screen text-slate-800">
 
- <div id="topToolbar" class="h-16 bg-[#f0f4f9] z-20 flex items-center justify-between px-4 shrink-0">
- 
- <div class="flex items-center gap-2">
- <div class="flex items-center gap-2">
- <div class="w-10 h-10 bg-gradient-to-br from-red-600 via-orange-500 to-amber-500 text-white rounded-xl shadow-lg hover:scale-105 transition-transform flex items-center justify-center border border-white/20 select-none">
- <svg class="w-7 h-7 drop-shadow-sm" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
- <rect x="10" y="28" width="60" height="34" rx="2" stroke-width="6" />
- <line x1="27" y1="28" x2="27" y2="62" stroke-width="6" />
- <rect x="27" y="40" width="65" height="10" rx="1" stroke-width="4" fill="#ea580c" />
- <line x1="18" y1="62" x2="18" y2="76" stroke-width="3.5" />
- <line x1="62" y1="62" x2="62" y2="76" stroke-width="3.5" />
- </svg>
- </div>
- <h1 class="text-lg font-bold text-slate-700 tracking-tight whitespace-nowrap hidden sm:block">No Pressure <span class="text-orange-600">Sim</span> <span class="text-xs bg-orange-100 text-orange-700 px-2 py-0.5 rounded-full font-mono ml-1 border border-orange-200">V4.0.2</span></h1>
- </div>
- 
- <div class="h-8 w-px bg-slate-300 mx-1 rounded-full hidden sm:block"></div>
+ <div id="topToolbar" class="min-h-14 h-auto py-1.5 z-20 relative flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 px-3 border-b border-slate-200/90 shrink-0" style="background:linear-gradient(90deg,#fef2f2 0%,#f0f4f9 35%,#fff7ed 72%,#fffbeb 100%);">
+  <div class="absolute top-0 left-0 right-0 h-[3px]" style="background:linear-gradient(90deg,#dc2626 0%,#f97316 52%,#f59e0b 100%);"></div>
 
- <div class="flex items-center gap-1 bg-white/60 p-1 rounded-full shadow-sm border border-white shrink-0">
- <button id="btnSave" class="tool-btn" title="Save Circuit (.json)">
- <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V7l-4-4zm-5 16v-4a2 2 0 012-2h0a2 2 0 012 2v4M9 3v4a2 2 0 002 2h4a2 2 0 002-2V3"/></svg>
- </button>
- <label class="tool-btn cursor-pointer" title="Load Circuit (.json)">
- <input type="file" id="fileLoad" accept=".json" class="hidden">
- <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
- </label>
- <button id="btnExport" class="tool-btn" title="Export Image (I)">
- <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
- </button>
- <div class="h-4 w-px bg-slate-300 mx-1"></div>
- <button id="btnReport" class="tool-btn text-sky-600 hover:text-sky-800" title="Generate Print Report" onclick="generateReport()">
- <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
- </button>
- <button id="btnAnalyse" class="px-3 py-1.5 rounded-full bg-gradient-to-r from-red-600 via-orange-500 to-amber-500 text-white hover:brightness-110 font-bold text-xs flex items-center gap-1.5 shadow-sm transition-all active:scale-95 ml-0.5" title="Auto Describe Circuit" onclick="generateAnalysis()">
- <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
- <span class="hidden lg:inline">Auto Describe</span>
- </button>
- </div>
+  <div class="flex items-center gap-2 shrink-0">
+   <div class="flex items-center gap-2.5">
+    <div class="w-10 h-10 bg-gradient-to-br from-red-600 via-orange-500 to-amber-500 text-white rounded-xl shadow-md hover:scale-105 transition-transform flex items-center justify-center border border-white/25 select-none shrink-0">
+     <svg class="w-7 h-7 drop-shadow-sm" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="10" y="28" width="60" height="34" rx="2" stroke-width="6" />
+      <line x1="27" y1="28" x2="27" y2="62" stroke-width="6" />
+      <rect x="27" y="40" width="65" height="10" rx="1" stroke-width="4" fill="#ea580c" />
+      <line x1="18" y1="62" x2="18" y2="76" stroke-width="3.5" />
+      <line x1="62" y1="62" x2="62" y2="76" stroke-width="3.5" />
+     </svg>
+    </div>
+    <h1 class="text-xl font-black text-slate-800 tracking-tight whitespace-nowrap hidden sm:block">No<span class="text-transparent bg-clip-text bg-gradient-to-r from-red-600 via-orange-500 to-amber-500">Pressure</span>Sim <span class="text-[10px] px-2 py-0.5 rounded-full font-mono font-black ml-1 border bg-orange-50 text-orange-800 border-orange-300">V4.1</span></h1>
+   </div>
+
+   <div class="h-7 w-px bg-slate-300 mx-1 rounded-full hidden sm:block"></div>
+
+   <div class="flex items-center gap-0.5 bg-white/60 p-1 rounded-full shadow-sm border border-white shrink-0">
+    <button id="btnSave" class="tool-btn" title="Save Circuit (Ctrl+S — Overwrites current file locally)">
+     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V7l-4-4zm-5 16v-4a2 2 0 012-2h0a2 2 0 012 2v4M9 3v4a2 2 0 002 2h4a2 2 0 002-2V3"/></svg>
+    </button>
+    <button id="btnSaveAs" class="tool-btn" title="Save As New File (Ctrl+Shift+S)">
+     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
+    </button>
+    <label class="tool-btn cursor-pointer" title="Load Circuit (.json)">
+     <input type="file" id="fileLoad" accept=".json" class="hidden">
+     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+    </label>
+    <button id="btnExport" class="tool-btn" title="Export Image (I)">
+     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+    </button>
+    <div class="h-5 w-px bg-slate-300 mx-1"></div>
+    <button id="btnReport" class="tool-btn text-sky-600 hover:text-sky-800" title="Generate Print Report" onclick="generateReport()">
+     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+    </button>
+    <button id="btnBatchReview" class="tool-btn text-emerald-600 hover:text-emerald-800" title="Teacher Batch Review (Mark Multiple Pupil Files)" onclick="openBatchReviewModal()">
+     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+    </button>
+    <button id="btnAnalyse" class="px-3 py-1.5 rounded-full bg-gradient-to-r from-red-600 via-orange-500 to-amber-500 text-white hover:brightness-110 font-bold text-xs flex items-center gap-1.5 shadow-sm transition-all active:scale-95 ml-0.5" title="Auto Describe Circuit" onclick="generateAnalysis()">
+     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+     <span class="hidden lg:inline">Auto Describe</span>
+    </button>
+   </div>
+  </div>
+
+  <div class="flex-1 flex flex-wrap items-center justify-center gap-1.5 px-1 min-w-0">
+   <button id="btnSim" type="button" class="h-8 px-4 bg-emerald-500 text-white rounded-full hover:bg-emerald-600 font-bold text-xs shadow-md transition-all flex items-center justify-center gap-1.5 leading-none whitespace-nowrap active:scale-95 shrink-0"><span>▶</span><span>SIMULATE</span></button>
+   <button id="btnStop" type="button" class="hidden h-8 px-4 bg-rose-500 text-white rounded-full hover:bg-rose-600 font-bold text-xs shadow-md transition-all flex items-center justify-center gap-1.5 leading-none whitespace-nowrap active:scale-95 shrink-0"><span>■</span><span>STOP</span></button>
+
+   <div id="simLiveIndicator" class="hidden items-center gap-2 px-3 py-1.5 bg-white/70 rounded-full shadow-sm border border-white text-[10px] font-bold text-emerald-800 tracking-wider uppercase shrink-0">
+    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> LIVE
+   </div>
+
+   <div class="hidden md:flex items-center gap-1 bg-white/60 p-1 rounded-full shadow-sm border border-white shrink-0">
+    <span class="text-[10px] font-bold text-slate-500 pl-2 uppercase">Speed</span>
+    <input type="range" id="simSpeed" min="0.1" max="3.0" step="0.1" value="1.0" class="w-16 h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-orange-600" title="Simulation Speed">
+    <span id="speedVal" class="text-[10px] font-bold text-slate-600 w-6 text-right pr-2 font-mono">1.0x</span>
+   </div>
+  </div>
+
+  <div class="flex items-center gap-0.5 bg-white/60 p-1 rounded-full shadow-sm border border-white shrink-0">
+   <button id="btnUndo" class="tool-btn" title="Undo (Ctrl+Z)" disabled><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"/></svg></button>
+   <button id="btnRedo" class="tool-btn" title="Redo (Ctrl+Y)" disabled><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 10h-10a8 8 0 00-8 8v2M21 10l-6 6m6-6l-6-6"/></svg></button>
+   <div class="h-4 w-px bg-slate-300 mx-0.5"></div>
+   <button id="btnZoomIn" type="button" class="tool-btn" title="Zoom In"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg></button>
+   <button id="btnZoomOut" type="button" class="tool-btn" title="Zoom Out"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"/></svg></button>
+   <button id="btnHome" type="button" class="tool-btn" title="Fit to Screen"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg></button>
+   <button id="btnToggleLabels" type="button" class="tool-btn text-orange-600 bg-orange-50" title="Toggle Component Names"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg></button>
+   <button id="btnViewToggle" type="button" class="px-2.5 py-1 rounded-full text-[11px] font-bold text-slate-600 hover:bg-orange-50 hover:text-orange-600 transition-colors flex items-center gap-1" title="Switch between ISO Symbols and Block View (V)">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+    <span id="viewToggleText" class="hidden xl:inline">Blocks</span>
+   </button>
+
+   <div class="h-4 w-px bg-slate-300 mx-0.5"></div>
+   <button id="btnRotate" type="button" class="tool-btn" title="Rotate (R)">↻</button>
+   <button id="btnFlipH" type="button" class="tool-btn" title="Flip Horizontal (H)">
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+     <path d="M10 8v8H4l6-8z" />
+     <path fill="currentColor" stroke="currentColor" d="M14 4v16h8l-8-16z" />
+    </svg>
+   </button>
+   <button id="btnFlipV" type="button" class="tool-btn" title="Flip Vertical (F)">
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+     <path d="M20 10H8l12-6v6z" />
+     <path fill="currentColor" stroke="currentColor" d="M20 14H4l16 8v-8z" />
+    </svg>
+   </button>
+
+   <div class="h-4 w-px bg-slate-300 mx-0.5"></div>
+
+   <button id="btnDelete" type="button" class="tool-btn text-rose-500 hover:bg-rose-100" title="Delete Selected (Del)">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+    </svg>
+   </button>
+   <button id="btnClear" type="button" class="tool-btn text-slate-400 hover:text-slate-600" title="Clear Canvas">✕</button>
+  </div>
  </div>
 
- <div class="flex items-center gap-2">
- <button id="btnSim" type="button" class="px-4 py-2 bg-emerald-500 text-white rounded-full hover:bg-emerald-600 font-bold text-xs shadow-md shadow-slate-900/20 transition-all flex items-center gap-1 active:scale-95 shrink-0"><span>▶</span> SIMULATE</button>
- <button id="btnStop" type="button" class="hidden px-4 py-2 bg-rose-500 text-white rounded-full hover:bg-rose-600 font-bold text-xs shadow-md shadow-slate-900/20 transition-all flex items-center gap-1 active:scale-95 shrink-0"><span>■</span> STOP</button>
- 
- <div id="simLiveIndicator" class="hidden items-center gap-2 px-3 py-1.5 bg-white/60 rounded-full shadow-sm border border-white text-[10px] font-bold text-emerald-800 tracking-wider uppercase shrink-0">
- <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> LIVE
- </div>
- 
- <div class="hidden md:flex items-center gap-1 bg-white/60 p-1 rounded-full shadow-sm border border-white shrink-0">
- <span class="text-[10px] font-bold text-slate-500 pl-2 uppercase">Speed</span>
- <input type="range" id="simSpeed" min="0.1" max="3.0" step="0.1" value="1.0" class="w-16 h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-orange-600" title="Simulation Speed">
- <span id="speedVal" class="text-[10px] font-bold text-slate-600 w-6 text-right pr-2 font-mono">1.0x</span>
- </div>
- </div>
-
- <div class="flex items-center gap-1 bg-white/60 p-1 rounded-full shadow-sm border border-white shrink-0">
- <button id="btnUndo" class="tool-btn" title="Undo (Ctrl+Z)" disabled><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"/></svg></button>
- <button id="btnRedo" class="tool-btn" title="Redo (Ctrl+Y)" disabled><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 10h-10a8 8 0 00-8 8v2M21 10l-6 6m6-6l-6-6"/></svg></button>
- <div class="h-4 w-px bg-slate-300 mx-0.5"></div>
- <button id="btnZoomIn" type="button" class="tool-btn" title="Zoom In"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg></button>
- <button id="btnZoomOut" type="button" class="tool-btn" title="Zoom Out"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"/></svg></button>
- <button id="btnHome" type="button" class="tool-btn" title="Fit to Screen"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg></button>
- <button id="btnToggleLabels" type="button" class="tool-btn text-orange-600 bg-orange-50" title="Toggle Component Names"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg></button>
- <button id="btnViewToggle" type="button" class="px-2.5 py-1 rounded-full text-[11px] font-bold text-slate-600 hover:bg-orange-50 hover:text-orange-600 transition-colors flex items-center gap-1" title="Switch between ISO Symbols and Block View (V)">
- <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
- <span id="viewToggleText" class="hidden xl:inline">Blocks</span>
- </button>
- 
- <div class="h-4 w-px bg-slate-300 mx-0.5"></div>
- <button id="btnRotate" type="button" class="tool-btn" title="Rotate (R)">↻</button>
- <button id="btnFlipH" type="button" class="tool-btn" title="Flip Horizontal (H)">
- <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
- <path d="M10 8v8H4l6-8z" />
- <path fill="currentColor" stroke="currentColor" d="M14 4v16h8l-8-16z" />
- </svg>
- </button>
- <button id="btnFlipV" type="button" class="tool-btn" title="Flip Vertical (F)">
- <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
- <path d="M20 10H8l12-6v6z" />
- <path fill="currentColor" stroke="currentColor" d="M20 14H4l16 8v-8z" />
- </svg>
- </button>
- 
- <div class="h-4 w-px bg-slate-300 mx-0.5"></div>
- 
- <button id="btnDelete" type="button" class="tool-btn text-rose-500 hover:bg-rose-100" title="Delete Selected (Del)">
- <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
- <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
- </svg>
- </button>
- <button id="btnClear" type="button" class="tool-btn text-slate-400 hover:text-slate-600" title="Clear Canvas">✕</button>
- </div>
- </div>
-
- <div class="flex flex-1 overflow-hidden p-4 pt-1 gap-4 relative">
+ <div class="flex flex-1 overflow-hidden p-4 gap-4 relative">
  <div id="sidebarContainer" class="relative flex-shrink-0 z-20 transition-all duration-300" style="width:19.5rem;">
  <div id="sidebarContent" class="w-[19.5rem] h-full flex flex-col bg-white/75 backdrop-blur-md rounded-3xl p-3 border border-white shadow-sm overflow-hidden">
  
- <!-- Sidebar Top Controls -->
+<!-- Sidebar Top Controls -->
  <div class="pb-2.5 mb-2 border-b border-slate-200/80 shrink-0 space-y-2">
- <div class="flex items-center justify-end px-1">
- <div class="flex gap-1">
- <button onclick="expandAllMenus(true)" class="text-[10px] font-bold text-slate-500 hover:text-orange-600 px-1.5 py-0.5 rounded hover:bg-orange-50 transition-colors" title="Expand All">Expand</button>
- <span class="text-slate-300">|</span>
- <button onclick="expandAllMenus(false)" class="text-[10px] font-bold text-slate-500 hover:text-orange-600 px-1.5 py-0.5 rounded hover:bg-orange-50 transition-colors" title="Collapse All">Collapse</button>
- </div>
+ <div class="flex items-center justify-between gap-2 px-0.5">
+  <div id="designNameBadge" class="flex-1 min-w-0 p-[1.5px] rounded-full shadow-sm" style="background:linear-gradient(90deg,#dc2626 0%,#f97316 52%,#f59e0b 100%);" title="Current design name (click to rename)">
+   <div class="flex items-center gap-1.5 bg-white/95 px-2.5 py-1 rounded-full">
+    <svg class="w-3 h-3 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+    <input id="designNameInput" type="text" value="Untitled Design" onchange="setDesignName(this.value)" class="w-full min-w-0 bg-transparent text-[11px] font-bold text-slate-700 outline-none truncate focus:text-slate-900" placeholder="Untitled Design">
+   </div>
+  </div>
+  <div class="flex items-center gap-1 shrink-0">
+   <button type="button" onclick="expandAllMenus(true)" class="text-[10px] font-bold text-slate-500 hover:text-orange-600 px-1.5 py-0.5 rounded hover:bg-orange-50 transition-colors" title="Expand All">Expand</button>
+   <span class="text-slate-300">|</span>
+   <button type="button" onclick="expandAllMenus(false)" class="text-[10px] font-bold text-slate-500 hover:text-orange-600 px-1.5 py-0.5 rounded hover:bg-orange-50 transition-colors" title="Collapse All">Collapse</button>
+  </div>
  </div>
  <div class="relative group">
  <div class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none">
@@ -181,7 +224,7 @@
  <!-- Scrollable Categories -->
  <div class="flex-1 overflow-y-auto pr-1 space-y-2 pb-4">
  
- <div class="sidebar-group">
+<div class="sidebar-group">
  <button class="acc-btn" aria-expanded="false" onclick="toggleMenu('menu-sup', this)">
  <span>Air Supply</span>
  <span class="rotate-icon text-slate-400 text-[10px]">▼</span>
@@ -223,7 +266,7 @@
  <div class="comp-card" data-type="valve52doublesol"><canvas width="150" height="68" class="w-full h-[64px] object-contain pointer-events-none"></canvas><span class="card-label">Double Solenoid</span></div>
  </div>
  </div>
-<button type="button" class="acc-btn" onclick="openValveCreator()">
+<button type="button" id="btnCustomValve" class="acc-btn" onclick="openValveCreator()">
  <span>Custom Valve Creator</span>
  <span class="text-slate-400 text-xs font-bold leading-none">+</span>
  </button>
@@ -275,15 +318,29 @@
  </div>
 
  </div>
- </div> 
- 
- <button id="btnSidebarToggle" onclick="toggleSidebar()" class="absolute top-1/2 -right-4 w-8 h-8 bg-gradient-to-br from-red-600 via-orange-500 to-amber-500 text-white border border-white/40 rounded-full shadow-md flex items-center justify-center hover:brightness-110 hover:scale-110 z-50 transform -translate-y-1/2 transition-all focus:outline-none">
+ <div class="pt-2.5 mt-1 border-t border-slate-200/80 shrink-0">
+  <button type="button" id="btnTakeTour" onclick="startAppTour()" class="w-full py-2.5 px-3.5 rounded-2xl text-slate-800 border border-orange-300/90 hover:border-red-400 shadow-sm transition-all flex items-center justify-center gap-2 text-xs font-black tracking-wide cursor-pointer active:scale-[0.98]" style="background:linear-gradient(90deg,#fef2f2 0%,#fff7ed 52%,#fffbeb 100%);" title="Launch an interactive guided tour of NoPressureSim">
+   <svg class="w-4 h-4 text-orange-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+   <span>Take a Tour</span>
+  </button>
+ </div>
+ </div>
+
+<button id="btnSidebarToggle" onclick="toggleSidebar()" class="absolute top-1/2 -right-4 w-8 h-8 bg-gradient-to-br from-red-600 via-orange-500 to-amber-500 text-white border border-white/40 rounded-full shadow-md flex items-center justify-center hover:brightness-110 hover:scale-110 z-50 transform -translate-y-1/2 transition-all focus:outline-none">
  <svg id="sidebarIcon" class="w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M15 19l-7-7 7-7"/></svg>
  </button>
  
- </div> 
+</div> 
 
- <div class="flex-1 relative bg-white rounded-3xl shadow-sm border border-white overflow-hidden flex flex-col" id="canvasContainer">
+<div class="flex-1 relative bg-white rounded-3xl shadow-sm border border-white overflow-hidden flex flex-col" id="canvasContainer">
+ <div id="teacherReviewBar" class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-40 flex items-center gap-2 bg-slate-900/95 text-white px-3 py-1.5 rounded-full shadow-xl border border-orange-400/60 backdrop-blur-md">
+  <span class="text-[10px] font-black uppercase tracking-wider text-orange-300 pl-1">Review</span>
+  <button type="button" onclick="batchReviewStep(-1)" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-xs font-bold transition-colors" title="Previous Pupil (Alt+Left)">← Prev</button>
+  <select id="teacherReviewSelect" onchange="batchReviewJump(parseInt(this.value))" class="bg-slate-800 text-white text-xs font-bold rounded-full px-3 py-1 border border-slate-700 outline-none max-w-[220px] truncate cursor-pointer"></select>
+  <span id="teacherReviewCount" class="text-[11px] font-mono text-slate-300 px-1">1/1</span>
+  <button type="button" onclick="batchReviewStep(1)" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-xs font-bold transition-colors" title="Next Pupil (Alt+Right)">Next →</button>
+  <button type="button" onclick="closeBatchReview()" class="w-6 h-6 rounded-full bg-rose-500/20 hover:bg-rose-500 text-rose-300 hover:text-white flex items-center justify-center text-xs font-bold transition-colors ml-1" title="Exit Review Mode">✕</button>
+ </div>
  <div class="flex-1 relative overflow-hidden">
  <canvas id="simCanvas" class="absolute inset-0 w-full h-full"></canvas>
 
@@ -315,7 +372,7 @@
  </div>
  </div>
  
- <div id="insp-props" class="hidden pt-2">
+<div id="insp-props" class="hidden pt-2">
  <label class="text-[10px] font-bold text-slate-500 uppercase">Component Label (e.g. Valve A)</label>
  <div class="flex gap-2 mt-1"><input type="text" id="propLabel" class="flex-1 bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 text-sm font-bold text-slate-700 focus:ring-2 focus:ring-orange-500 outline-none" placeholder="Label"><button id="btnSetProp" type="button" class="bg-orange-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-orange-700 shadow-md shadow-orange-200">SET</button></div>
  </div>
@@ -328,7 +385,7 @@
  <p class="text-[9px] text-orange-700/80 mb-2 font-medium leading-tight">Binds cylinders to roller/plunger trips (e.g., 'A+' triggers on outstroke, 'A-' triggers on instroke)</p>
  <input type="text" id="propMech" class="w-full bg-white border-2 border-orange-300 rounded-lg px-3 py-1.5 text-sm font-black text-orange-900 uppercase focus:ring-2 focus:border-orange-500 outline-none placeholder-orange-300" placeholder="e.g. A+">
  
- <div id="insp-trip-pos" class="hidden mt-3 pt-2.5 border-t border-orange-200/80">
+<div id="insp-trip-pos" class="hidden mt-3 pt-2.5 border-t border-orange-200/80">
  <label class="text-[10px] font-black text-orange-800 uppercase mb-1 block">Trip Position (% of Stroke)</label>
  <div class="flex items-center justify-between mb-1 px-0.5">
  <span class="text-[9px] text-orange-700/70 font-bold">Instroked (0%)</span>
@@ -459,7 +516,7 @@
  <button onclick="closeAnalysisModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center font-bold transition-colors">✕</button>
  </div>
  
- <div id="analysisModalBody" class="p-6 overflow-y-auto space-y-5 flex-1 text-slate-700">
+<div id="analysisModalBody" class="p-6 overflow-y-auto space-y-5 flex-1 text-slate-700">
  </div>
 
  <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between shrink-0">
@@ -547,12 +604,66 @@
  </div>
  </div>
  </div>
+
+<!-- Teacher Batch Review Modal -->
+<div id="batchReviewModal" class="hidden fixed inset-0 z-[130] flex items-center justify-center p-4" style="background:rgba(15,23,42,.72);backdrop-filter:blur(6px);">
+ <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden border border-orange-200">
+  <div class="px-6 py-4 border-b border-orange-100 flex justify-between items-center" style="background:linear-gradient(90deg,#fef2f2 0%,#fff7ed 55%,#fffbeb 100%);">
+   <h3 class="text-base font-black text-slate-800 uppercase tracking-wide flex items-center gap-2">
+    <svg class="w-5 h-5 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+    Teacher Batch Review
+   </h3>
+   <button type="button" onclick="closeBatchReviewModal()" class="w-8 h-8 rounded-full bg-white/80 hover:bg-slate-100 text-slate-500 font-bold">✕</button>
+  </div>
+  <div class="p-6 space-y-4">
+   <p class="text-xs text-slate-600 leading-relaxed">
+    Review a whole class of pneumatic circuits in seconds. Select multiple pupil <strong>.json</strong> files downloaded from Teams, Google Classroom, or OneDrive — then use the floating Review Bar or <strong>Alt + ← / →</strong> to step through and simulate each circuit.
+   </p>
+   <div class="p-6 rounded-2xl bg-slate-50 border-2 border-dashed border-orange-300 hover:border-orange-500 transition-colors text-center">
+    <label class="cursor-pointer block">
+     <input type="file" id="batchFileInput" accept=".json" multiple class="hidden" onchange="handleBatchFiles(this.files)">
+     <div class="text-sm font-black text-orange-800">Choose Multiple Pupil .json Files</div>
+     <div class="text-[11px] text-slate-500 mt-1">Or drag and drop multiple .json files straight onto the canvas at any time</div>
+    </label>
+   </div>
+   <div class="flex justify-end">
+    <button type="button" onclick="closeBatchReviewModal()" class="px-4 py-2 rounded-xl text-slate-500 hover:bg-slate-200 font-bold text-xs">Cancel</button>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- Animated Guided Tour Overlay -->
+<div id="tourOverlay" class="hidden" aria-modal="true" role="dialog">
+ <div id="tourSpotlight"></div>
+ <div id="tourCard">
+  <div class="px-6 py-4 flex items-center justify-between border-b border-orange-200/70" style="background:linear-gradient(90deg,#fef2f2 0%,#fff7ed 55%,#fffbeb 100%);">
+   <div class="flex items-center gap-2">
+    <span id="tourStepBadge" class="px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-orange-100 text-orange-900 border border-orange-300">Step 1 of 8</span>
+   </div>
+   <button type="button" onclick="endAppTour()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center text-sm font-bold transition-colors cursor-pointer" title="Close Tour (Esc)">✕</button>
+  </div>
+  <div class="p-6">
+   <h3 id="tourTitle" class="text-lg font-black text-slate-800 tracking-tight"></h3>
+   <p id="tourBody" class="text-[15px] text-slate-600 leading-relaxed mt-2.5"></p>
+   <div id="tourDots" class="flex items-center gap-2 mt-5"></div>
+  </div>
+  <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2">
+   <button type="button" id="tourBtnPrev" onclick="tourStep(-1)" class="px-4 py-2 rounded-full text-sm font-bold text-slate-600 hover:bg-slate-200 transition-colors cursor-pointer">← Back</button>
+   <div class="flex items-center gap-2">
+    <button type="button" onclick="endAppTour()" class="px-3.5 py-2 rounded-full text-sm font-bold text-slate-400 hover:text-slate-600 transition-colors cursor-pointer">Skip</button>
+    <button type="button" id="tourBtnNext" onclick="tourStep(1)" class="px-5 py-2 rounded-full text-sm font-black text-white border border-orange-400 shadow-sm transition-all hover:brightness-105 active:scale-95 cursor-pointer" style="background:linear-gradient(135deg, #dc2626 0%, #f97316 55%, #f59e0b 100%);">Next →</button>
+   </div>
+  </div>
+ </div>
+</div>
+
  <script>
  function toggleMenu(id, btn) { 
- const m=document.getElementById(id); const i=btn.querySelector('.rotate-icon'); 
- const isOpen = m.classList.contains('open'); btn.setAttribute('aria-expanded', !isOpen);
+const m=document.getElementById(id); const i=btn.querySelector('.rotate-icon'); 
+const isOpen = m.classList.contains('open'); btn.setAttribute('aria-expanded', !isOpen);
  m.classList.toggle('open'); if(i) i.classList.toggle('open'); 
- }
+}
 
  // Format a single Valve/Sensor node into SQA Exam phrasing (2024/2025 MI style)
  function formatLogicNode(node) {
@@ -569,7 +680,7 @@
  const v = node.comp;
  const vName = formatSQAValveName(v);
  
- // SQA 2024 Q7 style: "sensed by an air bleed operated diaphragm"
+// SQA 2024 Q7 style: "sensed by an air bleed operated diaphragm"
  if (v.type === 'valve32dia' && node.pilotCause && node.pilotCause.type === 'BLEED') {
  const bLbl = getEffectiveLabel(node.pilotCause.comp);
  return `an object is sensed by air bleed${bLbl ? ` <strong>${bLbl}</strong>` : ''}, actuating ${vName}`;
@@ -734,8 +845,8 @@
  if (term === '') {
  group.style.display = 'block'; cards.forEach(c => c.style.display = 'flex');
  } else { 
- group.style.display = hasVisible ? 'block' : 'none'; 
- if (hasVisible) {
+group.style.display = hasVisible ? 'block' : 'none'; 
+if (hasVisible) {
  const menu = group.querySelector('.submenu'), btn = group.querySelector('.acc-btn'), icon = btn.querySelector('.rotate-icon');
  menu.classList.add('open'); if(icon) icon.classList.add('open'); btn.setAttribute('aria-expanded', 'true');
  }
@@ -745,17 +856,17 @@
 
  const CFG = { grid:5, portR:5, hitR:14, col:{off:'#cbd5e1', on:'#2563eb', sel:'#f59e0b', txt:'#334155'} };
  const view = { x:0, y:0, scale:1 };
- const isKiosk = new URLSearchParams(window.location.search).get('kiosk') === 'true';
- function isLessonActive() { return typeof preloadedLesson !== 'undefined' && preloadedLesson && preloadedLesson.trim().length > 10; }
  window.showNames = true;
  let state = { comps:[], pipes:[], sim:false, t:0, sel:null, multiSel:[], boxSel:null, drag:{act:false}, pipe:{act:false,pts:[]}, ms:{x:0,y:0}, anim:0, viewMode: 'symbol', activeTouches: {} };
  let clipboard = null; let historyStack = [], historyIndex = -1; const MAX_HISTORY = 50;
  
- function isSelected(obj) { 
- return state.multiSel.some(s => s.obj === obj) || (state.sel && state.sel.obj === obj); 
- }
+function isSelected(obj) { 
+return state.multiSel.some(s => s.obj === obj) || (state.sel && state.sel.obj === obj); 
+}
 
  const cvs=document.getElementById('simCanvas'); const ctx=cvs.getContext('2d');
+ const isKiosk = new URLSearchParams(window.location.search).get('kiosk') === 'true';
+ function isLessonActive() { return typeof preloadedLesson !== 'undefined' && preloadedLesson && preloadedLesson.trim().length > 10; }
  function resize() { cvs.width = cvs.parentElement.clientWidth; cvs.height = cvs.parentElement.clientHeight; if (isLessonActive() && typeof fitToScreen === 'function' && state.comps && state.comps.length) fitToScreen(); else if (typeof draw === 'function') draw(); }
  window.onresize=resize; setTimeout(resize,50);
 
@@ -765,8 +876,8 @@
 
  function drawCompText(ctx, text, x, y, flipV, flipH) {
  ctx.save(); ctx.textAlign = "center"; ctx.textBaseline = "middle"; 
- ctx.scale(flipH ? -1 : 1, flipV ? -1 : 1); 
- ctx.fillText(text, flipH ? -x : x, flipV ? -y : y);
+ctx.scale(flipH ? -1 : 1, flipV ? -1 : 1); 
+ctx.fillText(text, flipH ? -x : x, flipV ? -y : y);
  ctx.restore();
  }
 
@@ -775,7 +886,7 @@
  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
  const ang = Math.atan2(y2-y1, x2-x1);
  ctx.beginPath(); ctx.moveTo(x2, y2); 
- ctx.lineTo(x2-9*Math.cos(ang-0.6), y2-9*Math.sin(ang-0.6)); ctx.lineTo(x2-9*Math.cos(ang+0.6), y2-9*Math.sin(ang+0.6));
+ctx.lineTo(x2-9*Math.cos(ang-0.6), y2-9*Math.sin(ang-0.6)); ctx.lineTo(x2-9*Math.cos(ang+0.6), y2-9*Math.sin(ang+0.6));
  ctx.fill(); ctx.restore();
  }
 
@@ -808,10 +919,10 @@
  solenoid: (ctx) => { ctx.fillStyle="#f1f5f9"; ctx.strokeStyle="#64748b"; ctx.lineWidth=1; ctx.fillRect(0, -10, 30, 20); ctx.strokeRect(0, -10, 30, 20); ctx.beginPath(); ctx.moveTo(0, -10); ctx.lineTo(30, 10); ctx.stroke(); },
  pilot: (ctx) => { ctx.fillStyle="#f1f5f9"; ctx.strokeStyle="#64748b"; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(15, -8); ctx.lineTo(15, 8); ctx.closePath(); ctx.fill(); ctx.stroke(); },
  diaphragm: (ctx) => { 
- ctx.fillStyle="#f1f5f9"; ctx.strokeStyle="#64748b"; ctx.lineWidth=1.5; 
- ctx.save(); ctx.setLineDash([3, 3]); 
- ctx.beginPath(); ctx.moveTo(0, -6); ctx.lineTo(24, -6); ctx.moveTo(0, 6); ctx.lineTo(24, 6); ctx.stroke(); 
- ctx.restore();
+ctx.fillStyle="#f1f5f9"; ctx.strokeStyle="#64748b"; ctx.lineWidth=1.5; 
+ctx.save(); ctx.setLineDash([3, 3]); 
+ctx.beginPath(); ctx.moveTo(0, -6); ctx.lineTo(24, -6); ctx.moveTo(0, 6); ctx.lineTo(24, 6); ctx.stroke(); 
+ctx.restore();
  ctx.beginPath(); ctx.moveTo(16, -10); ctx.lineTo(16, -2); ctx.lineTo(24, -6); ctx.closePath(); ctx.fill(); ctx.stroke();
  ctx.beginPath(); ctx.moveTo(24, 10); ctx.lineTo(24, 2); ctx.lineTo(16, 6); ctx.closePath(); ctx.fill(); ctx.stroke();
  }
@@ -849,10 +960,10 @@
  solenoid: (ctx) => { ctx.fillStyle="#f8fafc"; ctx.strokeStyle="#1e293b"; ctx.lineWidth=2; ctx.fillRect(0, -10, 30, 20); ctx.strokeRect(0, -10, 30, 20); ctx.beginPath(); ctx.moveTo(0, -10); ctx.lineTo(30, 10); ctx.stroke(); },
  pilot: (ctx) => { ctx.fillStyle="#ffffff"; ctx.strokeStyle="#1e293b"; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(20, -10); ctx.lineTo(20, 10); ctx.closePath(); ctx.fill(); ctx.stroke(); },
  diaphragm: (ctx) => { 
- ctx.fillStyle="#ffffff"; ctx.strokeStyle="#1e293b"; ctx.lineWidth=2; 
- ctx.save(); ctx.setLineDash([4, 4]); ctx.lineWidth=1.5; 
- ctx.beginPath(); ctx.moveTo(0, -8); ctx.lineTo(24, -8); ctx.moveTo(0, 8); ctx.lineTo(24, 8); ctx.stroke(); 
- ctx.restore();
+ctx.fillStyle="#ffffff"; ctx.strokeStyle="#1e293b"; ctx.lineWidth=2; 
+ctx.save(); ctx.setLineDash([4, 4]); ctx.lineWidth=1.5; 
+ctx.beginPath(); ctx.moveTo(0, -8); ctx.lineTo(24, -8); ctx.moveTo(0, 8); ctx.lineTo(24, 8); ctx.stroke(); 
+ctx.restore();
  ctx.beginPath(); ctx.moveTo(14, -14); ctx.lineTo(14, -2); ctx.lineTo(24, -8); ctx.closePath(); ctx.fill(); ctx.stroke();
  ctx.beginPath(); ctx.moveTo(24, 14); ctx.lineTo(24, 2); ctx.lineTo(14, 8); ctx.closePath(); ctx.fill(); ctx.stroke();
  }
@@ -869,16 +980,16 @@
  addP(id,x,y,typ,hidden=false) { this.ports.push({id,x,y,typ,p:0,flow:1,parent:this,hidden,connected:false,sinking:false,elec:false}); }
  absP(p) { const rot = Number(this.rot) || 0; const r=rot*Math.PI/180; const px = this.flipH ? -p.x : p.x; const py = this.flipV ? -p.y : p.y; return {x:this.x + px*Math.cos(r) - py*Math.sin(r), y:this.y + px*Math.sin(r) + py*Math.cos(r)}; }
  
- hit(x, y) {
+hit(x, y) {
  const rot = Number(this.rot) || 0;
  const r = -rot * Math.PI / 180; 
- const dx = x - this.x, dy = y - this.y;
+const dx = x - this.x, dy = y - this.y;
  let lx = dx * Math.cos(r) - dy * Math.sin(r);
  let ly = dx * Math.sin(r) + dy * Math.cos(r);
  
- if (this.type === 'sac' || this.type === 'dac') {
+if (this.type === 'sac' || this.type === 'dac') {
  return lx > -110 && lx < 150 && Math.abs(ly) < 40; 
- }
+}
 
  let hw = this.w ? this.w/2 : 40;
  let hh = this.h ? this.h/2 : 30;
@@ -904,9 +1015,9 @@
  return Math.abs(lx) < hw && Math.abs(ly) < hh;
  }
  
- getP(x,y) { return this.ports.find(p=>!p.hidden && dist({x,y}, this.absP(p))<CFG.hitR/view.scale); } 
- getConnections() { return []; } 
- update(dt) {}
+getP(x,y) { return this.ports.find(p=>!p.hidden && dist({x,y}, this.absP(p))<CFG.hitR/view.scale); } 
+getConnections() { return []; } 
+update(dt) {}
  draw(ctx) { if (state.viewMode === 'symbol' && this.drawSymbol) { this.drawSymbol(ctx); } else if (this.drawBlock) { this.drawBlock(ctx); } }
  getFlowScale(fromIdx, toIdx) { return 1; }
  toggleFlip(axis) { const isRot = Math.abs(this.rot % 180) === 90; if(axis === 'H') { if(isRot) this.flipV = !this.flipV; else this.flipH = !this.flipH; } else { if(isRot) this.flipH = !this.flipH; else this.flipV = !this.flipV; } }
@@ -926,12 +1037,12 @@
  class Supply extends Component {
  constructor(x,y) { super('supply',x,y); this.addP('1',22,0,'out'); this.pressure = 0.2; }
  update() { this.ports[0].p=2; this.ports[0].flow=1; } 
- drawBlock(ctx) { 
- ctx.beginPath(); ctx.arc(0,0,10,0,Math.PI*2); ctx.fillStyle="#2563eb"; ctx.fill(); ctx.strokeStyle="#1e293b"; ctx.lineWidth=2; ctx.stroke();
+drawBlock(ctx) { 
+ctx.beginPath(); ctx.arc(0,0,10,0,Math.PI*2); ctx.fillStyle="#2563eb"; ctx.fill(); ctx.strokeStyle="#1e293b"; ctx.lineWidth=2; ctx.stroke();
  ctx.fillStyle="white"; ctx.beginPath(); ctx.arc(0,0,4,0,Math.PI*2); ctx.fill();
  ctx.beginPath(); ctx.moveTo(10,0); ctx.lineTo(22,0); ctx.strokeStyle="#94a3b8"; ctx.lineWidth=2; ctx.stroke();
  
- if (window.showNames) {
+if (window.showNames) {
  ctx.fillStyle = "#666"; ctx.font = "bold 9px Roboto"; ctx.textAlign = "center";
  const pText = (this.pressure !== undefined ? this.pressure : 0.2) + " Nmm⁻²";
  drawCompText(ctx, pText, 0, 22, this.flipV, this.flipH);
@@ -942,12 +1053,12 @@
  class Manifold extends Component {
  constructor(x,y) { super('manifold',x,y); for(let i=0; i<5; i++) this.addP((i+1).toString(), -40 + (i*20), -12, 'out'); this.pressure = 0.2; }
  update() { this.ports.forEach(p => { p.p=2; p.flow=1; }); } 
- drawBlock(ctx) { 
- ctx.fillStyle="#2563eb"; ctx.strokeStyle="#1e293b"; ctx.lineWidth=2; ctx.beginPath(); ctx.roundRect(-50, -10, 100, 20, 10); ctx.fill(); ctx.stroke();
+drawBlock(ctx) { 
+ctx.fillStyle="#2563eb"; ctx.strokeStyle="#1e293b"; ctx.lineWidth=2; ctx.beginPath(); ctx.roundRect(-50, -10, 100, 20, 10); ctx.fill(); ctx.stroke();
  ctx.fillStyle="white"; for(let i=0; i<5; i++) { ctx.beginPath(); ctx.arc(-40 + (i*20), -5, 3, 0, Math.PI*2); ctx.fill(); }
  ctx.fillStyle="#1e293b"; ctx.font="bold 8px Roboto"; ctx.textAlign="center"; drawCompText(ctx, "MANIFOLD", 0, 15, this.flipV, this.flipH); 
 
- if (window.showNames) {
+if (window.showNames) {
  ctx.fillStyle = "#666"; ctx.font = "bold 9px Roboto"; ctx.textAlign = "center";
  const pText = (this.pressure !== undefined ? this.pressure : 0.2) + " Nmm⁻²";
  drawCompText(ctx, pText, 0, 28, this.flipV, this.flipH);
@@ -958,23 +1069,23 @@
  class GenericValve extends Component {
  constructor(type, x, y, ways, lAct, rAct, lbl, p14, p12, p14Lbl, p12Lbl) {
  super(type, x, y); 
- this.ways = ways; this.cfg = {lAct, rAct, lbl, p14, p12, p14Lbl, p12Lbl};
+this.ways = ways; this.cfg = {lAct, rAct, lbl, p14, p12, p14Lbl, p12Lbl};
  this.startPos = (lAct === 'spring' && rAct !== 'spring') || (ways===5 && rAct !== 'spring' && lAct !== 'spring'); 
 this.active = this.startPos; this.spoolPos = this.active ? 1 : 0; this.normallyOpen = false;
  this.tripPos = 85; this.pulseTimer = 0; this.held = false;
  this.mechR = false; this.mechIdR = ""; this.tripPosR = 85; this.pulseTimerR = 0; this.heldR = false;
  if (ways <= 3) this.rot = 90;
  
- const pDist = ways <= 3 ? 90 : 110;
+const pDist = ways <= 3 ? 90 : 110;
 
  if (ways === 2) { this.addP('1', 0, 25, 'in'); this.addP('2', 0, -25, 'out'); }
  else if (ways === 3) { this.addP('1', -10, 25, 'in'); this.addP('2', -10, -25, 'out'); this.addP('3', 10, 25, 'ex', true); } 
- else { this.addP('1', 0, 25, 'in'); this.addP('4', -20, -25, 'out'); this.addP('2', 20, -25, 'out'); }
+else { this.addP('1', 0, 25, 'in'); this.addP('4', -20, -25, 'out'); this.addP('2', 20, -25, 'out'); }
  
- if(p14) this.addP('14', -pDist, 0, 'pilot');
+if(p14) this.addP('14', -pDist, 0, 'pilot');
  if(p12) this.addP('12', pDist, 0, 'pilot');
  
- if (ways === 5) { this.pEx5 = p12 ? 5 : 4; this.pEx3 = p12 ? 6 : 5; this.addP('5', -20, 25, 'ex', true); this.addP('3', 20, 25, 'ex', true); }
+if (ways === 5) { this.pEx5 = p12 ? 5 : 4; this.pEx3 = p12 ? 6 : 5; this.addP('5', -20, 25, 'ex', true); this.addP('3', 20, 25, 'ex', true); }
  }
  toggle() { this.manual = !this.manual; }
  hit(x,y) {
@@ -1003,10 +1114,10 @@ this.active = this.startPos; this.spoolPos = this.active ? 1 : 0; this.normallyO
  }
 
  if(Math.abs(lx) < hw && Math.abs(ly) < hh) return true; 
- if(lx >= -pDist && lx <= -hw && Math.abs(ly) < 15) return true; 
- if(lx >= hw && lx <= pDist && Math.abs(ly) < 15) return true; 
+if(lx >= -pDist && lx <= -hw && Math.abs(ly) < 15) return true; 
+if(lx >= hw && lx <= pDist && Math.abs(ly) < 15) return true; 
 
- return false;
+return false;
  }
  update(dt) {
  const lAct = this.cfg.lAct, rAct = this.cfg.rAct;
@@ -1064,25 +1175,25 @@ getConnections() {
  ctx.lineWidth=2; ctx.strokeStyle='#1e293b';
  ctx.fillRect(-hw,-hh,hw*2,hh*2); ctx.strokeRect(-hw,-hh,hw*2,hh*2);
  
- Actuators.draw(ctx, 'block', this.cfg.lAct, 'left', -hw, 0, this);
+Actuators.draw(ctx, 'block', this.cfg.lAct, 'left', -hw, 0, this);
  Actuators.draw(ctx, 'block', this.cfg.rAct, 'right', hw, 0, this);
 
  if(this.cfg.p14 || this.cfg.p12) {
  ctx.setLineDash([3,3]); ctx.strokeStyle="#64748b"; ctx.lineWidth=1;
  if(this.cfg.p14) { 
- const ext = { solenoid: 30, diaphragm: 24, pilot: 15 }[this.cfg.lAct] || 30;
+const ext = { solenoid: 30, diaphragm: 24, pilot: 15 }[this.cfg.lAct] || 30;
  ctx.beginPath(); ctx.moveTo(-hw - ext, 0); ctx.lineTo(-pDist, 0); ctx.stroke(); 
- }
+}
  if(this.cfg.p12) { 
- const ext = { solenoid: 30, diaphragm: 24, pilot: 15 }[this.cfg.rAct] || 30;
+const ext = { solenoid: 30, diaphragm: 24, pilot: 15 }[this.cfg.rAct] || 30;
  ctx.beginPath(); ctx.moveTo(hw + ext, 0); ctx.lineTo(pDist, 0); ctx.stroke(); 
- }
+}
  ctx.setLineDash([]);
  }
  
- ctx.fillStyle="#334155"; ctx.font="bold 10px Roboto"; ctx.textAlign="center"; drawCompText(ctx, this.cfg.lbl, 0, 0, this.flipV, this.flipH);
+ctx.fillStyle="#334155"; ctx.font="bold 10px Roboto"; ctx.textAlign="center"; drawCompText(ctx, this.cfg.lbl, 0, 0, this.flipV, this.flipH);
  
- if (window.showNames) {
+if (window.showNames) {
  ctx.fillStyle="#666"; ctx.font=(this.ways===3?"bold ":"")+"9px Roboto"; ctx.textAlign="center";
 if (this.ways === 2) {
  drawCompText(ctx, "IN (1)", 0, 38, this.flipV, this.flipH); drawCompText(ctx, "OUT (2)", 0, -38, this.flipV, this.flipH);
@@ -1090,39 +1201,39 @@ if (this.ways === 2) {
  drawCompText(ctx, "IN (1)", -10, 38, this.flipV, this.flipH); drawCompText(ctx, "OUT (2)", -10, -38, this.flipV, this.flipH);
  } else {
  drawCompText(ctx, this.type==='valve52sol'||this.type==='valve52spring' ? "OUT L (4)" : "4", -20, -38, this.flipV, this.flipH); 
- drawCompText(ctx, this.type==='valve52sol'||this.type==='valve52spring' ? "OUT R (2)" : "2", 20, -38, this.flipV, this.flipH);
+drawCompText(ctx, this.type==='valve52sol'||this.type==='valve52spring' ? "OUT R (2)" : "2", 20, -38, this.flipV, this.flipH);
  drawCompText(ctx, "IN (1)", 0, 38, this.flipV, this.flipH); 
- }
+}
  if(this.cfg.p14) drawCompText(ctx, this.cfg.p14Lbl, -pDist, -14, this.flipV, this.flipH); 
- if(this.cfg.p12) drawCompText(ctx, this.cfg.p12Lbl, pDist, -14, this.flipV, this.flipH); 
- }
+if(this.cfg.p12) drawCompText(ctx, this.cfg.p12Lbl, pDist, -14, this.flipV, this.flipH); 
+}
  
- if(this.lbl) { ctx.fillStyle="#334155"; ctx.font="bold 11px Roboto"; drawCompText(ctx, this.lbl, 0, -45, this.flipV, this.flipH); }
+if(this.lbl) { ctx.fillStyle="#334155"; ctx.font="bold 11px Roboto"; drawCompText(ctx, this.lbl, 0, -45, this.flipV, this.flipH); }
  if(this.mechId && ['roller','rollertrip','plunger'].includes(this.cfg.lAct)) { 
- ctx.fillStyle = this.mech ? "#ef4444" : "#ea580c"; 
- ctx.font = "900 12px Roboto"; 
- const badgeTxt = this.cfg.lAct === 'rollertrip' ? `${this.mechId} (${this.tripPos ?? 85}%)` : this.mechId;
+ctx.fillStyle = this.mech ? "#ef4444" : "#ea580c"; 
+ctx.font = "900 12px Roboto"; 
+const badgeTxt = this.cfg.lAct === 'rollertrip' ? `${this.mechId} (${this.tripPos ?? 85}%)` : this.mechId;
  drawCompText(ctx, badgeTxt, -45, -45, this.flipV, this.flipH); 
- }
+}
  if(this.mechIdR && ['roller','rollertrip','plunger'].includes(this.cfg.rAct)) { 
- ctx.fillStyle = this.mechR ? "#ef4444" : "#ea580c"; 
- ctx.font = "900 12px Roboto"; 
- const badgeTxtR = this.cfg.rAct === 'rollertrip' ? `${this.mechIdR} (${this.tripPosR ?? 85}%)` : this.mechIdR;
+ctx.fillStyle = this.mechR ? "#ef4444" : "#ea580c"; 
+ctx.font = "900 12px Roboto"; 
+const badgeTxtR = this.cfg.rAct === 'rollertrip' ? `${this.mechIdR} (${this.tripPosR ?? 85}%)` : this.mechIdR;
  drawCompText(ctx, badgeTxtR, 45, -45, this.flipV, this.flipH); 
- }
+}
  }
  drawSymbol(ctx) {
  const target = this.active ? 1 : 0;
  if (this.spoolPos === undefined) this.spoolPos = target;
  if (state.sim) this.spoolPos += (target - this.spoolPos) * 0.3; else this.spoolPos = target; 
 
- const is32 = this.ways <= 3;
+const is32 = this.ways <= 3;
  const isNC = is32 ? !this.normallyOpen : true;
  const effectivePos = isNC ? this.spoolPos : 1 - this.spoolPos;
  const offset = is32 ? -20 + (effectivePos * 40) : -50 + (effectivePos * 50); 
- const pDist = is32 ? 90 : 110;
+const pDist = is32 ? 90 : 110;
  
- const getP = (id) => { const p = this.ports.find(pt => pt.id === id); return p ? (p.p > 0 && !p.sinking) : false; };
+const getP = (id) => { const p = this.ports.find(pt => pt.id === id); return p ? (p.p > 0 && !p.sinking) : false; };
  const pIn = getP('1'), pO2 = getP('2'), pO4 = getP('4'), pEx3 = getP('3'), pEx5 = getP('5'), p14 = getP('14'), p12 = getP('12');
 
  const isResting = effectivePos < 0.5; const isActive = !isResting;
@@ -1131,7 +1242,7 @@ if (this.ways === 2) {
 
  if(this.cfg.p14 || this.cfg.p12) {
  ctx.lineWidth = 1.5; ctx.setLineDash([3, 3]); 
- if(this.cfg.p14) {
+if(this.cfg.p14) {
  ctx.strokeStyle = getCol(p14);
  const ext = { solenoid: 30, diaphragm: 24, pilot: 20 }[this.cfg.lAct] || 30;
  const connX = is32 ? -hw : -25;
@@ -1144,11 +1255,11 @@ if (this.ways === 2) {
  ctx.beginPath(); ctx.moveTo(pDist, 0); ctx.lineTo(offset + connX + ext, 0); ctx.stroke();
  }
  ctx.setLineDash([]); 
- }
+}
 
  ctx.save(); ctx.translate(offset, 0);
  
- const boxX = is32 ? -40 : -25; const boxW = is32 ? 80 : 100; const midX = is32 ? 0 : 25;
+const boxX = is32 ? -40 : -25; const boxW = is32 ? 80 : 100; const midX = is32 ? 0 : 25;
  Actuators.draw(ctx, 'symbol', this.cfg.lAct, 'left', boxX, 0, this);
  Actuators.draw(ctx, 'symbol', this.cfg.rAct, 'right', boxX + boxW, 0, this);
 
@@ -1156,7 +1267,7 @@ if (this.ways === 2) {
  ctx.fillRect(boxX, -25, boxW, 50); ctx.strokeRect(boxX, -25, boxW, 50);
  ctx.beginPath(); ctx.moveTo(midX, -25); ctx.lineTo(midX, 25); ctx.stroke(); 
 
- if (this.ways === 2) {
+if (this.ways === 2) {
  // Left box (active): straight arrow from Port 1 to Port 2
  drawArrow(ctx, -20, 25, -20, -25, getCol(isActive && (pIn || pO2)));
  // Right box (resting): both ports blocked with T-bars
@@ -1166,27 +1277,27 @@ if (this.ways === 2) {
  ctx.beginPath(); ctx.moveTo(20, 25); ctx.lineTo(20, 15); ctx.moveTo(15, 15); ctx.lineTo(25, 15); ctx.stroke();
  } else if (this.ways === 3) {
  drawArrow(ctx, -30, 25, -30, -25, getCol(isActive && (pIn || pO2))); 
- ctx.strokeStyle = getCol(isResting && pEx3);
+ctx.strokeStyle = getCol(isResting && pEx3);
  ctx.beginPath(); ctx.moveTo(-10, 25); ctx.lineTo(-10, 15); ctx.moveTo(-15, 15); ctx.lineTo(-5, 15); ctx.stroke();
 
  drawArrow(ctx, 10, -25, 30, 25, getCol(isResting && (pO2 || pEx3))); 
- ctx.strokeStyle = getCol(isResting && pIn);
+ctx.strokeStyle = getCol(isResting && pIn);
  ctx.beginPath(); ctx.moveTo(10, 25); ctx.lineTo(10, 15); ctx.moveTo(5, 15); ctx.lineTo(15, 15); ctx.stroke();
  } else {
  drawArrow(ctx, 0, 25, -20, -25, getCol(isActive && (pIn || pO4))); 
- drawArrow(ctx, 20, -25, 20, 25, getCol(isActive && (pO2 || pEx3))); 
- ctx.strokeStyle = getCol(isActive && pEx5); 
- ctx.beginPath(); ctx.moveTo(-20, 25); ctx.lineTo(-20, 15); ctx.moveTo(-25, 15); ctx.lineTo(-15, 15); ctx.stroke();
+drawArrow(ctx, 20, -25, 20, 25, getCol(isActive && (pO2 || pEx3))); 
+ctx.strokeStyle = getCol(isActive && pEx5); 
+ctx.beginPath(); ctx.moveTo(-20, 25); ctx.lineTo(-20, 15); ctx.moveTo(-25, 15); ctx.lineTo(-15, 15); ctx.stroke();
 
  drawArrow(ctx, 50, 25, 70, -25, getCol(isResting && (pIn || pO2))); 
- drawArrow(ctx, 30, -25, 30, 25, getCol(isResting && (pO4 || pEx5))); 
- ctx.strokeStyle = getCol(isResting && pEx3); 
- ctx.beginPath(); ctx.moveTo(70, 25); ctx.lineTo(70, 15); ctx.moveTo(65, 15); ctx.lineTo(75, 15); ctx.stroke();
+drawArrow(ctx, 30, -25, 30, 25, getCol(isResting && (pO4 || pEx5))); 
+ctx.strokeStyle = getCol(isResting && pEx3); 
+ctx.beginPath(); ctx.moveTo(70, 25); ctx.lineTo(70, 15); ctx.moveTo(65, 15); ctx.lineTo(75, 15); ctx.stroke();
  }
 
  ctx.restore(); 
 
- const drawExhaust = (x, y) => {
+const drawExhaust = (x, y) => {
  ctx.save();
  ctx.strokeStyle = "#1e293b";
  ctx.lineWidth = 1.5;
@@ -1218,26 +1329,26 @@ if (this.ways === 2) {
  drawCompText(ctx, "1", 0, 35, this.flipV, this.flipH); drawCompText(ctx, "2", 0, -35, this.flipV, this.flipH);
  } else if (this.ways === 3) {
  drawCompText(ctx, "1", -10, 35, this.flipV, this.flipH); drawCompText(ctx, "2", -10, -35, this.flipV, this.flipH); drawCompText(ctx, "3", 10, 43, this.flipV, this.flipH); 
- } else {
+} else {
  drawCompText(ctx, "4", -20, -35, this.flipV, this.flipH); drawCompText(ctx, "2", 20, -35, this.flipV, this.flipH); drawCompText(ctx, "5", -20, 43, this.flipV, this.flipH); 
- drawCompText(ctx, "1", 0, 35, this.flipV, this.flipH); drawCompText(ctx, "3", 20, 43, this.flipV, this.flipH); 
- }
+drawCompText(ctx, "1", 0, 35, this.flipV, this.flipH); drawCompText(ctx, "3", 20, 43, this.flipV, this.flipH); 
+}
  if(this.cfg.p14) drawCompText(ctx, this.cfg.p14Lbl, -pDist, -15, this.flipV, this.flipH); 
- if(this.cfg.p12) drawCompText(ctx, this.cfg.p12Lbl, pDist, -15, this.flipV, this.flipH); 
- }
+if(this.cfg.p12) drawCompText(ctx, this.cfg.p12Lbl, pDist, -15, this.flipV, this.flipH); 
+}
  if(this.lbl) { ctx.fillStyle="#334155"; ctx.font="bold 11px Roboto"; drawCompText(ctx, this.lbl, 0, -45, this.flipV, this.flipH); }
  if(this.mechId && ['roller','rollertrip','plunger'].includes(this.cfg.lAct)) { 
- ctx.fillStyle = this.mech ? "#ef4444" : "#ea580c"; 
- ctx.font = "900 12px Roboto"; 
- const badgeTxt = this.cfg.lAct === 'rollertrip' ? `${this.mechId} (${this.tripPos ?? 85}%)` : this.mechId;
+ctx.fillStyle = this.mech ? "#ef4444" : "#ea580c"; 
+ctx.font = "900 12px Roboto"; 
+const badgeTxt = this.cfg.lAct === 'rollertrip' ? `${this.mechId} (${this.tripPos ?? 85}%)` : this.mechId;
  drawCompText(ctx, badgeTxt, -45, -45, this.flipV, this.flipH); 
- }
+}
  if(this.mechIdR && ['roller','rollertrip','plunger'].includes(this.cfg.rAct)) { 
- ctx.fillStyle = this.mechR ? "#ef4444" : "#ea580c"; 
- ctx.font = "900 12px Roboto"; 
- const badgeTxtR = this.cfg.rAct === 'rollertrip' ? `${this.mechIdR} (${this.tripPosR ?? 85}%)` : this.mechIdR;
+ctx.fillStyle = this.mechR ? "#ef4444" : "#ea580c"; 
+ctx.font = "900 12px Roboto"; 
+const badgeTxtR = this.cfg.rAct === 'rollertrip' ? `${this.mechIdR} (${this.tripPosR ?? 85}%)` : this.mechIdR;
  drawCompText(ctx, badgeTxtR, 45, -45, this.flipV, this.flipH); 
- }
+}
  }
  }
 
@@ -1365,15 +1476,15 @@ class NonReturn extends Component {
  }
  }
  class Junction extends Component { 
- constructor(x,y) { super('tpiece',x,y); this.addP('1',-30,0,'io'); this.addP('2',30,0,'io'); this.addP('3',0,30,'io'); }
+constructor(x,y) { super('tpiece',x,y); this.addP('1',-30,0,'io'); this.addP('2',30,0,'io'); this.addP('3',0,30,'io'); }
  getConnections() { return [[0,1],[1,2],[0,2]]; } 
- drawBlock(ctx) { ctx.lineWidth=4; ctx.strokeStyle="#334155"; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(-30,0); ctx.lineTo(30,0); ctx.moveTo(0,0); ctx.lineTo(0,30); ctx.stroke(); ctx.fillStyle="#cbd5e1"; ctx.beginPath(); ctx.arc(-30,0,3,0,Math.PI*2); ctx.fill(); ctx.beginPath(); ctx.arc(30,0,3,0,Math.PI*2); ctx.fill(); ctx.beginPath(); ctx.arc(0,30,3,0,Math.PI*2); ctx.fill(); ctx.fillStyle="#64748b"; ctx.beginPath(); ctx.arc(0,0,6,0,Math.PI*2); ctx.fill(); }
+drawBlock(ctx) { ctx.lineWidth=4; ctx.strokeStyle="#334155"; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(-30,0); ctx.lineTo(30,0); ctx.moveTo(0,0); ctx.lineTo(0,30); ctx.stroke(); ctx.fillStyle="#cbd5e1"; ctx.beginPath(); ctx.arc(-30,0,3,0,Math.PI*2); ctx.fill(); ctx.beginPath(); ctx.arc(30,0,3,0,Math.PI*2); ctx.fill(); ctx.beginPath(); ctx.arc(0,30,3,0,Math.PI*2); ctx.fill(); ctx.fillStyle="#64748b"; ctx.beginPath(); ctx.arc(0,0,6,0,Math.PI*2); ctx.fill(); }
  }
 
  class AirBleed extends Component {
  constructor(x, y) { super('bleed', x, y); this.addP('1', -30, 0, 'io'); this.addP('2', 30, 0, 'io'); this.w=40; this.h=30; this.capped = false; } 
- getConnections() { return [[0,1]]; } 
- drawBlock(ctx) { const hw=30, hh=15; ctx.fillStyle=this.capped ? "#fee2e2" : "#dcfce7"; ctx.lineWidth=2; ctx.strokeStyle='#1e293b'; ctx.fillRect(-hw,-hh,60,30); ctx.strokeRect(-hw,-hh,60,30); ctx.fillStyle='#1e293b'; ctx.font='bold 10px Roboto'; ctx.textAlign='center'; drawCompText(ctx, "BLEED", 0, -25, this.flipV, this.flipH); ctx.font='bold 9px Roboto'; drawCompText(ctx, this.capped ? "(CLOSED)" : "(OPEN)", 0, 25, this.flipV, this.flipH); ctx.beginPath(); ctx.moveTo(0, -10); ctx.lineTo(0, 10); ctx.lineWidth=2; ctx.strokeStyle=this.capped?"#ef4444":"#22c55e"; ctx.stroke(); ctx.beginPath(); ctx.moveTo(-10, 0); ctx.lineTo(10, 0); ctx.stroke(); }
+getConnections() { return [[0,1]]; } 
+drawBlock(ctx) { const hw=30, hh=15; ctx.fillStyle=this.capped ? "#fee2e2" : "#dcfce7"; ctx.lineWidth=2; ctx.strokeStyle='#1e293b'; ctx.fillRect(-hw,-hh,60,30); ctx.strokeRect(-hw,-hh,60,30); ctx.fillStyle='#1e293b'; ctx.font='bold 10px Roboto'; ctx.textAlign='center'; drawCompText(ctx, "BLEED", 0, -25, this.flipV, this.flipH); ctx.font='bold 9px Roboto'; drawCompText(ctx, this.capped ? "(CLOSED)" : "(OPEN)", 0, 25, this.flipV, this.flipH); ctx.beginPath(); ctx.moveTo(0, -10); ctx.lineTo(0, 10); ctx.lineWidth=2; ctx.strokeStyle=this.capped?"#ef4444":"#22c55e"; ctx.stroke(); ctx.beginPath(); ctx.moveTo(-10, 0); ctx.lineTo(10, 0); ctx.stroke(); }
  drawSymbol(ctx) {
  const colOff = "#1e293b"; ctx.strokeStyle = colOff; ctx.lineWidth = 2; ctx.fillStyle = colOff;
  ctx.beginPath(); ctx.moveTo(-30, 0); ctx.lineTo(30, 0); ctx.stroke();
@@ -1383,9 +1494,9 @@ class NonReturn extends Component {
  ctx.save(); ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -24); ctx.stroke(); ctx.restore();
  ctx.beginPath();
  if (this.capped) { ctx.moveTo(-12, -24); ctx.lineTo(12, -24); ctx.stroke(); } 
- else { 
- ctx.moveTo(-12, -20); ctx.quadraticCurveTo(0, -32, 12, -20); ctx.stroke(); 
- if (state.sim && (this.ports[0].p > 0 || this.ports[1].p > 0)) { const offset = (state.anim % 20) * 0.5; drawArrow(ctx, 0, -22 - offset, 0, -32 - offset, CFG.col.on); }
+else { 
+ctx.moveTo(-12, -20); ctx.quadraticCurveTo(0, -32, 12, -20); ctx.stroke(); 
+if (state.sim && (this.ports[0].p > 0 || this.ports[1].p > 0)) { const offset = (state.anim % 20) * 0.5; drawArrow(ctx, 0, -22 - offset, 0, -32 - offset, CFG.col.on); }
  }
  if (window.showNames) {
  ctx.fillStyle="#666"; ctx.font="bold 9px Roboto"; ctx.textAlign="center"; drawCompText(ctx, "1", -20, 10, this.flipV, this.flipH); drawCompText(ctx, "2", 20, 10, this.flipV, this.flipH);
@@ -1395,51 +1506,51 @@ class NonReturn extends Component {
 
  class Reservoir extends Component {
  constructor(x,y) { super('reservoir',x,y); this.w=60; this.h=50; this.addP('1',0,-45,'io'); this.vol=0; this.capacity = 1.0; } getConnections() { return []; } 
- update(dt) { const p1 = this.ports[0]; if(p1.connected && !p1.ex) { const f = p1.flow || 1; this.vol += dt * f * (0.4 / this.capacity); if(this.vol < 1.0) p1.sinking = true; } else { if(p1.ex) this.vol -= dt * 2.0; } this.vol = Math.max(0, Math.min(1.0, this.vol)); if (this.vol >= 0.99) { p1.p=1; p1.flow=1.0; p1.sinking=false; } }
+update(dt) { const p1 = this.ports[0]; if(p1.connected && !p1.ex) { const f = p1.flow || 1; this.vol += dt * f * (0.4 / this.capacity); if(this.vol < 1.0) p1.sinking = true; } else { if(p1.ex) this.vol -= dt * 2.0; } this.vol = Math.max(0, Math.min(1.0, this.vol)); if (this.vol >= 0.99) { p1.p=1; p1.flow=1.0; p1.sinking=false; } }
  drawBlock(ctx) { 
- ctx.fillStyle="#fff"; ctx.lineWidth=2; ctx.strokeStyle="#1e293b"; ctx.beginPath(); ctx.roundRect(-20, -40, 40, 80, 20); ctx.fill(); ctx.stroke(); 
- const h = this.vol * 80;
+ctx.fillStyle="#fff"; ctx.lineWidth=2; ctx.strokeStyle="#1e293b"; ctx.beginPath(); ctx.roundRect(-20, -40, 40, 80, 20); ctx.fill(); ctx.stroke(); 
+const h = this.vol * 80;
  if(this.vol > 0.01) { 
+ctx.save(); ctx.beginPath(); ctx.roundRect(-20, -40, 40, 80, 20); ctx.clip(); 
+ctx.fillStyle = "#dbeafe"; ctx.fillRect(-20, 40-h, 40, h); 
+ctx.restore(); 
+} 
+if (state.sim && this.ports[0].p > 0 && !this.ports[0].sinking && this.vol < 0.99) {
  ctx.save(); ctx.beginPath(); ctx.roundRect(-20, -40, 40, 80, 20); ctx.clip(); 
- ctx.fillStyle = "#dbeafe"; ctx.fillRect(-20, 40-h, 40, h); 
- ctx.restore(); 
- } 
- if (state.sim && this.ports[0].p > 0 && !this.ports[0].sinking && this.vol < 0.99) {
- ctx.save(); ctx.beginPath(); ctx.roundRect(-20, -40, 40, 80, 20); ctx.clip(); 
- const animOffset = (state.anim % 20);
+const animOffset = (state.anim % 20);
  for(let y = -40 + animOffset; y < 40 - h + 10; y += 20) { drawArrow(ctx, 0, y, 0, y + 10, CFG.col.on); }
  ctx.restore();
  }
  
- ctx.save();
+ctx.save();
  ctx.fillStyle="#1e293b"; ctx.font="bold 11px Roboto"; ctx.textAlign="center"; ctx.textBaseline="middle"; 
- if (this.flipH) ctx.scale(-1, 1);
+if (this.flipH) ctx.scale(-1, 1);
  if (this.flipV) ctx.scale(1, -1);
  ctx.rotate(-Math.PI/2);
  ctx.fillText("RESERVOIR", 0, 0); 
- ctx.restore();
+ctx.restore();
  
- if(this.capacity !== 1.0) { ctx.fillStyle="#64748b"; ctx.font="bold 10px Roboto"; drawCompText(ctx, Math.round(this.capacity * 100) + "%", 0, 52, this.flipV, this.flipH); }
+if(this.capacity !== 1.0) { ctx.fillStyle="#64748b"; ctx.font="bold 10px Roboto"; drawCompText(ctx, Math.round(this.capacity * 100) + "%", 0, 52, this.flipV, this.flipH); }
  }
  }
 
  class Cylinder extends Component {
  constructor(x, y, d) { 
- super(d ? 'dac' : 'sac', x, y); 
- this.d = d; 
+super(d ? 'dac' : 'sac', x, y); 
+this.d = d; 
 this.ext = 0; 
 this.prevExt = 0; 
 this.addP('1', -95, 20, 'in'); 
- if(d) this.addP('2', 95, 20, 'in');
+if(d) this.addP('2', 95, 20, 'in');
 
  this.boreDia = 12; 
- this.rodDia = 5;
+this.rodDia = 5;
  }
  update(dt) {
  const p1 = this.ports[0], p2 = this.d ? this.ports[1] : null;
  const Flow1 = p1.flow || 1, Flow2 = p2 ? p2.flow : 1;
  
- const P1_active = (p1.p > 0.1 && !p1.sinking && !p1.elec);
+const P1_active = (p1.p > 0.1 && !p1.sinking && !p1.elec);
  const P2_active = (p2 && p2.p > 0.1 && !p2.sinking && !p2.elec);
 
  const trueP1 = P1_active ? (tracePressure(p1) || 0.2) : 0;
@@ -1448,12 +1559,12 @@ this.addP('1', -95, 20, 'in');
  const bDia = this.boreDia || 12;
  const rDia = Math.min((this.rodDia || 5), bDia - 1); 
 
- const areaOut = Math.PI * (bDia / 2) * (bDia / 2);
+const areaOut = Math.PI * (bDia / 2) * (bDia / 2);
  const areaIn = areaOut - (Math.PI * (rDia / 2) * (rDia / 2));
 
  const forceOut = trueP1 * areaOut;
  const springForce = 15; 
- const forceIn = this.d ? (trueP2 * areaIn) : springForce;
+const forceIn = this.d ? (trueP2 * areaIn) : springForce;
  const netForce = forceOut - forceIn;
 
  let isJudder = false;
@@ -1461,59 +1572,59 @@ this.addP('1', -95, 20, 'in');
  const volOut = areaOut * 100;
  const volIn = areaIn * 100;
  
- let speedMultOut = (trueP1 * 18000000) / (volOut + 1000);
+let speedMultOut = (trueP1 * 18000000) / (volOut + 1000);
  let speedMultIn = (trueP2 * 18000000) / (volIn + 1000);
  
- speedMultOut = Math.min(Math.max(speedMultOut, 15), 500);
+speedMultOut = Math.min(Math.max(speedMultOut, 15), 500);
  speedMultIn = Math.min(Math.max(speedMultIn, 15), 500);
 
  const p1Piped = state.pipes.some(l => l.p1 === p1 || l.p2 === p1);
  const p2Piped = p2 ? state.pipes.some(l => l.p1 === p2 || l.p2 === p2) : false;
 
  if (netForce > 0.1) { 
- let flowOut = 1.0; 
- if (p2) {
+let flowOut = 1.0; 
+if (p2) {
  if (p2.ex) flowOut = p2.flow;
  else if (p2Piped) flowOut = P2_active ? 0.05 : 0;
  }
  if (Flow1 < 0.9 && ( !this.d || Flow1 < flowOut )) isJudder = true; 
 
- let move = speedMultOut * dt * Math.min(Flow1, flowOut); 
- if(isJudder) move = ((state.anim % 10) < 5) ? 0 : move * 2.0; 
- this.ext = Math.min(100, this.ext + move); 
- } 
- else if (netForce < -0.1 || (!P1_active && !this.d)) { 
- let flowIn = this.d ? Flow2 : 1.0; 
- let flowOut = 1.0; 
- if (p1.ex) flowOut = p1.flow;
+let move = speedMultOut * dt * Math.min(Flow1, flowOut); 
+if(isJudder) move = ((state.anim % 10) < 5) ? 0 : move * 2.0; 
+this.ext = Math.min(100, this.ext + move); 
+} 
+else if (netForce < -0.1 || (!P1_active && !this.d)) { 
+let flowIn = this.d ? Flow2 : 1.0; 
+let flowOut = 1.0; 
+if (p1.ex) flowOut = p1.flow;
  else if (p1Piped) flowOut = P1_active ? 0.05 : 0;
  if (this.d && flowIn < 0.9 && flowIn < flowOut) isJudder = true; 
 
- let move = (!this.d && !P1_active) ? (250 * dt * flowOut) : (speedMultIn * dt * Math.min(flowIn, flowOut)); 
- if(isJudder) move = ((state.anim % 10) < 5) ? 0 : move * 2.0; 
- this.ext = Math.max(0, this.ext - move); 
- }
+let move = (!this.d && !P1_active) ? (250 * dt * flowOut) : (speedMultIn * dt * Math.min(flowIn, flowOut)); 
+if(isJudder) move = ((state.anim % 10) < 5) ? 0 : move * 2.0; 
+this.ext = Math.max(0, this.ext - move); 
+}
  }
  drawBlock(ctx) {
  const maxStroke = 162; 
- const pistonW = 14;
+const pistonW = 14;
  const pistonX = -88 + (this.ext / 100) * maxStroke; 
- const rodLength = 212;
+const rodLength = 212;
  
- ctx.fillStyle = "#fff"; ctx.fillRect(-100, -20, 200, 40); 
+ctx.fillStyle = "#fff"; ctx.fillRect(-100, -20, 200, 40); 
 
- if (this.ports[0].p > 0 && !this.ports[0].sinking) { 
- ctx.fillStyle = "#dbeafe"; ctx.fillRect(-100, -20, (pistonX - (-100)), 40); 
- if (state.sim) {
+if (this.ports[0].p > 0 && !this.ports[0].sinking) { 
+ctx.fillStyle = "#dbeafe"; ctx.fillRect(-100, -20, (pistonX - (-100)), 40); 
+if (state.sim) {
  ctx.save(); ctx.beginPath(); ctx.rect(-100, -20, (pistonX - (-100)), 40); ctx.clip();
  const animOffset = (state.anim % 20);
  for(let x = -100 + animOffset; x < pistonX; x += 20) { drawArrow(ctx, x, 0, x + 10, 0, CFG.col.on); }
  ctx.restore();
  }
  } 
- if (this.d && this.ports[1].p > 0 && !this.ports[1].sinking) { 
- ctx.fillStyle = "#dbeafe"; ctx.fillRect(pistonX + pistonW, -20, 100 - (pistonX + pistonW), 40); 
- if (state.sim) {
+if (this.d && this.ports[1].p > 0 && !this.ports[1].sinking) { 
+ctx.fillStyle = "#dbeafe"; ctx.fillRect(pistonX + pistonW, -20, 100 - (pistonX + pistonW), 40); 
+if (state.sim) {
  ctx.save(); ctx.beginPath(); ctx.rect(pistonX + pistonW, -20, 100 - (pistonX + pistonW), 40); ctx.clip();
  const animOffset = (state.anim % 20);
  for(let x = 100 - animOffset; x > pistonX + pistonW; x -= 20) { drawArrow(ctx, x, 0, x - 10, 0, CFG.col.on); }
@@ -1521,26 +1632,26 @@ this.addP('1', -95, 20, 'in');
  }
  } 
 
- ctx.strokeStyle = "#334155"; ctx.lineWidth = 2.5; ctx.strokeRect(-100, -20, 200, 40);
+ctx.strokeStyle = "#334155"; ctx.lineWidth = 2.5; ctx.strokeRect(-100, -20, 200, 40);
  
- ctx.fillStyle = "#94a3b8"; ctx.fillRect(pistonX + pistonW, -4, rodLength, 8); 
- ctx.fillStyle = "#475569"; ctx.fillRect(pistonX, -18, pistonW, 36); 
- ctx.fillRect(pistonX + pistonW + rodLength, -15, 8, 30);
+ctx.fillStyle = "#94a3b8"; ctx.fillRect(pistonX + pistonW, -4, rodLength, 8); 
+ctx.fillStyle = "#475569"; ctx.fillRect(pistonX, -18, pistonW, 36); 
+ctx.fillRect(pistonX + pistonW + rodLength, -15, 8, 30);
  
- ctx.beginPath(); ctx.moveTo(100, -20); ctx.lineTo(100, 20); ctx.stroke();
+ctx.beginPath(); ctx.moveTo(100, -20); ctx.lineTo(100, 20); ctx.stroke();
  
- if (!this.d) { 
- ctx.beginPath(); ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 1.5; 
- const startX = pistonX + pistonW + 2, endX = 96, dist = endX - startX; 
- if(dist > 0) { const turns = 12, step = dist / turns; ctx.moveTo(startX, 0); for(let i=1; i<=turns; i++) ctx.lineTo(startX + i*step, (i%2===0 ? 8 : -8)); ctx.stroke(); } 
- }
+if (!this.d) { 
+ctx.beginPath(); ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 1.5; 
+const startX = pistonX + pistonW + 2, endX = 96, dist = endX - startX; 
+if(dist > 0) { const turns = 12, step = dist / turns; ctx.moveTo(startX, 0); for(let i=1; i<=turns; i++) ctx.lineTo(startX + i*step, (i%2===0 ? 8 : -8)); ctx.stroke(); } 
+}
  
- if (window.showNames) {
+if (window.showNames) {
  ctx.fillStyle = "#334155"; ctx.font = "bold 12px Roboto"; ctx.textAlign = "center"; 
- drawCompText(ctx, this.d ? "DAC" : "SAC", 0, -28, this.flipV, this.flipH);
+drawCompText(ctx, this.d ? "DAC" : "SAC", 0, -28, this.flipV, this.flipH);
  }
  
- if(this.lbl) {
+if(this.lbl) {
  ctx.fillStyle = "#334155"; ctx.font = "bold 12px Roboto"; ctx.textAlign = "center";
  drawCompText(ctx, this.lbl, 0, -45, this.flipV, this.flipH);
  }
@@ -1553,7 +1664,7 @@ ctx.fillStyle='#ea580c'; ctx.font = "900 10px Roboto";
  drawCompText(ctx, linkId+'-', 138, -31, this.flipV, this.flipH); 
 drawCompText(ctx, linkId+'+', 300, -31, this.flipV, this.flipH); 
 
- // Draw any linked Roller Trip markers at their user-set % along the stroke
+// Draw any linked Roller Trip markers at their user-set % along the stroke
  state.comps.forEach(v => {
  if (v.type === 'valve32rollertrip') {
  const vLbl = (v.mechId || getEffectiveLabel(v) || "").toUpperCase().trim();
@@ -1575,7 +1686,7 @@ drawCompText(ctx, linkId+'+', 300, -31, this.flipV, this.flipH);
  }
  }
  
- class Switch extends Component {
+class Switch extends Component {
  constructor(x, y) { super('switch', x, y); this.addP('1', 35, 0, 'out'); } update() { this.ports[0].p = this.manual ? 1 : 0; this.ports[0].flow = 1; this.ports[0].dir = this.manual ? 1 : 0; }
  drawBlock(ctx) { ctx.fillStyle = "#ffffff"; ctx.lineWidth = 2; ctx.strokeStyle = '#1e293b'; ctx.beginPath(); ctx.roundRect(-30, -30, 60, 60, 8); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#334155'; ctx.font = 'bold 10px Roboto'; ctx.textAlign = 'center'; drawCompText(ctx, "SIGNAL", 0, -18, this.flipV, this.flipH); ctx.beginPath(); ctx.arc(0, 10, 14, 0, Math.PI*2); ctx.fillStyle = this.manual ? "#22c55e" : "#ef4444"; ctx.fill(); ctx.stroke(); ctx.fillStyle = "#ffffff"; ctx.font = "bold 9px Roboto"; drawCompText(ctx, this.manual ? "ON" : "OFF", 0, 10, this.flipV, this.flipH); if (window.showNames) { ctx.fillStyle = "#64748b"; ctx.font = "bold 9px Roboto"; drawCompText(ctx, "OUT", 45, 0, this.flipV, this.flipH); } }
  }
@@ -1613,12 +1724,12 @@ drawCompText(ctx, linkId+'+', 300, -31, this.flipV, this.flipH);
  case 'valve52doublesol': return new GenericValve(type,x,y,5,'solenoid','solenoid',"Dbl Sol 5/2",true,true,"14","12");
  case 'sac': return new Cylinder(x,y, false); case 'dac': return new Cylinder(x,y, true);
  case 'shuttle': return new Shuttle(x,y); 
- case 'restrictor': return new Restrictor(x,y);
+case 'restrictor': return new Restrictor(x,y);
  case 'unidir': return new UniDirectional(x,y);
  case 'nonreturn': return new NonReturn(x,y);
  case 'reservoir': return new Reservoir(x,y); case 'tpiece': return new Junction(x,y);
  case 'bleed': return new AirBleed(x,y); case 'signal': case 'switch': return new Switch(x,y); 
- case 'text': return new TextNote(x,y); case 'sup': return new Supply(x,y); case 'fc': return new UniDirectional(x,y);
+case 'text': return new TextNote(x,y); case 'sup': return new Supply(x,y); case 'fc': return new UniDirectional(x,y);
  default: return null;
  }
  }
@@ -1627,36 +1738,36 @@ drawCompText(ctx, linkId+'+', 300, -31, this.flipV, this.flipH);
  state.comps.forEach(c => c.ports.forEach(p => { p.p = 0; p.flow = 0; p.ex = false; p.sinking = false; p.connected = false; p.elec = false; }));
  state.pipes.forEach(l => { l.p = 0; l.elec = false; l.dir = 0; });
  
- let queue = [];
+let queue = [];
  state.comps.forEach(c => { 
- if(c.type === 'supply') { c.update(); queue.push({p: c.ports[0], f: 1.0, elec: false}); } 
- if(c.type === 'manifold') { c.update(); c.ports.forEach(p => queue.push({p: p, f: 1.0, elec: false})); }
+if(c.type === 'supply') { c.update(); queue.push({p: c.ports[0], f: 1.0, elec: false}); } 
+if(c.type === 'manifold') { c.update(); c.ports.forEach(p => queue.push({p: p, f: 1.0, elec: false})); }
  if((c.type === 'switch' || c.type === 'signal') && c.manual) { c.update(); queue.push({p: c.ports[0], f: 1.0, elec: true}); }
  if(c.type === 'reservoir' && c.vol>=0.99) { c.ports[0].p=1; c.ports[0].flow=1; queue.push({p: c.ports[0], f: 1.0, elec: false}); }
  });
  
- let visited = new Set();
+let visited = new Set();
  while(queue.length > 0) {
  let item = queue.shift(); let curr = item.p; let currentFlow = item.f; let isElec = item.elec;
  if(visited.has(curr)) {
  if (!isElec && curr.elec) curr.elec = false;
  continue; 
- }
+}
  visited.add(curr);
  curr.connected = true; curr.p = 2; curr.flow = Math.max(curr.flow, currentFlow);
  curr.elec = isElec;
  
- state.pipes.forEach(pipe => {
+state.pipes.forEach(pipe => {
  let nextPort = null;
  if(pipe.p1 === curr) { 
- nextPort = pipe.p2; 
- if(pipe.p === 0) pipe.dir = 1; 
- pipe.p = 2; pipe.elec = isElec; 
- } else if(pipe.p2 === curr) { 
- nextPort = pipe.p1; 
- if(pipe.p === 0) pipe.dir = -1; 
- pipe.p = 2; pipe.elec = isElec; 
- }
+nextPort = pipe.p2; 
+if(pipe.p === 0) pipe.dir = 1; 
+pipe.p = 2; pipe.elec = isElec; 
+} else if(pipe.p2 === curr) { 
+nextPort = pipe.p1; 
+if(pipe.p === 0) pipe.dir = -1; 
+pipe.p = 2; pipe.elec = isElec; 
+}
  if(nextPort) { nextPort.p = 2; queue.push({p: nextPort, f: currentFlow, elec: isElec}); }
  });
  if (curr.parent) {
@@ -1689,20 +1800,20 @@ drawCompText(ctx, linkId+'+', 300, -31, this.flipV, this.flipH);
  if(nextIdx !== -1) {
  let nextP = p.parent.ports[nextIdx];
 if(!nextP.ex) { 
- let scale = p.parent.getFlowScale(pIdx, nextIdx);
+let scale = p.parent.getFlowScale(pIdx, nextIdx);
  if (p.parent.type === 'unidir' || p.parent.type === 'nonreturn') scale = p.parent.getFlowScale(nextIdx, pIdx); 
- if (scale > 0) { nextP.flow = p.flow * scale; nextP.ex=true; exQueue.push(nextP); }
+if (scale > 0) { nextP.flow = p.flow * scale; nextP.ex=true; exQueue.push(nextP); }
  }
  }
  });
  }
  
- let sinkQueue = [];
+let sinkQueue = [];
  state.comps.forEach(c => { if(c.type==='reservoir' && c.ports[0].connected && c.vol < 0.99) { c.ports[0].sinking=true; sinkQueue.push(c.ports[0]); } });
  let sinkVisited = new Set();
  while(sinkQueue.length > 0) {
  const p = sinkQueue.shift(); if(sinkVisited.has(p)) continue; sinkVisited.add(p); p.p=0; 
- state.pipes.forEach(l => { if(l.p1===p || l.p2===p) { const other = l.p1===p ? l.p2 : l.p1; l.p=0; if(!other.sinking) sinkQueue.push(other); } });
+state.pipes.forEach(l => { if(l.p1===p || l.p2===p) { const other = l.p1===p ? l.p2 : l.p1; l.p=0; if(!other.sinking) sinkQueue.push(other); } });
  if(p.parent.type==='tpiece') p.parent.ports.forEach(op => { if(op!==p && !op.sinking) { op.sinking=true; sinkQueue.push(op); } });
  if(!['unidir', 'restrictor'].includes(p.parent.type) && (p.parent.type.startsWith('valve') || p.parent.type === 'shuttle')) {
  const pIdx = p.parent.ports.indexOf(p);
@@ -1770,7 +1881,7 @@ function solveMechanical() {
  const now = Date.now(); const rawDt = (now - state.t)/1000; state.t = now;
  const timeScale = parseFloat(document.getElementById('simSpeed').value); const dt = rawDt * timeScale;
  state.anim += dt * 50; 
- // 1. Move cylinders first so prevExt -> ext crossing is captured this frame
+// 1. Move cylinders first so prevExt -> ext crossing is captured this frame
  state.comps.forEach(c => { if(c.type === 'sac' || c.type === 'dac') c.update(dt); });
  // 2. Evaluate mechanical trips and 300ms roller-trip pulse triggers
  solveMechanical();
@@ -1783,32 +1894,32 @@ function solveMechanical() {
 
  function draw(rc = ctx, clear = true) {
  rc.setTransform(1, 0, 0, 1, 0, 0); 
- if (!Number.isFinite(view.x) || !Number.isFinite(view.y) || !Number.isFinite(view.scale)) { view.x = 0; view.y = 0; view.scale = 1; }
+if (!Number.isFinite(view.x) || !Number.isFinite(view.y) || !Number.isFinite(view.scale)) { view.x = 0; view.y = 0; view.scale = 1; }
  if (clear) rc.clearRect(0, 0, rc.canvas.width, rc.canvas.height);
  
- rc.translate(view.x, view.y); rc.scale(view.scale, view.scale);
+rc.translate(view.x, view.y); rc.scale(view.scale, view.scale);
  
- state.pipes.forEach(l => {
+state.pipes.forEach(l => {
  if (!l.p1.parent || !l.p2.parent) return;
  const s = l.p1.parent.absP(l.p1); const e = l.p2.parent.absP(l.p2);
  rc.beginPath(); rc.moveTo(s.x, s.y); l.points.forEach(pt => rc.lineTo(pt.x, pt.y)); rc.lineTo(e.x, e.y);
  
- const sel = isSelected(l);
+const sel = isSelected(l);
  if (l.halo) { rc.save(); rc.lineWidth = 11; rc.strokeStyle = l.halo; rc.globalAlpha = 0.4; rc.setLineDash([]); rc.lineJoin = 'round'; rc.stroke(); rc.restore(); }
  rc.lineWidth = sel ? 5 : 3;
  let col = l.color || CFG.col.off;
  if(state.sim && !l.color) { 
- if(l.p1.p && !l.p1.sinking) col = l.elec ? "#22c55e" : CFG.col.on; 
- else if(l.p1.sinking) col="#f59e0b"; 
- else if(l.p1.ex) col='#93c5fd'; 
- }
+if(l.p1.p && !l.p1.sinking) col = l.elec ? "#22c55e" : CFG.col.on; 
+else if(l.p1.sinking) col="#f59e0b"; 
+else if(l.p1.ex) col='#93c5fd'; 
+}
  rc.strokeStyle = sel ? CFG.col.sel : col; 
- if (l.dashed) rc.setLineDash([6, 6]); else rc.setLineDash([]);
+if (l.dashed) rc.setLineDash([6, 6]); else rc.setLineDash([]);
  rc.stroke(); rc.setLineDash([]);
  
- if(sel && !state.sim) { rc.fillStyle = "#f59e0b"; l.points.forEach(pt => { rc.beginPath(); rc.arc(pt.x, pt.y, 5, 0, Math.PI*2); rc.fill(); rc.stroke(); }); }
+if(sel && !state.sim) { rc.fillStyle = "#f59e0b"; l.points.forEach(pt => { rc.beginPath(); rc.arc(pt.x, pt.y, 5, 0, Math.PI*2); rc.fill(); rc.stroke(); }); }
  
- if (state.sim && l.p > 0 && !l.elec && l.dir !== 0) {
+if (state.sim && l.p > 0 && !l.elec && l.dir !== 0) {
  let points = [s, ...l.points, e]; if (l.dir === -1) points.reverse();
  rc.fillStyle = "white";
  for(let i=0; i<points.length-1; i++) {
@@ -1841,7 +1952,7 @@ function solveMechanical() {
  if(tempC) {
  rc.translate(tempC.x, tempC.y);
  rc.rotate(tempC.rot * Math.PI / 180); 
- rc.scale(tempC.flipH ? -1 : 1, tempC.flipV ? -1 : 1);
+rc.scale(tempC.flipH ? -1 : 1, tempC.flipV ? -1 : 1);
  tempC.draw(rc);
  rc.restore();
 
@@ -1887,7 +1998,7 @@ function solveMechanical() {
  }));
  }
  
- if(state.boxSel?.act) {
+if(state.boxSel?.act) {
  rc.fillStyle='rgba(245,158,11,0.1)'; rc.strokeStyle='rgba(245,158,11,0.8)';
  rc.lineWidth=1/view.scale; rc.setLineDash([5/view.scale, 5/view.scale]);
  const w = state.boxSel.end.x - state.boxSel.start.x, h = state.boxSel.end.y - state.boxSel.start.y;
@@ -1910,7 +2021,7 @@ function solveMechanical() {
  if(e.touches && e.touches.length >= 2 && !state.sim) {
  e.preventDefault();
  if(state.pipe.act) { state.pipe.act = false; draw(); } 
- isPanning = true;
+isPanning = true;
  let t1 = e.touches[0], t2 = e.touches[1];
  initialPinchDist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
  startPan = { x: (t1.clientX + t2.clientX)/2, y: (t1.clientY + t2.clientY)/2 };
@@ -1926,50 +2037,50 @@ function solveMechanical() {
  const p = getPos(t);
  if (t.identifier !== undefined) state.ms = p; 
 
- for(let i=state.comps.length-1; i>=0; i--) { 
- const c = state.comps[i]; 
- if(c.hit(p.x, p.y)) { 
- hitAny = true;
+for(let i=state.comps.length-1; i>=0; i--) { 
+const c = state.comps[i]; 
+if(c.hit(p.x, p.y)) { 
+hitAny = true;
  const hasManualAct = c.cfg && (['button','lever'].includes(c.cfg.lAct) || ['button','lever'].includes(c.cfg.rAct));
  const isDoubleManual = c.cfg && ['button','lever'].includes(c.cfg.lAct) && ['button','lever'].includes(c.cfg.rAct);
  if (hasManualAct) { 
 if (c.latching || isDoubleManual) {
  c.toggle(); 
- } else { 
- c.manual = true; 
- if (t.identifier !== undefined) state.activeTouches[t.identifier] = c;
+} else { 
+c.manual = true; 
+if (t.identifier !== undefined) state.activeTouches[t.identifier] = c;
  else state.activeValve = c;
  }
  break; 
- } 
- if(c.type === 'switch') { c.manual=!c.manual; break; } 
- if(c.type === 'bleed') { c.capped=!c.capped; break; } 
+} 
+if(c.type === 'switch') { c.manual=!c.manual; break; } 
+if(c.type === 'bleed') { c.capped=!c.capped; break; } 
 
- if(!isLessonActive() && (c.type === 'unidir' || c.type === 'restrictor' || c.type === 'reservoir')) {
+if(!isLessonActive() && (c.type === 'unidir' || c.type === 'restrictor' || c.type === 'reservoir')) {
  state.multiSel = [{type:'c', obj:c}];
  state.sel = state.multiSel[0];
  updInsp();
  break;
  }
  } 
- }
+}
  });
  
- if (!hitAny && touches.length === 1) {
+if (!hitAny && touches.length === 1) {
  state.sel = null;
  state.multiSel = [];
  updInsp();
  }
  
- draw();
+draw();
  return; 
- }
+}
 
  const raw = e.touches ? e.touches[0] : e;
  const p = getPos(raw); 
- state.ms = p; 
+state.ms = p; 
 
- if(raw.button === 1 || raw.button === 2 || e.ctrlKey || e.metaKey) {
+if(raw.button === 1 || raw.button === 2 || e.ctrlKey || e.metaKey) {
  if (isLessonActive()) return;
  isPanning = true; startPan = {x:raw.clientX, y:raw.clientY}; cvs.style.cursor='grabbing'; return;
  }
@@ -1979,68 +2090,68 @@ if (c.latching || isDoubleManual) {
  const port = c.getP(p.x, p.y);
  if(port) {
  hit = true; if(port.hidden) return; 
- if(state.pipes.some(l => l.p1 === port || l.p2 === port)) return; 
- if(state.pipe.act && port!==state.pipe.start) { 
- state.pipes.push({p1:state.pipe.start, p2:port, points:[...state.pipe.points], p:0, dir:0}); 
- state.pipe.act = false; recordState(); 
- } else { 
- state.pipe = {act:true, start:port, points:[]}; 
- }
+if(state.pipes.some(l => l.p1 === port || l.p2 === port)) return; 
+if(state.pipe.act && port!==state.pipe.start) { 
+state.pipes.push({p1:state.pipe.start, p2:port, points:[...state.pipe.points], p:0, dir:0}); 
+state.pipe.act = false; recordState(); 
+} else { 
+state.pipe = {act:true, start:port, points:[]}; 
+}
  draw(); return;
  }
  }
  
- if(state.pipe.act) { 
- let snapX = p.x, snapY = p.y;
+if(state.pipe.act) { 
+let snapX = p.x, snapY = p.y;
  const lastPt = state.pipe.points.length > 0 ? state.pipe.points[state.pipe.points.length-1] : state.pipe.start.parent.absP(state.pipe.start);
  if (Math.abs(snapX - lastPt.x) < 20 / view.scale) snapX = lastPt.x;
  if (Math.abs(snapY - lastPt.y) < 20 / view.scale) snapY = lastPt.y;
  state.pipe.points.push({x:snap(snapX), y:snap(snapY)}); 
- draw(); return; 
- }
+draw(); return; 
+}
  
- for(const l of state.pipes) {
+for(const l of state.pipes) {
  if (!l.p1.parent || !l.p2.parent) continue;
  for(let i=0; i<l.points.length; i++) { 
- if(dist(p, l.points[i]) < 10) { 
- state.sel = {type: 'l', obj: l}; state.multiSel = [state.sel]; 
- state.drag = {act: true, type: 'node', pipe: l, index: i, x: p.x, y: p.y, moved: false}; 
- updInsp(); draw(); return; 
- } 
- }
+if(dist(p, l.points[i]) < 10) { 
+state.sel = {type: 'l', obj: l}; state.multiSel = [state.sel]; 
+state.drag = {act: true, type: 'node', pipe: l, index: i, x: p.x, y: p.y, moved: false}; 
+updInsp(); draw(); return; 
+} 
+}
  }
  
- for(let i=state.comps.length-1; i>=0; i--) { 
- const c = state.comps[i]; 
- if(c.hit(p.x, p.y)) { 
- hit = true; 
- if(e.shiftKey) { const idx = state.multiSel.findIndex(s => s.obj === c); if(idx >= 0) state.multiSel.splice(idx, 1); else state.multiSel.push({type:'c', obj:c}); } 
- else { if(!isSelected(c)) state.multiSel = [{type:'c', obj:c}]; }
+for(let i=state.comps.length-1; i>=0; i--) { 
+const c = state.comps[i]; 
+if(c.hit(p.x, p.y)) { 
+hit = true; 
+if(e.shiftKey) { const idx = state.multiSel.findIndex(s => s.obj === c); if(idx >= 0) state.multiSel.splice(idx, 1); else state.multiSel.push({type:'c', obj:c}); } 
+else { if(!isSelected(c)) state.multiSel = [{type:'c', obj:c}]; }
  state.sel = state.multiSel.length === 1 ? state.multiSel[0] : null;
  state.drag = {act:true, type:'group', moved: false, startX: snap(p.x), startY: snap(p.y), items: state.multiSel.map(s => ({type: s.type, obj: s.obj, ox: s.obj.x, oy: s.obj.y, opoints: s.type==='l' ? s.obj.points.map(pt=>({x:pt.x,y:pt.y})) : null}))}; 
- updInsp(); draw(); return; 
- } 
- }
+updInsp(); draw(); return; 
+} 
+}
  
- for(const l of state.pipes) { 
- if (!l.p1.parent || !l.p2.parent) continue;
+for(const l of state.pipes) { 
+if (!l.p1.parent || !l.p2.parent) continue;
  const s = l.p1.parent.absP(l.p1); const e = l.p2.parent.absP(l.p2); const points = [s, ...l.points, e]; let isHit = false;
  for(let i=0; i<points.length-1; i++){ if(distSeg(p, points[i], points[i+1]) < 20) { isHit = true; break; } }
  if(isHit) { 
- hit = true; 
- if(e.shiftKey) { const idx = state.multiSel.findIndex(s => s.obj === l); if(idx >= 0) state.multiSel.splice(idx, 1); else state.multiSel.push({type:'l', obj:l}); } 
- else { if(!isSelected(l)) state.multiSel = [{type:'l', obj:l}]; }
+hit = true; 
+if(e.shiftKey) { const idx = state.multiSel.findIndex(s => s.obj === l); if(idx >= 0) state.multiSel.splice(idx, 1); else state.multiSel.push({type:'l', obj:l}); } 
+else { if(!isSelected(l)) state.multiSel = [{type:'l', obj:l}]; }
  state.sel = state.multiSel.length === 1 ? state.multiSel[0] : null;
  state.drag = {act:true, type:'group', moved: false, startX: snap(p.x), startY: snap(p.y), items: state.multiSel.map(s => ({type: s.type, obj: s.obj, ox: s.obj.x, oy: s.obj.y, opoints: s.type==='l' ? s.obj.points.map(pt=>({x:pt.x,y:pt.y})) : null}))}; 
- updInsp(); draw(); return; 
- } 
- }
+updInsp(); draw(); return; 
+} 
+}
  
- if(!hit) { 
- if(!e.shiftKey) state.multiSel = [];
+if(!hit) { 
+if(!e.shiftKey) state.multiSel = [];
  state.sel = null; state.boxSel = {act: true, start: {x:p.x, y:p.y}, end: {x:p.x, y:p.y}};
  updInsp(); draw(); 
- }
+}
  };
 
  const onMove = e => {
@@ -2050,9 +2161,9 @@ if (c.latching || isDoubleManual) {
  let currentDist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
  let midX = (t1.clientX + t2.clientX)/2, midY = (t1.clientY + t2.clientY)/2;
  
- if(initialPinchDist > 0) {
+if(initialPinchDist > 0) {
  let zs = currentDist / initialPinchDist; 
- let ns = Math.min(Math.max(view.scale * zs, 0.1), 5);
+let ns = Math.min(Math.max(view.scale * zs, 0.1), 5);
  const r = cvs.getBoundingClientRect();
  const mx = midX - r.left, my = midY - r.top;
  view.x = mx - (mx - view.x) / view.scale * ns;
@@ -2066,7 +2177,7 @@ if (c.latching || isDoubleManual) {
  }
 
  if (isPanning && (!e.touches || e.touches.length < 2)) { 
- const raw = e.touches ? e.touches[0] : e;
+const raw = e.touches ? e.touches[0] : e;
  view.x += raw.clientX - startPan.x;
  view.y += raw.clientY - startPan.y;
  startPan = { x: raw.clientX, y: raw.clientY };
@@ -2083,13 +2194,13 @@ if (c.latching || isDoubleManual) {
  const my = (raw.clientY - r.top - view.y) / view.scale;
 
  if(state.drag.act && state.drag.type === 'node' && !state.sim) { 
- state.drag.pipe.points[state.drag.index] = {x: snap(mx), y: snap(my)}; 
- state.drag.moved = true; 
- draw(); return; 
- }
+state.drag.pipe.points[state.drag.index] = {x: snap(mx), y: snap(my)}; 
+state.drag.moved = true; 
+draw(); return; 
+}
  
- if(state.drag.act && state.drag.type === 'group' && !state.sim) { 
- const curX = snap(mx), curY = snap(my);
+if(state.drag.act && state.drag.type === 'group' && !state.sim) { 
+const curX = snap(mx), curY = snap(my);
  const dx = curX - state.drag.startX; const dy = curY - state.drag.startY;
  if(dx !== 0 || dy !== 0) state.drag.moved = true;
  state.drag.items.forEach(item => {
@@ -2097,25 +2208,25 @@ if (c.latching || isDoubleManual) {
  else if(item.type === 'l' && item.opoints) { item.obj.points = item.opoints.map(pt => ({x: pt.x + dx, y: pt.y + dy})); }
  });
  draw(); return; 
- }
+}
 
  if(state.boxSel?.act) {
  state.boxSel.end = {x: mx, y: my}; 
- draw(); return;
+draw(); return;
  }
 
  if(state.pipe.act) { 
- let rawX = mx, rawY = my;
+let rawX = mx, rawY = my;
  const lastPt = state.pipe.points.length > 0 ? state.pipe.points[state.pipe.points.length-1] : state.pipe.start.parent.absP(state.pipe.start);
  if (Math.abs(rawX - lastPt.x) < 20 / view.scale) rawX = lastPt.x; 
- if (Math.abs(rawY - lastPt.y) < 20 / view.scale) rawY = lastPt.y;
+if (Math.abs(rawY - lastPt.y) < 20 / view.scale) rawY = lastPt.y;
  state.ms = { x: rawX, y: rawY }; 
- draw(); 
- }
+draw(); 
+}
  };
 
  const onUp = e => { 
- const touches = e.changedTouches ? Array.from(e.changedTouches) : [e];
+const touches = e.changedTouches ? Array.from(e.changedTouches) : [e];
 
  touches.forEach(t => {
  if (t.identifier !== undefined && state.activeTouches[t.identifier]) {
@@ -2140,13 +2251,13 @@ if (c.latching || isDoubleManual) {
  autoConnectComponents(dcs);
  }
  recordState(); 
- }
+}
 
  if (state.boxSel?.act) {
  const x1 = Math.min(state.boxSel.start.x, state.boxSel.end.x); const x2 = Math.max(state.boxSel.start.x, state.boxSel.end.x);
  const y1 = Math.min(state.boxSel.start.y, state.boxSel.end.y); const y2 = Math.max(state.boxSel.start.y, state.boxSel.end.y);
  
- if (x2 - x1 > 2 || y2 - y1 > 2) {
+if (x2 - x1 > 2 || y2 - y1 > 2) {
  if (!e.shiftKey) state.multiSel = [];
  state.comps.forEach(c => { if (c.x >= x1 && c.x <= x2 && c.y >= y1 && c.y <= y2 && !isSelected(c)) state.multiSel.push({type: 'c', obj: c}); });
  state.pipes.forEach(w => {
@@ -2163,7 +2274,7 @@ if (c.latching || isDoubleManual) {
  }
 
  isPanning = false; cvs.style.cursor='default'; state.drag.act = false; state.drag.type = null; 
- };
+};
 
  // Automatically connect touching ports with a pipe when dragging/dropping components
  function autoConnectComponents(movedComps) {
@@ -2200,7 +2311,7 @@ if (c.latching || isDoubleManual) {
  window.addEventListener('touchend', onUp);
  window.addEventListener('touchcancel', onUp);
  
- cvs.addEventListener('wheel', e => {
+cvs.addEventListener('wheel', e => {
  if (isLessonActive()) return;
  e.preventDefault();
  const zs = e.deltaY > 0 ? 0.9 : 1.1;
@@ -2214,34 +2325,34 @@ if (c.latching || isDoubleManual) {
  document.querySelectorAll('.comp-card').forEach(el => {
  el.removeAttribute('draggable'); 
 
- const startDrag = (e, isTouch) => {
+const startDrag = (e, isTouch) => {
  if(state.sim) return;
  
- const type = el.dataset.type;
+const type = el.dataset.type;
  const r = cvs.getBoundingClientRect();
  const sidebarContent = document.getElementById('sidebarContent');
  
- const onDragMove = mv => {
+const onDragMove = mv => {
  const mvX = isTouch ? mv.touches[0].clientX : mv.clientX;
  const mvY = isTouch ? mv.touches[0].clientY : mv.clientY;
  
- if (isTouch && sidebarContent) {
+if (isTouch && sidebarContent) {
  const sideRect = sidebarContent.getBoundingClientRect();
  if (mvX < sideRect.right) {
  state.dragGhost = null;
  draw();
  return; 
- }
+}
  }
 
  if(mv.cancelable) mv.preventDefault(); 
 
- if(mvX >= r.left && mvX <= r.right && mvY >= r.top && mvY <= r.bottom) {
+if(mvX >= r.left && mvX <= r.right && mvY >= r.top && mvY <= r.bottom) {
  const p = {x: (mvX - r.left - view.x) / view.scale, y: (mvY - r.top - view.y) / view.scale};
  state.dragGhost = { type: type, x: snap(p.x), y: snap(p.y) };
  } else {
  state.dragGhost = null; 
- }
+}
  draw();
  };
 
@@ -2258,14 +2369,14 @@ if (c.latching || isDoubleManual) {
  }
  }
  state.dragGhost = null; 
- draw();
+draw();
  
- document.removeEventListener(isTouch ? 'touchmove' : 'mousemove', onDragMove);
+document.removeEventListener(isTouch ? 'touchmove' : 'mousemove', onDragMove);
  document.removeEventListener(isTouch ? 'touchend' : 'mouseup', onDragUp);
  if(isTouch) document.removeEventListener('touchcancel', onDragUp);
  };
  
- document.addEventListener(isTouch ? 'touchmove' : 'mousemove', onDragMove, {passive: false});
+document.addEventListener(isTouch ? 'touchmove' : 'mousemove', onDragMove, {passive: false});
  document.addEventListener(isTouch ? 'touchend' : 'mouseup', onDragUp);
  if(isTouch) document.addEventListener('touchcancel', onDragUp);
  };
@@ -2276,13 +2387,13 @@ if (c.latching || isDoubleManual) {
 
  const safeBind = (id, evt, fn) => { const el = document.getElementById(id); if(el) el[evt] = fn; };
  function deleteSelected() { 
- if(state.multiSel.length === 0 || state.sim) return; 
- const cDel = new Set(state.multiSel.filter(s => s.type === 'c').map(s => s.obj));
+if(state.multiSel.length === 0 || state.sim) return; 
+const cDel = new Set(state.multiSel.filter(s => s.type === 'c').map(s => s.obj));
  const pDel = new Set(state.multiSel.filter(s => s.type === 'l').map(s => s.obj));
  state.pipes = state.pipes.filter(l => !pDel.has(l) && !cDel.has(l.p1?.parent) && !cDel.has(l.p2?.parent));
  state.comps = state.comps.filter(c => !cDel.has(c));
  state.multiSel = []; state.sel = null; updInsp(); recordState(); draw(); 
- }
+}
 
  function tracePressure(startPort) {
  if (!startPort) return null;
@@ -2292,7 +2403,7 @@ if (c.latching || isDoubleManual) {
  while(q.length > 0) {
  let curr = q.shift();
  
- if (curr.parent.type === 'supply' || curr.parent.type === 'manifold') {
+if (curr.parent.type === 'supply' || curr.parent.type === 'manifold') {
  return curr.parent.pressure !== undefined ? curr.parent.pressure : 0.2;
  }
 
@@ -2322,12 +2433,12 @@ if (c.latching || isDoubleManual) {
  const el = document.getElementById('inspector');
  if(!state.sel) return el.classList.add('hidden');
  el.classList.remove('hidden'); 
- const obj = state.sel.obj, isC = state.sel.type === 'c', show = (id, cond) => document.getElementById(id).classList.toggle('hidden', !cond);
+const obj = state.sel.obj, isC = state.sel.type === 'c', show = (id, cond) => document.getElementById(id).classList.toggle('hidden', !cond);
  
- show('insp-props', isC && (obj.type.startsWith('valve') || ['sac', 'dac', 'switch', 'signal', 'shuttle', 'unidir', 'restrictor', 'nonreturn', 'reservoir', 'bleed'].includes(obj.type)));
+show('insp-props', isC && (obj.type.startsWith('valve') || ['sac', 'dac', 'switch', 'signal', 'shuttle', 'unidir', 'restrictor', 'nonreturn', 'reservoir', 'bleed'].includes(obj.type)));
  if(isC && document.getElementById('propLabel')) document.getElementById('propLabel').value = obj.lbl || '';
  
- const hasMechL = obj.cfg && ['roller','rollertrip','plunger'].includes(obj.cfg.lAct);
+const hasMechL = obj.cfg && ['roller','rollertrip','plunger'].includes(obj.cfg.lAct);
  const hasMechR = obj.cfg && ['roller','rollertrip','plunger'].includes(obj.cfg.rAct);
  const hasTripL = obj.cfg && obj.cfg.lAct === 'rollertrip';
  const hasTripR = obj.cfg && obj.cfg.rAct === 'rollertrip';
@@ -2358,20 +2469,20 @@ if (c.latching || isDoubleManual) {
  show('insp-flow', isC && (obj.type === 'unidir' || obj.type === 'restrictor'));
  if(isC && (obj.type === 'unidir' || obj.type === 'restrictor')) { document.getElementById('propRestrict').value = obj.restrict; document.getElementById('restrictVal').innerText = Math.round(obj.restrict*100)+'%'; }
  
- show('insp-res-cap', isC && obj.type === 'reservoir');
+show('insp-res-cap', isC && obj.type === 'reservoir');
  if(isC && obj.type === 'reservoir') { 
- document.getElementById('propCapacity').value = obj.capacity !== undefined ? obj.capacity : 1.0; 
- document.getElementById('capVal').innerText = Math.round((obj.capacity !== undefined ? obj.capacity : 1.0) * 100) + '%'; 
- }
+document.getElementById('propCapacity').value = obj.capacity !== undefined ? obj.capacity : 1.0; 
+document.getElementById('capVal').innerText = Math.round((obj.capacity !== undefined ? obj.capacity : 1.0) * 100) + '%'; 
+}
 
  show('insp-valve', isC && obj.ways === 5);
  if(isC && obj.ways === 5) {
  const isLeft = obj.startPos !== false; 
- document.getElementById('btnValveLeft').className = isLeft ? "flex-1 py-1.5 rounded-lg text-xs font-bold bg-orange-600 text-white shadow-md shadow-orange-200" : "flex-1 py-1.5 rounded-lg text-xs font-bold border border-slate-200 bg-white text-slate-600 hover:bg-orange-50 hover:text-orange-600 transition-colors";
+document.getElementById('btnValveLeft').className = isLeft ? "flex-1 py-1.5 rounded-lg text-xs font-bold bg-orange-600 text-white shadow-md shadow-orange-200" : "flex-1 py-1.5 rounded-lg text-xs font-bold border border-slate-200 bg-white text-slate-600 hover:bg-orange-50 hover:text-orange-600 transition-colors";
  document.getElementById('btnValveRight').className = !isLeft ? "flex-1 py-1.5 rounded-lg text-xs font-bold bg-orange-600 text-white shadow-md shadow-orange-200" : "flex-1 py-1.5 rounded-lg text-xs font-bold border border-slate-200 bg-white text-slate-600 hover:bg-orange-50 hover:text-orange-600 transition-colors";
  }
  
- show('insp-valve32', isC && obj.ways <= 3);
+show('insp-valve32', isC && obj.ways <= 3);
  if(isC && obj.normallyOpen !== undefined) {
  const isNC = !obj.normallyOpen;
  document.getElementById('btnValveNC').className = isNC ? "flex-1 py-1.5 rounded-lg text-xs font-bold bg-orange-600 text-white shadow-md shadow-orange-200" : "flex-1 py-1.5 rounded-lg text-xs font-bold border border-slate-200 bg-white text-slate-600 hover:bg-orange-50 hover:text-orange-600 transition-colors";
@@ -2384,7 +2495,7 @@ if (c.latching || isDoubleManual) {
  show('insp-text', isC && obj.type === 'text');
  if(isC && obj.type === 'text') { document.getElementById('propText').value = obj.text; document.getElementById('propSize').value = obj.fontSize; }
  
- show('insp-pipe', !isC);
+show('insp-pipe', !isC);
  if(!isC) {
  const btn = document.getElementById('btnPipeDashed');
  btn.className = obj.dashed ? "w-full py-2 bg-slate-800 text-white text-xs font-bold rounded-xl hover:bg-slate-700 transition-colors mt-2 shadow-sm" : "w-full py-2 bg-slate-100 text-slate-600 text-xs font-bold rounded-xl hover:bg-slate-200 transition-colors mt-2";
@@ -2392,10 +2503,10 @@ if (c.latching || isDoubleManual) {
  }
  show('insp-supply', isC && (obj.type === 'supply' || obj.type === 'manifold'));
  if(isC && (obj.type === 'supply' || obj.type === 'manifold')) { 
- const pInput = document.getElementById('propPressure');
+const pInput = document.getElementById('propPressure');
  if (document.activeElement !== pInput) {
  pInput.value = obj.pressure !== undefined ? obj.pressure : 0.2; 
- }
+}
  }
 
  show('insp-cyl', isC && (obj.type === 'sac' || obj.type === 'dac'));
@@ -2405,7 +2516,7 @@ if (c.latching || isDoubleManual) {
  const bInput = document.getElementById('propBore');
  const rInput = document.getElementById('propRod');
  
- if (document.activeElement !== bInput) bInput.value = bDia;
+if (document.activeElement !== bInput) bInput.value = bDia;
  if (document.activeElement !== rInput) rInput.value = rDia;
 
  const traceOut = tracePressure(obj.ports[0]);
@@ -2422,12 +2533,12 @@ if (c.latching || isDoubleManual) {
  document.getElementById('outForceOut').innerText = (areaOut * P_out).toFixed(1) + " N";
  document.getElementById('inForceOut').innerText = obj.d ? ((areaIn * P_in).toFixed(1) + " N") : "SPRING";
  } 
- }
+}
 
  function fitToScreen() {
  if (state.comps.length === 0) { view.x = cvs.width/2; view.y = cvs.height/2; view.scale = 1; draw(); return; }
  
- let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
  const addPt = (x, y) => {
  if (Number.isFinite(x) && Number.isFinite(y)) {
  minX = Math.min(minX, x); maxX = Math.max(maxX, x);
@@ -2436,13 +2547,13 @@ if (c.latching || isDoubleManual) {
  };
 
  state.comps.forEach(c => { 
- if (c.type === 'sac' || c.type === 'dac') {
+if (c.type === 'sac' || c.type === 'dac') {
  addPt(c.x - 110, c.y - 50); 
- addPt(c.x + 350, c.y + 50); 
- } else {
+addPt(c.x + 350, c.y + 50); 
+} else {
  addPt(c.x - 60, c.y - 40); 
- addPt(c.x + 60, c.y + 40); 
- }
+addPt(c.x + 60, c.y + 40); 
+}
  });
  state.pipes.forEach(l => {
  if (l.p1 && l.p1.parent) { const p = l.p1.parent.absP(l.p1); addPt(p.x, p.y); }
@@ -2450,26 +2561,26 @@ if (c.latching || isDoubleManual) {
  if (l.points) l.points.forEach(pt => addPt(pt.x, pt.y));
  });
  
- if(minX === Infinity) { view.x = cvs.width/2; view.y = cvs.height/2; view.scale = 1; draw(); return; }
+if(minX === Infinity) { view.x = cvs.width/2; view.y = cvs.height/2; view.scale = 1; draw(); return; }
  
- const margin = 80; minX -= margin; maxX += margin; minY -= margin; maxY += margin;
+const margin = 80; minX -= margin; maxX += margin; minY -= margin; maxY += margin;
  const w = maxX - minX, h = maxY - minY; if (w <= 0 || h <= 0) return;
  
- const cw = cvs.width || 800; const ch = cvs.height || 600; 
- let newScale = Math.min(cw / w, ch / h); newScale = Math.min(Math.max(newScale, 0.15), 1.0);
+const cw = cvs.width || 800; const ch = cvs.height || 600; 
+let newScale = Math.min(cw / w, ch / h); newScale = Math.min(Math.max(newScale, 0.15), 1.0);
  
- view.scale = newScale; 
- view.x = (cw / 2) - ((minX + w / 2) * newScale); 
- view.y = (ch / 2) - ((minY + h / 2) * newScale); 
- draw();
+view.scale = newScale; 
+view.x = (cw / 2) - ((minX + w / 2) * newScale); 
+view.y = (ch / 2) - ((minY + h / 2) * newScale); 
+draw();
  }
 
  function getStateJSON() {
  return JSON.stringify({
  components: state.comps.map(c => ({ 
- id: c.id, type: c.type, x: c.x, y: c.y, rot: c.rot, lbl: c.lbl || "", restrict: c.restrict || 0,
+id: c.id, type: c.type, x: c.x, y: c.y, rot: c.rot, lbl: c.lbl || "", restrict: c.restrict || 0,
  capacity: c.capacity || 1.0, capped: c.capped || false, manual: c.manual || false, flipV: c.flipV || false, flipH: c.flipH || false, startPos: c.startPos, text: c.text, fontSize: c.fontSize, normallyOpen: c.normallyOpen, 
- pressure: c.pressure, boreDia: c.boreDia, rodDia: c.rodDia, latching: c.latching, mechId: c.mechId || "", tripPos: c.tripPos !== undefined ? c.tripPos : 85, mechIdR: c.mechIdR || "", tripPosR: c.tripPosR !== undefined ? c.tripPosR : 85, customCfg: c.customCfg || null
+pressure: c.pressure, boreDia: c.boreDia, rodDia: c.rodDia, latching: c.latching, mechId: c.mechId || "", tripPos: c.tripPos !== undefined ? c.tripPos : 85, mechIdR: c.mechIdR || "", tripPosR: c.tripPosR !== undefined ? c.tripPosR : 85, customCfg: c.customCfg || null
  })),
  pipes: state.pipes.map(p => ({ p1_comp: p.p1.parent.id, p1_idx: p.p1.parent.ports.indexOf(p.p1), p2_comp: p.p2.parent.id, p2_idx: p.p2.parent.ports.indexOf(p.p2), points: p.points, color: p.color, halo: p.halo, dashed: p.dashed || false }))
  });
@@ -2482,21 +2593,21 @@ if (c.latching || isDoubleManual) {
  data.components.forEach(d => {
  let c = createComponent(d.type, Number(d.x)||0, Number(d.y)||0, d.customCfg || null);
  if(c) { 
- c.id = d.id || c.id; 
- c.rot = Number(d.rot) || 0; 
- c.lbl = d.lbl || ""; 
- c.restrict = d.restrict !== undefined ? Number(d.restrict) : c.restrict; 
- c.capacity = d.capacity !== undefined ? d.capacity : (c.capacity || 1.0);
+c.id = d.id || c.id; 
+c.rot = Number(d.rot) || 0; 
+c.lbl = d.lbl || ""; 
+c.restrict = d.restrict !== undefined ? Number(d.restrict) : c.restrict; 
+c.capacity = d.capacity !== undefined ? d.capacity : (c.capacity || 1.0);
  c.capped = d.capped !== undefined ? d.capped : c.capped; 
- c.manual = d.manual !== undefined ? d.manual : c.manual; 
- c.flipV = d.flipV !== undefined ? d.flipV : (d.flip !== undefined ? d.flip : c.flipV);
+c.manual = d.manual !== undefined ? d.manual : c.manual; 
+c.flipV = d.flipV !== undefined ? d.flipV : (d.flip !== undefined ? d.flip : c.flipV);
  c.flipH = d.flipH !== undefined ? d.flipH : c.flipH;
  if(d.startPos !== undefined) { c.startPos = d.startPos; c.active = d.startPos; }
  c.text = d.text !== undefined ? d.text : c.text; 
- c.fontSize = d.fontSize !== undefined ? d.fontSize : c.fontSize; 
- c.normallyOpen = d.normallyOpen !== undefined ? d.normallyOpen : c.normallyOpen;
+c.fontSize = d.fontSize !== undefined ? d.fontSize : c.fontSize; 
+c.normallyOpen = d.normallyOpen !== undefined ? d.normallyOpen : c.normallyOpen;
  state.comps.push(c); 
- c.pressure = d.pressure !== undefined ? d.pressure : c.pressure;
+c.pressure = d.pressure !== undefined ? d.pressure : c.pressure;
  c.boreDia = d.boreDia !== undefined ? d.boreDia : c.boreDia;
  c.rodDia = d.rodDia !== undefined ? d.rodDia : c.rodDia;
 c.latching = d.latching !== undefined ? d.latching : false; c.mechId = d.mechId || ""; c.tripPos = d.tripPos !== undefined ? Number(d.tripPos) : 85; c.mechIdR = d.mechIdR || ""; c.tripPosR = d.tripPosR !== undefined ? Number(d.tripPosR) : 85; }
@@ -2507,13 +2618,13 @@ c.latching = d.latching !== undefined ? d.latching : false; c.mechId = d.mechId 
  });
  updInsp();
  fitToScreen(); 
- } catch(e) { console.error("History load error", e); }
+} catch(e) { console.error("History load error", e); }
  }
 
  function recordState() {
  if(state.sim) return;
  if(historyIndex < historyStack.length - 1) historyStack = historyStack.slice(0, historyIndex + 1); 
- const currentState = getStateJSON();
+const currentState = getStateJSON();
  if(historyStack.length > 0 && historyStack[historyStack.length-1] === currentState) return;
  historyStack.push(currentState); historyIndex++;
  if(historyStack.length > MAX_HISTORY) { historyStack.shift(); historyIndex--; }
@@ -2533,16 +2644,16 @@ c.latching = d.latching !== undefined ? d.latching : false; c.mechId = d.mechId 
  if(e.key === 'Delete' || e.key === 'Backspace') deleteSelected();
  if(e.key === 'Escape') { state.pipe.act = false; state.sel = null; state.multiSel = []; updInsp(); draw(); }
  
- if(e.key === 'f' || e.key === 'F') { if(state.multiSel.length > 0 && !state.sim) { state.multiSel.forEach(s => { if(s.type==='c') s.obj.toggleFlip('V'); }); recordState(); draw(); } }
+if(e.key === 'f' || e.key === 'F') { if(state.multiSel.length > 0 && !state.sim) { state.multiSel.forEach(s => { if(s.type==='c') s.obj.toggleFlip('V'); }); recordState(); draw(); } }
  if(e.key === 'h' || e.key === 'H') { if(state.multiSel.length > 0 && !state.sim) { state.multiSel.forEach(s => { if(s.type==='c') s.obj.toggleFlip('H'); }); recordState(); draw(); } }
  if(e.key === 'r' || e.key === 'R') { if(state.multiSel.length > 0 && !state.sim) { state.multiSel.forEach(s => { if(s.type==='c') s.obj.rot=(s.obj.rot+90)%360; }); recordState(); draw(); } }
  
- if (e.key === 'v' || e.key === 'V') { if(!e.ctrlKey && !e.metaKey) { document.getElementById('btnViewToggle').click(); } }
+if (e.key === 'v' || e.key === 'V') { if(!e.ctrlKey && !e.metaKey) { document.getElementById('btnViewToggle').click(); } }
  if ((e.ctrlKey || e.metaKey) && (e.key === 'z' || e.key === 'Z')) { e.preventDefault(); undo(); }
  if ((e.ctrlKey || e.metaKey) && (e.key === 'y' || e.key === 'Y')) { e.preventDefault(); redo(); }
  if (e.key === 'i' || e.key === 'I') { if(!state.sim) document.getElementById('btnExport').click(); }
  
- if ((e.ctrlKey || e.metaKey) && (e.key === 'c' || e.key === 'C')) {
+if ((e.ctrlKey || e.metaKey) && (e.key === 'c' || e.key === 'C')) {
  if (state.multiSel.length > 0 && !state.sim) {
  clipboard = state.multiSel.filter(s => s.type === 'c').map(s => {
  const c = s.obj; return { type: c.type, customCfg: c.customCfg || null, rot: c.rot, flipV: c.flipV, flipH: c.flipH, lbl: c.lbl, restrict: c.restrict, capacity: c.capacity, capped: c.capped, manual: c.manual, startPos: c.startPos, text: c.text, fontSize: c.fontSize, normallyOpen: c.normallyOpen, mechId: c.mechId, tripPos: c.tripPos, mechIdR: c.mechIdR, tripPosR: c.tripPosR, dx: c.x - state.ms.x, dy: c.y - state.ms.y };
@@ -2570,39 +2681,39 @@ c.latching = d.latching !== undefined ? d.latching : false; c.mechId = d.mechId 
  });
 
  safeBind('btnSim', 'onclick', ()=>{ 
- state.sim=true; state.t=Date.now(); 
- document.getElementById('btnSim').classList.add('hidden'); 
- document.getElementById('btnStop').classList.remove('hidden'); 
- const ind = document.getElementById('simLiveIndicator');
+state.sim=true; state.t=Date.now(); 
+document.getElementById('btnSim').classList.add('hidden'); 
+document.getElementById('btnStop').classList.remove('hidden'); 
+const ind = document.getElementById('simLiveIndicator');
  if(ind) { ind.classList.remove('hidden'); ind.style.display = 'flex'; }
  ['btnDelete', 'btnClear', 'btnUndo', 'btnRedo'].forEach(id => document.getElementById(id).classList.add('opacity-50', 'cursor-not-allowed')); 
- state.comps.forEach(c => { if(c.type === 'sac' || c.type === 'dac') c.prevExt = c.ext; if(c.cfg) { c.pulseTimer = 0; c.held = false; c.mech = false; c.pulseTimerR = 0; c.heldR = false; c.mechR = false; } });
+state.comps.forEach(c => { if(c.type === 'sac' || c.type === 'dac') c.prevExt = c.ext; if(c.cfg) { c.pulseTimer = 0; c.held = false; c.mech = false; c.pulseTimerR = 0; c.heldR = false; c.mechR = false; } });
  loop(); 
 });
 
  safeBind('btnStop', 'onclick', ()=>{ 
- state.sim=false; 
- document.getElementById('btnSim').classList.remove('hidden'); 
- document.getElementById('btnStop').classList.add('hidden'); 
- const ind = document.getElementById('simLiveIndicator');
+state.sim=false; 
+document.getElementById('btnSim').classList.remove('hidden'); 
+document.getElementById('btnStop').classList.add('hidden'); 
+const ind = document.getElementById('simLiveIndicator');
  if(ind) { ind.classList.add('hidden'); ind.style.display = 'none'; }
  ['btnDelete', 'btnClear'].forEach(id => document.getElementById(id).classList.remove('opacity-50', 'cursor-not-allowed')); 
- updateHistoryButtons(); 
- state.comps.forEach(c => { c.ports.forEach(p => p.p=0); if(c.cfg) { c.active = c.startPos !== undefined ? c.startPos : false; c.pulseTimer = 0; c.held = false; c.mech = false; c.pulseTimerR = 0; c.heldR = false; c.mechR = false; } if(c.type === 'sac' || c.type === 'dac') c.prevExt = c.ext; if(c.spoolPos !== undefined) c.spoolPos = c.active ? 1 : 0; });
+updateHistoryButtons(); 
+state.comps.forEach(c => { c.ports.forEach(p => p.p=0); if(c.cfg) { c.active = c.startPos !== undefined ? c.startPos : false; c.pulseTimer = 0; c.held = false; c.mech = false; c.pulseTimerR = 0; c.heldR = false; c.mechR = false; } if(c.type === 'sac' || c.type === 'dac') c.prevExt = c.ext; if(c.spoolPos !== undefined) c.spoolPos = c.active ? 1 : 0; });
  state.pipes.forEach(p=>p.p=0); 
- draw();
+draw();
  });
 
  safeBind('btnViewToggle', 'onclick', function() { 
- state.viewMode = state.viewMode === 'block' ? 'symbol' : 'block'; 
- const isBlock = state.viewMode === 'block';
+state.viewMode = state.viewMode === 'block' ? 'symbol' : 'block'; 
+const isBlock = state.viewMode === 'block';
  document.getElementById('viewToggleText').innerText = isBlock ? 'Symbols' : 'Blocks'; 
- this.classList.toggle('bg-orange-100', isBlock);
+this.classList.toggle('bg-orange-100', isBlock);
  this.classList.toggle('text-orange-700', isBlock);
  draw(); 
- });
+});
 
- safeBind('btnClear', 'onclick', ()=>{ if(!state.sim) {state.comps=[]; state.pipes=[]; state.multiSel=[]; state.sel=null; recordState(); draw();} });
+ safeBind('btnClear', 'onclick', ()=>{ if(!state.sim) {state.comps=[]; state.pipes=[]; state.multiSel=[]; state.sel=null; currentFileHandle=null; setDesignName('Untitled Design'); recordState(); draw();} });
  safeBind('btnHome', 'onclick', () => { fitToScreen(); });
  safeBind('btnZoomIn', 'onclick', () => { view.scale = Math.min(view.scale * 1.1, 5.0); draw(); });
  safeBind('btnZoomOut', 'onclick', () => { view.scale = Math.max(view.scale * 0.9, 0.1); draw(); });
@@ -2648,7 +2759,7 @@ safeBind('propLatching', 'onchange', (e) => { if(state.sel?.type==='c' && state.
  });
  safeBind('propText', 'oninput', (e) => { if(state.sel?.type==='c' && state.sel.obj.type === 'text') { state.sel.obj.text = e.target.value; draw(); } });
  safeBind('propText', 'onchange', (e) => { if(state.sel?.type==='c' && state.sel.obj.type === 'text') { recordState(); } }); 
- safeBind('propSize', 'oninput', (e) => { if(state.sel?.type==='c' && state.sel.obj.type === 'text') { state.sel.obj.fontSize = parseInt(e.target.value); draw(); } });
+safeBind('propSize', 'oninput', (e) => { if(state.sel?.type==='c' && state.sel.obj.type === 'text') { state.sel.obj.fontSize = parseInt(e.target.value); draw(); } });
  safeBind('propSize', 'onchange', (e) => { if(state.sel?.type==='c' && state.sel.obj.type === 'text') { recordState(); } });
  safeBind('btnPipeDashed', 'onclick', () => { if(state.sel?.type === 'l') { state.sel.obj.dashed = !state.sel.obj.dashed; recordState(); updInsp(); draw(); } });
  safeBind('propRestrict', 'oninput', (e) => { if(state.sel?.type==='c' && (state.sel.obj.type==='unidir' || state.sel.obj.type==='restrictor')) { state.sel.obj.restrict = parseFloat(e.target.value); document.getElementById('restrictVal').innerText = Math.round(state.sel.obj.restrict*100)+'%'; if(!state.sim) recordState(); draw(); }});
@@ -2665,94 +2776,176 @@ safeBind('propLatching', 'onchange', (e) => { if(state.sel?.type==='c' && state.
  if(c) { state.comps.push(c); autoConnectComponents([c]); recordState(); draw(); }
  };
  
- function setPipeColor(c) { if(state.sel?.type==='l') { state.sel.obj.color=c; recordState(); draw(); } }
+function setPipeColor(c) { if(state.sel?.type==='l') { state.sel.obj.color=c; recordState(); draw(); } }
  
- document.getElementById('btnSave').onclick = () => {
- const d = new Date();
- const fileName = `circuit_${d.getHours()}-${d.getMinutes()}.json`;
- const jsonStr = getStateJSON(); 
- const data = JSON.parse(jsonStr); 
- data.version = "V4.0.2";
- const finalJson = JSON.stringify(data, null, 2);
+let currentFileHandle = null;
+ let currentDesignName = 'Untitled Design';
+ function setDesignName(name) {
+  const clean = (name || '').replace(/\.json$/i, '').trim() || 'Untitled Design';
+  currentDesignName = clean;
+  const el = document.getElementById('designNameInput');
+  if (el && el.value !== clean) el.value = clean;
+ }
 
- const blob = new Blob([finalJson], {type: "application/json"}); 
- const url = URL.createObjectURL(blob); 
- const a = document.createElement('a'); 
- a.href = url; 
- a.download = fileName; 
- document.body.appendChild(a);
- a.click(); 
- document.body.removeChild(a);
- URL.revokeObjectURL(url);
- };
+ async function saveCircuitFile(forceSaveAs = false) {
+  const jsonStr = getStateJSON();
+  const dataObj = JSON.parse(jsonStr);
+  dataObj.version = "V4.1";
+  const finalJson = JSON.stringify(dataObj, null, 2);
+  const inIframe = window.self !== window.top;
+  const d = new Date();
+  const defaultBase = (currentDesignName && currentDesignName !== 'Untitled Design')
+   ? currentDesignName
+   : `nopressuresim_${d.getHours()}-${String(d.getMinutes()).padStart(2, '0')}`;
+  const btnEl = document.getElementById(forceSaveAs ? 'btnSaveAs' : 'btnSave');
+  const flashSaved = () => {
+   if (!btnEl) return;
+   btnEl.classList.add('text-emerald-600', 'bg-emerald-50');
+   setTimeout(() => btnEl.classList.remove('text-emerald-600', 'bg-emerald-50'), 900);
+  };
+
+  if ('showSaveFilePicker' in window && !inIframe) {
+   try {
+    if (forceSaveAs || !currentFileHandle) {
+     currentFileHandle = await window.showSaveFilePicker({
+      suggestedName: defaultBase + '.json',
+      types: [{ description: 'NoPressureSim Circuit', accept: { 'application/json': ['.json'] } }]
+     });
+    }
+    const writable = await currentFileHandle.createWritable();
+    await writable.write(finalJson);
+    await writable.close();
+    if (currentFileHandle.name) setDesignName(currentFileHandle.name);
+    flashSaved();
+    return;
+   } catch (err) {
+    if (err.name === 'AbortError') return;
+    console.warn('Modern save failed, using fallback', err);
+   }
+  }
+
+  const blob = new Blob([finalJson], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = defaultBase + '.json';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  flashSaved();
+ }
+
+ document.getElementById('btnSave').onclick = () => saveCircuitFile(false);
+ const btnSaveAsEl = document.getElementById('btnSaveAs');
+ if (btnSaveAsEl) {
+  btnSaveAsEl.onclick = () => saveCircuitFile(true);
+  if (window.self !== window.top || !('showSaveFilePicker' in window)) {
+   btnSaveAsEl.classList.add('hidden');
+  }
+ }
+ window.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+   e.preventDefault();
+   saveCircuitFile(e.shiftKey);
+  }
+ });
 
  document.getElementById('btnExport').onclick = () => {
- const currentSel = state.sel; 
- state.sel = null;
+  const currentSel = state.sel;
+  state.sel = null;
 
- let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
- const addPt = (x, y) => {
- if (Number.isFinite(x) && Number.isFinite(y)) {
- minX = Math.min(minX, x); maxX = Math.max(maxX, x);
- minY = Math.min(minY, y); maxY = Math.max(maxY, y);
- }
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  const addPt = (x, y) => {
+   if (Number.isFinite(x) && Number.isFinite(y)) {
+    minX = Math.min(minX, x); maxX = Math.max(maxX, x);
+    minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+   }
+  };
+
+  if (state.comps.length > 0) {
+   state.comps.forEach(c => {
+    if (c.type === 'sac' || c.type === 'dac') {
+     addPt(c.x - 110, c.y - 50);
+     addPt(c.x + 350, c.y + 50);
+    } else {
+     addPt(c.x - 60, c.y - 40);
+     addPt(c.x + 60, c.y + 40);
+    }
+   });
+   state.pipes.forEach(l => {
+    if (l.p1 && l.p1.parent) { const p = l.p1.parent.absP(l.p1); addPt(p.x, p.y); }
+    if (l.p2 && l.p2.parent) { const p = l.p2.parent.absP(l.p2); addPt(p.x, p.y); }
+    if (l.points) l.points.forEach(pt => addPt(pt.x, pt.y));
+   });
+  } else {
+   addPt(0, 0); addPt(cvs.width, cvs.height);
+  }
+
+  const margin = 80; minX -= margin; maxX += margin; minY -= margin; maxY += margin;
+  const exportWidth = maxX - minX; const exportHeight = maxY - minY;
+  const scaleFactor = 3;
+  const tempCvs = document.createElement('canvas');
+  tempCvs.width = exportWidth * scaleFactor; tempCvs.height = exportHeight * scaleFactor;
+  const tCtx = tempCvs.getContext('2d');
+  tCtx.fillStyle = '#ffffff'; tCtx.fillRect(0, 0, tempCvs.width, tempCvs.height);
+
+  const oldView = { x: view.x, y: view.y, scale: view.scale };
+  view.x = -minX * scaleFactor; view.y = -minY * scaleFactor; view.scale = scaleFactor;
+
+  draw(tCtx, false);
+
+  view.x = oldView.x; view.y = oldView.y; view.scale = oldView.scale;
+  state.sel = currentSel;
+  draw();
+
+  const safeName = (currentDesignName && currentDesignName !== 'Untitled Design')
+   ? currentDesignName.replace(/[^a-zA-Z0-9_-]/g, '_')
+   : 'nopressuresim_v4.1';
+  const url = tempCvs.toDataURL('image/png');
+  const a = document.createElement('a'); a.href = url; a.download = `${safeName}_snapshot.png`; a.click();
  };
 
- if (state.comps.length > 0) {
- state.comps.forEach(c => { 
- if (c.type === 'sac' || c.type === 'dac') {
- addPt(c.x - 110, c.y - 50); 
- addPt(c.x + 350, c.y + 50); 
- } else {
- addPt(c.x - 60, c.y - 40); 
- addPt(c.x + 60, c.y + 40); 
- }
- });
- state.pipes.forEach(l => {
- if (l.p1 && l.p1.parent) { const p = l.p1.parent.absP(l.p1); addPt(p.x, p.y); }
- if (l.p2 && l.p2.parent) { const p = l.p2.parent.absP(l.p2); addPt(p.x, p.y); }
- if (l.points) l.points.forEach(pt => addPt(pt.x, pt.y));
- });
- } else {
- addPt(0, 0); addPt(cvs.width, cvs.height);
- }
-
- const margin = 80; minX -= margin; maxX += margin; minY -= margin; maxY += margin;
- const exportWidth = maxX - minX; const exportHeight = maxY - minY;
- const scaleFactor = 3;
- const tempCvs = document.createElement('canvas');
- tempCvs.width = exportWidth * scaleFactor; tempCvs.height = exportHeight * scaleFactor;
- const tCtx = tempCvs.getContext('2d');
- tCtx.fillStyle = '#ffffff'; tCtx.fillRect(0, 0, tempCvs.width, tempCvs.height);
-
- const oldView = { x: view.x, y: view.y, scale: view.scale };
- view.x = -minX * scaleFactor; view.y = -minY * scaleFactor; view.scale = scaleFactor;
-
- draw(tCtx, false);
-
- view.x = oldView.x; view.y = oldView.y; view.scale = oldView.scale;
- state.sel = currentSel;
- draw(); 
-
- const url = tempCvs.toDataURL('image/png'); 
- const a = document.createElement('a'); a.href = url; a.download = 'circuit_snapshot_highres.png'; a.click();
+ document.getElementById('fileLoad').parentElement.onclick = async (e) => {
+  const inIframe = window.self !== window.top;
+  if ('showOpenFilePicker' in window && !inIframe) {
+   e.preventDefault();
+   try {
+    const [handle] = await window.showOpenFilePicker({
+     types: [{ description: 'NoPressureSim Circuit', accept: { 'application/json': ['.json'] } }]
+    });
+    currentFileHandle = handle;
+    const file = await handle.getFile();
+    setDesignName(file.name);
+    const text = await file.text();
+    if (state.sim) document.getElementById('btnStop')?.click();
+    loadStateJSON(text);
+    recordState();
+    fitToScreen();
+   } catch (err) {
+    if (err.name !== 'AbortError') console.warn('Load aborted', err);
+   }
+  }
  };
 
  document.getElementById('fileLoad').onchange = (e) => {
- const file = e.target.files[0]; if (!file) return;
- const reader = new FileReader();
- reader.onload = (evt) => { 
- try { 
- loadStateJSON(evt.target.result); 
- recordState(); 
- fitToScreen(); 
- } catch(err) { 
- console.error("History load error", err); 
- } finally { 
- e.target.value = ''; 
- } 
- };
- reader.readAsText(file);
+  const file = e.target.files[0]; if (!file) return;
+  setDesignName(file.name);
+  currentFileHandle = null;
+  const reader = new FileReader();
+  reader.onload = (evt) => {
+   try {
+    if (state.sim) document.getElementById('btnStop')?.click();
+    loadStateJSON(evt.target.result);
+    recordState();
+    fitToScreen();
+   } catch (err) {
+    console.error("History load error", err);
+   } finally {
+    e.target.value = '';
+   }
+  };
+  reader.readAsText(file);
  };
 
  // ============================================================================
@@ -2760,10 +2953,10 @@ safeBind('propLatching', 'onchange', (e) => { if(state.sel?.type==='c' && state.
  // Trained on N5 & Higher Question Papers, Marking Instructions & Assignments (2015–2026)
  // ============================================================================
  
- function getEffectiveLabel(comp) {
+function getEffectiveLabel(comp) {
  if (comp.lbl && comp.lbl.trim() !== "") return comp.lbl.trim();
  let closestText = null; let minDist = 110; 
- state.comps.forEach(c => {
+state.comps.forEach(c => {
  if (c.type === 'text' && c.text) {
  let d = Math.hypot(c.x - comp.x, c.y - comp.y);
  if (d < minDist) { minDist = d; closestText = c.text.trim(); }
@@ -3119,7 +3312,7 @@ safeBind('propLatching', 'onchange', (e) => { if(state.sel?.type==='c' && state.
  const fedValves4 = conn1.filter(np => np.parent && np.parent.type.startsWith('valve32') && np.id === '1').map(np => np.parent);
  const fedValves2 = conn2.filter(np => np.parent && np.parent.type.startsWith('valve32') && np.id === '1').map(np => np.parent);
  
- if (!feedsCyl && (fedValves4.length > 0 || fedValves2.length > 0)) {
+if (!feedsCyl && (fedValves4.length > 0 || fedValves2.length > 0)) {
  const p14 = c.ports.find(p => p.id === '14');
  const p12 = c.ports.find(p => p.id === '12');
  const trig14Info = { triggers: [], targetCyl: null };
@@ -3223,7 +3416,7 @@ safeBind('propLatching', 'onchange', (e) => { if(state.sel?.type==='c' && state.
  let lbl = getEffectiveLabel(v);
  let nameStr = lbl ? `<strong>${lbl}</strong>` : (v.mechId ? `<strong>${v.mechId}</strong>` : "");
  
- switch(v.type) {
+switch(v.type) {
  case 'valve32': return `${v.latching ? 'latching push button' : 'push button'} 3/2 valve ${nameStr}`.trim();
  case 'valve32lever': return `lever-operated spring-return 3/2 valve ${nameStr}`.trim();
  case 'valve32leverlever': return `lever–lever 3/2 valve ${nameStr}`.trim();
@@ -3500,7 +3693,7 @@ safeBind('propLatching', 'onchange', (e) => { if(state.sel?.type==='c' && state.
 
  // Build Modal HTML
  let badgesHtml = Array.from(subSystemsDetected).map(s => 
- `<span class="px-2.5 py-1 bg-orange-50 text-orange-800 border border-orange-200 rounded-lg text-xs font-bold">${s}</span>`
+`<span class="px-2.5 py-1 bg-orange-50 text-orange-800 border border-orange-200 rounded-lg text-xs font-bold">${s}</span>`
  ).join("");
 
  let stepsHtml = bulletPoints.map((b, idx) => `
@@ -3559,9 +3752,9 @@ safeBind('propLatching', 'onchange', (e) => { if(state.sel?.type==='c' && state.
  closeReportModal();
 
  const currentSel = state.sel; 
- state.sel = null; 
+state.sel = null; 
 
- let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
  const addPt = (x, y) => {
  if (Number.isFinite(x) && Number.isFinite(y)) {
  minX = Math.min(minX, x); maxX = Math.max(maxX, x);
@@ -3571,11 +3764,11 @@ safeBind('propLatching', 'onchange', (e) => { if(state.sel?.type==='c' && state.
 
  if (state.comps.length > 0) {
  state.comps.forEach(c => { 
- if (c.type === 'sac' || c.type === 'dac') {
+if (c.type === 'sac' || c.type === 'dac') {
  addPt(c.x - 110, c.y - 50); addPt(c.x + 350, c.y + 50); 
- } else {
+} else {
  addPt(c.x - 60, c.y - 40); addPt(c.x + 60, c.y + 40); 
- }
+}
  });
  state.pipes.forEach(l => {
  if (l.p1 && l.p1.parent) { const p = l.p1.parent.absP(l.p1); addPt(p.x, p.y); }
@@ -3611,7 +3804,7 @@ safeBind('propLatching', 'onchange', (e) => { if(state.sel?.type==='c' && state.
  state.sel = currentSel;
  draw(); 
 
- const circuitDataUrl = tempCvs.toDataURL('image/png');
+const circuitDataUrl = tempCvs.toDataURL('image/png');
 
  let calculationsHtml = '';
  const cylinders = state.comps.filter(c => c.type === 'sac' || c.type === 'dac');
@@ -3646,14 +3839,14 @@ safeBind('propLatching', 'onchange', (e) => { if(state.sel?.type==='c' && state.
  <div style="font-size: 12px; color: #475569;"><strong>Piston Diameter:</strong> ${bDia}mm (Area: ${areaOut.toFixed(1)} mm&sup2;)</div>
  ${cyl.d ? `<div style="font-size: 12px; color: #475569;"><strong>Rod Diameter:</strong> ${rDia}mm (Effective Area: ${areaIn.toFixed(1)} mm&sup2;)</div>` : ''}
  
- <div style="background: #f1f5f9; padding: 8px; border-radius: 6px; width: 100%; margin-top: 4px; box-sizing: border-box;">
+<div style="background: #f1f5f9; padding: 8px; border-radius: 6px; width: 100%; margin-top: 4px; box-sizing: border-box;">
  <div style="font-size: 12px; margin-bottom: 4px;"><strong>Outstroke Force:</strong></div>
  <div style="font-family: monospace; font-size: 11px; color: #64748b;">F = P &times; A</div>
  <div style="font-family: monospace; font-size: 11px; color: #64748b;">F = ${P_out} Nmm⁻² &times; ${areaOut.toFixed(1)} mm&sup2;</div>
  <div style="font-weight: bold; color: #ea580c; font-size: 14px; margin-top: 2px;">= ${fOut} N</div>
  </div>
  
- ${cyl.d ? `
+${cyl.d ? `
  <div style="background: #f1f5f9; padding: 8px; border-radius: 6px; width: 100%; margin-top: 4px; box-sizing: border-box;">
  <div style="font-size: 12px; margin-bottom: 4px;"><strong>Instroke Force:</strong></div>
  <div style="font-family: monospace; font-size: 11px; color: #64748b;">F = P &times; A<sub>eff</sub></div>
@@ -3692,11 +3885,11 @@ safeBind('propLatching', 'onchange', (e) => { if(state.sel?.type==='c' && state.
  </head>
  <body>
  <div class="header-line">
- <h1>NoPressure<span style="color:#ea580c">Sim V4.0.2</span></h1>
+ <h1>NoPressure<span style="color:#ea580c">Sim V4.1</span></h1>
  <h2>Circuit & Calculations Report</h2>
  </div>
  
- <div class="section">
+<div class="section">
  <div class="section-title">Circuit Schematic</div>
  <img src="${circuitDataUrl}" />
  </div>
@@ -3724,7 +3917,7 @@ safeBind('propLatching', 'onchange', (e) => { if(state.sel?.type==='c' && state.
  iframe.style.border = 'none';
  document.body.appendChild(iframe);
  
- const doc = iframe.contentWindow.document;
+const doc = iframe.contentWindow.document;
  doc.open();
  doc.write(htmlStr);
  doc.close();
@@ -3733,7 +3926,7 @@ safeBind('propLatching', 'onchange', (e) => { if(state.sel?.type==='c' && state.
  iframe.contentWindow.focus();
  iframe.contentWindow.print();
  setTimeout(() => document.body.removeChild(iframe), 2000); 
- }, 500);
+}, 500);
  }
 
  // --- DRAGGABLE INSPECTOR LOGIC ---
@@ -3742,42 +3935,42 @@ safeBind('propLatching', 'onchange', (e) => { if(state.sel?.type==='c' && state.
  handle.onmousedown = e => {
  if (e.target.tagName === 'BUTTON' || e.target.closest('button') || e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
  
- e.preventDefault(); 
- e.stopPropagation();
+e.preventDefault(); 
+e.stopPropagation();
  
- let p3 = e.clientX, p4 = e.clientY;
+let p3 = e.clientX, p4 = e.clientY;
  el.style.transition = 'none';
 
  const rect = el.getBoundingClientRect();
  const parentRect = el.offsetParent ? el.offsetParent.getBoundingClientRect() : { left: 0, top: 0 };
  
- el.style.right = 'auto'; 
- el.style.bottom = 'auto';
+el.style.right = 'auto'; 
+el.style.bottom = 'auto';
  el.style.left = (rect.left - parentRect.left) + 'px';
  el.style.top = (rect.top - parentRect.top) + 'px';
  
- const onMove = e => {
+const onMove = e => {
  const dx = p3 - e.clientX;
  const dy = p4 - e.clientY;
  p3 = e.clientX; 
- p4 = e.clientY;
+p4 = e.clientY;
  
- let newTop = el.offsetTop - dy;
+let newTop = el.offsetTop - dy;
  let newLeft = el.offsetLeft - dx;
  
- const maxX = Math.max(0, window.innerWidth - el.offsetWidth);
+const maxX = Math.max(0, window.innerWidth - el.offsetWidth);
  const maxY = Math.max(0, window.innerHeight - el.offsetHeight);
  
- el.style.top = Math.max(0, Math.min(newTop, maxY)) + 'px';
+el.style.top = Math.max(0, Math.min(newTop, maxY)) + 'px';
  el.style.left = Math.max(0, Math.min(newLeft, maxX)) + 'px';
  };
  
- const onUp = () => {
+const onUp = () => {
  document.removeEventListener('mousemove', onMove);
  document.removeEventListener('mouseup', onUp);
  };
  
- document.addEventListener('mousemove', onMove);
+document.addEventListener('mousemove', onMove);
  document.addEventListener('mouseup', onUp);
  };
  }
@@ -3943,38 +4136,38 @@ safeBind('propLatching', 'onchange', (e) => { if(state.sel?.type==='c' && state.
   "version": "V4.0.2"
 }`; 
 
- function renderSidebarIcons() {
+function renderSidebarIcons() {
  const oldViewMode = state.viewMode;
  const oldShowNames = window.showNames;
  state.viewMode = 'symbol'; // Force ISO Symbol mode for the sidebar preview
- window.showNames = false;  // Keep sidebar symbols clean and uncluttered
+ window.showNames = false; // Keep sidebar symbols clean and uncluttered
  
- document.querySelectorAll('.comp-card').forEach(card => {
+document.querySelectorAll('.comp-card').forEach(card => {
  const type = card.dataset.type;
  if(type === 'text') return;
  
- const canvas = card.querySelector('canvas');
+const canvas = card.querySelector('canvas');
  if (!canvas) return;
  
- // Render at 2x resolution for crisp Retina/HiDPI display
+// Render at 2x resolution for crisp Retina/HiDPI display
  const dpr = window.devicePixelRatio || 2;
  const logW = 150, logH = 68;
  canvas.width = logW * dpr;
  canvas.height = logH * dpr;
  
- const cCtx = canvas.getContext('2d');
+const cCtx = canvas.getContext('2d');
  cCtx.save();
  cCtx.scale(dpr, dpr);
  cCtx.clearRect(0, 0, logW, logH);
  
- const c = createComponent(type, 0, 0);
+const c = createComponent(type, 0, 0);
  if (!c) { cCtx.restore(); return; }
  
- cCtx.translate(logW / 2, logH / 2);
+cCtx.translate(logW / 2, logH / 2);
  
- // Tuned scaling & centering per component family so ISO symbols fill the card cleanly
+// Tuned scaling & centering per component family so ISO symbols fill the card cleanly
  let s = 0.72; 
- if (type.startsWith('valve52')) {
+if (type.startsWith('valve52')) {
  s = 0.54;
  cCtx.translate(12, 0);
  } else if (type.startsWith('valve32')) {
@@ -4011,9 +4204,9 @@ safeBind('propLatching', 'onchange', (e) => { if(state.sel?.type==='c' && state.
 
  cCtx.scale(s, s);
  
- if (c.rot) cCtx.rotate(c.rot * Math.PI / 180);
+if (c.rot) cCtx.rotate(c.rot * Math.PI / 180);
  
- // Draw exact canvas symbol (or fallback to block for cylinders/reservoirs/supply)
+// Draw exact canvas symbol (or fallback to block for cylinders/reservoirs/supply)
  if (c.drawSymbol) c.drawSymbol(cCtx);
  else if (c.drawBlock) c.drawBlock(cCtx);
 
@@ -4026,10 +4219,10 @@ safeBind('propLatching', 'onchange', (e) => { if(state.sel?.type==='c' && state.
  cCtx.fill();
  });
  
- cCtx.restore();
+cCtx.restore();
  });
  
- state.viewMode = oldViewMode;
+state.viewMode = oldViewMode;
  window.showNames = oldShowNames;
  }
 // --- VALVE CREATOR LOGIC ---
@@ -4110,7 +4303,282 @@ safeBind('propLatching', 'onchange', (e) => { if(state.sel?.type==='c' && state.
  }
  closeValveCreator();
  }
+
+ // === TEACHER BATCH REVIEW MODE ===
+ let batchReviewItems = [];
+ let batchReviewIdx = 0;
+
+ window.openBatchReviewModal = function() {
+  const inp = document.getElementById('batchFileInput');
+  if (inp) inp.value = '';
+  document.getElementById('batchReviewModal')?.classList.remove('hidden');
+ };
+
+ window.closeBatchReviewModal = function() {
+  document.getElementById('batchReviewModal')?.classList.add('hidden');
+ };
+
+ window.handleBatchFiles = async function(fileList) {
+  const files = Array.from(fileList || []).filter(f => f.name.toLowerCase().endsWith('.json'));
+  if (!files.length) return;
+  files.sort((a, b) => a.name.localeCompare(b.name));
+  const items = [];
+  for (const f of files) {
+   try {
+    const txt = await f.text();
+    const parsed = JSON.parse(txt);
+    if (parsed && Array.isArray(parsed.components) && Array.isArray(parsed.pipes)) {
+     items.push({ name: f.name.replace(/\.json$/i, ''), json: txt });
+    }
+   } catch (e) {}
+  }
+  if (!items.length) {
+   alert('No valid NoPressureSim .json files found.');
+   return;
+  }
+  closeBatchReviewModal();
+  startBatchReview(items);
+ };
+
+ function startBatchReview(items) {
+  batchReviewItems = items;
+  batchReviewIdx = 0;
+  const bar = document.getElementById('teacherReviewBar');
+  const sel = document.getElementById('teacherReviewSelect');
+  if (sel) {
+   sel.innerHTML = items.map((it, i) => `<option value="${i}">${i + 1}. ${it.name}</option>`).join('');
+  }
+  if (bar) bar.classList.remove('hidden');
+  batchReviewJump(0);
+ }
+
+ window.batchReviewJump = function(idx) {
+  if (!batchReviewItems.length) return;
+  batchReviewIdx = (idx + batchReviewItems.length) % batchReviewItems.length;
+  const item = batchReviewItems[batchReviewIdx];
+  if (state.sim) document.getElementById('btnStop')?.click();
+  currentFileHandle = null;
+  setDesignName(item.name);
+  loadStateJSON(item.json);
+  recordState();
+  fitToScreen();
+  const sel = document.getElementById('teacherReviewSelect');
+  if (sel) sel.value = String(batchReviewIdx);
+  const cnt = document.getElementById('teacherReviewCount');
+  if (cnt) cnt.textContent = `${batchReviewIdx + 1}/${batchReviewItems.length}`;
+ };
+
+ window.batchReviewStep = function(delta) {
+  batchReviewJump(batchReviewIdx + delta);
+ };
+
+ window.closeBatchReview = function() {
+  batchReviewItems = [];
+  document.getElementById('teacherReviewBar')?.classList.add('hidden');
+ };
+
+ window.addEventListener('keydown', e => {
+  if (!batchReviewItems.length) return;
+  if (e.altKey && e.key === 'ArrowRight') { e.preventDefault(); batchReviewStep(1); }
+  else if (e.altKey && e.key === 'ArrowLeft') { e.preventDefault(); batchReviewStep(-1); }
+ });
+
+ function setupCanvasFileDrop() {
+  const cont = document.getElementById('canvasContainer');
+  if (!cont) return;
+  cont.addEventListener('dragover', e => {
+   if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files')) {
+    e.preventDefault();
+   }
+  });
+  cont.addEventListener('drop', async e => {
+   const files = e.dataTransfer?.files;
+   if (!files || !files.length) return;
+   const jsonFiles = Array.from(files).filter(f => f.name.toLowerCase().endsWith('.json'));
+   if (!jsonFiles.length) return;
+   e.preventDefault();
+   if (jsonFiles.length === 1) {
+    const txt = await jsonFiles[0].text();
+    if (state.sim) document.getElementById('btnStop')?.click();
+    currentFileHandle = null;
+    setDesignName(jsonFiles[0].name);
+    loadStateJSON(txt);
+    recordState();
+    fitToScreen();
+   } else {
+    handleBatchFiles(jsonFiles);
+   }
+  });
+ }
+
+ // === INTERACTIVE GUIDED TOUR ===
+ let tourActive = false;
+ let tourIdx = 0;
+
+ const TOUR_STEPS = [
+  {
+   target: null,
+   title: 'Welcome to NoPressureSim V4.1',
+   body: 'Design and simulate ISO 1219 pneumatic circuits with 3/2 and 5/2 valves, cylinders, time delays, roller trips, force calculations, and exam-style Auto Describe. Use Next or your arrow keys to explore.'
+  },
+  {
+   target: '#designNameBadge',
+   title: 'Design Name & Search Filter',
+   body: 'Click the Design Name pill to rename your circuit at any time — it stays synced when saving, loading, or exporting PNGs. Use the search bar below to filter pneumatic symbols instantly.'
+  },
+  {
+   target: '#btnCustomValve',
+   title: 'ISO Library & Custom Valve Creator',
+   body: 'Drag Air Supplies, 3/2 & 5/2 Valves, Cylinders, Restrictors, and Reservoirs onto the canvas. Need a specific actuator combination? Open the Custom Valve Creator to build any 2/2, 3/2, or 5/2 valve.'
+  },
+  {
+   target: '#btnSim',
+   title: 'Live Pneumatic Simulation',
+   body: 'Press SIMULATE to pressurise the system and watch live airflow and piston motion. Click push buttons, levers, switches, and air bleeds to test your logic, and adjust the Speed slider for slow-motion sequences.'
+  },
+  {
+   target: '#btnAnalyse',
+   title: 'Auto Describe (QS Exam Style)',
+   body: 'Click Auto Describe to generate a step-by-step Qualifications Scotland style circuit description covering AND/OR logic, time delays, speed control, and sequential limit trips.'
+  },
+  {
+   target: '#btnViewToggle',
+   title: 'ISO Symbols & Block View',
+   body: 'Switch between standard ISO 1219 pneumatic symbols and simplified Block View at any time (shortcut: V). Use Rotate (R), Flip H (H), and Flip V (F) from the top-right toolbar to keep pipework tidy.'
+  },
+  {
+   target: '#btnReport',
+   title: 'Save, Export & Official Reports',
+   body: 'Use Save (Ctrl+S) and Save As (Ctrl+Shift+S) for local JSON files, export high-resolution PNG snapshots, or generate a printable PDF report with your schematic and cylinder force calculations.'
+  },
+  {
+   target: '#btnBatchReview',
+   title: 'Teacher Batch Review',
+   body: 'Click the Batch Review icon — or drag and drop multiple pupil .json files straight onto the canvas — to step through and simulate an entire class of circuits in seconds using Alt + ← / →.'
+  }
+ ];
+
+ function positionTourStep() {
+  if (!tourActive) return;
+  const step = TOUR_STEPS[tourIdx];
+  const spot = document.getElementById('tourSpotlight');
+  const card = document.getElementById('tourCard');
+  const vw = window.innerWidth, vh = window.innerHeight;
+
+  let el = step.target ? document.querySelector(step.target) : null;
+  if (el) {
+   const r = el.getBoundingClientRect();
+   if (r.width === 0 || r.height === 0) el = null;
+  }
+
+  if (!el) {
+   spot.style.top = (vh / 2) + 'px';
+   spot.style.left = (vw / 2) + 'px';
+   spot.style.width = '0px';
+   spot.style.height = '0px';
+   spot.style.opacity = '0.99';
+   const cw = card.offsetWidth || 420, ch = card.offsetHeight || 260;
+   card.style.left = Math.round((vw - cw) / 2) + 'px';
+   card.style.top = Math.round((vh - ch) / 2) + 'px';
+   return;
+  }
+
+  const pad = 8;
+  const r = el.getBoundingClientRect();
+  const sx = Math.max(6, r.left - pad);
+  const sy = Math.max(6, r.top - pad);
+  const sw = Math.min(vw - sx - 6, r.width + pad * 2);
+  const sh = Math.min(vh - sy - 6, r.height + pad * 2);
+
+  spot.style.top = sy + 'px';
+  spot.style.left = sx + 'px';
+  spot.style.width = sw + 'px';
+  spot.style.height = sh + 'px';
+  spot.style.borderRadius = (sh < 56 ? '9999px' : '18px');
+
+  const cw = card.offsetWidth || 420;
+  const ch = card.offsetHeight || 260;
+  const gap = 16;
+
+  let cx, cy;
+  if (sx + sw + gap + cw < vw - 12) {
+   cx = sx + sw + gap;
+   cy = Math.min(Math.max(16, sy), vh - ch - 16);
+  } else if (sy + sh + gap + ch < vh - 12) {
+   cx = Math.min(Math.max(16, sx + sw / 2 - cw / 2), vw - cw - 16);
+   cy = sy + sh + gap;
+  } else if (sy - gap - ch > 12) {
+   cx = Math.min(Math.max(16, sx + sw / 2 - cw / 2), vw - cw - 16);
+   cy = sy - gap - ch;
+  } else {
+   cx = Math.max(16, sx - gap - cw);
+   cy = Math.min(Math.max(16, sy), vh - ch - 16);
+  }
+
+  card.style.left = Math.round(cx) + 'px';
+  card.style.top = Math.round(cy) + 'px';
+ }
+
+ function renderTourStep() {
+  const step = TOUR_STEPS[tourIdx];
+  if (step.onEnter) step.onEnter();
+
+  document.getElementById('tourStepBadge').textContent = `Step ${tourIdx + 1} of ${TOUR_STEPS.length}`;
+  document.getElementById('tourTitle').textContent = step.title;
+  document.getElementById('tourBody').textContent = step.body;
+
+  const prevBtn = document.getElementById('tourBtnPrev');
+  const nextBtn = document.getElementById('tourBtnNext');
+  prevBtn.style.visibility = tourIdx === 0 ? 'hidden' : 'visible';
+  nextBtn.textContent = tourIdx === TOUR_STEPS.length - 1 ? 'Finish ✓' : 'Next →';
+
+  const dotsEl = document.getElementById('tourDots');
+  if (dotsEl) {
+   dotsEl.innerHTML = TOUR_STEPS.map((_, i) =>
+    `<span class="tour-dot ${i === tourIdx ? 'active' : (i < tourIdx ? 'done' : '')}"></span>`
+   ).join('');
+  }
+
+  requestAnimationFrame(positionTourStep);
+  setTimeout(positionTourStep, 320);
+ }
+
+ window.startAppTour = function() {
+  if (!sidebarOpen) toggleSidebar();
+  tourActive = true;
+  tourIdx = 0;
+  const ov = document.getElementById('tourOverlay');
+  ov.classList.remove('hidden');
+  requestAnimationFrame(() => ov.classList.add('show'));
+  renderTourStep();
+ };
+
+ window.tourStep = function(delta) {
+  if (!tourActive) return;
+  const next = tourIdx + delta;
+  if (next < 0) return;
+  if (next >= TOUR_STEPS.length) { endAppTour(); return; }
+  tourIdx = next;
+  renderTourStep();
+ };
+
+ window.endAppTour = function() {
+  tourActive = false;
+  const ov = document.getElementById('tourOverlay');
+  ov.classList.remove('show');
+  setTimeout(() => { if (!tourActive) ov.classList.add('hidden'); }, 260);
+ };
+
+ window.addEventListener('resize', () => { if (tourActive) positionTourStep(); });
+ window.addEventListener('keydown', e => {
+  if (!tourActive) return;
+  if (e.key === 'Escape') { e.preventDefault(); endAppTour(); }
+  else if (e.key === 'ArrowRight' || e.key === 'Enter') { e.preventDefault(); tourStep(1); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); tourStep(-1); }
+ });
+
  window.onload = () => {
+ setupCanvasFileDrop();
  renderSidebarIcons();
 
  if (isLessonActive()) {
@@ -4122,7 +4590,7 @@ safeBind('propLatching', 'onchange', (e) => { if(state.sel?.type==='c' && state.
  document.getElementById('btnSidebarToggle').style.display = 'none';
  document.getElementById('btnSim').click();
  setTimeout(() => { resize(); fitToScreen(); }, 350); 
- } else {
+} else {
  recordState();
  draw();
  }
