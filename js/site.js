@@ -510,13 +510,43 @@ function renderTeacherDocs(topicKey, containerId) {
       overlay.id = 'essab-overlay';
       overlay.addEventListener('click', function(ev){ if (ev.target === overlay) closeAboutPanel(); });
       overlay.innerHTML =
-        '<div class="essfb-panel" style="max-height:90vh;overflow-y:auto;font-size:13.5px;width:min(680px,94vw);max-width:none;box-sizing:border-box;">' +
+        '<div class="essfb-panel" style="max-height:90vh;overflow-y:auto;font-size:13.5px;width:min(980px,94vw);max-width:none;box-sizing:border-box;">' +
+          '<style>' +
+          '#essab-overlay .essab-team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:6px 0 18px;}' +
+          '#essab-overlay .essab-person{border:1px solid #DEDDD9;border-radius:12px;padding:16px 14px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;}' +
+          '#essab-overlay .essab-pw{position:relative;width:92px;height:92px;margin-bottom:10px;}' +
+          '#essab-overlay .essab-photo{width:92px;height:92px;border-radius:50%;object-fit:cover;display:block;}' +
+          '#essab-overlay .essab-badge{position:absolute;right:-18px;bottom:-4px;width:38px;height:38px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.18));}' +
+          '#essab-overlay h5{margin:0 0 2px;font-size:15.5px;color:#1C1C1A;}' +
+          '#essab-overlay .essab-role{font-size:12.5px;color:#0F6E56;font-weight:600;margin-bottom:10px;}' +
+          '#essab-overlay .essab-bio{text-align:left;border-top:1px solid #DEDDD9;padding-top:10px;}' +
+          '#essab-overlay .essab-bio p{font-size:12.5px;line-height:1.55;margin:0 0 8px;}' +
+          '@media (max-width:760px){#essab-overlay .essab-team{grid-template-columns:minmax(0,1fr);}}' +
+        '</style>' +
           '<button class="essfb-close" onclick="window.ESSAbout.close()" aria-label="Close">&times;</button>' +
           '<h3>About Engineering Science Scotland</h3>' +
           '<p>Engineering Science Scotland (ESS) is a free online resource for National 5 and Higher Engineering Science, written by three Engineering Science teachers to support teachers and pupils in schools across Scotland. Advanced Higher is being worked on.</p>' +
           '<p>It brings together course notes, simulators, printable resources and answers, with the aim of making Engineering Science easier to teach, easier to learn, and open to more pupils in more schools.</p>' +
           '<p>The site has been developed thanks to the generous funders of the Edinburgh Computing &amp; Engineering Science in Schools (ECSES) project, which exists to broaden access to digital and engineering futures.</p>' +
-          '<p>All materials are written to follow the Qualifications Scotland course specifications for National 5 and Higher Engineering Science.</p>' +
+          '<p>Whilst AI has been used to structure the site and compile some information, everything has been thoroughly checked (and often re-written) by people. All materials follow the Qualifications Scotland course specifications for Engineering Science.</p>' +
+          '<h4 style="margin:18px 0 8px;font-size:14px;">Meet the team</h4>' +
+          '<div class="essab-team">' +
+          '<section class="essab-person">' +
+            '<div class="essab-pw"><img class="essab-photo" src="' + ESS_ROOT + 'images/team/graham-sanderson.jpg" alt="Graham Sanderson"><img class="essab-badge" src="' + ESS_ROOT + 'images/team/badge-imeche.png" alt="IMechE logo"></div>' +
+            '<h5>Graham Sanderson</h5><div class="essab-role">George Watson&rsquo;s College</div>' +
+            '<div class="essab-bio"><p>Graham is a mechanical engineering graduate who spent 16 years in various manufacturing industries in a range of technical and managerial roles. During that time he became a chartered member of the Institution of Mechanical Engineers (IMechE) and gained an MBA. He moved into teaching in 2004, and teaching Engineering Science has been a highlight ever since. He brings that industry experience to ESS, helping pupils see how what they learn in class is used by real engineers.</p><p><strong>Favourite engineering:</strong> canal locks. An early, yet-to-be-beaten example of levers and gears, and of how to lift a 65&nbsp;000&nbsp;kg barge 6&nbsp;m upwards without electricity!</p></div>' +
+          '</section>' +
+          '<section class="essab-person">' +
+            '<div class="essab-pw"><img class="essab-photo" src="' + ESS_ROOT + 'images/team/ashley-kimber.jpg" alt="Ashley Kimber"><img class="essab-badge" src="' + ESS_ROOT + 'images/team/badge-qs.png" alt="Qualifications Scotland logo"></div>' +
+            '<h5>Ashley Kimber</h5><div class="essab-role">Craigmount High School</div>' +
+            '<div class="essab-bio"><p>Ashley swapped circuit boards for classrooms almost as soon as he&rsquo;d finished his degree in electrical and electronic engineering. Since then he has taught across a wide range of CDT courses and taken on a variety of leadership roles in schools in Fife and Edinburgh. Engineering Science has always been closest to his heart, so much so that he has spent the last 20 years writing SQA exams and assignments.</p><p><strong>Favourite engineering:</strong> has to be the transistor. The building block of the modern world.</p></div>' +
+          '</section>' +
+          '<section class="essab-person">' +
+            '<div class="essab-pw"><img class="essab-photo" src="' + ESS_ROOT + 'images/team/peter-strain.jpg" alt="Peter Strain"><img class="essab-badge" src="' + ESS_ROOT + 'images/team/badge-qs.png" alt="Qualifications Scotland logo"></div>' +
+            '<h5>Peter Strain</h5><div class="essab-role">Bearsden Academy</div>' +
+            '<div class="essab-bio"><p>A Design and Technology teacher since 2010, Peter has held strategic STEM leadership roles and worked extensively in national assessment as a Qualifications Scotland Team Leader. He is passionate about widening access to Engineering Science, most visibly through the NoStrain Simulation suite: free, browser-based engineering tools, built into this site, that support pupils and departments nationwide without cost barriers.</p><p><strong>Favourite engineering:</strong> the bicycle. Over a century of structural, aerodynamic and mechanical refinement, and still the most efficient machine for turning human effort into speed.</p></div>' +
+          '</section>' +
+          '</div>' +
           '<h4 style="margin:16px 0 6px;font-size:14px;">Terms of use</h4>' +
           '<p><strong>Free for educational use.</strong> Everything on Engineering Science Scotland is free for schools, colleges, teachers, pupils and parents to use for education. It must not be used in any profit-making situation (for example selling it, including it in paid-for courses, tutoring or products, or putting it behind a paywall) without written permission from Engineering Science Scotland.</p>' +
           '<h4 style="margin:16px 0 6px;font-size:14px;">Get in touch</h4>' +
@@ -595,7 +625,7 @@ function renderTeacherDocs(topicKey, containerId) {
       logoSub.setAttribute('aria-label', 'Scotland');
     }
 
-    // Level tabs: National 5 opens the National 5 menu; Higher opens the Higher menu; Advanced Higher greyed out
+    // Level tabs: each opens that level's landing page (Advanced Higher material coming soon)
     var onHigher = /\/higher\//.test(location.pathname);
     document.querySelectorAll('.level-tab').forEach(function (tab) {
       var href  = tab.getAttribute('href') || '';
@@ -607,12 +637,12 @@ function renderTeacherDocs(topicKey, containerId) {
         return;
       }
       if (level === 'ah' || /(^|\/)ah\//.test(href)) {
-        tab.classList.remove('active');
-        tab.classList.add('level-tab-disabled');
-        tab.removeAttribute('href');
-        tab.setAttribute('aria-disabled', 'true');
-        tab.setAttribute('tabindex', '-1');
-        tab.title = 'Coming soon';
+        // Advanced Higher landing page (material coming soon)
+        tab.setAttribute('href', ESS_ROOT + 'ah/index.html');
+        tab.classList.remove('active', 'level-tab-disabled');
+        tab.removeAttribute('aria-disabled');
+        tab.removeAttribute('tabindex');
+        tab.title = 'Advanced Higher (material coming soon)';
       }
     });
 

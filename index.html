@@ -6,107 +6,120 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Home — Engineering Science Scotland</title>
-  <link rel="stylesheet" href="css/style.css?v=7">
+  <link rel="stylesheet" href="css/landing.css?v=1">
   <script data-goatcounter="https://engineeringsciencescotland.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>
+/* ESS home page (was landing idea 5): the dense N5 + Higher course-notes mindmap, faded, with a one-line title across it */
+.mm { position: relative; min-height: 100vh; display: flex; flex-direction: column; color: #fff; overflow: hidden; background: #000; }
+.mm .bg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 50%; z-index: 0; opacity: .78; filter: brightness(.64); }
+/* extra fading round the title, the buttons and the cards */
+.mm .fade { position: absolute; inset: 0; z-index: 1; pointer-events: none; background:
+  radial-gradient(ellipse 44% 15% at 50% 40%, rgba(0,0,0,.85) 0%, rgba(0,0,0,.55) 50%, rgba(0,0,0,0) 100%),
+  linear-gradient(180deg, rgba(0,0,0,.8) 0%, rgba(0,0,0,.45) 9%, rgba(0,0,0,0) 18%),
+  linear-gradient(0deg, rgba(0,0,0,.85) 0%, rgba(0,0,0,.55) 18%, rgba(0,0,0,0) 30%); }
+.mm .top { position: relative; z-index: 3; display: flex; align-items: center; gap: 18px; padding: 22px 48px 0; }
+.mm .home img { height: 60px; width: auto; display: block; filter: brightness(0) invert(1); }
+.mm .buttons { margin-left: auto; margin-right: 40px; margin-top: 22px; display: flex; gap: 10px; }
+.mm .buttons a, .mm .buttons button { font-family: inherit; cursor: pointer; color: #fff; text-decoration: none; font-size: 14px; font-weight: 600; padding: 10px 18px; min-width: 120px; text-align: center; border: 1px solid rgba(255,255,255,.55); border-radius: 9px; background: rgba(0,0,0,.72); }
+.mm .buttons a:hover, .mm .buttons button:hover { background: var(--orange); border-color: var(--orange); }
+.mm .title { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px 24px 270px; }
+.mm h1 { margin: 0; font-weight: 900; line-height: 1; letter-spacing: -1.5px; font-size: clamp(40px, 7.4vw, 124px); white-space: nowrap; text-shadow: 0 2px 30px rgba(0,0,0,.9), 0 0 60px rgba(0,0,0,.8); }
+.mm .scot { display: block; margin-top: 20px; font-size: clamp(36px, 5.2vw, 88px); line-height: 1; letter-spacing: .75em; padding-left: .75em; color: var(--orange); font-weight: 800; text-shadow: 0 0 6px #000, 0 0 18px rgba(0,0,0,.95), 0 2px 30px rgba(0,0,0,.9); }
+.mm .dock { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; padding: 16px 48px 30px; }
+.mm .dock .stages { max-width: none; margin: 0; gap: 28px; grid-template-columns: repeat(5, minmax(0, 264px)); justify-content: space-between; }
+.mm .dock .stages a { padding: 0; min-height: 0; overflow: hidden; justify-content: flex-start; background: rgba(0,0,0,.8); border: 2px solid rgba(255,255,255,.9); box-shadow: 0 0 18px rgba(255,255,255,.18); }
+.mm .dock .stages a:hover, .mm .dock .stages a:focus-visible { border-color: var(--orange); box-shadow: 0 0 22px rgba(232,113,10,.55); }
+.mm .dock .stages a img { display: block; width: 100%; aspect-ratio: 2 / 1; height: auto; object-fit: cover; transform: scaleX(-1); transition: transform .35s ease; }
+.mm .dock .stages a:hover img, .mm .dock .stages a:focus-visible img { transform: scale(-1.06, 1.06); }
+.mm .dock .stages a b { padding-top: 10px; }
+.mm .dock .stages a small { padding-bottom: 12px; }
+.mm .caption { display: table; margin: 0 0 10px auto; padding: 4px 12px; border-radius: 999px; background: rgba(0,0,0,.75); text-align: right; font-size: 12px; font-style: italic; color: rgba(255,255,255,.72); }
+.mm .caption a { color: #fff; }
+/* level cards 15% larger */
+.mm .dock .stages { grid-template-columns: repeat(5, minmax(0, 304px)); gap: 22px; }
+.mm .dock .stages a b { font-size: 24px; padding-top: 12px; }
+.mm .dock .stages a small { font-size: 15px; padding-bottom: 14px; }
+/* less content so far: BGE, Advanced Higher and Beyond titles slightly greyed */
+.mm .dock .stages a[href="bge/index.html"] b, .mm .dock .stages a[href="ah/index.html"] b, .mm .dock .stages a[href="beyond/index.html"] b { color: #77766f; }
+/* small links under the level cards */
+.mm .foot { margin: 12px 0 0; display: flex; justify-content: flex-end; gap: 18px; font-size: 12.5px; }
+.mm .foot a { color: #5F5E5A; }
+.mm .foot a:hover { color: #0F6E56; }
+.mm .dock { padding-bottom: 14px; }
+@media (max-width: 900px) {
+  .mm .top { flex-wrap: wrap; padding: 18px 18px 0; }
+  .mm .buttons { margin-left: 0; flex-wrap: wrap; }
+  .mm .buttons a, .mm .buttons button { min-width: 0; }
+  .mm h1 { white-space: normal; }
+  .mm .title { padding-bottom: 620px; }
+  .mm .dock { padding: 18px 18px 24px; }
+}
+/* Light version in the site colours (off-white paper, site green, orange top stripe) */
+
+.mm{background:#F7F7F6;color:#1C1C1A}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:5px;background:#E8710A;z-index:99}
+.mm .bg{filter:invert(1) hue-rotate(180deg) saturate(1.3) brightness(1.04)!important;opacity:.38}
+.mm .fade{background:
+  radial-gradient(ellipse 50% 13% at 50% 27%, rgba(247,247,246,.97) 0%, rgba(247,247,246,.75) 55%, rgba(247,247,246,0) 100%),
+  radial-gradient(ellipse 46% 17% at 50% 41%, rgba(247,247,246,.95) 0%, rgba(247,247,246,.7) 50%, rgba(247,247,246,0) 100%),
+  radial-gradient(ellipse 38% 10% at 50% 54.5%, rgba(247,247,246,.95) 0%, rgba(247,247,246,.7) 55%, rgba(247,247,246,0) 100%),
+  linear-gradient(180deg, rgba(247,247,246,.95) 0%, rgba(247,247,246,.5) 10%, rgba(247,247,246,0) 18%),
+  linear-gradient(0deg, rgba(247,247,246,.95) 0%, rgba(247,247,246,.6) 20%, rgba(247,247,246,0) 32%)!important}
+.mm .home img{filter:none!important}
+.mm h1{color:#1C1C1A;text-shadow:0 2px 24px rgba(255,255,255,.9)!important}
+.mm .scot{color:#1D9E75!important;text-shadow:0 1px 14px rgba(255,255,255,.95)!important}
+.mm .buttons a,.mm .buttons button{background:#fff;color:#3d3c39;border:2px solid #1D9E75;font-weight:600;font-size:16px;padding:12px 22px;min-width:140px}
+.mm .buttons a:hover,.mm .buttons button:hover{background:#1D9E75;color:#fff;border-color:#1D9E75}
+.mm .dock .stages a{background:#fff;color:#1C1C1A;border:3px solid #1D9E75;border-left:7px solid #1D9E75;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.mm .dock .stages a small{color:#5F5E5A}
+.mm .dock .stages a:hover{background:#E1F5EE;border-color:#0F6E56}
+.mm .caption{background:rgba(255,255,255,.9)!important;color:#5F5E5A!important}
+.mm .caption a{color:#0F6E56}
+
+
+/* subtitle lines under SCOTLAND */
+.mm .sub { margin: 34px 0 0; font-size: clamp(16px, 1.45vw, 24px); line-height: 1.5; font-weight: 600; }
+.mm .sub span { display: block; }
+.mm .sub span + span { font-weight: 500; font-size: .9em; margin-top: 4px; }
+.mm .sub { color: #3d3c39; text-shadow: 0 1px 10px rgba(255,255,255,.95); }
+.mm .sub span + span { color: #5F5E5A; }
+</style>
 </head>
 <body>
-<style>
-.home-full { margin-top: var(--topbar-h); }
-.level-card.level-card-disabled { opacity: .5; filter: grayscale(1); cursor: not-allowed; box-shadow: none; transform: none; }
-</style>
-<nav class="topbar">
-  <a href="index.html" class="logo">
-    <img src="images/logo.png" alt="Engineering Science Scotland logo" style="height:34px;width:auto;display:block;">
-    <div class="logo-text">
-      <span class="logo-title">Engineering Science</span>
-      <span class="logo-sub">S C O T L A N D</span>
-    </div>
-  </a>
-  <div class="level-tabs"><a href="n5/index.html" class="level-tab active" data-level="n5">National 5</a><a href="higher/mechanisms/index.html" class="level-tab" data-level="higher">Higher</a><a href="ah/mechanisms/index.html" class="level-tab" data-level="ah">Advanced Higher</a></div>
-  <div class="topbar-right">
-    <a href="development/index.html" class="teacher-btn" id="ess-dev-btn" title="Site development" aria-label="Site development" style="padding:6px 8px;">
-      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" style="width:14px;height:14px;"><path d="M9.6 2.4a3.4 3.4 0 00-3.9 4.4L2.3 10.2a1.3 1.3 0 001.8 1.8l3.4-3.4a3.4 3.4 0 004.4-3.9l-2 2-1.7-.4-.4-1.7 2-2.2z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
-    </a>
-    <a href="teacher/login.html" class="teacher-btn">
-      <svg viewBox="0 0 16 16" fill="none"><rect x="3" y="7" width="10" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-      Teacher area
-    </a>
+<div class="mm">
+  <img class="bg" src="images/landing/course-mindmap-dense-bg.jpg?v=3" alt="A dense mindmap of the diagrams in the National 5 and Higher Engineering Science course notes">
+  <div class="fade"></div>
+  <div class="top">
+    <a class="home" href="index.html"><img src="images/logo.png" alt="Engineering the Future logo"></a>
+    <nav class="buttons" aria-label="Site links">
+      <button type="button" onclick="window.ESSAbout &amp;&amp; window.ESSAbout.open(event)">About ESS</button>
+      <button type="button" onclick="window.ESSGuide &amp;&amp; window.ESSGuide.open(event)">User Guide</button>
+      <a href="simulators.html">Simulators</a>
+      <a href="teacher/login.html">Teacher area</a>
+    </nav>
   </div>
+  <div class="title">
+    <h1>Engineering Science</h1>
+    <span class="scot">SCOTLAND</span>
+    <p class="sub"><span>Course notes, simulators and assessments for National 5, Higher and Advanced Higher</span><span>Information and ideas for lower years and school leavers</span></p>
+  </div>
+  <div class="dock">
+<nav class="stages" aria-label="Choose your stage">
+  <a href="bge/index.html"><img src="images/landing/card-bge.jpg?v=2" alt="Two pupils building wooden models"><b>BGE</b><small>P7–S2</small></a>
+  <a href="n5/index.html"><img src="images/landing/card-n5.jpg" alt="Pupil building a robot"><b>National 5</b><small>SCQF level 5</small></a>
+  <a href="higher/index.html"><img src="images/landing/card-higher.jpg" alt="Student inspecting a drone frame"><b>Higher</b><small>SCQF level 6</small></a>
+  <a href="ah/index.html"><img src="images/landing/card-ah.jpg" alt="Engineer working on a drone"><b>Advanced Higher</b><small>SCQF level 7</small></a>
+  <a href="beyond/index.html"><img src="images/landing/card-beyond.jpg" alt="Engineer working on an aircraft engine"><b>Beyond</b><small>Careers and next steps</small></a>
 </nav>
-<div class="home-full">
-  <div class="home-hero">
-    <svg class="home-hero-geo" viewBox="0 0 300 400" fill="none" preserveAspectRatio="xMidYMid slice">
-      <circle cx="200" cy="150" r="120" stroke="white" stroke-width="1"/>
-      <circle cx="200" cy="150" r="80" stroke="white" stroke-width="1"/>
-      <circle cx="200" cy="150" r="40" stroke="white" stroke-width="0.5"/>
-      <line x1="80" y1="150" x2="320" y2="150" stroke="white" stroke-width="0.5"/>
-      <line x1="200" y1="30" x2="200" y2="270" stroke="white" stroke-width="0.5"/>
-    </svg>
-    <h1 class="home-hero-title">Engineering Science <span>Scotland</span></h1>
-    <p class="home-hero-label" style="margin-top:4px;margin-bottom:8px;font-size:13px;color:#FFD9B8;letter-spacing:1px;font-weight:600;text-transform:uppercase;">Resource Hub</p>
-    <p class="home-hero-sub" style="max-width:none;width:100%;">Course notes, tasks, simulations and assessments &mdash; fully aligned to the Qualifications Scotland Engineering Science course specifications at National 5, Higher and Advanced Higher.</p>
-
-  </div>
-  <div class="stats-bar">
-    <div class="stat"><div class="stat-val">3</div><div class="stat-label">Course levels</div></div>
-    <div class="stat"><div class="stat-val">10+</div><div class="stat-label">Topic areas</div></div>
-    <div class="stat"><div class="stat-val">Free</div><div class="stat-label">For Scottish schools</div></div>
-  </div>
-  <div class="home-content">
-    <div class="level-cards">
-      <div class="level-card featured">
-        <div class="lc-band n5"></div>
-        <a href="n5/index.html" class="lc-head"><div class="lc-body"><div class="lc-scqf">SCQF Level 5</div><div class="lc-title">National 5</div><div class="lc-sub">Core engineering principles with simulation activities and full assessment tasks.</div></div></a>
-        <div class="lc-group">Course notes</div>
-        <a href="n5/contexts/index.html" class="lc-area"><svg class="lc-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg><span class="lc-area-text"><span class="lc-area-t">Contexts and challenges</span><span class="lc-area-s">Systems, energy, roles, impacts</span></span><span class="lc-chev">&rsaquo;</span></a>
-        <a href="n5/electronics/index.html" class="lc-area"><svg class="lc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4l2-5 3 10 3-10 3 10 2-5h3"/></svg><span class="lc-area-text"><span class="lc-area-t">Electronics and control</span><span class="lc-area-s">Analogue, digital, control</span></span><span class="lc-chev">&rsaquo;</span></a>
-        <a href="n5/mechanisms/index.html" class="lc-area"><svg class="lc-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span class="lc-area-text"><span class="lc-area-t">Mechanisms and structures</span><span class="lc-area-s">Drives, pneumatics, structures, materials</span></span><span class="lc-chev">&rsaquo;</span></a>
-        <div class="lc-assess">
-          <div class="lc-assess-label">Assessment</div>
-          <div class="lc-quick">
-            <a href="n5/assignment/index.html" class="lc-qbtn"><svg class="lc-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 10h7M8.5 14h7M8.5 18h4"/></svg><span>Assignment</span></a>
-            <a href="n5/exam/index.html" class="lc-qbtn"><svg class="lc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12l2 2 4-4M9 18h6"/></svg><span>Exams and past papers</span></a>
-            <a href="n5/data-booklet/N4-N5_Engineering-Science_Data-Booklet.pdf" class="lc-qbtn"><svg class="lc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 21V5M8 7h7M8 11h7"/></svg><span>Data booklet</span></a>
-          </div>
-        </div>
-        <div class="lc-footer"><span class="lc-status">Resources available now</span><a href="n5/index.html" class="lc-all">All topics &rarr;</a></div>
-      </div>
-      <div class="level-card">
-        <div class="lc-band higher"></div>
-        <a href="higher/index.html" class="lc-head"><div class="lc-body"><div class="lc-scqf">SCQF Level 6</div><div class="lc-title">Higher</div><div class="lc-sub">Extended theory including op-amps, torque calculations and nodal analysis.</div></div></a>
-        <div class="lc-group">Course notes</div>
-        <a href="higher/contexts/index.html" class="lc-area"><svg class="lc-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg><span class="lc-area-text"><span class="lc-area-t">Contexts and challenges</span><span class="lc-area-s">Systems, energy, roles and impacts</span></span><span class="lc-chev">&rsaquo;</span></a>
-        <a href="higher/electronics/index.html" class="lc-area"><svg class="lc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4l2-5 3 10 3-10 3 10 2-5h3"/></svg><span class="lc-area-text"><span class="lc-area-t">Electronics and control</span><span class="lc-area-s">Analogue, digital, control</span></span><span class="lc-chev">&rsaquo;</span></a>
-        <a href="higher/mechanisms/index.html" class="lc-area"><svg class="lc-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span class="lc-area-text"><span class="lc-area-t">Mechanisms and structures</span><span class="lc-area-s">Drives, pneumatics, structures, materials</span></span><span class="lc-chev">&rsaquo;</span></a>
-        <div class="lc-assess">
-          <div class="lc-assess-label">Assessment</div>
-          <div class="lc-quick">
-            <a href="higher/assignment/index.html" class="lc-qbtn"><svg class="lc-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 10h7M8.5 14h7M8.5 18h4"/></svg><span>Assignment</span></a>
-            <a href="higher/exam/index.html" class="lc-qbtn"><svg class="lc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12l2 2 4-4M9 18h6"/></svg><span>Exams and past papers</span></a>
-            <a href="higher/data-booklet/NH_Engineering-Science_Data-Booklet.pdf" class="lc-qbtn"><svg class="lc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 21V5M8 7h7M8 11h7"/></svg><span>Data booklet</span></a>
-          </div>
-        </div>
-        <div class="lc-footer"><span class="lc-status">Resources available now</span><a href="higher/index.html" class="lc-all">All topics &rarr;</a></div>
-      </div>
-      <div class="level-card level-card-disabled" aria-disabled="true">
-        <div class="lc-band ah"></div>
-        <span class="lc-head"><div class="lc-body"><div class="lc-scqf">SCQF Level 7</div><div class="lc-title">Advanced Higher</div><div class="lc-sub">Advanced analysis &mdash; project management, Kirchhoff&rsquo;s laws, beam deflection.</div></div></span>
-        <div class="lc-group">Course notes</div>
-        <span class="lc-area"><svg class="lc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M4 12h14M4 18h6"/><circle cx="16" cy="6" r="1.5"/><circle cx="13" cy="18" r="1.5"/></svg><span class="lc-area-text"><span class="lc-area-t">Project management</span><span class="lc-area-s">Gantt, critical path, cost</span></span><span class="lc-chev">&rsaquo;</span></span>
-        <span class="lc-area"><svg class="lc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4l2-5 3 10 3-10 3 10 2-5h3"/></svg><span class="lc-area-text"><span class="lc-area-t">Electronics and control</span><span class="lc-area-s">Op-amps, Kirchhoff, ADC/DAC</span></span><span class="lc-chev">&rsaquo;</span></span>
-        <span class="lc-area"><svg class="lc-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span class="lc-area-text"><span class="lc-area-t">Mechanisms and structures</span><span class="lc-area-s">Beams, bending, deflection</span></span><span class="lc-chev">&rsaquo;</span></span>
-        <div class="lc-assess">
-          <div class="lc-assess-label">Assessment</div>
-          <div class="lc-quick">
-            <span class="lc-qbtn"><svg class="lc-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 10h7M8.5 14h7M8.5 18h4"/></svg><span>Project</span></span>
-            <span class="lc-qbtn"><svg class="lc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12l2 2 4-4M9 18h6"/></svg><span>Exams and past papers</span></span>
-            <span class="lc-qbtn"><svg class="lc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 21V5M8 7h7M8 11h7"/></svg><span>Data booklet</span></span>
-          </div>
-        </div>
-        <div class="lc-footer"><span class="lc-status">Coming soon</span></div>
-      </div>
-    </div>
+    <p class="foot"><a href="#" onclick="window.ESSFeedback &amp;&amp; window.ESSFeedback.open(event); return false;">Send us your feedback</a><a href="development/index.html">Site development</a></p>
   </div>
 </div>
 <script src="js/site.js"></script>
-</body></html>
+<script>
+  // Home page: hide the floating Feedback button (feedback is available from the link under the cards)
+  window.addEventListener('load', function () {
+    document.querySelectorAll('a[title^="Report an issue"]').forEach(function (el) { el.remove(); });
+  });
+</script>
+</body>
+</html>
