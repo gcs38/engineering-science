@@ -10,62 +10,91 @@
   <link rel="stylesheet" href="trial.css?v=4">
   <script data-goatcounter="https://engineeringsciencescotland.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <style>
-.rig { position: relative; min-height: calc(100vh - 34px); display: flex; flex-direction: column; color: #fff; overflow: hidden; background: #0A0D14; }
-/* Idea 5: the combined N5 → Higher mindmap as the background, blurred and darkened so it reads as texture, not clutter */
-.rig .bg { position: absolute; inset: -24px; width: calc(100% + 48px); height: calc(100% + 48px); max-width: none; object-fit: cover; object-position: 50% 40%; z-index: 0;
-  filter: blur(3.5px) brightness(.42) saturate(1.25); transform: scale(1.02); }
-.rig .shade { position: absolute; inset: 0; z-index: 1; background:
-  linear-gradient(90deg, rgba(6,8,14,.88) 0%, rgba(6,8,14,.66) 26%, rgba(6,8,14,.18) 48%, rgba(6,8,14,0) 62%),
-  linear-gradient(180deg, rgba(6,8,14,0) 55%, rgba(6,8,14,.75) 100%),
-  linear-gradient(270deg, rgba(6,8,14,.45) 0%, rgba(6,8,14,0) 18%); }
-.rig .caption a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
-.rig .panel { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; padding: 26px 48px 250px; max-width: 640px; }
-.rig .home img { height: 43px; width: auto; display: block; filter: brightness(0) invert(1); }
-.rig .title { margin: auto 0; padding: 0 0 50px; }
-.rig h1 { margin: 0; font-weight: 900; line-height: .98; letter-spacing: -1px; font-size: clamp(37px, 4.64vw, 74px); text-shadow: 0 2px 24px rgba(0,0,0,.35); }
-.rig h1 .scot { display: block; margin-top: 14px; font-size: .42em; letter-spacing: 14px; color: var(--orange); font-weight: 800; }
-.rig .title p { margin: 20px 0 0; max-width: 460px; font-size: 17px; line-height: 1.5; color: #DDE3EC; text-shadow: 0 1px 10px rgba(0,0,0,.5); }
-.rig .corner { position: absolute; right: 64px; top: 26px; z-index: 3; display: flex; gap: 8px; }
-.rig .corner { display: grid; grid-template-columns: repeat(2, 124px); gap: 8px; }
-.rig .corner .row { display: contents; }
-.rig .corner a, .rig .corner button { display: block; width: 100%; text-align: center; box-sizing: border-box; }
-.rig .corner a, .rig .corner button { font-family: inherit; cursor: pointer; color: #fff; text-decoration: none; font-size: 13px; font-weight: 600; padding: 9px 14px; border: 1px solid rgba(255,255,255,.45); border-radius: 8px; background: rgba(10,14,22,.45); }
-.rig .corner a:hover, .rig .corner button:hover { background: rgba(255,255,255,.15); }
-.rig .dock { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; padding: 16px 64px 30px 48px; }
-.rig .dock .stages { max-width: none; margin: 0; gap: 28px; grid-template-columns: repeat(5, minmax(0, 264px)); justify-content: space-between; }
-.rig .dock .stages a { padding: 0; min-height: 0; overflow: hidden; justify-content: flex-start; background: rgba(8,10,16,.72); border-color: rgba(255,255,255,.3); }
-.rig .dock .stages a img { display: block; width: 100%; aspect-ratio: 2 / 1; height: auto; object-fit: cover; transform: scaleX(-1); transition: transform .35s ease; }
-.rig .dock .stages a:hover img, .rig .dock .stages a:focus-visible img { transform: scale(-1.06, 1.06); }
-.rig .dock .stages a b { padding-top: 10px; }
-.rig .dock .stages a small { padding-bottom: 12px; }
-.rig .caption { margin: 0 0 10px; text-align: right; font-size: 12px; font-style: italic; color: rgba(255,255,255,.75); text-shadow: 0 1px 6px rgba(0,0,0,.7); }
+/* Based on idea 6: the dense N5 + Higher course-notes mindmap, faded, with a one-line title across it */
+.mm { position: relative; min-height: calc(100vh - 34px); display: flex; flex-direction: column; color: #fff; overflow: hidden; background: #000; }
+.mm .bg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 50%; z-index: 0; opacity: .78; filter: brightness(.64); }
+/* extra fading round the title, the buttons and the cards */
+.mm .fade { position: absolute; inset: 0; z-index: 1; pointer-events: none; background:
+  radial-gradient(ellipse 44% 15% at 50% 40%, rgba(0,0,0,.85) 0%, rgba(0,0,0,.55) 50%, rgba(0,0,0,0) 100%),
+  linear-gradient(180deg, rgba(0,0,0,.8) 0%, rgba(0,0,0,.45) 9%, rgba(0,0,0,0) 18%),
+  linear-gradient(0deg, rgba(0,0,0,.85) 0%, rgba(0,0,0,.55) 18%, rgba(0,0,0,0) 30%); }
+.mm .top { position: relative; z-index: 3; display: flex; align-items: center; gap: 18px; padding: 22px 48px 0; }
+.mm .home img { height: 60px; width: auto; display: block; filter: brightness(0) invert(1); }
+.mm .buttons { margin-left: auto; margin-right: 40px; margin-top: 22px; display: flex; gap: 10px; }
+.mm .buttons a, .mm .buttons button { font-family: inherit; cursor: pointer; color: #fff; text-decoration: none; font-size: 14px; font-weight: 600; padding: 10px 18px; min-width: 120px; text-align: center; border: 1px solid rgba(255,255,255,.55); border-radius: 9px; background: rgba(0,0,0,.72); }
+.mm .buttons a:hover, .mm .buttons button:hover { background: var(--orange); border-color: var(--orange); }
+.mm .title { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px 24px 270px; }
+.mm h1 { margin: 0; font-weight: 900; line-height: 1; letter-spacing: -1.5px; font-size: clamp(40px, 7.4vw, 124px); white-space: nowrap; text-shadow: 0 2px 30px rgba(0,0,0,.9), 0 0 60px rgba(0,0,0,.8); }
+.mm .scot { display: block; margin-top: 20px; font-size: clamp(36px, 5.2vw, 88px); line-height: 1; letter-spacing: .75em; padding-left: .75em; color: var(--orange); font-weight: 800; text-shadow: 0 0 6px #000, 0 0 18px rgba(0,0,0,.95), 0 2px 30px rgba(0,0,0,.9); }
+.mm .dock { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; padding: 16px 48px 30px; }
+.mm .dock .stages { max-width: none; margin: 0; gap: 28px; grid-template-columns: repeat(5, minmax(0, 264px)); justify-content: space-between; }
+.mm .dock .stages a { padding: 0; min-height: 0; overflow: hidden; justify-content: flex-start; background: rgba(0,0,0,.8); border: 2px solid rgba(255,255,255,.9); box-shadow: 0 0 18px rgba(255,255,255,.18); }
+.mm .dock .stages a:hover, .mm .dock .stages a:focus-visible { border-color: var(--orange); box-shadow: 0 0 22px rgba(232,113,10,.55); }
+.mm .dock .stages a img { display: block; width: 100%; aspect-ratio: 2 / 1; height: auto; object-fit: cover; transform: scaleX(-1); transition: transform .35s ease; }
+.mm .dock .stages a:hover img, .mm .dock .stages a:focus-visible img { transform: scale(-1.06, 1.06); }
+.mm .dock .stages a b { padding-top: 10px; }
+.mm .dock .stages a small { padding-bottom: 12px; }
+.mm .caption { display: table; margin: 0 0 10px auto; padding: 4px 12px; border-radius: 999px; background: rgba(0,0,0,.75); text-align: right; font-size: 12px; font-style: italic; color: rgba(255,255,255,.72); }
+.mm .caption a { color: #fff; }
 @media (max-width: 900px) {
-  .rig .bg { left: 50%; transform: translateX(-50%); width: 120%; height: auto; }
-  .rig .shade { background: linear-gradient(180deg, rgba(8,12,20,.55) 0%, rgba(8,12,20,.3) 40%, rgba(8,12,20,.85) 100%); }
-  .rig .panel { padding: 20px 18px 620px; }
-  .rig .corner { right: 18px; top: 18px; }
-  .rig .dock { padding: 18px 18px 24px; }
+  .mm .top { flex-wrap: wrap; padding: 18px 18px 0; }
+  .mm .buttons { margin-left: 0; flex-wrap: wrap; }
+  .mm .buttons a, .mm .buttons button { min-width: 0; }
+  .mm h1 { white-space: normal; }
+  .mm .title { padding-bottom: 620px; }
+  .mm .dock { padding: 18px 18px 24px; }
 }
+/* Idea 5: light version in the site colours (off-white paper, site green, orange top stripe) */
+
+.mm{background:#F7F7F6;color:#1C1C1A}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:5px;background:#E8710A;z-index:99}
+.mm .bg{filter:invert(1) hue-rotate(180deg) saturate(1.3) brightness(1.04)!important;opacity:.38}
+.mm .fade{background:
+  radial-gradient(ellipse 46% 17% at 50% 41%, rgba(247,247,246,.95) 0%, rgba(247,247,246,.7) 50%, rgba(247,247,246,0) 100%),
+  radial-gradient(ellipse 38% 10% at 50% 54.5%, rgba(247,247,246,.95) 0%, rgba(247,247,246,.7) 55%, rgba(247,247,246,0) 100%),
+  linear-gradient(180deg, rgba(247,247,246,.95) 0%, rgba(247,247,246,.5) 10%, rgba(247,247,246,0) 18%),
+  linear-gradient(0deg, rgba(247,247,246,.95) 0%, rgba(247,247,246,.6) 20%, rgba(247,247,246,0) 32%)!important}
+.mm .home img{filter:none!important}
+.mm h1{color:#1C1C1A;text-shadow:0 2px 24px rgba(255,255,255,.9)!important}
+.mm .scot{color:#1D9E75!important;text-shadow:0 1px 14px rgba(255,255,255,.95)!important}
+.mm .buttons a,.mm .buttons button{background:#fff;color:#3d3c39;border-color:#DEDDD9;font-weight:600}
+.mm .buttons a:hover,.mm .buttons button:hover{background:#1D9E75;color:#fff;border-color:#1D9E75}
+.mm .dock .stages a{background:#fff;color:#1C1C1A;border:1px solid #DEDDD9;border-left:5px solid #1D9E75;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.mm .dock .stages a small{color:#5F5E5A}
+.mm .dock .stages a:hover{background:#E1F5EE;border-color:#1D9E75}
+.mm .caption{background:rgba(255,255,255,.9)!important;color:#5F5E5A!important}
+.mm .caption a{color:#0F6E56}
+
+
+/* subtitle lines under SCOTLAND */
+.mm .sub { margin: 34px 0 0; font-size: clamp(16px, 1.45vw, 24px); line-height: 1.5; font-weight: 600; }
+.mm .sub span { display: block; }
+.mm .sub span + span { font-weight: 500; font-size: .9em; margin-top: 4px; }
+.mm .sub { color: #3d3c39; text-shadow: 0 1px 10px rgba(255,255,255,.95); }
+.mm .sub span + span { color: #5F5E5A; }
 </style>
 </head>
 <body>
-<div class="trial-bar"><span><strong>Trial page.</strong> Idea 5: the whole course as a blurred mindmap behind the headline, with the same layout as idea 4.</span><a href="index.html">All landing page ideas</a><a href="#" onclick="window.ESSFeedback &amp;&amp; window.ESSFeedback.open(event); return false;">Send us your feedback</a></div>
-<div class="rig">
-  <img class="bg" src="images/mindmap-bg.jpg" alt="A blurred mindmap of the whole National 5 and Higher Engineering Science course">
-  <div class="shade"></div>
-  <div class="panel">
+<div class="trial-bar"><span><strong>Trial page.</strong> Idea 5: the course-notes mindmap in the site colours, light and faint behind a one-line title.</span><a href="index.html">All landing page ideas</a><a href="#" onclick="window.ESSFeedback &amp;&amp; window.ESSFeedback.open(event); return false;">Send us your feedback</a></div>
+<div class="mm">
+  <img class="bg" src="images/course-mindmap-dense-bg.jpg?v=3" alt="A dense mindmap of the diagrams in the National 5 and Higher Engineering Science course notes">
+  <div class="fade"></div>
+  <div class="top">
     <a class="home" href="idea-5.html"><img src="../../images/logo.png" alt="Engineering the Future logo"></a>
-    <div class="title">
-      <h1>Engineering<br>Science<span class="scot">SCOTLAND</span></h1>
-      <p>Course notes, simulators and assessments from P7 to Advanced Higher and beyond.</p>
-    </div>
+    <nav class="buttons" aria-label="Site links">
+      <button type="button" onclick="window.ESSAbout &amp;&amp; window.ESSAbout.open(event)">About ESS</button>
+      <button type="button" onclick="window.ESSGuide &amp;&amp; window.ESSGuide.open(event)">User Guide</button>
+      <a href="../../simulators.html">Simulators</a>
+      <a href="../../teacher/login.html">Teacher area</a>
+    </nav>
   </div>
-  <div class="corner">
-    <div class="row"><button type="button" onclick="window.ESSAbout &amp;&amp; window.ESSAbout.open(event)">About ESS</button><button type="button" onclick="window.ESSGuide &amp;&amp; window.ESSGuide.open(event)">User Guide</button></div>
-    <div class="row"><a href="../../simulators.html">Simulators</a><a href="../../teacher/login.html">Teacher area</a></div>
+  <div class="title">
+    <h1>Engineering Science</h1>
+    <span class="scot">SCOTLAND</span>
+    <p class="sub"><span>Course notes, simulators and assessments for National 5, Higher and Advanced Higher</span><span>Information and ideas for lower years and school leavers</span></p>
   </div>
   <div class="dock">
-    <p class="caption">Background: the whole N5 &rarr; Higher course on one page. <a href="../../mindmap.html">Open the mindmap</a></p>
+    <p class="caption">Background: every diagram from the N5 and Higher course notes. <a href="../../mindmap.html">Open the course mindmap</a></p>
 <nav class="stages" aria-label="Choose your stage">
   <a href="bge.html"><img src="images/card-bge.jpg?v=2" alt="Two pupils building wooden models"><b>BGE</b><small>P7–S2</small></a>
   <a href="n5.html"><img src="images/card-n5.jpg" alt="Pupil building a robot"><b>National 5</b><small>SCQF level 5</small></a>
