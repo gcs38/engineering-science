@@ -35,7 +35,29 @@
     .tr-file .tr-open small{font-size:10.5px;}
     .tr-file .tr-open{border-radius:var(--radius-md) 0 0 var(--radius-md);}
     .tr-file .tr-dl{border-left:none;border-radius:0 var(--radius-md) var(--radius-md) 0;padding:7px 9px;}
-    
+    /* Level colour coding (Dec 2026): National 5 = teal, Higher = orange */
+    .tr-jump{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px;}
+    .tr-jump a{font-size:12.5px;font-weight:600;text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid var(--gray-200);color:var(--gray-600);background:var(--white);}
+    .tr-jump a.n5{border-color:var(--teal-400);color:var(--teal-800);background:var(--teal-50);}
+    .tr-jump a.h{border-color:var(--orange);color:var(--orange-dark);background:var(--orange-50);}
+    .tr-level{border-radius:var(--radius-lg);padding:0 16px 18px;margin:22px 0 10px;border:2px solid var(--gray-200);background:var(--white);scroll-margin-top:70px;}
+    .tr-level-head{display:flex;align-items:center;gap:10px;margin:0 -16px 4px;padding:11px 16px;border-radius:10px 10px 0 0;color:#fff;font-size:17px;font-weight:700;}
+    .tr-level-head small{font-size:12px;font-weight:400;opacity:.9;}
+    .tr-level.n5{border-color:var(--teal-400);background:#f6fcf9;}
+    .tr-level.n5 .tr-level-head{background:var(--teal-400);}
+    .tr-level.h{border-color:var(--orange);background:#fffaf5;}
+    .tr-level.h .tr-level-head{background:var(--orange);}
+    .tr-level.plan .tr-level-head{background:var(--gray-600);}
+    .tr-level .tr-area:first-of-type{margin-top:12px;}
+    .tr-level.n5 .tr-area{color:var(--teal-800);border-bottom-color:var(--teal-100);}
+    .tr-level.h .tr-area{color:var(--orange-dark);border-bottom-color:var(--orange-100);}
+    .tr-badge{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.3px;padding:2px 7px;border-radius:999px;margin-right:6px;vertical-align:1px;color:#fff;}
+    .tr-badge.n5{background:var(--teal-400);}
+    .tr-badge.h{background:var(--orange);}
+    .tr-row.n5{border-left:4px solid var(--teal-400);}
+    .tr-row.h{border-left:4px solid var(--orange);}
+    .tr-row.h .tr-files button{border-color:var(--orange);color:var(--orange-dark);background:var(--orange-50);}
+    .tr-row.h .tr-files button:hover{background:var(--orange-100);}
   </style>
 </head>
 <body>
@@ -71,19 +93,37 @@ var ESS_TEACHER = {"it": 600000, "s": "EWdl0tHWhE5l6crivSz7xw==", "i": "JXc9vF0v
     var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
     return crypto.subtle.deriveKey({name:'PBKDF2', salt:b64(ESS_TEACHER.s), iterations:ESS_TEACHER.it, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, false, ['decrypt']);
   }
+  function levelOf(s) {
+    s = String(s);
+    if (/^Higher\b/.test(s) || /Higher topics/.test(s)) return 'h';
+    if (/^National 5\b/.test(s) || /National 5 topics/.test(s)) return 'n5';
+    return '';
+  }
+  var LEVEL = {n5: {name: 'National 5', badge: 'N5'}, h: {name: 'Higher', badge: 'Higher'}};
+  function topicCard(t, lv) {
+    var h = '<div class="tr-row ' + lv + '"><div class="tr-topic">' + (lv ? '<span class="tr-badge ' + lv + '">' + LEVEL[lv].badge + '</span>' : '') + esc(t.title) + '</div><div class="tr-files">';
+    t.items.forEach(function (it) {
+      h += '<span class="tr-file"><button type="button" class="tr-open" data-blob="' + esc(it.blob) + '" data-name="' + esc(it.filename) + '">&#x1F4C4; ' + esc(it.label) + ' <small>(' + it.kb + ' KB)</small></button>' +
+           '<button type="button" class="tr-dl" title="Download" aria-label="Download ' + esc(it.label) + '" data-blob="' + esc(it.blob) + '" data-name="' + esc(it.filename) + '">&#x2B07;&#xFE0F;</button></span>';
+    });
+    return h + '</div></div>';
+  }
   function render(index) {
-    var h = '';
-    index.forEach(function (sec) {
-      h += '<div class="tr-area">' + esc(sec.area) + '</div><div class="tr-grid">';
-      sec.topics.forEach(function (t) {
-        h += '<div class="tr-row"><div class="tr-topic">' + esc(t.title) + '</div><div class="tr-files">';
-        t.items.forEach(function (it) {
-          h += '<span class="tr-file"><button type="button" class="tr-open" data-blob="' + esc(it.blob) + '" data-name="' + esc(it.filename) + '">&#x1F4C4; ' + esc(it.label) + ' <small>(' + it.kb + ' KB)</small></button>' +
-               '<button type="button" class="tr-dl" title="Download" aria-label="Download ' + esc(it.label) + '" data-blob="' + esc(it.blob) + '" data-name="' + esc(it.filename) + '">&#x2B07;&#xFE0F;</button></span>';
-        });
-        h += '</div></div>';
+    var groups = {plan: [], n5: [], h: []};
+    index.forEach(function (sec) { groups[levelOf(sec.area) || 'plan'].push(sec); });
+    var h = '<div class="tr-jump"><a href="#tr-plan">Course planning</a><a class="n5" href="#tr-n5">National 5</a><a class="h" href="#tr-h">Higher</a></div>';
+    [['plan', 'Course planning', 'Learning outcomes for every topic'], ['n5', 'National 5', 'Answers, unit tests and marking instructions'], ['h', 'Higher', 'Answers, unit tests and marking instructions']].forEach(function (g) {
+      var key = g[0], secs = groups[key];
+      if (!secs.length) return;
+      h += '<section class="tr-level ' + key + '" id="tr-' + key + '"><div class="tr-level-head">' + g[1] + ' <small>' + g[2] + '</small></div>';
+      secs.forEach(function (sec) {
+        var area = key === 'plan' ? '' : String(sec.area).replace(/^(National 5|Higher)\s*[\u2014-]\s*/, '');
+        if (area) h += '<div class="tr-area">' + esc(area) + '</div>';
+        h += '<div class="tr-grid"' + (area ? '' : ' style="margin-top:12px"') + '>';
+        sec.topics.forEach(function (t) { h += topicCard(t, key === 'plan' ? levelOf(t.title) : key); });
+        h += '</div>';
       });
-      h += '</div>';
+      h += '</section>';
     });
     var body = document.getElementById('res-body');
     body.innerHTML = h;
