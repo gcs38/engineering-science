@@ -294,7 +294,7 @@ var PRINT_VERSIONS = {
   "control": [32, 20, 13],
   "drive-systems": [27, 14, 7],
   "pneumatics": [40, 18, 10],
-  "structures-forces": [27, 16, 12],
+  "structures-forces": [29, 18, 12],
   "materials": [20, 10, 7],
   "higher-systems-approach": [29, 14, 10],
   "higher-energy-efficiency": [28, 13, 8],
