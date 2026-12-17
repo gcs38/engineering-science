@@ -86,7 +86,7 @@
     if (main) main.style.display = 'none';
     var d = document.createElement('div');
     d.className = 'ess-tz'; d.id = 'ess-tz-gate';
-    d.innerHTML = '<h2>Teacher Zone</h2><p>Enter the teacher password to make test papers, homework, worksheets and prelims. Teachers can request the password from the <a href="../../teacher/login.html">Teacher area</a> page.</p>' +
+    d.innerHTML = '<h2>Teacher Zone</h2><p>Enter the teacher password to make test papers, homework, worksheets and prelims. Teachers can request the password from the <a href="../../teacher/login.html">Teacher area</a> page.</p><p>A bonus to the ESS unit tests, which remain available in <a href="../../teacher/resources.html">Teacher resources</a>.</p>' +
       '<form autocomplete="off"><input type="password" placeholder="Teacher password" aria-label="Teacher password"><button type="submit">Open the Teacher Zone</button></form>' +
       '<div class="err"></div><p style="margin:14px 0 0"><a href="./">Pupils: go to the revision questions</a></p>';
     (main && main.parentNode ? main.parentNode : document.body).insertBefore(d, main || null);
