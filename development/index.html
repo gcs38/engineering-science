@@ -19,18 +19,6 @@
     .footer { margin-left: 0; }
     .dev-wrap { max-width: 980px; margin: 0 auto; padding: 28px 32px 48px; }
     .dev-h2 { font-family: var(--font-display); font-size: 20px; font-weight: 700; margin-bottom: 12px; color: var(--gray-900); }
-    .dev-status { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 36px; }
-    .dev-card { background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius-lg); padding: 20px 22px; }
-    .dev-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .dev-card ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
-    .dev-card li { font-size: 14px; line-height: 1.45; color: var(--gray-900); padding-left: 24px; position: relative; }
-    .dev-card li::before { content: ""; position: absolute; left: 0; top: 2px; width: 16px; height: 16px; border-radius: 50%; }
-    .dev-card li.ok::before { background: var(--teal-400) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-4.8' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat; }
-    .dev-card li.wait::before { background: var(--orange-100) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 4.5v4l2.5 1.5' fill='none' stroke='%23C25A00' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat; }
-    .dev-card .note { font-size: 13px; color: var(--gray-600); margin-top: 12px; line-height: 1.5; }
-    .dev-tag { font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px; }
-    .dev-tag.green { background: var(--teal-50); color: var(--teal-800); }
-    .dev-tag.amber { background: var(--orange-50); color: var(--orange-dark); }
     .dev-todo-intro { font-size: 13px; color: var(--gray-600); margin-bottom: 10px; }
     .dev-todo { list-style: none; border-top: 1px solid var(--gray-200); }
     .dev-todo li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 9px 2px; border-bottom: 1px solid var(--gray-200); font-size: 13px; line-height: 1.45; color: var(--gray-600); }
@@ -42,7 +30,22 @@
     .dev-todo li.done .n { color: var(--teal-400); }
     .dev-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: var(--radius-sm); background: var(--orange); color: var(--white); font-weight: 600; font-size: 12.5px; text-decoration: none; white-space: nowrap; }
     .dev-btn:hover { background: var(--orange-dark); }
-    @media (max-width: 700px) { .dev-status { grid-template-columns: minmax(0, 1fr); } }
+    .dev-intro { font-size: 14px; color: var(--gray-600); line-height: 1.55; margin-bottom: 14px; max-width: 820px; }
+    .dev-key { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 12.5px; color: var(--gray-600); margin-bottom: 14px; align-items: center; }
+    .log { width: 100%; border-collapse: collapse; margin-bottom: 40px; font-size: 13.5px; }
+    .log th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--gray-600); padding: 8px 10px; border-bottom: 2px solid var(--gray-200); background: var(--gray-50); }
+    .log td { padding: 10px; border-bottom: 1px solid var(--gray-200); vertical-align: top; line-height: 1.5; color: var(--gray-900); }
+    .log td.d { white-space: nowrap; font-weight: 700; color: var(--teal-800); width: 92px; }
+    .log td.w { width: 210px; font-weight: 600; }
+    .log td.w small { display: block; font-weight: 400; color: var(--gray-600); font-size: 12px; }
+    .log tr.newday td { border-top: 2px solid var(--gray-200); }
+    .pr { display: inline-block; margin-top: 5px; font-size: 11.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+    .pr.yes { background: var(--orange-50); color: var(--orange-dark); border: 1px solid var(--orange-100); }
+    .pr.no { background: var(--gray-100); color: var(--gray-600); }
+    .dev-wip { margin-left: auto; font-size: 12px; font-weight: 700; color: var(--orange-dark); background: var(--orange-50); border: 1px solid var(--orange-100); padding: 3px 11px; border-radius: var(--radius-sm); white-space: nowrap; }
+    .dev-btn.small { padding: 4px 10px; font-size: 11.5px; background: var(--gray-100); color: var(--gray-600); border: 1px solid var(--gray-200); }
+    .dev-btn.small:hover { background: var(--gray-200); color: var(--gray-900); }
+    @media (max-width: 760px) { .log thead { display: none; } .log tr { display: block; border-bottom: 1px solid var(--gray-200); padding: 6px 0; } .log td { display: block; border: none; padding: 3px 4px; width: auto; } .log tr.newday td { border-top: none; } }
     @media (max-width: 600px) { .dev-hero { padding: 22px 18px; } .dev-wrap { padding: 20px 14px 40px; } }
   </style>
 </head>
@@ -67,50 +70,51 @@
   <header class="dev-hero">
     <div class="crumb"><a href="../index.html">Home</a> &rsaquo; Site development</div>
     <h1>Site development</h1>
-    <p>Where Engineering Science Scotland is up to, and what we are working on next. We would love your views, especially on the new landing page ideas. Use the Feedback button on any page to tell us what you think.</p>
+    <p>A record of every update to Engineering Science Scotland, and what we are working on next. If you have printed course notes, check the record below to see whether they have changed since. Use the Feedback button on any page to tell us about anything that needs fixing or could be improved.</p>
   </header>
 
   <main class="dev-wrap">
-    <h2 class="dev-h2">What&rsquo;s on the site now</h2>
-    <div class="dev-status">
-      <section class="dev-card">
-        <h3>National 5 <span class="dev-tag green">Complete</span></h3>
-        <ul>
-          <li class="ok">Course notes</li>
-          <li class="ok">Printable course notes</li>
-          <li class="ok">Answers to the course notes</li>
-          <li class="ok">Unit tests</li>
-          <li class="ok">Marking instructions for the unit tests</li>
-        </ul>
-        <p class="note">All complete and available on the site. Unit tests and marking instructions are in the Teacher area.</p>
-      </section>
-      <section class="dev-card">
-        <h3>Higher <span class="dev-tag amber">Nearly there</span></h3>
-        <ul>
-          <li class="ok">Course notes: complete</li>
-          <li class="ok">Printable course notes: complete</li>
-          <li class="wait">Unit tests: available, not yet verified</li>
-          <li class="wait">Marking instructions for the unit tests: available, not yet verified</li>
-        </ul>
-        <p class="note">Unit tests and marking instructions are in the Teacher area.</p>
-      </section>
-    </div>
+    <h2 class="dev-h2">Record of updates</h2>
+    <p class="dev-intro">Newest first. Every set of online course notes shows its &ldquo;Last updated&rdquo; date at the top, and every printable PDF shows its version date at the foot of each page. If your printed copy is older than an update marked &ldquo;reprint&rdquo; below, download and print the new version.</p>
+    <div class="dev-key"><span>Key:</span><span class="pr yes">Printable notes updated: reprint</span><span class="pr no">Printable notes unchanged</span></div>
+    <table class="log">
+      <thead><tr><th>Date</th><th>What changed</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr class="newday"><td class="d">17 Dec 2026</td><td class="w">N5 Structures and Forces<small>Course notes, Section 3 (Levers)</small></td><td>The lever diagrams for Arrangements 2 and 3 are corrected: the applied force now acts upwards from underneath the lever, and a small black dot above the fulcrum shows it is a fixed point.<br><span class="pr yes">Printable notes updated: reprint</span></td></tr>
+        <tr><td class="d"></td><td class="w">N5 Pneumatics<small>Course notes, Section 4 (Shuttle valve)</small></td><td>The shuttle valve simulator is corrected so that the cylinder in-strokes when both valves are released. The two 3/2 valves were piped the wrong way round. The printable notes now show the corrected circuit.<br><span class="pr yes">Printable notes updated: reprint</span></td></tr>
+        <tr><td class="d"></td><td class="w">Teacher area<small>National 5 Paper Builder</small></td><td>New: build extra worksheets, homework, class tests and full 110-mark prelims from the past-paper question bank, as PDF or Word files. A bonus alongside the ESS unit tests, which remain the core assessments.</td></tr>
+        <tr><td class="d"></td><td class="w">National 5 Revision<small>Revision module</small></td><td>The Revision module now uses the standard ESS top bar, so you can move around the site from it in the same way as from any other page.</td></tr>
+        <tr class="newday"><td class="d">16 Dec 2026</td><td class="w">National 5 Revision<small>New revision module</small></td><td>New: theory flashcards and quizzes, past-paper calculations with new values and marking instructions, and past-paper written questions. Open it from the Revision button on the home page or the National 5 page. The User Guide is updated to describe it.</td></tr>
+        <tr class="newday"><td class="d">12 Dec 2026</td><td class="w">N5 Structures and Forces<small>Course notes, Tasks 4 and 5, Section 6</small></td><td>Task 4 has a free-body diagram tip and simple diagrams for questions 1 to 3. Section 6 has a new step-by-step worked example of the triangle of forces (a wall crane). Task 5 is reworked, with a new question 5 (a footbridge). The answers are updated to match.<br><span class="pr yes">Printable notes updated: reprint</span></td></tr>
+        <tr class="newday"><td class="d">11 Dec 2026</td><td class="w">Exam, Assignment and Top Tips pages<small>National 5 and Higher</small></td><td>The Higher exam and Top Tips advice is updated (significant figures, units and the wording of several tips) and the Higher exam page is reorganised. The &ldquo;Not checked yet&rdquo; banners are removed from these pages.</td></tr>
+        <tr class="newday"><td class="d">10 Dec 2026</td><td class="w">Higher Engineering Roles and Impacts<small>Course notes, Sections 1, 3 and 6</small></td><td>The other branches of engineering now give aeronautical and production engineering as examples (software engineering is removed). The mechanical engineer&rsquo;s knowledge in the Section 3 table is reworded (bearing types), and Section 6 now says &ldquo;no longer valid examples&rdquo;.<br><span class="pr yes">Printable notes updated: reprint</span></td></tr>
+        <tr><td class="d"></td><td class="w">Teacher area<small>Unit tests and marking instructions</small></td><td>All Higher and National 5 unit tests and marking instructions are rewritten in a new layout, with boxes for calculations and lines for written answers. National 5 and Higher resources are now colour-coded.</td></tr>
+        <tr class="newday"><td class="d">9 Dec 2026</td><td class="w">Whole site<small>Home page, level pages and About ESS</small></td><td>New home page, with new pages for BGE, National 5, Higher, Advanced Higher and Beyond. About ESS now has short profiles of the three of us. National 5, Higher and combined mindmaps are added.</td></tr>
+        <tr><td class="d"></td><td class="w">Simulators<small>N5 and Higher course notes with simulators</small></td><td>Every simulator is updated to its latest version (No Pressure V4.1, NoStress V2.5, NoGrind V1.9, NoResistance V1.7, NoNANDSense V2.4, NoSyntax V2.2, NODEarama V1.2). The Simulators page now shows each version&rsquo;s release date. The text of the notes is unchanged.<br><span class="pr no">Printable notes unchanged</span></td></tr>
+        <tr class="newday"><td class="d">7 Dec 2026</td><td class="w">All N5 and Higher topics<small>Course notes, Review and Reflect</small></td><td>Every topic now ends with a Review and Reflect section, in which pupils make their own revision summary (aide-memoire).<br><span class="pr yes">Printable notes updated: reprint</span></td></tr>
+        <tr><td class="d"></td><td class="w">All N5 and Higher topics<small>Printable course notes</small></td><td>The printable notes now come in three versions: Full (with space for answers), Condensed (with tasks) and Condensed (without tasks). Choose one from the Printable course notes card on each topic page. All printable notes made before 7 December are out of date.<br><span class="pr yes">Printable notes updated: reprint</span></td></tr>
+      </tbody>
+    </table>
 
-    <h2 class="dev-h2">What we&rsquo;re working on next</h2>
-    <p class="dev-todo-intro">Our to-do list, in order.</p>
+    <h2 class="dev-h2">To-do list and future developments</h2>
+    <p class="dev-todo-intro">What we have done recently, and what we are working on next, in order.</p>
     <ol class="dev-todo">
       <li class="done"><span class="n">1</span><span class="t"><strong>Add a revision summary task to the end of every section</strong> &middot; pupils create an aide-memoire, at National 5 and Higher</span><span class="dev-done">Done</span></li>
-      <li class="done"><span class="n">2</span><span class="t"><strong>Try three variations of printable notes</strong> &middot; full, condensed (with tasks) and condensed (no tasks), trialled first on Higher Structures and Forces</span><span class="dev-done">Done</span></li>
-      <li class="done"><span class="n">3</span><span class="t"><strong>Create a stunning ESS landing page</strong> &middot; a new front page to spark the interest of 13 to 18 year olds, with new landing pages for BGE, National 5, Higher, Advanced Higher and Beyond. Now live as the ESS home page; the other options are kept in Landing page ideas</span><a class="dev-btn" href="landing-ideas/index.html">Landing page ideas &rarr;</a><span class="dev-done">Done</span></li>
-      <li class="done"><span class="n">4</span><span class="t"><strong>Enhance the About ESS section</strong> &middot; with short personal profiles of Graham, Ash and Peter. Now live in the About ESS button</span><a class="dev-btn" href="about-draft.html">About ESS draft &rarr;</a><span class="dev-done">Done</span></li>
-      <li class="done"><span class="n">5</span><span class="t"><strong>Create N5, Higher and combined mindmaps, and consider how best to use them</strong> &middot; one-page A3 visual summaries built from the aide-memoires, with diagrams, simulator snapshots and cross-links between topics. The N5 and Higher mindmaps are now in the Summary box on each level page</span><a class="dev-btn" href="../n5/mindmap.html">N5 mindmap &rarr;</a><a class="dev-btn" href="../higher/mindmap.html">Higher mindmap &rarr;</a><a class="dev-btn" href="../mindmap.html">Combined mindmap &rarr;</a><span class="dev-done">Done</span></li>
-      <li class="first"><span class="n">6</span><span class="t"><strong>Work on the Advanced Higher course notes</strong> &middot; in the same style as National 5 and Higher</span><a class="dev-btn" href="../ah/index.html">Advanced Higher page &rarr;</a></li>
-      <li><span class="n">7</span><span class="t"><strong>Publicise the completion of the Higher section on Facebook</strong></span></li>
-      <li><span class="n">8</span><span class="t"><strong>Survey registered teachers</strong> &middot; how they use the site, and their ideas for improvements</span></li>
-      <li><span class="n">9</span><span class="t"><strong>Teacher tips</strong> &middot; short guides on how to explain concepts that pupils often find tricky</span></li>
-      <li><span class="n">10</span><span class="t"><strong>Practical activities</strong> &middot; hands-on activities that support the learning in each topic</span></li>
-      <li><span class="n">11</span><span class="t"><strong>How to introduce Engineering Science into your school</strong> &middot; the essentials and the nice-to-haves, with a recommended kit and supplier list</span></li>
-      <li><span class="n">12</span><span class="t"><strong>What now?</strong> &middot; where Engineering Science can take you after school</span><a class="dev-btn" href="../beyond/index.html">Beyond page &rarr;</a></li>
+      <li class="done"><span class="n">2</span><span class="t"><strong>Three versions of the printable notes for every topic</strong> &middot; Full, Condensed (with tasks) and Condensed (without tasks), for all National 5 and Higher topics, chosen from the Printable course notes card</span><span class="dev-done">Done</span></li>
+      <li class="done"><span class="n">3</span><span class="t"><strong>Create a stunning ESS landing page</strong> &middot; a new front page to spark the interest of 13 to 18 year olds, with new landing pages for BGE, National 5, Higher, Advanced Higher and Beyond. Now live as the ESS home page</span><a class="dev-btn small" href="landing-ideas/index.html">Landing page ideas, kept for possible future use &rarr;</a><span class="dev-done">Done</span></li>
+      <li class="done"><span class="n">4</span><span class="t"><strong>Enhance the About ESS section</strong> &middot; with short personal profiles of Graham, Ash and Peter. Now live in the About ESS button</span><span class="dev-done">Done</span></li>
+      <li class="done"><span class="n">5</span><span class="t"><strong>Create N5, Higher and combined mindmaps, and consider how best to use them</strong> &middot; one-page A3 visual summaries built from the aide-memoires. The N5 and Higher mindmaps are in the Summary box on each level page</span><a class="dev-btn" href="../n5/mindmap.html">N5 mindmap &rarr;</a><a class="dev-btn" href="../higher/mindmap.html">Higher mindmap &rarr;</a><a class="dev-btn" href="../mindmap.html">Combined mindmap &rarr;</a><span class="dev-done">Done</span></li>
+      <li class="done"><span class="n">6</span><span class="t"><strong>Update all simulators to their latest versions</strong> &middot; throughout the National 5 and Higher notes, with release dates on the Simulators page</span><a class="dev-btn" href="../simulators.html">Simulators &rarr;</a><span class="dev-done">Done</span></li>
+      <li class="done"><span class="n">7</span><span class="t"><strong>Rewrite the unit tests and marking instructions</strong> &middot; National 5 and Higher, in a new layout with boxes for calculations and lines for written answers (in the Teacher area)</span><span class="dev-done">Done</span></li>
+      <li class="done"><span class="n">8</span><span class="t"><strong>Tell registered teachers that the Higher section is complete</strong></span><span class="dev-done">Done</span></li>
+      <li class="done"><span class="n">9</span><span class="t"><strong>Add Ash&rsquo;s National 5 Revision module and Paper Builder</strong> &middot; revision questions for pupils from the Revision button, and the Paper Builder for teachers in the Teacher area</span><a class="dev-btn" href="../n5/revision/index.html">Revision &rarr;</a><span class="dev-done">Done</span></li>
+      <li class="first"><span class="n">10</span><span class="t"><strong>Keep a record of updates</strong> &middot; so you can check whether notes you have printed have changed since (above)</span><span class="dev-wip">In progress</span></li>
+      <li class="first"><span class="n">11</span><span class="t"><strong>Work on the Advanced Higher course notes</strong> &middot; in the same style as National 5 and Higher</span><a class="dev-btn" href="../ah/index.html">Advanced Higher page &rarr;</a></li>
+      <li><span class="n">12</span><span class="t"><strong>Survey registered teachers</strong> &middot; how they use the site, and their ideas for improvements</span></li>
+      <li><span class="n">13</span><span class="t"><strong>Teacher tips</strong> &middot; short guides on how to explain concepts that pupils often find tricky</span></li>
+      <li><span class="n">14</span><span class="t"><strong>Practical activities</strong> &middot; hands-on activities that support the learning in each topic</span></li>
+      <li><span class="n">15</span><span class="t"><strong>How to introduce Engineering Science into your school</strong> &middot; the essentials and the nice-to-haves, with a recommended kit and supplier list</span></li>
+      <li><span class="n">16</span><span class="t"><strong>What now?</strong> &middot; where Engineering Science can take you after school</span><a class="dev-btn" href="../beyond/index.html">Beyond page &rarr;</a></li>
     </ol>
   </main>
 </div>
