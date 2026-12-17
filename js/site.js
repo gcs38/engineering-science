@@ -567,8 +567,18 @@ function renderTeacherDocs(topicKey, containerId) {
   function closeAboutPanel() {
     var overlay = document.getElementById('essab-overlay');
     if (overlay) overlay.classList.remove('open');
+    if ((location.hash || '').toLowerCase() === '#about' && window.history && history.replaceState) {
+      history.replaceState(null, '', location.pathname + location.search);
+    }
   }
   window.ESSAbout = { open: openAboutPanel, close: closeAboutPanel };
+  // A link ending #about (e.g. engineeringsciencescotland.co.uk/#about) opens About ESS straight away
+  function aboutFromHash() {
+    if ((location.hash || '').toLowerCase() === '#about') openAboutPanel();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', aboutFromHash);
+  else aboutFromHash();
+  window.addEventListener('hashchange', aboutFromHash);
   // ---- User guide pop-out (same style as About ESS) ----
   function openGuidePanel(e) {
     if (e) e.preventDefault();
