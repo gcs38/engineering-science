@@ -114,6 +114,7 @@
 
   function showTeacherZone(open) {
     var h = document.getElementById('ess-hide-tz'); if (h) h.remove();
+    setTimeout(fitHeader, 0);
     var gate = document.getElementById('ess-tz-gate'); if (gate) gate.remove();
     var main = document.getElementById('mainContent'); if (main) main.style.display = '';
     if (open) { var b = document.getElementById('paperHeaderBtn'); if (b) b.click(); }
@@ -157,8 +158,23 @@
     });
   }
 
+  // Ash's second bar (module logo, Home/Topics button, quiz score, Paper Builder button):
+  // hidden when it has nothing to show, i.e. the module's opening screen for pupils
+  function fitHeader() {
+    var h = document.querySelector('.header'); if (!h) return;
+    var shown = ['paperHeaderBtn', 'homeHeaderBtn', 'headerScore'].some(function (id) {
+      var e = document.getElementById(id); return e && getComputedStyle(e).display !== 'none';
+    });
+    var want = shown ? '' : 'none';
+    if (h.style.display !== want) h.style.display = want;
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
-    relabel(); new MutationObserver(relabel).observe(document.body, { childList: true, subtree: true });
+    relabel(); fitHeader();
+    new MutationObserver(function () { relabel(); fitHeader(); }).observe(document.body, { childList: true, subtree: true });
+    ['paperHeaderBtn', 'homeHeaderBtn', 'headerScore'].forEach(function (id) {
+      var e = document.getElementById(id); if (e) new MutationObserver(fitHeader).observe(e, { attributes: true, attributeFilter: ['style', 'class'] });
+    });
     // Ash testing the file on his own computer: no site top bar, and everything shows, as before
     if (location.protocol === 'file:') { document.documentElement.style.setProperty('--ess-tb', '0px'); showTeacherZone(false); return; }
 
