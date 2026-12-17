@@ -5,8 +5,10 @@
    (and pictures/ if it has changed) and the line above is added back if it is missing.
 
    What this file does:
-   1. Pupils: hides the Teacher Zone button, so the page is the pupil revision tool only.
-   2. Teachers: shows the Teacher Zone after the teacher password has been checked. The password is the
+   Ash's module calls its teacher tools the "Teacher Zone"; on ESS they are the "Paper Builder", part of the
+   Teacher area, so this file relabels them (button, hover text and page heading).
+   1. Pupils: hides the Paper Builder (Teacher Zone) button, so the page is the pupil revision tool only.
+   2. Teachers: shows the Paper Builder after the teacher password has been checked. The password is the
       one used on teacher/resources.html; it is checked against that page's encrypted file list, so it
       stays correct if the teacher password is changed there. Opening the module from the Teacher
       resources page (same tab) carries the password over, so teachers are not asked again.
@@ -15,14 +17,14 @@
       Feedback button) from js/site.js and css/style.css, so navigation matches the rest of the site,
       and the GoatCounter page count. Only the top-bar rules are taken from style.css, so the site's
       styles cannot change the look of Ash's module.
-   Note: this keeps the Teacher Zone out of pupils' way; it is not strong security (the question bank
+   Note: this keeps the Paper Builder out of pupils' way; it is not strong security (the question bank
    and marking instructions are in the pupil side anyway). */
 (function () {
   var PW_KEY = 'ess-teacher-pw';                 // same key as teacher/resources.html
   var RESOURCES = '../../teacher/resources.html';
   var wantTeacher = /[?&]zone=teacher\b/.test(location.search);
 
-  // 1. hide the Teacher Zone button straight away (before the page draws)
+  // 1. hide the Paper Builder (Teacher Zone) button straight away (before the page draws)
   var hide = document.createElement('style');
   hide.id = 'ess-hide-tz';
   hide.textContent = '#paperHeaderBtn{display:none!important}';
@@ -42,6 +44,7 @@
     '.topbar{z-index:1000;font-family:"Segoe UI",Calibri,Arial,sans-serif;visibility:hidden}' +
     '.topbar.ess-ready{visibility:visible}' +
     '.topbar a{text-decoration:none}' +
+    '.ess-pb-sub{margin:4px 0 14px;font-size:13.5px;line-height:1.55;color:#0F6E56}.ess-pb-sub a{color:#085041}' +
     '.ess-tz{max-width:440px;margin:40px auto;padding:26px 24px;background:#fff;border:1px solid #cbd5e1;border-top:5px solid #E8710A;border-radius:14px;text-align:center;font-family:"DM Sans",Arial,sans-serif}' +
     '.ess-tz h2{margin:0 0 6px;font-size:20px;color:#1C1C1A}.ess-tz p{margin:0 0 14px;font-size:13.5px;color:#64748b;line-height:1.55}' +
     '.ess-tz input{width:100%;box-sizing:border-box;padding:10px 12px;font-size:15px;text-align:center;border:1px solid #cbd5e1;border-radius:9px;margin-bottom:10px;font-family:inherit}' +
@@ -121,8 +124,8 @@
     if (main) main.style.display = 'none';
     var d = document.createElement('div');
     d.className = 'ess-tz'; d.id = 'ess-tz-gate';
-    d.innerHTML = '<h2>Teacher Zone</h2><p>Enter the teacher password to make test papers, homework, worksheets and prelims. Teachers can request the password from the <a href="../../teacher/login.html">Teacher area</a> page.</p><p>A bonus to the ESS unit tests, which remain available in <a href="../../teacher/resources.html">Teacher resources</a>.</p>' +
-      '<form autocomplete="off"><input type="password" placeholder="Teacher password" aria-label="Teacher password"><button type="submit">Open the Teacher Zone</button></form>' +
+    d.innerHTML = '<h2>Paper Builder</h2><p>Part of the ESS Teacher area. Enter the Teacher area password to build worksheets, homework, class tests and prelims. Teachers can request the password from the <a href="../../teacher/login.html">Teacher area</a> page.</p><p>A bonus to the ESS unit tests, which remain available in <a href="../../teacher/resources.html">Teacher resources</a>.</p>' +
+      '<form autocomplete="off"><input type="password" placeholder="Teacher password" aria-label="Teacher password"><button type="submit">Open the Paper Builder</button></form>' +
       '<div class="err"></div><p style="margin:14px 0 0"><a href="./">Pupils: go to the revision questions</a></p>';
     (main && main.parentNode ? main.parentNode : document.body).insertBefore(d, main || null);
     var f = d.querySelector('form'), inp = d.querySelector('input'), btn = d.querySelector('button'), err = d.querySelector('.err');
@@ -136,7 +139,26 @@
     inp.focus();
   }
 
+  // Ash's "Teacher Zone" shown as the ESS "Paper Builder"
+  var PB = 'Paper Builder';
+  function relabel() {
+    var b = document.getElementById('paperHeaderBtn');
+    if (b) {
+      if (b.title && b.title.indexOf('Teacher Zone') > -1) b.title = 'Paper Builder: build worksheets, homework, class tests and prelims';
+      var sp = b.querySelector('span'); if (sp && sp.textContent !== PB) sp.textContent = PB;
+    }
+    document.querySelectorAll('.tz-title').forEach(function (t) {
+      if (t.textContent.trim() === 'Teacher Zone') {
+        t.textContent = PB;
+        var sub = document.createElement('div'); sub.className = 'ess-pb-sub';
+        sub.innerHTML = 'Build worksheets, homework, class tests and prelims. Part of the ESS <a href="../../teacher/resources.html">Teacher area</a>, and a bonus to the ESS unit tests, which remain available in Teacher resources.';
+        t.parentNode.insertBefore(sub, t.nextSibling);
+      }
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
+    relabel(); new MutationObserver(relabel).observe(document.body, { childList: true, subtree: true });
     // Ash testing the file on his own computer: no site top bar, and everything shows, as before
     if (location.protocol === 'file:') { document.documentElement.style.setProperty('--ess-tb', '0px'); showTeacherZone(false); return; }
 
