@@ -62,7 +62,7 @@ def footer(title, version):
     return (
         '<div style="font-family:Arial,sans-serif;font-size:7px;color:#64748b;width:100%;'
         'padding:0 12mm;display:flex;justify-content:space-between;">'
-        f'<span>Engineering Science Scotland &middot; {LEVEL_LABEL} &middot; {html.escape(title)} &mdash; Course Notes &middot; Version: {html.escape(version)}</span>'
+        f'<span>Engineering Science Scotland &middot; {LEVEL_LABEL} &middot; {html.escape(title)} &mdash; ' + ('Tasks only' if MODE == 'tasks' else 'Course Notes') + f' &middot; Version: {html.escape(version)}</span>'
         '<span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span></div>'
     )
 
@@ -107,7 +107,7 @@ with sync_playwright() as p:
             src = f.evaluate("e => e.src || ''")
             live = re.sub(r"^https?://[^/]+/", "https://engineeringsciencescotland.co.uk/", src)
             qrs.append(qr_svg(live) if src and "aide-memoire" not in src and f.evaluate("e => e.tagName") == "IFRAME" else None)
-            if BLANK.search(src):
+            if BLANK.search(src) or MODE == 'tasks':
                 sims.append(None); continue
             try:
                 f.scroll_into_view_if_needed(); pg.wait_for_timeout(2000)
@@ -122,7 +122,7 @@ with sync_playwright() as p:
             "level": LEVEL, "levelLabel": LEVEL_LABEL,
             "logo": HOST + "/images/logo.png",
         })
-        pg.evaluate(MODEJS, {"mode": MODE})
+        pg.evaluate(MODEJS, {"mode": MODE, "qr": qr_svg(BASE_URL.format(t["path"]))})
         pg.wait_for_timeout(400)
         pg.emulate_media(media="print")
         out = os.path.join(OUT, key + "-" + MODE + ".pdf")
