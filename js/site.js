@@ -303,9 +303,9 @@ var PRINT_VERSIONS = {
   "higher-digital": [37, 18, 10],
   "higher-control": [45, 26, 18],
   "higher-drive-systems": [55, 24, 15],
-  "higher-materials": [48, 25, 16],
+  "higher-materials": [47, 24, 16],
   "higher-pneumatics": [35, 21, 9],
-  "higher-structures-forces": [51, 28, 17]
+  "higher-structures-forces": [52, 28, 17]
 };
 
 /* ============================================================
