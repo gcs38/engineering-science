@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Nodal Analysis &mdash; Advanced Higher Course Notes &mdash; Engineering Science Scotland</title>
+  <link rel="stylesheet" href="../../../css/style.css">
+  <style>
+    .notes-wrap { max-width: 860px; margin: 0 auto; padding: 16px 32px 80px; }
+    .back-link { display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--teal-600);text-decoration:none;margin-bottom:6px; }
+    .back-link:hover { color:var(--teal-800); }
+
+    .notes-h1 { font-family:"DM Serif Display",serif; font-size:26px; letter-spacing:-.5px; color:var(--teal-800); margin:32px 0 12px; padding-bottom:8px; border-bottom:2px solid var(--teal-100); scroll-margin-top:100px; }
+    .notes-h2 { font-family:"DM Serif Display",serif; font-size:20px; color:var(--teal-600); margin:24px 0 10px; scroll-margin-top:100px; }
+    .notes-h3 { font-size:15px; font-weight:600; color:var(--gray-900); margin:18px 0 8px; }
+    .notes-p { font-size:14px; color:var(--gray-600); line-height:1.8; margin-bottom:12px; }
+    .notes-p strong { color:var(--gray-900); }
+    .notes-ul, .notes-ol { padding-left:22px; margin-bottom:14px; }
+    .notes-ul li, .notes-ol li { font-size:14px; color:var(--gray-600); line-height:1.7; margin-bottom:5px; }
+
+    .key-point { background:var(--teal-50); border-left:4px solid var(--teal-400); border-radius:0 var(--radius-md) var(--radius-md) 0; padding:12px 16px; margin:14px 0; font-size:14px; color:var(--teal-800); font-weight:500; }
+    .warning { background:#FFF7ED; border-left:4px solid #F97316; border-radius:0 var(--radius-md) var(--radius-md) 0; padding:12px 16px; margin:14px 0; font-size:14px; color:#9A3412; }
+    .spec-note { background:var(--gray-50); border:1px solid var(--gray-200); border-radius:var(--radius-md); padding:10px 14px; margin:10px 0; font-size:12px; color:var(--gray-500); }
+    .spec-note strong { color:var(--gray-900); }
+    .extension-note { background:#faf5ff; border-left:4px solid #8b5cf6; border-radius:0 var(--radius-md) var(--radius-md) 0; padding:12px 16px; margin:14px 0; font-size:13px; color:#5b21b6; }
+
+    /* Component symbol grid */
+    .comp-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:12px; margin:16px auto; justify-items:center; justify-content:center; text-align:center; }
+    .comp-card-sym { background:white; border:1px solid var(--gray-200); border-radius:var(--radius-md); padding:14px 12px 10px; text-align:center; width:100%; }
+    .comp-card-sym svg { display:block; margin:0 auto 8px; }
+    .comp-card-sym .comp-name { font-size:12px; font-weight:700; color:var(--gray-900); }
+    .comp-card-sym .comp-unit { font-size:11px; color:var(--gray-400); margin-top:2px; }
+
+    /* Formula boxes */
+    .formula-box { background:white; border:2px solid var(--teal-100); border-radius:var(--radius-lg); padding:16px 20px; margin:16px 0; text-align:center; }
+    .formula { font-size:18px; font-weight:600; color:var(--teal-800); font-family:monospace; letter-spacing:.02em; }
+    .formula-sub { font-size:12px; color:var(--gray-400); margin-top:6px; }
+    .triangle-box { display:inline-block; background:var(--teal-50); border:2px solid var(--teal-200); border-radius:var(--radius-md); padding:16px 24px; margin:10px 0; }
+    .triangle-top { font-size:20px; font-weight:900; color:var(--teal-800); font-family:monospace; border-bottom:2px solid var(--teal-400); padding-bottom:8px; margin-bottom:8px; text-align:center; }
+    .triangle-bottom { display:flex; gap:0; }
+    .triangle-cell { flex:1; font-size:20px; font-weight:900; color:var(--teal-800); font-family:monospace; text-align:center; padding:0 8px; }
+    .triangle-cell + .triangle-cell { border-left:2px solid var(--teal-400); }
+
+    /* Inline fraction (for any calculation that divides one value by another —
+       used instead of the ÷ symbol or a forward slash, in both formula boxes
+       and inline within worked-example steps) */
+    .frac { display:inline-flex; flex-direction:column; align-items:center; justify-content:center; vertical-align:middle; margin:0 4px; line-height:1.25; font-weight:inherit; }
+    .frac .frac-n { padding:0 4px 2px; border-bottom:1.5px solid currentColor; }
+    .frac .frac-d { padding:2px 4px 0; }
+
+    /* Worked examples */
+    .worked-example { background:var(--gray-50); border:1px solid var(--gray-200); border-radius:var(--radius-lg); padding:18px 20px; margin:16px 0; }
+    .worked-example-title { font-size:13px; font-weight:600; color:var(--teal-600); margin-bottom:10px; text-transform:uppercase; letter-spacing:.5px; }
+    .step { display:flex; gap:12px; margin-bottom:10px; }
+    .step-num { width:24px; height:24px; border-radius:50%; background:var(--teal-400); color:white; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px; }
+    .step-content { font-size:13px; color:var(--gray-600); line-height:1.6; flex:1; }
+    .step-content strong { color:var(--gray-900); }
+
+    /* Tables */
+    .data-table { width:100%; border-collapse:collapse; margin:14px 0 20px; font-size:13px; }
+    .data-table th { background:var(--teal-800); color:white; padding:8px 12px; text-align:left; }
+    .data-table td { padding:8px 12px; border-bottom:1px solid var(--gray-200); color:var(--gray-600); }
+    .data-table tr:nth-child(even) td { background:var(--gray-50); }
+    .data-table td.answer-cell { background:var(--gray-50); min-width:80px; min-height:32px; }
+
+    /* Assignment boxes */
+    .assignment { background:white; border:2px solid var(--teal-400); border-radius:var(--radius-lg); margin:24px 0; overflow:hidden; }
+    .assignment-header { background:var(--teal-400); padding:12px 18px; display:flex; align-items:center; gap:10px; }
+    .assignment-title { font-size:14px; font-weight:700; color:white; }
+    .assignment-body { padding:18px 20px; }
+    .task-item { margin-bottom:16px; padding-bottom:16px; border-bottom:1px solid var(--gray-100); }
+    .task-item:last-child { border-bottom:none; margin-bottom:0; padding-bottom:0; }
+    .task-q { font-size:13px; color:var(--gray-900); margin-bottom:8px; font-weight:500; }
+    .task-q-sub { font-size:13px; color:var(--gray-700); margin:6px 0 6px 16px; }
+    .task-space { background:var(--gray-50); border:1px dashed var(--gray-300); border-radius:var(--radius-sm); min-height:60px; padding:10px; margin-top:6px; font-size:11px; color:var(--gray-400); }
+    .task-space-sm { background:var(--gray-50); border:1px dashed var(--gray-300); border-radius:var(--radius-sm); min-height:36px; padding:8px; margin-top:4px; font-size:11px; color:var(--gray-400); }
+    .extension-task { border:2px solid #8b5cf6; border-radius:var(--radius-lg); margin:16px 0; overflow:hidden; }
+    .extension-header { background:#8b5cf6; padding:8px 14px; }
+    .extension-header-text { font-size:13px; font-weight:700; color:white; }
+    .extension-body { padding:14px 16px; background:#faf5ff; }
+
+    /* Simulator embed */
+    .sim-embed-section { margin:24px 0; }
+    .sim-embed-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; flex-wrap:wrap; gap:8px; }
+    .sim-embed-title { font-size:14px; font-weight:500; color:var(--gray-900); display:flex; align-items:center; gap:8px; }
+    .sim-embed-title span { font-size:18px; }
+    .sim-fullscreen-btn { display:inline-flex; align-items:center; gap:5px; padding:6px 14px; background:var(--teal-800); color:white; border-radius:var(--radius-md); font-size:12px; font-weight:500; text-decoration:none; transition:all var(--transition); border:none; cursor:pointer; }
+    .sim-fullscreen-btn:hover { background:var(--teal-600); }
+    .sim-wrap { border-radius:var(--radius-lg); overflow:hidden; border:2px solid #eab30840; }
+    .sim-iframe { width:100%; height:540px; border:none; display:block; }
+    .sim-credit { font-size:11px; color:var(--gray-400); margin-top:5px; text-align:right; }
+    .sim-instruction { background:#fefce8; border:1px solid #fde047; border-radius:var(--radius-md); padding:10px 14px; margin-bottom:10px; font-size:13px; color:#78350f; }
+
+    .divider { height:2px; background:linear-gradient(to right, var(--teal-100), transparent); margin:32px 0; border:none; }
+
+    /* Circuit diagram SVGs inline */
+    .circuit-figure { background:white; border:1px solid var(--gray-200); border-radius:var(--radius-lg); padding:16px; margin:16px 0; text-align:center; }
+    .circuit-figure figcaption { font-size:12px; color:var(--gray-400); margin-top:8px; font-style:italic; }
+  
+    /* localStorage answer boxes */
+    .answer-box { background:var(--blue-50,#f0f9ff); border:1.5px solid #7dd3fc; border-radius:var(--radius-sm); min-height:60px; padding:10px 12px; margin-top:6px; font-size:13px; color:var(--gray-700); line-height:1.6; cursor:text; outline:none; }
+    .answer-box:empty:before { content:attr(data-placeholder); color:#94a3b8; font-style:italic; pointer-events:none; }
+    .answer-box-sm { min-height:36px; }
+    .answer-box-xs { min-height:28px; }
+    .answer-label { font-size:11px; font-weight:700; color:#0ea5e9; text-transform:uppercase; letter-spacing:.4px; margin-top:8px; margin-bottom:2px; display:flex; align-items:center; gap:8px; }
+    .saved-indicator { font-size:10px; color:#22c55e; font-weight:600; }
+    .controls-bar { display:flex; align-items:center; gap:12px; padding:12px 16px; background:var(--gray-50); border-top:1px solid var(--gray-100); margin-top:24px; border-radius:0 0 var(--radius-lg) var(--radius-lg); }
+    .controls-label { font-size:12px; color:var(--gray-400); flex:1; }
+    .ctrl-btn { padding:6px 14px; border-radius:var(--radius-md); font-size:12px; font-weight:600; border:none; cursor:pointer; }
+    .ctrl-btn-print { background:var(--teal-800); color:white; }
+    .ctrl-btn-clear { background:white; color:#ef4444; border:1.5px solid #fca5a5; }
+    .answer-cell-editable { background:var(--blue-50,#f0f9ff) !important; cursor:text; outline:none; }
+    .answer-cell-editable:empty:before { content:"Click to enter..."; color:#94a3b8; font-style:italic; pointer-events:none; }
+
+    /* ── Added per site-wide handover (26 Sep 2026) ─────────────────────────── */
+    .answer-box img { max-width:100%; height:auto; }
+    .cell-answer { outline:none; background:#f8faff; min-height:36px; }
+    .cell-answer:focus { box-shadow:inset 0 0 0 2px var(--teal-400); background:white; }
+    .data-table tr:nth-child(even) td.cell-answer { background:#f8faff; }
+    .task-download-row { background:var(--gray-50); border-top:1px solid var(--gray-200); padding:9px 20px; text-align:right; }
+    .task-download-btn { display:inline-flex; align-items:center; gap:6px; background:white; border:1.2px solid var(--teal-400); color:var(--teal-800); font-size:10px; font-weight:700; padding:7px 12px; border-radius:999px; cursor:pointer; transition:background .15s; }
+    .task-download-btn:hover { background:var(--teal-50); }
+    .task-download-btn:disabled { opacity:.6; cursor:wait; }
+    /* Specification tables in the challenges */
+    .spec-table { width:100%; border-collapse:collapse; margin:14px 0 20px; font-size:13px; }
+    .spec-table th { background:transparent; padding:8px 6px 8px 0; width:32px; vertical-align:top; }
+    .spec-table td { padding:8px 12px; border-bottom:1px solid var(--gray-200); color:var(--gray-600); vertical-align:top; }
+    .data-badge { display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:50%; background:var(--teal-50); color:var(--teal-800); border:1px solid var(--teal-100); font-size:11px; font-weight:700; }
+    .ctrl-btn-download-all { background:#eef2ff; color:#4338ca; }
+    .ctrl-btn-download-all:hover { background:#e0e7ff; }
+
+    /* Table of contents: floating button + slide-out panel */
+    .toc-fab { position:fixed; right:24px; bottom:76px; z-index:999999; display:flex; align-items:center; justify-content:center; gap:8px; width:120px; box-sizing:border-box; background:#c2410c; color:white; border:none; border-radius:999px; padding:12px 14px; font-size:13px; font-weight:700; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.25); }
+    .toc-fab:hover { background:#9a3412; }
+    .toc-overlay { display:none; position:fixed; inset:0; background:rgba(15,23,42,.45); z-index:999997; }
+    .toc-overlay.open { display:block; }
+    .toc-panel { position:fixed; top:0; right:-340px; width:320px; max-width:85vw; height:100%; background:white; z-index:999998; box-shadow:-8px 0 30px rgba(0,0,0,.2); transition:right .25s ease; display:flex; flex-direction:column; }
+    .toc-panel.open { right:0; }
+    .toc-panel-header { padding:18px 20px 14px; border-bottom:1px solid var(--gray-200); display:flex; align-items:center; justify-content:space-between; }
+    .toc-panel-header h3 { margin:0; font-size:16px; color:var(--teal-800); }
+    .toc-panel-close { background:none; border:none; font-size:22px; line-height:1; color:var(--gray-400); cursor:pointer; padding:4px 6px; }
+    .toc-panel-close:hover { color:var(--gray-700); }
+    .toc-list { overflow-y:auto; padding:8px 0 20px; }
+    .toc-list a { display:block; padding:10px 20px; font-size:14px; color:var(--gray-700); text-decoration:none; border-left:3px solid transparent; }
+    .toc-list a:hover { background:var(--teal-50); color:var(--teal-800); }
+    .toc-list a.toc-active { border-left-color:var(--teal-500,var(--teal-600)); background:var(--teal-50); color:var(--teal-800); font-weight:700; }
+    .toc-list a.toc-sub { padding-left:36px; font-size:13px; color:var(--gray-500); }
+
+    /* Pupil name: floating button + small popup */
+    .name-fab { position:fixed; right:24px; bottom:132px; z-index:999999; display:flex; align-items:center; justify-content:center; gap:8px; width:120px; box-sizing:border-box; background:#4f46e5; color:white; border:none; border-radius:999px; padding:12px 14px; font-size:13px; font-weight:700; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.25); overflow:hidden; }
+    .name-fab-icon { font-size:14px; line-height:1; flex-shrink:0; }
+    #nameFabLabel { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:78px; text-align:left; }
+    .name-fab:hover { background:#3730a3; }
+    .name-overlay { display:none; position:fixed; inset:0; background:rgba(15,23,42,.45); z-index:999997; align-items:center; justify-content:center; padding:20px; }
+    .name-overlay.open { display:flex; }
+    .name-panel { background:white; border-radius:14px; max-width:360px; width:100%; padding:24px 24px 22px; box-shadow:0 20px 60px rgba(0,0,0,.35); position:relative; }
+    .name-panel-close { position:absolute; top:10px; right:12px; background:none; border:none; font-size:22px; line-height:1; color:var(--gray-400); cursor:pointer; padding:4px 6px; }
+    .name-panel-close:hover { color:var(--gray-700); }
+    .name-panel h3 { margin:0 0 8px; font-size:16px; color:#4338ca; }
+    .name-panel p { margin:0 0 14px; font-size:13px; line-height:1.5; color:var(--gray-600); }
+    .name-panel input { width:100%; box-sizing:border-box; padding:10px 12px; border:1.5px solid var(--gray-200); border-radius:8px; font-size:14px; margin-bottom:12px; }
+    .name-panel input:focus { outline:none; border-color:#4338ca; }
+    .name-panel-save { width:100%; background:#4338ca; color:white; border:none; border-radius:8px; padding:10px; font-size:14px; font-weight:700; cursor:pointer; }
+    .name-panel-save:hover { background:#3730a3; }
+    .name-panel-saved-msg { font-size:12px; color:#16a34a; margin-top:8px; text-align:center; display:none; }
+    .name-panel-saved-msg.show { display:block; }
+
+    @media print {
+      .topbar,.sidebar,.footer,.controls-bar,.storage-status,.saved-indicator,.toc-fab,.toc-panel,.toc-overlay,.name-fab,.name-overlay,.task-download-row,.page-nav,.exemplar-thumb,.exemplar-modal { display:none!important; }
+      .layout { display:block!important; }
+      .main { margin:0!important; padding:0!important; }
+      .answer-box { border:1.5px solid #94a3b8!important; background:white!important; }
+      .cell-answer { background:white!important; }
+    }
+    .graph-btn { display:inline-flex; align-items:center; gap:6px; background:#c2410c; color:white; border:none; border-radius:999px; padding:8px 14px; font-size:12.5px; font-weight:700; cursor:pointer; font-family:inherit; }
+    .graph-btn:hover { background:#9a3412; }
+    .sym-wrap { display:flex; gap:8px; align-items:flex-start; }
+    .sym-wrap .answer-box { flex:1; min-width:0; align-self:stretch; }
+    .sym-bar { flex-shrink:0; display:flex; flex-direction:column; gap:4px; align-items:stretch; }
+    .sym-bar.two-col { display:grid; grid-template-columns:1fr 1fr; align-content:start; }
+    .sym-bar.two-col .sym-title { grid-column:1/-1; text-align:center; }
+    .sym-btn sub { font-size:9px; }
+    .sym-title { font-size:9px; font-weight:700; color:var(--teal-600); text-transform:uppercase; letter-spacing:.4px; }
+    .sym-btn { font:inherit; font-size:13px; line-height:1; min-width:30px; height:26px; padding:0 5px; white-space:nowrap; border:1px solid var(--gray-200); border-radius:6px; background:white; color:var(--gray-900); cursor:pointer; }
+    .sym-btn:hover { background:var(--teal-50); border-color:var(--teal-400); }
+    @media (max-width:640px) { .sym-wrap { flex-direction:column; align-items:stretch; } .sym-bar, .sym-bar.two-col { display:flex; flex-direction:row; flex-wrap:wrap; justify-content:flex-end; } }
+    @media print { .sym-bar { display:none!important; } }
+    @media print { .graph-btn { display:none!important; } }
+      /* Pin table */
+    .pin-table { width:100%; border-collapse:collapse; margin:14px 0 20px; font-size:13px; }
+    .pin-table th { background:var(--teal-800); color:white; padding:8px 12px; text-align:left; }
+    .pin-table td { padding:8px 12px; border-bottom:1px solid var(--gray-200); color:var(--gray-600); }
+    .pin-table tr:nth-child(even) td { background:var(--gray-50); }
+    .pin-in { color:#0369a1; font-weight:700; }
+    .pin-out { color:#15803d; font-weight:700; }
+
+    /* Comparison cards */
+    .compare-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:16px 0; }
+    .compare-card { background:white; border:1px solid var(--gray-200); border-radius:10px; overflow:hidden; }
+    .compare-card-header { padding:10px 14px; font-size:13px; font-weight:700; color:white; }
+    .compare-card-body { padding:12px 14px; font-size:13px; color:var(--gray-600); line-height:1.6; }
+    .compare-card-body li { margin-bottom:4px; }
+
+    /* Spec box — for written specifications */
+    .spec-box { background:#f0fdf4; border:2px solid #86efac; border-radius:8px; padding:14px 16px; margin:14px 0; }
+    .spec-box-title { font-size:12px; font-weight:700; color:#15803d; text-transform:uppercase; letter-spacing:.5px; margin-bottom:8px; }
+    .spec-box ol, .spec-box ul { margin:0; padding-left:20px; }
+    .spec-box li { font-size:13px; color:#166534; line-height:1.7; margin-bottom:2px; }
+
+    .code-pair { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:14px 0 6px; }
+    .code-col { min-width:0; }
+    .code-head { font-size:11px; font-weight:700; color:var(--teal-600); text-transform:uppercase; letter-spacing:.5px; margin-bottom:4px; }
+    .code-block { background:#0f172a; color:#e2e8f0; padding:12px 14px; border-radius:8px; font-size:12.5px; line-height:1.55; overflow-x:auto; margin:0; font-family:Consolas,Menlo,'Courier New',monospace; white-space:pre; }
+    .code-block .fault { color:#fca5a5; font-weight:700; text-decoration:underline; }
+    .code-note { font-size:12px; color:var(--gray-500); margin:2px 0 14px; }
+    @media (max-width:700px) { .code-pair { grid-template-columns:1fr; } }
+    .cmd-table td:first-child { font-weight:600; color:var(--gray-900); }
+    .cmd-table code, .notes-p code, .notes-ul code, .task-q code, .key-point code { background:var(--gray-50); border:1px solid var(--gray-200); border-radius:4px; padding:0 4px; font-size:12.5px; }
+    .fig { margin:16px 0 18px; text-align:center; }
+    .fig-cap { font-size:12px; color:var(--gray-500); margin-top:6px; }
+    .fig-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; align-items:end; margin:14px 0; }
+    .beyond { border:2px dashed var(--gray-200); border-radius:12px; padding:14px 18px; margin:22px 0; background:#fcfcfd; }
+    .beyond-title { font-size:12px; font-weight:700; color:#7c3aed; text-transform:uppercase; letter-spacing:.5px; margin-bottom:6px; }
+    .exam-tip { background:#eef2ff; border-left:4px solid #6366f1; border-radius:0 8px 8px 0; padding:12px 16px; margin:14px 0; font-size:14px; color:#3730a3; }
+    .exam-tip strong { color:#312e81; }
+    .marks { float:right; font-weight:700; color:var(--gray-500); font-size:12px; }
+    .ea-lab { background:white; border:2px solid var(--teal-100); border-radius:12px; padding:14px 16px; margin:18px 0; }
+    .ea-head { font-weight:700; color:var(--teal-800); margin-bottom:10px; }
+    .ea-controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:8px 16px; font-size:13px; color:var(--gray-700); }
+    .ea-controls label { display:flex; flex-direction:column; gap:3px; font-weight:600; }
+    .ea-controls input, .ea-controls select { font:inherit; font-weight:400; padding:6px 8px; border:1.5px solid var(--gray-200); border-radius:6px; }
+    .ea-read { font-size:13px; color:var(--teal-800); margin-top:4px; }
+    @media print { .ea-lab { display:none!important; } }
+    .fig-row .fig{margin:6px 0;}
+  
+
+    .sqrt{display:inline-flex;align-items:flex-start;white-space:nowrap}.sqrt-sign{font-size:1.15em;line-height:1}.sqrt-in{border-top:1.6px solid currentColor;padding:1px 2px 0 3px;margin-top:2px;line-height:1.25}
+    .sqrt:has(.frac) .sqrt-sign{font-size:2em;font-weight:300;line-height:1.05}
+    .task-intro{font-size:14px;color:var(--gray-600);line-height:1.7;margin-bottom:14px}
+    .formula .frac{margin:0 6px} .notes-ul a,.notes-ol a,.notes-p a,.key-point a,.task-q a{color:var(--teal-600)}
+    .lab-svg{background:#fff} .ea-controls output{font-weight:700;color:var(--teal-800);font-size:12.5px} .ea-controls input[type=range]{border:0;accent-color:#0f766e}
+    .data-table td svg{margin:0 0 4px!important} .fig svg{height:auto}
+    .notes-p sub,.notes-p sup,.formula sub,.formula sup,.task-q sub,.task-q sup,.step-content sub,.step-content sup,.data-table sub,.data-table sup{line-height:0}
+    .fig .code-block{text-align:left} .data-table a{color:var(--teal-600)} .table-scroll{overflow-x:auto}
+    .ess-model .ans-fig{max-width:560px;margin:8px 0}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../../../index.html" class="logo"><div class="logo-mark"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10h12M10 4v12M4 4l12 12M16 4L4 16" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></div><div class="logo-text"><span class="logo-title">Engineering Science Scotland</span><span class="logo-sub">Resource Hub</span></div></a><div class="level-tabs"><a href="../../../n5/index.html" class="level-tab" data-level="n5">National 5</a><a href="../../../higher/index.html" class="level-tab" data-level="higher">Higher</a><a href="../../../ah/index.html" class="level-tab" data-level="ah">Advanced Higher</a></div><div class="topbar-right"><a href="../../../teacher/login.html" class="teacher-btn"><svg viewBox="0 0 16 16" fill="none"><rect x="3" y="7" width="10" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Teacher area</a></div></nav>
+<div class="layout">
+  <nav class="sidebar" id="sidebar"></nav>
+  <div class="main">
+    <div class="hero" id="top" style="position:relative;">
+      <div style="position:absolute;top:14px;right:20px;font-size:11px;color:#94a3b8;">Last updated: 29 December 2026, 15:59</div>
+      <div class="hero-label">Advanced Higher (trial) &middot; Electronics and Control</div>
+      <h1 class="hero-title">&#x1F50C; Nodal Analysis &mdash; Course Notes</h1>
+      <p class="hero-sub">Using Kirchhoff’s laws to find the voltages and currents in any resistor network</p>
+      <div class="breadcrumb"><a href="../../../index.html">Home</a> &rsaquo; <a href="../index.html">Advanced Higher (trial)</a> &rsaquo; <a href="index.html">Nodal Analysis</a> &rsaquo; <span>Course notes</span></div>
+    </div>
+    <div class="content">
+    <div class="notes-wrap">
+      <a href="index.html" class="back-link">&larr; Back to Nodal Analysis</a>
+      <div class="key-point"><strong>These notes build on Higher.</strong> At Advanced Higher you are expected to be confident with everything in the <a href="../../../higher/electronics/analogue/course-notes.html">Higher Analogue Electronics notes</a>. Section 1 lists what you need, with links back to the right place. If any of it feels unfamiliar, go back to the Higher notes first.</div>
+      <hr class="divider">
+
+<h1 class="notes-h1" id="section-1">Section 1: What You Should Already Know</h1>
+<p class="notes-p">Check that you are confident with these before you start. All of them are in the <a href="../../../higher/electronics/analogue/course-notes.html">Higher Analogue Electronics notes</a> or the National 5 notes.</p>
+<ul class="notes-ul"><li>Ohm’s law, V = IR, and resistors in series and parallel</li><li>the voltage divider rule (<a href="../../../higher/electronics/analogue/course-notes.html#section-1">Higher Section 1</a>)</li><li>the ideal op-amp: no current flows into either input (<a href="../../../higher/electronics/analogue/course-notes.html#section-7">Higher Section 7</a>)</li><li>the inverting, summing and difference amplifiers (<a href="../../../higher/electronics/analogue/course-notes.html#section-8">Higher Sections 8 to 13</a>)</li></ul>
+<div class="key-point"><strong>What is new at Advanced Higher?</strong> A voltage divider only works when nothing else is connected to its midpoint. Nodal analysis works for <em>any</em> circuit. It is also the method behind Schmitt triggers, transistor biasing and bridge circuits, so it is worth learning well.</div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-2">Section 2: Kirchhoff’s Laws</h1>
+<h2 class="notes-h2">First law: current</h2>
+<p class="notes-p">A <strong>node</strong> is a point where components join. Charge cannot pile up there, so the total current flowing into a node equals the total current flowing out.</p>
+<div class="formula-box"><div class="formula">ΣI = 0</div><div class="formula-sub">the algebraic sum of the currents at a node is zero</div></div>
+<h2 class="notes-h2">Second law: voltage</h2>
+<p class="notes-p">Around any closed loop, the supply voltages add up to the same total as the voltage drops, because energy is conserved.</p>
+<div class="formula-box"><div class="formula">ΣE = ΣIR</div></div>
+<figure class="fig"><svg viewBox="0 0 260 190" role="img" aria-label="Four currents meeting at a node" style="width:100%;max-width:260px;display:block;margin:0 auto;background:#fff;" font-family="Arial,Helvetica,sans-serif"><circle cx="130.0" cy="95.0" r="5" fill="#1e293b"/><line x1="40.0" y1="95.0" x2="112.8" y2="95.0" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/><polygon points="120.0,95.0 111.6,98.3 111.6,91.7" fill="#dc2626"/><text x="66.0" y="86.0" font-size="12" fill="#dc2626" text-anchor="middle">I<tspan dy="4" font-size="75%">1</tspan><tspan dy="-4">&#8203;</tspan> = 5.0 mA</text><line x1="130.0" y1="20.0" x2="130.0" y2="78.8" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/><polygon points="130.0,86.0 126.7,77.6 133.3,77.6" fill="#dc2626"/><text x="138.0" y="40.0" font-size="12" fill="#dc2626" text-anchor="start">I<tspan dy="4" font-size="75%">2</tspan><tspan dy="-4">&#8203;</tspan> = 3.0 mA</text><line x1="130.0" y1="100.0" x2="130.0" y2="164.8" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/><polygon points="130.0,172.0 126.7,163.6 133.3,163.6" fill="#2563eb"/><text x="138.0" y="160.0" font-size="12" fill="#2563eb" text-anchor="start">I<tspan dy="4" font-size="75%">3</tspan><tspan dy="-4">&#8203;</tspan> = 6.5 mA</text><line x1="137.0" y1="95.0" x2="218.8" y2="95.0" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/><polygon points="226.0,95.0 217.6,98.3 217.6,91.7" fill="#2563eb"/><text x="196.0" y="86.0" font-size="12" fill="#2563eb" text-anchor="middle">I<tspan dy="4" font-size="75%">4</tspan><tspan dy="-4">&#8203;</tspan></text></svg><figcaption class="fig-cap">Currents at a node: 5.0 + 3.0 = 6.5 + I<sub>4</sub>, so I<sub>4</sub> = 1.5 mA</figcaption></figure>
+<hr class="divider">
+<h1 class="notes-h1" id="section-3">Section 3: One Unknown Node</h1>
+<p class="notes-p"><strong>Nodal analysis</strong> applies the first law using voltages instead of currents. By Ohm’s law, the current from a point at voltage V<sub>A</sub> to a point at voltage V<sub>B</sub> through a resistor R is:</p>
+<div class="formula-box"><div class="formula">I = <span class="frac"><span class="frac-n">V<sub>A</sub> − V<sub>B</sub></span><span class="frac-d">R</span></span></div><div class="formula-sub">the voltage it comes FROM minus the voltage it goes TO</div></div>
+<p class="notes-p">The method:</p>
+<ol class="notes-ol"><li>Mark the 0 V line, and label every node with its voltage, known or unknown.</li><li>Draw an arrow for the current in each branch at the unknown node. If you do not know the direction, guess: a wrong guess gives a negative answer, not a wrong one.</li><li>Write each current as <span class="frac"><span class="frac-n">V<sub>from</sub> − V<sub>to</sub></span><span class="frac-d">R</span></span>.</li><li>Write “total current in = total current out”.</li><li>Multiply through to clear the fractions, and solve.</li></ol>
+<div class="exam-tip"><strong>Exam tip.</strong> Work with resistances in kΩ throughout, and the currents come out in mA. That removes most of the powers of ten and most of the slips. Convert back at the end if you need amps.</div>
+<div class="worked-example"><div class="worked-example-title">Worked example &mdash; one unknown node</div><p class="notes-p">Calculate the voltage V<sub>X</sub> and the current in R<sub>3</sub>.</p><figure class="fig"><svg viewBox="0 0 430 210" role="img" aria-label="Circuit with one unknown node" style="width:100%;max-width:430px;display:block;margin:0 auto;background:#fff;" font-family="Arial,Helvetica,sans-serif"><line x1="40.0" y1="170.0" x2="390.0" y2="170.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><text x="34.0" y="174.0" font-size="12" fill="#1e293b" text-anchor="end">0 V</text><circle cx="40.0" cy="50.0" r="3.6" fill="#1e293b"/><text x="34.0" y="46.0" font-size="12.5" fill="#1e293b" text-anchor="end" font-weight="700">9 V</text><line x1="40.0" y1="50.0" x2="109.5" y2="50.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="145.5" y1="50.0" x2="215.0" y2="50.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="109.5" y="42.0" width="36.0" height="16.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="2"/><text x="127.5" y="36.0" font-size="12.5" fill="#1e293b" text-anchor="middle">R<tspan dy="4" font-size="75%">1</tspan><tspan dy="-4">&#8203;</tspan> 2.0 kΩ</text><line x1="215.0" y1="50.0" x2="284.5" y2="50.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="320.5" y1="50.0" x2="390.0" y2="50.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="284.5" y="42.0" width="36.0" height="16.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="2"/><text x="302.5" y="36.0" font-size="12.5" fill="#1e293b" text-anchor="middle">R<tspan dy="4" font-size="75%">3</tspan><tspan dy="-4">&#8203;</tspan> 4.0 kΩ</text><circle cx="390.0" cy="50.0" r="3.6" fill="#1e293b"/><text x="396.0" y="46.0" font-size="12.5" fill="#1e293b" text-anchor="start" font-weight="700">3 V</text><line x1="215.0" y1="50.0" x2="215.0" y2="92.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="215.0" y1="128.0" x2="215.0" y2="170.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="207.0" y="92.0" width="16.0" height="36.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="2"/><text x="229.0" y="108.0" font-size="12.5" fill="#1e293b" text-anchor="start">R<tspan dy="4" font-size="75%">2</tspan><tspan dy="-4">&#8203;</tspan></text><text x="229.0" y="123.0" font-size="12.5" fill="#1e293b" text-anchor="start">3.0 kΩ</text><circle cx="215.0" cy="50.0" r="3.6" fill="#1e293b"/><text x="215.0" y="34.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="700">V<tspan dy="4" font-size="75%">X</tspan><tspan dy="-4">&#8203;</tspan></text><circle cx="215.0" cy="170.0" r="3.6" fill="#1e293b"/><line x1="62.0" y1="64.0" x2="90.4" y2="64.0" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round"/><polygon points="96.0,64.0 89.5,66.6 89.5,61.4" fill="#2563eb"/><text x="80.0" y="80.0" font-size="11.5" fill="#2563eb" text-anchor="middle">I<tspan dy="4" font-size="75%">1</tspan><tspan dy="-4">&#8203;</tspan></text><line x1="202.0" y1="66.0" x2="202.0" y2="90.4" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round"/><polygon points="202.0,96.0 199.4,89.5 204.6,89.5" fill="#2563eb"/><text x="196.0" y="84.0" font-size="11.5" fill="#2563eb" text-anchor="end">I<tspan dy="4" font-size="75%">2</tspan><tspan dy="-4">&#8203;</tspan></text><line x1="334.0" y1="64.0" x2="362.4" y2="64.0" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round"/><polygon points="368.0,64.0 361.5,66.6 361.5,61.4" fill="#2563eb"/><text x="352.0" y="80.0" font-size="11.5" fill="#2563eb" text-anchor="middle">I<tspan dy="4" font-size="75%">3</tspan><tspan dy="-4">&#8203;</tspan></text></svg></figure><div class="step"><div class="step-num">1</div><div class="step-content">Currents (in mA, with R in kΩ): I<sub>1</sub> = <span class="frac"><span class="frac-n">9 − V<sub>X</sub></span><span class="frac-d">2.0</span></span>, I<sub>2</sub> = <span class="frac"><span class="frac-n">V<sub>X</sub> − 0</span><span class="frac-d">3.0</span></span>, I<sub>3</sub> = <span class="frac"><span class="frac-n">V<sub>X</sub> − 3</span><span class="frac-d">4.0</span></span></div></div><div class="step"><div class="step-num">2</div><div class="step-content">Kirchhoff’s first law at X: I<sub>1</sub> = I<sub>2</sub> + I<sub>3</sub></div></div><div class="step"><div class="step-num">3</div><div class="step-content"><span class="frac"><span class="frac-n">9 − V<sub>X</sub></span><span class="frac-d">2</span></span> = <span class="frac"><span class="frac-n">V<sub>X</sub></span><span class="frac-d">3</span></span> + <span class="frac"><span class="frac-n">V<sub>X</sub> − 3</span><span class="frac-d">4</span></span></div></div><div class="step"><div class="step-num">4</div><div class="step-content">Multiply every term by 12: 6(9 − V<sub>X</sub>) = 4V<sub>X</sub> + 3(V<sub>X</sub> − 3)</div></div><div class="step"><div class="step-num">5</div><div class="step-content">54 − 6V<sub>X</sub> = 7V<sub>X</sub> − 9, so 13V<sub>X</sub> = 63</div></div><div class="step"><div class="step-num">6</div><div class="step-content">V<sub>X</sub> = 4.84615… V = <strong>4.8 V</strong></div></div><div class="step"><div class="step-num">7</div><div class="step-content">I<sub>3</sub> = <span class="frac"><span class="frac-n">4.84615… − 3</span><span class="frac-d">4.0</span></span> = 0.461538… mA = <strong>460 μA</strong>, flowing from X towards the 3 V supply.</div></div></div>
+<div class="assignment" id="assignment-task1"><div class="assignment-header"><div class="assignment-title">&#x270F;&#xFE0F; Task 1 &mdash; One unknown node</div></div><div class="assignment-body"><div class="task-item"><div class="task-q">a) Calculate V<sub>X</sub> when the left-hand supply is 12 V, R<sub>1</sub> = 1.0 kΩ, R<sub>2</sub> = 4.0 kΩ, R<sub>3</sub> = 2.0 kΩ and the right-hand supply is 5.0 V. <span class="marks">3</span></div><figure class="fig"><svg viewBox="0 0 430 210" role="img" aria-label="Circuit with one unknown node" style="width:100%;max-width:430px;display:block;margin:0 auto;background:#fff;" font-family="Arial,Helvetica,sans-serif"><line x1="40.0" y1="170.0" x2="390.0" y2="170.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><text x="34.0" y="174.0" font-size="12" fill="#1e293b" text-anchor="end">0 V</text><circle cx="40.0" cy="50.0" r="3.6" fill="#1e293b"/><text x="34.0" y="46.0" font-size="12.5" fill="#1e293b" text-anchor="end" font-weight="700">12 V</text><line x1="40.0" y1="50.0" x2="109.5" y2="50.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="145.5" y1="50.0" x2="215.0" y2="50.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="109.5" y="42.0" width="36.0" height="16.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="2"/><text x="127.5" y="36.0" font-size="12.5" fill="#1e293b" text-anchor="middle">R<tspan dy="4" font-size="75%">1</tspan><tspan dy="-4">&#8203;</tspan> 1.0 kΩ</text><line x1="215.0" y1="50.0" x2="284.5" y2="50.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="320.5" y1="50.0" x2="390.0" y2="50.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="284.5" y="42.0" width="36.0" height="16.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="2"/><text x="302.5" y="36.0" font-size="12.5" fill="#1e293b" text-anchor="middle">R<tspan dy="4" font-size="75%">3</tspan><tspan dy="-4">&#8203;</tspan> 2.0 kΩ</text><circle cx="390.0" cy="50.0" r="3.6" fill="#1e293b"/><text x="396.0" y="46.0" font-size="12.5" fill="#1e293b" text-anchor="start" font-weight="700">5 V</text><line x1="215.0" y1="50.0" x2="215.0" y2="92.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="215.0" y1="128.0" x2="215.0" y2="170.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="207.0" y="92.0" width="16.0" height="36.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="2"/><text x="229.0" y="108.0" font-size="12.5" fill="#1e293b" text-anchor="start">R<tspan dy="4" font-size="75%">2</tspan><tspan dy="-4">&#8203;</tspan></text><text x="229.0" y="123.0" font-size="12.5" fill="#1e293b" text-anchor="start">4.0 kΩ</text><circle cx="215.0" cy="50.0" r="3.6" fill="#1e293b"/><text x="215.0" y="34.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="700">V<tspan dy="4" font-size="75%">X</tspan><tspan dy="-4">&#8203;</tspan></text><circle cx="215.0" cy="170.0" r="3.6" fill="#1e293b"/><line x1="62.0" y1="64.0" x2="90.4" y2="64.0" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round"/><polygon points="96.0,64.0 89.5,66.6 89.5,61.4" fill="#2563eb"/><text x="80.0" y="80.0" font-size="11.5" fill="#2563eb" text-anchor="middle">I<tspan dy="4" font-size="75%">1</tspan><tspan dy="-4">&#8203;</tspan></text><line x1="202.0" y1="66.0" x2="202.0" y2="90.4" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round"/><polygon points="202.0,96.0 199.4,89.5 204.6,89.5" fill="#2563eb"/><text x="196.0" y="84.0" font-size="11.5" fill="#2563eb" text-anchor="end">I<tspan dy="4" font-size="75%">2</tspan><tspan dy="-4">&#8203;</tspan></text><line x1="334.0" y1="64.0" x2="362.4" y2="64.0" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round"/><polygon points="368.0,64.0 361.5,66.6 361.5,61.4" fill="#2563eb"/><text x="352.0" y="80.0" font-size="11.5" fill="#2563eb" text-anchor="middle">I<tspan dy="4" font-size="75%">3</tspan><tspan dy="-4">&#8203;</tspan></text></svg></figure><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-nodal-analysis-task1a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-nodal-analysis-task1a" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">b) Use your answer to find the current in each resistor, and show that Kirchhoff’s first law is obeyed. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-nodal-analysis-task1b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-nodal-analysis-task1b" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">c) In another circuit the left-hand supply is +15 V, R<sub>1</sub> = 10 kΩ, R<sub>2</sub> = 20 kΩ, R<sub>3</sub> = 5.0 kΩ and the right-hand supply is −6.0 V. Calculate V<sub>X</sub> and state the direction of the current in R<sub>3</sub>. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-nodal-analysis-task1c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-nodal-analysis-task1c" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">d) A student says that the voltage divider rule gives V<sub>X</sub> = 9.6 V for the circuit in part a). Explain the mistake. <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-nodal-analysis-task1d"></span></div><div class="answer-box" contenteditable="true" data-key="ah-nodal-analysis-task1d" data-placeholder="Show your working..."></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-task1', 'Task 1 — One unknown node')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-4">Section 4: Two Unknown Nodes</h1>
+<p class="notes-p">With two unknown voltages, write one equation for each node and solve them as simultaneous equations. This is the most complex network you will meet in the course.</p>
+<div class="worked-example"><div class="worked-example-title">Worked example &mdash; two unknown nodes</div><p class="notes-p">Calculate the voltages V<sub>A</sub> and V<sub>B</sub>.</p><figure class="fig"><svg viewBox="0 0 560 215" role="img" aria-label="Circuit with two unknown nodes" style="width:100%;max-width:560px;display:block;margin:0 auto;background:#fff;" font-family="Arial,Helvetica,sans-serif"><line x1="40.0" y1="176.0" x2="520.0" y2="176.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><text x="34.0" y="180.0" font-size="12" fill="#1e293b" text-anchor="end">0 V</text><circle cx="40.0" cy="52.0" r="3.6" fill="#1e293b"/><text x="34.0" y="48.0" font-size="12.5" fill="#1e293b" text-anchor="end" font-weight="700">12 V</text><line x1="40.0" y1="52.0" x2="97.0" y2="52.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="133.0" y1="52.0" x2="190.0" y2="52.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="97.0" y="44.0" width="36.0" height="16.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="2"/><text x="115.0" y="38.0" font-size="12.5" fill="#1e293b" text-anchor="middle">R<tspan dy="4" font-size="75%">1</tspan><tspan dy="-4">&#8203;</tspan> 1.0 kΩ</text><line x1="190.0" y1="52.0" x2="262.0" y2="52.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="298.0" y1="52.0" x2="370.0" y2="52.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="262.0" y="44.0" width="36.0" height="16.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="2"/><text x="280.0" y="38.0" font-size="12.5" fill="#1e293b" text-anchor="middle">R<tspan dy="4" font-size="75%">2</tspan><tspan dy="-4">&#8203;</tspan> 2.0 kΩ</text><line x1="370.0" y1="52.0" x2="427.0" y2="52.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="463.0" y1="52.0" x2="520.0" y2="52.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="427.0" y="44.0" width="36.0" height="16.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="2"/><text x="445.0" y="38.0" font-size="12.5" fill="#1e293b" text-anchor="middle">R<tspan dy="4" font-size="75%">3</tspan><tspan dy="-4">&#8203;</tspan> 3.0 kΩ</text><circle cx="520.0" cy="52.0" r="3.6" fill="#1e293b"/><text x="526.0" y="48.0" font-size="12.5" fill="#1e293b" text-anchor="start" font-weight="700">6 V</text><line x1="190.0" y1="52.0" x2="190.0" y2="96.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="190.0" y1="132.0" x2="190.0" y2="176.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="182.0" y="96.0" width="16.0" height="36.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="2"/><text x="204.0" y="112.0" font-size="12.5" fill="#1e293b" text-anchor="start">R<tspan dy="4" font-size="75%">4</tspan><tspan dy="-4">&#8203;</tspan></text><text x="204.0" y="127.0" font-size="12.5" fill="#1e293b" text-anchor="start">2.0 kΩ</text><line x1="370.0" y1="52.0" x2="370.0" y2="96.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="370.0" y1="132.0" x2="370.0" y2="176.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="362.0" y="96.0" width="16.0" height="36.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="2"/><text x="384.0" y="112.0" font-size="12.5" fill="#1e293b" text-anchor="start">R<tspan dy="4" font-size="75%">5</tspan><tspan dy="-4">&#8203;</tspan></text><text x="384.0" y="127.0" font-size="12.5" fill="#1e293b" text-anchor="start">1.0 kΩ</text><circle cx="190.0" cy="52.0" r="3.6" fill="#1e293b"/><circle cx="370.0" cy="52.0" r="3.6" fill="#1e293b"/><circle cx="190.0" cy="176.0" r="3.6" fill="#1e293b"/><circle cx="370.0" cy="176.0" r="3.6" fill="#1e293b"/><text x="190.0" y="34.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="700">V<tspan dy="4" font-size="75%">A</tspan><tspan dy="-4">&#8203;</tspan></text><text x="370.0" y="34.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="700">V<tspan dy="4" font-size="75%">B</tspan><tspan dy="-4">&#8203;</tspan></text></svg></figure><div class="step"><div class="step-num">1</div><div class="step-content">Assume that current flows from A to B. <strong>Node A:</strong> <span class="frac"><span class="frac-n">12 − V<sub>A</sub></span><span class="frac-d">1.0</span></span> = <span class="frac"><span class="frac-n">V<sub>A</sub></span><span class="frac-d">2.0</span></span> + <span class="frac"><span class="frac-n">V<sub>A</sub> − V<sub>B</sub></span><span class="frac-d">2.0</span></span></div></div><div class="step"><div class="step-num">2</div><div class="step-content">Multiply by 2: 24 − 2V<sub>A</sub> = V<sub>A</sub> + V<sub>A</sub> − V<sub>B</sub>, so 4V<sub>A</sub> − V<sub>B</sub> = 24 … (1)</div></div><div class="step"><div class="step-num">3</div><div class="step-content"><strong>Node B:</strong> current also arrives from the 6 V supply: <span class="frac"><span class="frac-n">V<sub>A</sub> − V<sub>B</sub></span><span class="frac-d">2.0</span></span> + <span class="frac"><span class="frac-n">6 − V<sub>B</sub></span><span class="frac-d">3.0</span></span> = <span class="frac"><span class="frac-n">V<sub>B</sub></span><span class="frac-d">1.0</span></span></div></div><div class="step"><div class="step-num">4</div><div class="step-content">Multiply by 6: 3V<sub>A</sub> − 3V<sub>B</sub> + 12 − 2V<sub>B</sub> = 6V<sub>B</sub>, so 3V<sub>A</sub> − 11V<sub>B</sub> = −12 … (2)</div></div><div class="step"><div class="step-num">5</div><div class="step-content">From (1), V<sub>B</sub> = 4V<sub>A</sub> − 24. Substitute into (2): 3V<sub>A</sub> − 44V<sub>A</sub> + 264 = −12, so 41V<sub>A</sub> = 276</div></div><div class="step"><div class="step-num">6</div><div class="step-content">V<sub>A</sub> = 6.73171… V = <strong>6.7 V</strong> and V<sub>B</sub> = 4 × 6.73171… − 24 = 2.92683… V = <strong>2.9 V</strong></div></div><div class="step"><div class="step-num">7</div><div class="step-content">Check: V<sub>A</sub> is greater than V<sub>B</sub>, so current does flow from A to B, as assumed.</div></div></div>
+<div class="sim-embed-section"><div class="sim-embed-header"><div class="sim-embed-title"><span>&#x26A1;</span> NoResistance Simulator &mdash; the two-node circuit</div><a href="../../../simulators/ahe-nodal.html?edit" target="_blank" class="sim-fullscreen-btn">&#x270F;&#xFE0F; Open in editor</a></div>
+<div class="sim-instruction">This is the circuit from the worked example. Check that the meters agree with the calculated values. Then open it in the editor, change one resistor, predict both voltages by calculation, and check them.</div><div class="sim-wrap"><iframe class="sim-iframe" style="height:auto; aspect-ratio:1.6; max-height:640px;" title="NoResistance Simulator" src="../../../simulators/ahe-nodal.html" loading="lazy"></iframe></div><div class="sim-ver" style="font-size:10px;line-height:1.3;color:#94a3b8;margin-top:4px;text-align:right;">NoResistanceSim V1.7</div></div>
+<div class="assignment" id="assignment-task2"><div class="assignment-header"><div class="assignment-title">&#x270F;&#xFE0F; Task 2 &mdash; Two unknown nodes</div></div><div class="assignment-body"><div class="task-item"><div class="task-q">a) For the circuit shown, write an equation for node A and an equation for node B. <span class="marks">4</span></div><figure class="fig"><svg viewBox="0 0 560 215" role="img" aria-label="Circuit with two unknown nodes" style="width:100%;max-width:560px;display:block;margin:0 auto;background:#fff;" font-family="Arial,Helvetica,sans-serif"><line x1="40.0" y1="176.0" x2="520.0" y2="176.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><text x="34.0" y="180.0" font-size="12" fill="#1e293b" text-anchor="end">0 V</text><circle cx="40.0" cy="52.0" r="3.6" fill="#1e293b"/><text x="34.0" y="48.0" font-size="12.5" fill="#1e293b" text-anchor="end" font-weight="700">10 V</text><line x1="40.0" y1="52.0" x2="97.0" y2="52.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="133.0" y1="52.0" x2="190.0" y2="52.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="97.0" y="44.0" width="36.0" height="16.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="2"/><text x="115.0" y="38.0" font-size="12.5" fill="#1e293b" text-anchor="middle">R<tspan dy="4" font-size="75%">1</tspan><tspan dy="-4">&#8203;</tspan> 2.0 kΩ</text><line x1="190.0" y1="52.0" x2="262.0" y2="52.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="298.0" y1="52.0" x2="370.0" y2="52.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="262.0" y="44.0" width="36.0" height="16.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="2"/><text x="280.0" y="38.0" font-size="12.5" fill="#1e293b" text-anchor="middle">R<tspan dy="4" font-size="75%">2</tspan><tspan dy="-4">&#8203;</tspan> 4.0 kΩ</text><line x1="370.0" y1="52.0" x2="427.0" y2="52.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="463.0" y1="52.0" x2="520.0" y2="52.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="427.0" y="44.0" width="36.0" height="16.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="2"/><text x="445.0" y="38.0" font-size="12.5" fill="#1e293b" text-anchor="middle">R<tspan dy="4" font-size="75%">3</tspan><tspan dy="-4">&#8203;</tspan> 6.0 kΩ</text><circle cx="520.0" cy="52.0" r="3.6" fill="#1e293b"/><text x="526.0" y="48.0" font-size="12.5" fill="#1e293b" text-anchor="start" font-weight="700">0 V</text><line x1="190.0" y1="52.0" x2="190.0" y2="96.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="190.0" y1="132.0" x2="190.0" y2="176.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="182.0" y="96.0" width="16.0" height="36.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="2"/><text x="204.0" y="112.0" font-size="12.5" fill="#1e293b" text-anchor="start">R<tspan dy="4" font-size="75%">4</tspan><tspan dy="-4">&#8203;</tspan></text><text x="204.0" y="127.0" font-size="12.5" fill="#1e293b" text-anchor="start">4.0 kΩ</text><line x1="370.0" y1="52.0" x2="370.0" y2="96.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="370.0" y1="132.0" x2="370.0" y2="176.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="362.0" y="96.0" width="16.0" height="36.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="2"/><text x="384.0" y="112.0" font-size="12.5" fill="#1e293b" text-anchor="start">R<tspan dy="4" font-size="75%">5</tspan><tspan dy="-4">&#8203;</tspan></text><text x="384.0" y="127.0" font-size="12.5" fill="#1e293b" text-anchor="start">3.0 kΩ</text><circle cx="190.0" cy="52.0" r="3.6" fill="#1e293b"/><circle cx="370.0" cy="52.0" r="3.6" fill="#1e293b"/><circle cx="190.0" cy="176.0" r="3.6" fill="#1e293b"/><circle cx="370.0" cy="176.0" r="3.6" fill="#1e293b"/><text x="190.0" y="34.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="700">V<tspan dy="4" font-size="75%">A</tspan><tspan dy="-4">&#8203;</tspan></text><text x="370.0" y="34.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="700">V<tspan dy="4" font-size="75%">B</tspan><tspan dy="-4">&#8203;</tspan></text></svg></figure><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-nodal-analysis-task2a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-nodal-analysis-task2a" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">b) Solve your equations to find V<sub>A</sub> and V<sub>B</sub>. <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-nodal-analysis-task2b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-nodal-analysis-task2b" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">c) The components are changed: the left-hand supply is 9.0 V, R<sub>1</sub> = 1.5 kΩ, R<sub>2</sub> = 2.0 kΩ, R<sub>3</sub> = 4.0 kΩ, the right-hand supply is −5.0 V, R<sub>4</sub> = 3.0 kΩ and R<sub>5</sub> = 2.0 kΩ. Calculate V<sub>A</sub> and V<sub>B</sub>. <span class="marks">6</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-nodal-analysis-task2c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-nodal-analysis-task2c" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">d) Calculate the current in R<sub>2</sub> for the circuit in part c), and state its direction. <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-nodal-analysis-task2d"></span></div><div class="answer-box" contenteditable="true" data-key="ah-nodal-analysis-task2d" data-placeholder="Show your working..."></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-task2', 'Task 2 — Two unknown nodes')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<div class="exam-tip"><strong>Exam tip.</strong> Many candidates form both equations correctly and then make an algebra slip. Substitute your answers back into <strong>both</strong> original equations. It takes twenty seconds.</div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-5">Section 5: Nodal Analysis with Op-Amps and Bridges</h1>
+<p class="notes-p">Two facts about the ideal op-amp make nodal analysis powerful:</p>
+<ul class="notes-ul"><li><strong>No current flows into either input.</strong> So at an input node, the current arriving through one resistor must leave through the others.</li><li><strong>With negative feedback, the two inputs are at the same voltage</strong>, as long as the output is not saturated. This is because the gain is so large that a tiny difference is enough to produce any output.</li></ul>
+<div class="warning">The second fact is only true when there is <strong>negative</strong> feedback (a connection from the output to the − input). It is not true for comparators or Schmitt triggers.</div>
+<div class="worked-example"><div class="worked-example-title">Worked example &mdash; an op-amp with unequal resistors</div><p class="notes-p">The resistors do not match the difference amplifier in the data booklet, so its formula cannot be used. Calculate V<sub>o</sub>.</p><figure class="fig"><svg viewBox="0 0 470 230" role="img" aria-label="Op-amp circuit with unequal resistors" style="width:100%;max-width:470px;display:block;margin:0 auto;background:#fff;" font-family="Arial,Helvetica,sans-serif"><text x="20.0" y="72.0" font-size="12.5" fill="#1e293b" text-anchor="start" font-weight="700">V<tspan dy="4" font-size="75%">1</tspan><tspan dy="-4">&#8203;</tspan> = 0.50 V</text><line x1="20.0" y1="82.0" x2="70.0" y2="82.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="70.0" y1="82.0" x2="117.0" y2="82.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="153.0" y1="82.0" x2="200.0" y2="82.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="117.0" y="74.0" width="36.0" height="16.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="2"/><text x="135.0" y="68.0" font-size="12.5" fill="#1e293b" text-anchor="middle">R<tspan dy="4" font-size="75%">1</tspan><tspan dy="-4">&#8203;</tspan> 10 kΩ</text><line x1="200.0" y1="82.0" x2="260.0" y2="82.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><polygon points="260.0,67.0 260.0,127.0 320.0,97.0" fill="#fff" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/><text x="270.0" y="87.0" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="700">−</text><text x="270.0" y="117.0" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="700">+</text><line x1="292.0" y1="83.0" x2="292.0" y2="71.0" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round"/><line x1="292.0" y1="111.0" x2="292.0" y2="123.0" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round"/><text x="296.0" y="73.0" font-size="10.5" fill="#64748b" text-anchor="start">+15 V</text><text x="296.0" y="128.0" font-size="10.5" fill="#64748b" text-anchor="start">−15 V</text><line x1="200.0" y1="30.0" x2="257.0" y2="30.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="293.0" y1="30.0" x2="350.0" y2="30.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="257.0" y="22.0" width="36.0" height="16.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="2"/><text x="275.0" y="16.0" font-size="12.5" fill="#1e293b" text-anchor="middle">R<tspan dy="4" font-size="75%">f</tspan><tspan dy="-4">&#8203;</tspan> 47 kΩ</text><line x1="200.0" y1="82.0" x2="200.0" y2="30.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="350.0" y1="30.0" x2="350.0" y2="97.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="320.0" y1="97.0" x2="440.0" y2="97.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><circle cx="200.0" cy="82.0" r="3.6" fill="#1e293b"/><circle cx="350.0" cy="97.0" r="3.6" fill="#1e293b"/><text x="444.0" y="92.0" font-size="13" fill="#1e293b" text-anchor="end" font-weight="700">V<tspan dy="4" font-size="75%">o</tspan><tspan dy="-4">&#8203;</tspan></text><line x1="260.0" y1="112.0" x2="200.0" y2="112.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="200.0" y1="112.0" x2="200.0" y2="133.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="200.0" y1="169.0" x2="200.0" y2="190.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="192.0" y="133.0" width="16.0" height="36.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="2"/><text x="214.0" y="158.0" font-size="12" fill="#1e293b" text-anchor="start">R<tspan dy="4" font-size="75%">3</tspan><tspan dy="-4">&#8203;</tspan> 10 kΩ</text><line x1="20.0" y1="190.0" x2="440.0" y2="190.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><text x="14.0" y="206.0" font-size="12" fill="#1e293b" text-anchor="start">0 V</text><line x1="70.0" y1="112.0" x2="117.0" y2="112.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="153.0" y1="112.0" x2="200.0" y2="112.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="117.0" y="104.0" width="36.0" height="16.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="2"/><text x="135.0" y="136.0" font-size="12.5" fill="#1e293b" text-anchor="middle">R<tspan dy="4" font-size="75%">2</tspan><tspan dy="-4">&#8203;</tspan> 22 kΩ</text><text x="20.0" y="106.0" font-size="12.5" fill="#1e293b" text-anchor="start" font-weight="700">V<tspan dy="4" font-size="75%">2</tspan><tspan dy="-4">&#8203;</tspan> = 2.0 V</text><line x1="20.0" y1="112.0" x2="70.0" y2="112.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><circle cx="200.0" cy="112.0" r="3.6" fill="#1e293b"/><circle cx="200.0" cy="190.0" r="3.6" fill="#1e293b"/><text x="208.0" y="74.0" font-size="12.5" fill="#dc2626" text-anchor="start" font-weight="700">P</text><text x="208.0" y="130.0" font-size="12.5" fill="#dc2626" text-anchor="start" font-weight="700">Q</text></svg></figure><div class="step"><div class="step-num">1</div><div class="step-content"><strong>Node Q:</strong> no current enters the + input, so R<sub>2</sub> and R<sub>3</sub> are a voltage divider: V<sub>Q</sub> = 2.0 × <span class="frac"><span class="frac-n">10</span><span class="frac-d">22 + 10</span></span> = 0.625 V</div></div><div class="step"><div class="step-num">2</div><div class="step-content">There is negative feedback, so V<sub>P</sub> = V<sub>Q</sub> = 0.625 V</div></div><div class="step"><div class="step-num">3</div><div class="step-content"><strong>Node P:</strong> <span class="frac"><span class="frac-n">0.50 − 0.625</span><span class="frac-d">10</span></span> = <span class="frac"><span class="frac-n">0.625 − V<sub>o</sub></span><span class="frac-d">47</span></span></div></div><div class="step"><div class="step-num">4</div><div class="step-content">V<sub>o</sub> = 0.625 − <span class="frac"><span class="frac-n">47</span><span class="frac-d">10</span></span> × (0.50 − 0.625) = 1.2125 V</div></div><div class="step"><div class="step-num">5</div><div class="step-content"><strong>V<sub>o</sub> = 1.2 V</strong>, which is inside the ±15 V supply, so the op-amp is not saturated.</div></div></div>
+<h2 class="notes-h2">Strain gauge bridges</h2>
+<p class="notes-p">At Higher you met active and passive (dummy) strain gauges (<a href="../../../higher/mechanisms/materials/course-notes.html#section-8">Higher Materials, Section 8</a>). A <strong>bridge</strong> is two voltage dividers side by side. When the active gauge changes resistance, the difference between the two midpoints changes, and a difference amplifier makes it large enough to measure.</p>
+<figure class="fig"><svg viewBox="0 0 340 240" role="img" aria-label="Strain gauge bridge" style="width:100%;max-width:340px;display:block;margin:0 auto;background:#fff;" font-family="Arial,Helvetica,sans-serif"><line x1="60.0" y1="24.0" x2="280.0" y2="24.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><text x="54.0" y="28.0" font-size="12.5" fill="#1e293b" text-anchor="end" font-weight="700">+5.0 V</text><line x1="60.0" y1="210.0" x2="280.0" y2="210.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><text x="54.0" y="214.0" font-size="12.5" fill="#1e293b" text-anchor="end">0 V</text><line x1="110.0" y1="24.0" x2="110.0" y2="52.5" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="110.0" y1="88.5" x2="110.0" y2="117.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="102.0" y="52.5" width="16.0" height="36.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="2"/><text x="96.0" y="68.5" font-size="12.5" fill="#1e293b" text-anchor="end">R<tspan dy="4" font-size="75%">1</tspan><tspan dy="-4">&#8203;</tspan></text><text x="96.0" y="83.5" font-size="12.5" fill="#1e293b" text-anchor="end">120 Ω</text><line x1="110.0" y1="117.0" x2="110.0" y2="145.5" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="110.0" y1="181.5" x2="110.0" y2="210.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="102.0" y="145.5" width="16.0" height="36.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="2"/><text x="96.0" y="161.5" font-size="12.5" fill="#1e293b" text-anchor="end">R<tspan dy="4" font-size="75%">2</tspan><tspan dy="-4">&#8203;</tspan></text><text x="96.0" y="176.5" font-size="12.5" fill="#1e293b" text-anchor="end">120 Ω</text><line x1="240.0" y1="24.0" x2="240.0" y2="52.5" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="240.0" y1="88.5" x2="240.0" y2="117.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="232.0" y="52.5" width="16.0" height="36.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="2"/><text x="254.0" y="68.5" font-size="12.5" fill="#1e293b" text-anchor="start">passive</text><text x="254.0" y="83.5" font-size="12.5" fill="#1e293b" text-anchor="start">120 Ω</text><line x1="240.0" y1="117.0" x2="240.0" y2="145.5" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="240.0" y1="181.5" x2="240.0" y2="210.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="232.0" y="145.5" width="16.0" height="36.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="2"/><text x="254.0" y="161.5" font-size="12.5" fill="#1e293b" text-anchor="start">active</text><text x="254.0" y="176.5" font-size="12.5" fill="#1e293b" text-anchor="start">120 Ω + ΔR</text><circle cx="110.0" cy="117.0" r="3.6" fill="#1e293b"/><circle cx="240.0" cy="117.0" r="3.6" fill="#1e293b"/><line x1="110.0" y1="117.0" x2="150.0" y2="117.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="240.0" y1="117.0" x2="200.0" y2="117.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><text x="152.0" y="110.0" font-size="12.5" fill="#dc2626" text-anchor="start" font-weight="700">V<tspan dy="4" font-size="75%">A</tspan><tspan dy="-4">&#8203;</tspan></text><text x="198.0" y="110.0" font-size="12.5" fill="#dc2626" text-anchor="end" font-weight="700">V<tspan dy="4" font-size="75%">B</tspan><tspan dy="-4">&#8203;</tspan></text><circle cx="110.0" cy="24.0" r="3.6" fill="#1e293b"/><circle cx="240.0" cy="24.0" r="3.6" fill="#1e293b"/><circle cx="110.0" cy="210.0" r="3.6" fill="#1e293b"/><circle cx="240.0" cy="210.0" r="3.6" fill="#1e293b"/></svg><figcaption class="fig-cap">A bridge with one active and one passive gauge</figcaption></figure>
+<p class="notes-p">The passive gauge is fixed to the same material, but it is not strained. If the temperature rises, both gauges change by the same amount, the ratio of their resistances stays the same and V<sub>B</sub> does not move. This is <strong>temperature compensation</strong>. In some designs two passive gauges complete the other side of the bridge, so that all four arms respond to temperature in the same way.</p>
+<p class="notes-p"><strong>More than one active gauge.</strong> When a beam bends, one surface is stretched and the other is squashed. A gauge on the stretched surface increases in resistance and one on the squashed surface decreases. Putting an increasing and a decreasing gauge in <strong>each</strong> divider makes V<sub>A</sub> and V<sub>B</sub> move in <strong>opposite</strong> directions, so the signal is four times larger than with one active gauge. Temperature still has no effect.</p>
+<div class="assignment" id="assignment-task3"><div class="assignment-header"><div class="assignment-title">&#x270F;&#xFE0F; Task 3 &mdash; Op-amps and bridges</div></div><div class="assignment-body"><div class="task-item"><div class="task-q">a) The bridge above has a 5.0 V supply. The active gauge increases in resistance by 0.24 Ω. Calculate V<sub>B</sub> − V<sub>A</sub>. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-nodal-analysis-task3a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-nodal-analysis-task3a" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">b) The two voltages are applied to a difference amplifier with a gain of 400. Calculate its output. <span class="marks">1</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-nodal-analysis-task3b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-nodal-analysis-task3b" data-placeholder="Type your answer..."></div></div><div class="task-item"><div class="task-q">c) Explain why the passive gauge must be made of the same material as the active gauge, be attached to the same component, and not be strained. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-nodal-analysis-task3c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-nodal-analysis-task3c" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">d) In an amplifier circuit, V<sub>1</sub> = 0.20 V is connected through 5.0 kΩ to the − input, and a 60 kΩ resistor connects the output to the − input. The + input is held at 0.50 V. Use nodal analysis at the − input to calculate the output voltage. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-nodal-analysis-task3d"></span></div><div class="answer-box" contenteditable="true" data-key="ah-nodal-analysis-task3d" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">e) State what would happen in part d) if the + input were raised to 1.8 V with a ±15 V supply. <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-nodal-analysis-task3e"></span></div><div class="answer-box" contenteditable="true" data-key="ah-nodal-analysis-task3e" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">f) All four arms of a 12 V bridge are 350 Ω gauges on a bending beam. In the left-hand divider the upper gauge falls by 0.070 Ω and the lower gauge rises by 0.070 Ω. In the right-hand divider the changes are the other way round. Calculate the difference between the two midpoint voltages. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-nodal-analysis-task3f"></span></div><div class="answer-box" contenteditable="true" data-key="ah-nodal-analysis-task3f" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">g) The signal in part f) is applied to an instrumentation amplifier, an IC whose gain is given by A<sub>v</sub> = 1 + <span class="frac"><span class="frac-n">2R<sub>1</sub></span><span class="frac-d">R<sub>2</sub></span></span>. R<sub>1</sub> = 24.7 kΩ is inside the IC. Calculate the value of R<sub>2</sub> that gives a gain of 1000. <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-nodal-analysis-task3g"></span></div><div class="answer-box" contenteditable="true" data-key="ah-nodal-analysis-task3g" data-placeholder="Show your working..."></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-task3', 'Task 3 — Op-amps and bridges')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-6">Section 6: Exam-Style Questions</h1>
+<p class="notes-p">Next, try real questions: <a href="../exam/index.html#bytopic">past paper questions by topic</a> lists the ones that match this topic.</p>
+<div class="assignment" id="assignment-x1"><div class="assignment-header"><div class="assignment-title">&#x1F4DD; Exam-style question 1 &mdash; Salmon farm water monitor</div></div><div class="assignment-body"><div class="task-item"><div class="task-q">a) A thermistor R<sub>T</sub> and a 3.3 kΩ resistor form a voltage divider on a 5.0 V supply. The midpoint is connected to an amplifier whose input behaves like a 10 kΩ resistor to 0 V. When R<sub>T</sub> is 8.2 kΩ, use nodal analysis to calculate the voltage V<sub>M</sub> at the midpoint. (R<sub>T</sub> is connected to 0 V.) <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-nodal-analysis-x1a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-nodal-analysis-x1a" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">b) Calculate the voltage that the divider would give if the amplifier were not connected, and explain the difference. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-nodal-analysis-x1b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-nodal-analysis-x1b" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">c) At another temperature V<sub>M</sub> is 2.6 V with the amplifier connected. Calculate R<sub>T</sub>. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-nodal-analysis-x1c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-nodal-analysis-x1c" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">d) State the name of an op-amp circuit that would remove the loading effect, and explain how it works. <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-nodal-analysis-x1d"></span></div><div class="answer-box" contenteditable="true" data-key="ah-nodal-analysis-x1d" data-placeholder="Show your working..."></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-x1', 'Exam-style question 1 — Salmon farm water monitor')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<div class="assignment" id="assignment-x2"><div class="assignment-header"><div class="assignment-title">&#x1F4DD; Exam-style question 2 &mdash; An unbalanced bridge</div></div><div class="assignment-body"><div class="task-item"><div class="task-q">a) Write an expression for the current in each of the three branches connected to node A. <span class="marks">3</span></div><figure class="fig"><svg viewBox="0 0 520 240" role="img" aria-label="Unbalanced bridge circuit" style="width:100%;max-width:520px;display:block;margin:0 auto;background:#fff;" font-family="Arial,Helvetica,sans-serif"><line x1="40.0" y1="24.0" x2="300.0" y2="24.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><text x="34.0" y="28.0" font-size="12.5" fill="#1e293b" text-anchor="end" font-weight="700">+9.0 V</text><line x1="40.0" y1="210.0" x2="480.0" y2="210.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><text x="34.0" y="214.0" font-size="12.5" fill="#1e293b" text-anchor="end">0 V</text><line x1="120.0" y1="24.0" x2="120.0" y2="44.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="120.0" y1="80.0" x2="120.0" y2="100.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="112.0" y="44.0" width="16.0" height="36.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="2"/><text x="106.0" y="60.0" font-size="12.5" fill="#1e293b" text-anchor="end">R<tspan dy="4" font-size="75%">1</tspan><tspan dy="-4">&#8203;</tspan></text><text x="106.0" y="75.0" font-size="12.5" fill="#1e293b" text-anchor="end">2.2 kΩ</text><line x1="120.0" y1="100.0" x2="120.0" y2="137.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="120.0" y1="173.0" x2="120.0" y2="210.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="112.0" y="137.0" width="16.0" height="36.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="2"/><text x="106.0" y="153.0" font-size="12.5" fill="#1e293b" text-anchor="end">R<tspan dy="4" font-size="75%">2</tspan><tspan dy="-4">&#8203;</tspan></text><text x="106.0" y="168.0" font-size="12.5" fill="#1e293b" text-anchor="end">4.7 kΩ</text><line x1="300.0" y1="24.0" x2="300.0" y2="44.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="300.0" y1="80.0" x2="300.0" y2="100.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="292.0" y="44.0" width="16.0" height="36.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="2"/><text x="314.0" y="60.0" font-size="12.5" fill="#1e293b" text-anchor="start">R<tspan dy="4" font-size="75%">4</tspan><tspan dy="-4">&#8203;</tspan></text><text x="314.0" y="75.0" font-size="12.5" fill="#1e293b" text-anchor="start">1.0 kΩ</text><line x1="300.0" y1="100.0" x2="300.0" y2="137.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="300.0" y1="173.0" x2="300.0" y2="210.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="292.0" y="137.0" width="16.0" height="36.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="2"/><text x="314.0" y="153.0" font-size="12.5" fill="#1e293b" text-anchor="start">R<tspan dy="4" font-size="75%">5</tspan><tspan dy="-4">&#8203;</tspan></text><text x="314.0" y="168.0" font-size="12.5" fill="#1e293b" text-anchor="start">3.3 kΩ</text><line x1="120.0" y1="100.0" x2="192.0" y2="100.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="228.0" y1="100.0" x2="300.0" y2="100.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="192.0" y="92.0" width="36.0" height="16.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="2"/><text x="210.0" y="86.0" font-size="12.5" fill="#1e293b" text-anchor="middle">R<tspan dy="4" font-size="75%">3</tspan><tspan dy="-4">&#8203;</tspan> 1.5 kΩ</text><circle cx="120.0" cy="24.0" r="3.6" fill="#1e293b"/><circle cx="300.0" cy="24.0" r="3.6" fill="#1e293b"/><circle cx="120.0" cy="100.0" r="3.6" fill="#1e293b"/><circle cx="300.0" cy="100.0" r="3.6" fill="#1e293b"/><circle cx="120.0" cy="210.0" r="3.6" fill="#1e293b"/><circle cx="300.0" cy="210.0" r="3.6" fill="#1e293b"/><text x="106.0" y="96.0" font-size="13" fill="#dc2626" text-anchor="end" font-weight="700">V<tspan dy="4" font-size="75%">A</tspan><tspan dy="-4">&#8203;</tspan></text><text x="314.0" y="96.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="700">V<tspan dy="4" font-size="75%">B</tspan><tspan dy="-4">&#8203;</tspan></text></svg></figure><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-nodal-analysis-x2a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-nodal-analysis-x2a" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">b) Calculate V<sub>A</sub> and V<sub>B</sub>. <span class="marks">5</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-nodal-analysis-x2b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-nodal-analysis-x2b" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">c) Calculate the current in R<sub>3</sub> and state its direction. <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-nodal-analysis-x2c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-nodal-analysis-x2c" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">d) State the relationship between the four outer resistors that would make the current in R<sub>3</sub> zero. <span class="marks">1</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-nodal-analysis-x2d"></span></div><div class="answer-box" contenteditable="true" data-key="ah-nodal-analysis-x2d" data-placeholder="Type your answer..."></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-x2', 'Exam-style question 2 — An unbalanced bridge')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-7">Section 7: Design Challenges</h1>
+<h2 class="notes-h2" id="dc1">Challenge 1 &mdash; A load cell for a mountain rescue winch</h2>
+<div class="assignment" id="assignment-x3"><div class="assignment-header"><div class="assignment-title">&#x1F3D7;&#xFE0F; Challenge 1 &mdash; A load cell for a mountain rescue winch</div></div><div class="assignment-body"><div class="task-intro">A mountain rescue team wants to display the tension in a winch cable, from 0 to 6 kN. A steel link in the cable carries strain gauges of nominal resistance 350 Ω. At 6 kN the active gauge increases in resistance by 0.70 Ω. The display needs 0 to 5 V.</div><div class="task-item"><div class="task-q">a) Draw a bridge circuit with one active and one passive gauge on a 10 V supply. Calculate the output of the bridge at 6 kN. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-nodal-analysis-x3a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-nodal-analysis-x3a" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">b) Calculate the gain needed, and choose resistors for a difference amplifier. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-nodal-analysis-x3b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-nodal-analysis-x3b" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">c) The input resistance of a difference amplifier loads the bridge. Use nodal analysis to estimate the effect, and suggest an improvement.</div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-nodal-analysis-x3c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-nodal-analysis-x3c" data-placeholder="Type your answer..."></div></div><div class="task-item"><div class="task-q">d) Simulate your circuit in the NoResistance simulator, using a variable resistor for the active gauge. Record the output at five loads, plot a graph, and evaluate the accuracy.</div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-nodal-analysis-x3d"></span></div><div class="answer-box" contenteditable="true" data-key="ah-nodal-analysis-x3d" data-placeholder="Type your answer..."></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-x3', 'Challenge 1 — A load cell for a mountain rescue winch')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+
+      <hr class="divider">
+      <h1 class="notes-h1" id="section-review">Section 8: Review and Reflect</h1>
+      <p class="notes-p">You have reached the end of the Nodal Analysis notes. Now turn them into <strong>your own revision notes</strong>: a one-page <strong>aide-memoire</strong>, or a set of <strong>revision cards</strong>.</p>
+      <div class="key-point">Making the notes yourself is what helps you remember. Have a genuine go before you look at the exemplar.</div>
+      <div class="assignment" id="assignment-review">
+        <div class="assignment-header"><div class="assignment-title">&#x1F4DD; Final Task &mdash; Make your own aide-memoire</div></div>
+        <div class="assignment-body">
+          <div class="task-item">
+            <div class="task-q">a) Look back through every section of these notes. On one sheet of A4 or A3 paper (or a set of revision cards), make your own aide-memoire for <strong>Nodal Analysis</strong>. It should include:</div>
+            <ul class="am-list">
+              <li><strong>written content</strong> &mdash; short key points and keywords in your own words, not whole sentences copied from the notes</li>
+              <li><strong>sketches</strong> &mdash; simple labelled diagrams that show how things work or what they look like</li>
+              <li>every <strong>formula</strong> you need, with the units of each quantity, and a note of which ones are not in the data booklet</li>
+              <li>colour, boxes and arrows to group ideas and show how they link together</li>
+            </ul>
+            <p class="am-cover">Use the section headings as a checklist: Kirchhoff’s Laws &middot; One Unknown Node &middot; Two Unknown Nodes &middot; Nodal Analysis with Op-Amps and Bridges.</p>
+          </div>
+          <div class="task-item">
+            <div class="task-q">b) Only once you have made a genuine attempt of your own, click the blurred panel below to see an exemplar aide-memoire. Compare it with yours, then write down anything important you missed and add it to your own version.</div>
+            <button type="button" class="am-thumb" data-src="aide-memoire.html" data-title="Nodal Analysis" aria-label="Open the exemplar aide-memoire for Nodal Analysis">
+              <span class="am-thumb-frame" aria-hidden="true"><iframe src="aide-memoire.html?thumb=1" tabindex="-1" loading="lazy" title="Exemplar aide-memoire preview"></iframe></span>
+              <span class="am-thumb-msg"><strong>Exemplar aide-memoire</strong>Made your own first? Click to open the exemplar and compare.<br><span class="am-go">Show the exemplar</span></span>
+            </button>
+            <div class="answer-label">What I missed and will add <span class="saved-indicator" id="ind-ah-nodal-analysis-aide"></span></div>
+            <div class="answer-box" contenteditable="true" data-key="ah-nodal-analysis-aide" data-placeholder="Things I missed or got wrong, and will add to my aide-memoire&hellip;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <span class="controls-label">&#x1F4BE; Answers saved automatically in this browser on this device.</span>
+        <button class="ctrl-btn ctrl-btn-download-all" id="downloadAllBtn" onclick="downloadAllAnswersPDF()">&#x2B07;&#xFE0F; Download ALL my answers (PDF)</button>
+        <button class="ctrl-btn ctrl-btn-print" onclick="window.print()">&#x1F5A8; Print</button>
+        <button class="ctrl-btn ctrl-btn-clear" id="btn-clear-all">&#x1F5D1; Clear all answers</button>
+      </div>
+      <div class="storage-status" id="storage-status">Last saved: never</div>
+      <div class="page-nav" style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:36px 0 8px;">
+        <button class="ctrl-btn ctrl-btn-print" onclick="document.getElementById('top').scrollIntoView({behavior:'smooth'});">&#x2B06;&#xFE0F; Back to top</button>
+        <a href="../systems-energy/index.html" class="ctrl-btn ctrl-btn-print" style="text-decoration:none; display:inline-flex;">&#x2190; Previous topic</a>
+        <a href="../index.html" class="ctrl-btn ctrl-btn-print" style="text-decoration:none; display:inline-flex;">&#x2302; Main menu</a>
+        <a href="../transistor-biasing/index.html" class="ctrl-btn ctrl-btn-print" style="text-decoration:none; display:inline-flex;">Next topic &#x2192;</a>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+<footer class="footer"><span>Engineering Science Scotland &middot; Aligned to Qualifications Scotland course specifications</span><a href="../../../teacher/login.html">Teacher area</a></footer>
+<script src="../../../js/site.js"></script><script src="../../../js/nav.js"></script>
+<script>document.getElementById("sidebar").innerHTML=buildSidebar("ahtrial","../../../");</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+// ── localStorage saving for all answer boxes and cells ─────────────────────
+const STORAGE_PREFIX = 'ess_answers_';
+function saveValue(k, v) { try { localStorage.setItem(STORAGE_PREFIX + k, v); updateStatusBar(); window._essSaveFail = null; } catch(e) { window._essSaveFail = k; } }
+function loadValue(k) { try { return localStorage.getItem(STORAGE_PREFIX + k) || ''; } catch(e) { return ''; } }
+function updateStatusBar() { const el = document.getElementById('storage-status'); if (el) el.textContent = 'Last saved: ' + new Date().toLocaleTimeString(); }
+function showSaved(key) {
+  const ind = document.getElementById('ind-' + key);
+  if (!ind) return;
+  if (window._essSaveFail === key) { ind.textContent = 'Not saved: browser storage is full. Remove an image, or download your answers as a PDF now.'; ind.style.color = '#b91c1c'; return; }
+  ind.style.color = '';
+  ind.textContent = '\u2713 Saved';
+  setTimeout(() => { ind.textContent = ''; }, 2000);
+}
+function clearAllAnswers() {
+  if (!confirm('Clear all saved answers on this page? This cannot be undone.')) return;
+  document.querySelectorAll('[data-key]').forEach(el => {
+    const k = el.dataset.key;
+    if (k) { try { localStorage.removeItem(STORAGE_PREFIX + k); } catch(e) {} el.innerHTML = ''; }
+  });
+  const el = document.getElementById('storage-status');
+  if (el) el.textContent = 'Answers cleared.';
+}
+function debounce(fn, d) { let t; return function() { clearTimeout(t); const a = arguments, c = this; t = setTimeout(() => fn.apply(c, a), d); }; }
+
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('[data-key]').forEach(box => {
+    const key = box.dataset.key;
+    if (!key) return;
+    const saved = loadValue(key);
+    if (saved) box.innerHTML = saved;
+    const ds = debounce(() => { saveValue(key, box.innerHTML); showSaved(key); }, 800);
+    box.addEventListener('input', ds);
+    box.addEventListener('blur', () => { saveValue(key, box.innerHTML); showSaved(key); });
+  });
+  const clearBtn = document.getElementById('btn-clear-all');
+  if (clearBtn) clearBtn.addEventListener('click', clearAllAnswers);
+});
+
+/* ── PDF export ─────────────────────────────────────────────── */
+function pdfSafe(s) {
+  if (!s) return '';
+  return String(s)
+    .replace(/[\u2018\u2019\u201B\u2032]/g, "'")
+    .replace(/[\u201C\u201D\u201F\u2033]/g, '"')
+    .replace(/[\u2013\u2014\u2212]/g, '-')
+    .replace(/\u2026/g, '...')
+    .replace(/\u00A0/g, ' ')
+    .replace(/\u2713/g, '')
+    .replace(/\u200B/g, '').replace(/\u221A/g, 'sqrt').replace(/\u2248/g, '~').replace(/\u2192/g, '->').replace(/\u03A9/g, 'ohm').replace(/\u03C3/g, 'sigma').replace(/\u03B5/g, 'epsilon').replace(/\u0394/g, 'delta').replace(/\u03C0/g, 'pi')
+    .replace(/[^\x00-\xFF]/g, '');
+}
+
+const PUPIL_NAME_KEY = 'ah-pupil-name';
+function getPupilName() { try { return localStorage.getItem(PUPIL_NAME_KEY) || ''; } catch(e) { return ''; } }
+
+function pdfNewDoc() {
+  const doc = new window.jspdf.jsPDF({ unit: 'pt', format: 'a4' });
+  const state = { margin: 48, pageWidth: doc.internal.pageSize.getWidth(), pageHeight: doc.internal.pageSize.getHeight() };
+  state.usableWidth = state.pageWidth - state.margin * 2;
+  state.y = state.margin;
+  return { doc, state };
+}
+
+function pdfAddHeader(doc, state, taskLabel) {
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(16); doc.setTextColor(15, 90, 68);
+  doc.text('Engineering Science Scotland - Advanced Higher Nodal Analysis', state.margin, state.y); state.y += 20;
+  doc.setFontSize(14); doc.setTextColor(30, 30, 30);
+  const tLines = doc.splitTextToSize(pdfSafe(taskLabel), state.usableWidth);
+  doc.text(tLines, state.margin, state.y); state.y += tLines.length * 16 + 6;
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(11); doc.setTextColor(90, 90, 90);
+  const pupilName = getPupilName();
+  const todayStr = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  const nameLine = pupilName ? ('Name: ' + pdfSafe(pupilName) + '      Date: ' + todayStr) : ('Name: _________________________________      Date: _______________');
+  doc.text(nameLine, state.margin, state.y); state.y += 20;
+  doc.setDrawColor(200, 200, 200); doc.line(state.margin, state.y, state.pageWidth - state.margin, state.y); state.y += 18;
+}
+
+function pdfEnsureSpace(doc, state, h) { if (state.y + h > state.pageHeight - state.margin) { doc.addPage(); state.y = state.margin; } }
+
+function pdfWriteAnswer(doc, state, el) {
+  const imgs = el.querySelectorAll('img'); const img = imgs.length ? imgs[0] : null;
+  imgs.forEach(function (img) {
+    if (!img.src) return;
+    try {
+      const props = doc.getImageProperties(img.src);
+      const ratio = Math.min(state.usableWidth / props.width, 260 / props.height, 1);
+      const w = props.width * ratio, h = props.height * ratio;
+      pdfEnsureSpace(doc, state, h + 14);
+      doc.addImage(img.src, props.fileType || 'PNG', state.margin, state.y, w, h);
+      state.y += h + 10;
+    } catch (e) {
+      doc.setFont('helvetica', 'italic'); doc.setFontSize(11); doc.setTextColor(160, 60, 60);
+      pdfEnsureSpace(doc, state, 14); doc.text('[Could not embed pasted image - try pasting it again]', state.margin, state.y); state.y += 16;
+    }
+  });
+  let text = pdfSafe(el.innerText.trim());
+  if (img && !text) return;
+  doc.setFontSize(11);
+  if (!text) { doc.setFont('helvetica', 'italic'); doc.setTextColor(160, 160, 160); text = '(no answer entered yet)'; }
+  else { doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40); }
+  const lines = doc.splitTextToSize(text, state.usableWidth);
+  for (let i = 0; i < lines.length; i++) { pdfEnsureSpace(doc, state, 14); doc.text(lines[i], state.margin, state.y); state.y += 14; }
+  state.y += 6;
+}
+
+function pdfRenderPanelItems(doc, state, panel) {
+  const items = panel.querySelectorAll('.task-item');
+  for (let i = 0; i < items.length; i++) {
+    const qEl = items[i].querySelector('.task-q');
+    const qText = qEl ? pdfSafe(qEl.innerText.trim()) : '';
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor(15, 90, 68);
+    const qLines = doc.splitTextToSize(qText, state.usableWidth);
+    pdfEnsureSpace(doc, state, qLines.length * 14 + 6);
+    doc.text(qLines, state.margin, state.y); state.y += qLines.length * 14 + 6;
+    const fields = items[i].querySelectorAll('[data-key]');
+    for (let f = 0; f < fields.length; f++) {
+      const lab = fields[f].dataset.label;
+      if (lab) {
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(10); doc.setTextColor(90, 90, 90);
+        pdfEnsureSpace(doc, state, 28); doc.text(pdfSafe(lab) + ':', state.margin, state.y); state.y += 13;
+      }
+      pdfWriteAnswer(doc, state, fields[f]);
+    }
+    state.y += 6;
+  }
+}
+
+function pdfAddFooters(doc, state) {
+  const n = doc.internal.getNumberOfPages();
+  for (let p = 1; p <= n; p++) {
+    doc.setPage(p); doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(150, 150, 150);
+    doc.text('Page ' + p + ' of ' + n + '  -  engineeringsciencescotland.co.uk', state.margin, state.pageHeight - 24);
+  }
+}
+
+function downloadTaskPDF(panelId, taskLabel) {
+  const panel = document.getElementById(panelId); if (!panel) return;
+  const btn = panel.querySelector('.task-download-btn'); const orig = btn ? btn.innerHTML : '';
+  if (btn) { btn.disabled = true; btn.innerHTML = 'Building PDF&hellip;'; }
+  setTimeout(() => {
+    try {
+      const o = pdfNewDoc();
+      pdfAddHeader(o.doc, o.state, taskLabel);
+      pdfRenderPanelItems(o.doc, o.state, panel);
+      pdfAddFooters(o.doc, o.state);
+      o.doc.save(pdfSafe(taskLabel).replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-') + '.pdf');
+    } catch (err) { console.error(err); alert('Sorry, something went wrong building the PDF. Please try again, or take a screenshot of your answers instead.'); }
+    finally { if (btn) { btn.disabled = false; btn.innerHTML = orig; } }
+  }, 30);
+}
+
+/* Keep this list in sync with the task panels on the page, in page order */
+const ALL_TASK_PANELS = [
+  ["assignment-task1", "Task 1 \u2014 One unknown node"],
+  ["assignment-task2", "Task 2 \u2014 Two unknown nodes"],
+  ["assignment-task3", "Task 3 \u2014 Op-amps and bridges"],
+  ["assignment-x1", "Exam-style question 1 \u2014 Salmon farm water monitor"],
+  ["assignment-x2", "Exam-style question 2 \u2014 An unbalanced bridge"],
+  ["assignment-x3", "Challenge 1 \u2014 A load cell for a mountain rescue winch"]
+];
+
+function downloadAllAnswersPDF() {
+  const btn = document.getElementById('downloadAllBtn'); const orig = btn ? btn.innerHTML : '';
+  if (btn) { btn.disabled = true; btn.innerHTML = 'Building PDF&hellip;'; }
+  setTimeout(() => {
+    try {
+      const o = pdfNewDoc(), doc = o.doc, state = o.state;
+      pdfAddHeader(doc, state, 'Advanced Higher Nodal Analysis \u2014 All my answers');
+      for (let i = 0; i < ALL_TASK_PANELS.length; i++) {
+        const panel = document.getElementById(ALL_TASK_PANELS[i][0]); if (!panel) continue;
+        pdfEnsureSpace(doc, state, 40);
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(13); doc.setTextColor(194, 65, 12);
+        doc.text(pdfSafe(ALL_TASK_PANELS[i][1]), state.margin, state.y); state.y += 8;
+        doc.setDrawColor(230, 200, 180); doc.line(state.margin, state.y, state.pageWidth - state.margin, state.y); state.y += 16;
+        pdfRenderPanelItems(doc, state, panel); state.y += 10;
+      }
+      pdfAddFooters(doc, state);
+      doc.save('Advanced-Higher-Nodal-Analysis-All-My-Answers.pdf');
+    } catch (err) { console.error(err); alert('Sorry, something went wrong building the PDF. Please try again, or take a screenshot of your answers instead.'); }
+    finally { if (btn) { btn.disabled = false; btn.innerHTML = orig; } }
+  }, 30);
+}
+
+/* ── Contents panel ─────────────────────────────────────────── */
+function openToc() { document.getElementById('tocPanel').classList.add('open'); document.getElementById('tocOverlay').classList.add('open'); }
+function closeToc() { document.getElementById('tocPanel').classList.remove('open'); document.getElementById('tocOverlay').classList.remove('open'); }
+
+/* ── My Name ────────────────────────────────────────────────── */
+function updateNameFabLabel() { const l = document.getElementById('nameFabLabel'); if (!l) return; const n = getPupilName(); l.textContent = n ? n : 'My Name'; }
+function openNamePanel() {
+  const input = document.getElementById('nameInput'); if (input) input.value = getPupilName();
+  const msg = document.getElementById('nameSavedMsg'); if (msg) msg.classList.remove('show');
+  document.getElementById('nameOverlay').classList.add('open');
+  if (input) setTimeout(() => input.focus(), 50);
+}
+function closeNamePanel() { document.getElementById('nameOverlay').classList.remove('open'); }
+function closeNameOverlayClick(e) { if (e.target.id === 'nameOverlay') closeNamePanel(); }
+function saveNameInput() {
+  const input = document.getElementById('nameInput'); const name = input ? input.value.trim() : '';
+  try { localStorage.setItem(PUPIL_NAME_KEY, name); } catch(e) {}
+  updateNameFabLabel();
+  const msg = document.getElementById('nameSavedMsg'); if (msg) msg.classList.add('show');
+}
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') { closeToc(); closeNamePanel(); } });
+</script>
+
+<button class="toc-fab" id="tocFab" onclick="openToc()">&#x2630; Contents</button>
+
+<button class="name-fab" id="nameFab" onclick="openNamePanel()"><span class="name-fab-icon">&#x1F464;</span><span id="nameFabLabel">My Name</span></button>
+
+<div class="name-overlay" id="nameOverlay" onclick="closeNameOverlayClick(event)">
+  <div class="name-panel">
+    <button class="name-panel-close" onclick="closeNamePanel()" aria-label="Close">&times;</button>
+    <h3>Your name</h3>
+    <p>Enter your name once and it&rsquo;ll be added to the top of every task&rsquo;s downloaded PDF &mdash; no need to write it in by hand each time.</p>
+    <input type="text" id="nameInput" placeholder="e.g. Jamie Smith" maxlength="60">
+    <button class="name-panel-save" onclick="saveNameInput()">Save name</button>
+    <div class="name-panel-saved-msg" id="nameSavedMsg">&#x2713; Saved &mdash; it&rsquo;ll now appear on your PDFs</div>
+  </div>
+</div>
+
+<div class="toc-overlay" id="tocOverlay" onclick="closeToc()"></div>
+<div class="toc-panel" id="tocPanel">
+  <div class="toc-panel-header">
+    <h3>Contents</h3>
+    <button class="toc-panel-close" onclick="closeToc()" aria-label="Close">&times;</button>
+  </div>
+  <nav class="toc-list" id="tocList">
+    <a href="#section-1" onclick="closeToc()">Section 1: What You Should Already Know</a>
+    <a href="#section-2" onclick="closeToc()">Section 2: Kirchhoff’s Laws</a>
+    <a href="#section-3" onclick="closeToc()">Section 3: One Unknown Node</a>
+    <a href="#section-4" onclick="closeToc()">Section 4: Two Unknown Nodes</a>
+    <a href="#section-5" onclick="closeToc()">Section 5: Nodal Analysis with Op-Amps and Bridges</a>
+    <a href="#section-6" onclick="closeToc()">Section 6: Exam-Style Questions</a>
+    <a href="#section-7" onclick="closeToc()">Section 7: Design Challenges</a>
+    <a href="#dc1" class="toc-sub" onclick="closeToc()">Challenge 1 &mdash; A load cell for a mountain rescue winch</a>
+    <a href="#section-review" onclick="closeToc()">Section 8: Review and Reflect</a>
+  </nav>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', updateNameFabLabel);
+(function() {
+  const nameInputEl = document.getElementById('nameInput');
+  if (nameInputEl) nameInputEl.addEventListener('keydown', function(e) { if (e.key === 'Enter') saveNameInput(); });
+  const links = Array.prototype.slice.call(document.querySelectorAll('.toc-list a'));
+  const targets = links.map(a => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+  if (!targets.length || !('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      const link = document.querySelector('.toc-list a[href="#' + entry.target.id + '"]');
+      if (link && entry.isIntersecting) { links.forEach(a => a.classList.remove('toc-active')); link.classList.add('toc-active'); }
+    });
+  }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
+  targets.forEach(t => observer.observe(t));
+})();
+</script>
+
+<script>
+// ── Simulator zoom-lock + recentre ─────────────────────────────────────────
+// Trackpads/Magic Mouse send wheel events with ctrlKey=true for a pinch
+// gesture, which browsers treat as a page-zoom request. Blocking that only
+// while the pointer is over an embedded simulator stops the circuit from
+// zooming while the person scrolls the page, without disabling zoom
+// everywhere else. Each simulator also gets a small "Recentre" button that
+// reloads its iframe, which resets any pan/zoom state inside it.
+(function() {
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.sim-wrap').forEach(function(wrap) {
+      wrap.addEventListener('wheel', function(e) {
+        if (e.ctrlKey) e.preventDefault();
+      }, { passive: false });
+    });
+
+    document.querySelectorAll('.sim-embed-header').forEach(function(header) {
+      const iframe = header.closest('.sim-embed-section')?.querySelector('.sim-iframe');
+      if (!iframe) return;
+      const btn = document.createElement('button');
+      btn.className = 'sim-fullscreen-btn';
+      btn.type = 'button';
+      btn.style.background = 'var(--gray-50)';
+      btn.style.color = 'var(--teal-800)';
+      btn.style.border = '1px solid var(--gray-200)';
+      btn.textContent = '⟳ Recentre';
+      btn.addEventListener('click', function() {
+        const src = iframe.getAttribute('src');
+        iframe.setAttribute('src', src);
+      });
+      header.appendChild(btn);
+    });
+  });
+})();
+</script>
+
+
+<script>
+/* Symbol buttons beside calculation answer boxes: click to insert at the cursor */
+(function () {
+  var TITLES = {'Ω':'ohms','°':'degrees','²':'squared','µ':'micro'};
+  function place(box) {
+    var sel = window.getSelection();
+    if (!sel.rangeCount || !box.contains(sel.anchorNode)) {
+      var r = document.createRange(); r.selectNodeContents(box); r.collapse(false); sel.removeAllRanges(); sel.addRange(r);
+    }
+  }
+  function btn(label, title, fn) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'sym-btn'; b.innerHTML = label; b.title = title; b.setAttribute('aria-label', title);
+    b.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    b.addEventListener('click', fn); return b;
+  }
+  document.querySelectorAll('.answer-box[data-symbols]').forEach(function (box) {
+    var toks = box.getAttribute('data-symbols').split('|');
+    var wrap = document.createElement('div'); wrap.className = 'sym-wrap';
+    box.parentNode.insertBefore(wrap, box); wrap.appendChild(box);
+    var bar = document.createElement('div'); bar.className = 'sym-bar' + (toks.length > 4 ? ' two-col' : '');
+    var t = document.createElement('div'); t.className = 'sym-title'; t.textContent = 'Add'; bar.appendChild(t);
+    toks.forEach(function (tok) {
+      var isHtml = tok.indexOf('<') >= 0;
+      var plain = tok.replace(/<[^>]+>/g, '');
+      bar.appendChild(btn(tok, TITLES[tok] || ('add ' + plain), function () {
+        box.focus(); place(box);
+        if (isHtml) document.execCommand('insertHTML', false, tok + '​');
+        else document.execCommand('insertText', false, tok);
+      }));
+    });
+    wrap.appendChild(bar);
+  });
+})();
+</script>
+<script>
+/* Screenshots pasted or dropped into answer boxes: read the image file itself (Safari otherwise inserts an
+   unreadable webkit-fake-url image), shrink it so it fits in browser storage, and warn if an answer cannot be saved. */
+(function () {
+  function shrink(file, cb) {
+    var r = new FileReader();
+    r.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var s = Math.min(1, 1200 / Math.max(img.width, img.height));
+        var c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+        var x = c.getContext('2d'); x.fillStyle = '#ffffff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+        cb(c.toDataURL('image/jpeg', 0.82));
+      };
+      img.onerror = function () { cb(null); };
+      img.src = r.result;
+    };
+    r.onerror = function () { cb(null); };
+    r.readAsDataURL(file);
+  }
+  function add(box, files) {
+    for (var i = 0; i < files.length; i++) {
+      if (files[i] && files[i].type && files[i].type.indexOf('image/') === 0) {
+        shrink(files[i], function (url) {
+          if (!url) return;
+          box.focus();
+          document.execCommand('insertHTML', false, '<img src="' + url + '" alt="Pasted image"><br>');
+          box.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+        return true;
+      }
+    }
+    return false;
+  }
+  document.addEventListener('paste', function (e) {
+    var box = e.target && e.target.closest ? e.target.closest('.answer-box') : null; if (!box || !e.clipboardData) return;
+    var files = [];
+    if (e.clipboardData.files && e.clipboardData.files.length) files = Array.prototype.slice.call(e.clipboardData.files);
+    else Array.prototype.forEach.call(e.clipboardData.items || [], function (it) { if (it.kind === 'file') files.push(it.getAsFile()); });
+    if (files.length && add(box, files)) e.preventDefault();
+  }, true);
+  document.addEventListener('drop', function (e) {
+    var box = e.target && e.target.closest ? e.target.closest('.answer-box') : null; if (!box || !e.dataTransfer) return;
+    if (e.dataTransfer.files && e.dataTransfer.files.length && add(box, e.dataTransfer.files)) e.preventDefault();
+  }, true);
+})();
+</script>
+<script src="../../../js/aide-memoire.js"></script>
+</body>
+</html>

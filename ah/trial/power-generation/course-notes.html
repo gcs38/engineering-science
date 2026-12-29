@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Generation and Transmission &mdash; Advanced Higher Course Notes &mdash; Engineering Science Scotland</title>
+  <link rel="stylesheet" href="../../../css/style.css">
+  <style>
+    .notes-wrap { max-width: 860px; margin: 0 auto; padding: 16px 32px 80px; }
+    .back-link { display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--teal-600);text-decoration:none;margin-bottom:6px; }
+    .back-link:hover { color:var(--teal-800); }
+
+    .notes-h1 { font-family:"DM Serif Display",serif; font-size:26px; letter-spacing:-.5px; color:var(--teal-800); margin:32px 0 12px; padding-bottom:8px; border-bottom:2px solid var(--teal-100); scroll-margin-top:100px; }
+    .notes-h2 { font-family:"DM Serif Display",serif; font-size:20px; color:var(--teal-600); margin:24px 0 10px; scroll-margin-top:100px; }
+    .notes-h3 { font-size:15px; font-weight:600; color:var(--gray-900); margin:18px 0 8px; }
+    .notes-p { font-size:14px; color:var(--gray-600); line-height:1.8; margin-bottom:12px; }
+    .notes-p strong { color:var(--gray-900); }
+    .notes-ul, .notes-ol { padding-left:22px; margin-bottom:14px; }
+    .notes-ul li, .notes-ol li { font-size:14px; color:var(--gray-600); line-height:1.7; margin-bottom:5px; }
+
+    .key-point { background:var(--teal-50); border-left:4px solid var(--teal-400); border-radius:0 var(--radius-md) var(--radius-md) 0; padding:12px 16px; margin:14px 0; font-size:14px; color:var(--teal-800); font-weight:500; }
+    .warning { background:#FFF7ED; border-left:4px solid #F97316; border-radius:0 var(--radius-md) var(--radius-md) 0; padding:12px 16px; margin:14px 0; font-size:14px; color:#9A3412; }
+    .spec-note { background:var(--gray-50); border:1px solid var(--gray-200); border-radius:var(--radius-md); padding:10px 14px; margin:10px 0; font-size:12px; color:var(--gray-500); }
+    .spec-note strong { color:var(--gray-900); }
+    .extension-note { background:#faf5ff; border-left:4px solid #8b5cf6; border-radius:0 var(--radius-md) var(--radius-md) 0; padding:12px 16px; margin:14px 0; font-size:13px; color:#5b21b6; }
+
+    /* Component symbol grid */
+    .comp-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:12px; margin:16px auto; justify-items:center; justify-content:center; text-align:center; }
+    .comp-card-sym { background:white; border:1px solid var(--gray-200); border-radius:var(--radius-md); padding:14px 12px 10px; text-align:center; width:100%; }
+    .comp-card-sym svg { display:block; margin:0 auto 8px; }
+    .comp-card-sym .comp-name { font-size:12px; font-weight:700; color:var(--gray-900); }
+    .comp-card-sym .comp-unit { font-size:11px; color:var(--gray-400); margin-top:2px; }
+
+    /* Formula boxes */
+    .formula-box { background:white; border:2px solid var(--teal-100); border-radius:var(--radius-lg); padding:16px 20px; margin:16px 0; text-align:center; }
+    .formula { font-size:18px; font-weight:600; color:var(--teal-800); font-family:monospace; letter-spacing:.02em; }
+    .formula-sub { font-size:12px; color:var(--gray-400); margin-top:6px; }
+    .triangle-box { display:inline-block; background:var(--teal-50); border:2px solid var(--teal-200); border-radius:var(--radius-md); padding:16px 24px; margin:10px 0; }
+    .triangle-top { font-size:20px; font-weight:900; color:var(--teal-800); font-family:monospace; border-bottom:2px solid var(--teal-400); padding-bottom:8px; margin-bottom:8px; text-align:center; }
+    .triangle-bottom { display:flex; gap:0; }
+    .triangle-cell { flex:1; font-size:20px; font-weight:900; color:var(--teal-800); font-family:monospace; text-align:center; padding:0 8px; }
+    .triangle-cell + .triangle-cell { border-left:2px solid var(--teal-400); }
+
+    /* Inline fraction (for any calculation that divides one value by another —
+       used instead of the ÷ symbol or a forward slash, in both formula boxes
+       and inline within worked-example steps) */
+    .frac { display:inline-flex; flex-direction:column; align-items:center; justify-content:center; vertical-align:middle; margin:0 4px; line-height:1.25; font-weight:inherit; }
+    .frac .frac-n { padding:0 4px 2px; border-bottom:1.5px solid currentColor; }
+    .frac .frac-d { padding:2px 4px 0; }
+
+    /* Worked examples */
+    .worked-example { background:var(--gray-50); border:1px solid var(--gray-200); border-radius:var(--radius-lg); padding:18px 20px; margin:16px 0; }
+    .worked-example-title { font-size:13px; font-weight:600; color:var(--teal-600); margin-bottom:10px; text-transform:uppercase; letter-spacing:.5px; }
+    .step { display:flex; gap:12px; margin-bottom:10px; }
+    .step-num { width:24px; height:24px; border-radius:50%; background:var(--teal-400); color:white; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px; }
+    .step-content { font-size:13px; color:var(--gray-600); line-height:1.6; flex:1; }
+    .step-content strong { color:var(--gray-900); }
+
+    /* Tables */
+    .data-table { width:100%; border-collapse:collapse; margin:14px 0 20px; font-size:13px; }
+    .data-table th { background:var(--teal-800); color:white; padding:8px 12px; text-align:left; }
+    .data-table td { padding:8px 12px; border-bottom:1px solid var(--gray-200); color:var(--gray-600); }
+    .data-table tr:nth-child(even) td { background:var(--gray-50); }
+    .data-table td.answer-cell { background:var(--gray-50); min-width:80px; min-height:32px; }
+
+    /* Assignment boxes */
+    .assignment { background:white; border:2px solid var(--teal-400); border-radius:var(--radius-lg); margin:24px 0; overflow:hidden; }
+    .assignment-header { background:var(--teal-400); padding:12px 18px; display:flex; align-items:center; gap:10px; }
+    .assignment-title { font-size:14px; font-weight:700; color:white; }
+    .assignment-body { padding:18px 20px; }
+    .task-item { margin-bottom:16px; padding-bottom:16px; border-bottom:1px solid var(--gray-100); }
+    .task-item:last-child { border-bottom:none; margin-bottom:0; padding-bottom:0; }
+    .task-q { font-size:13px; color:var(--gray-900); margin-bottom:8px; font-weight:500; }
+    .task-q-sub { font-size:13px; color:var(--gray-700); margin:6px 0 6px 16px; }
+    .task-space { background:var(--gray-50); border:1px dashed var(--gray-300); border-radius:var(--radius-sm); min-height:60px; padding:10px; margin-top:6px; font-size:11px; color:var(--gray-400); }
+    .task-space-sm { background:var(--gray-50); border:1px dashed var(--gray-300); border-radius:var(--radius-sm); min-height:36px; padding:8px; margin-top:4px; font-size:11px; color:var(--gray-400); }
+    .extension-task { border:2px solid #8b5cf6; border-radius:var(--radius-lg); margin:16px 0; overflow:hidden; }
+    .extension-header { background:#8b5cf6; padding:8px 14px; }
+    .extension-header-text { font-size:13px; font-weight:700; color:white; }
+    .extension-body { padding:14px 16px; background:#faf5ff; }
+
+    /* Simulator embed */
+    .sim-embed-section { margin:24px 0; }
+    .sim-embed-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; flex-wrap:wrap; gap:8px; }
+    .sim-embed-title { font-size:14px; font-weight:500; color:var(--gray-900); display:flex; align-items:center; gap:8px; }
+    .sim-embed-title span { font-size:18px; }
+    .sim-fullscreen-btn { display:inline-flex; align-items:center; gap:5px; padding:6px 14px; background:var(--teal-800); color:white; border-radius:var(--radius-md); font-size:12px; font-weight:500; text-decoration:none; transition:all var(--transition); border:none; cursor:pointer; }
+    .sim-fullscreen-btn:hover { background:var(--teal-600); }
+    .sim-wrap { border-radius:var(--radius-lg); overflow:hidden; border:2px solid #eab30840; }
+    .sim-iframe { width:100%; height:540px; border:none; display:block; }
+    .sim-credit { font-size:11px; color:var(--gray-400); margin-top:5px; text-align:right; }
+    .sim-instruction { background:#fefce8; border:1px solid #fde047; border-radius:var(--radius-md); padding:10px 14px; margin-bottom:10px; font-size:13px; color:#78350f; }
+
+    .divider { height:2px; background:linear-gradient(to right, var(--teal-100), transparent); margin:32px 0; border:none; }
+
+    /* Circuit diagram SVGs inline */
+    .circuit-figure { background:white; border:1px solid var(--gray-200); border-radius:var(--radius-lg); padding:16px; margin:16px 0; text-align:center; }
+    .circuit-figure figcaption { font-size:12px; color:var(--gray-400); margin-top:8px; font-style:italic; }
+  
+    /* localStorage answer boxes */
+    .answer-box { background:var(--blue-50,#f0f9ff); border:1.5px solid #7dd3fc; border-radius:var(--radius-sm); min-height:60px; padding:10px 12px; margin-top:6px; font-size:13px; color:var(--gray-700); line-height:1.6; cursor:text; outline:none; }
+    .answer-box:empty:before { content:attr(data-placeholder); color:#94a3b8; font-style:italic; pointer-events:none; }
+    .answer-box-sm { min-height:36px; }
+    .answer-box-xs { min-height:28px; }
+    .answer-label { font-size:11px; font-weight:700; color:#0ea5e9; text-transform:uppercase; letter-spacing:.4px; margin-top:8px; margin-bottom:2px; display:flex; align-items:center; gap:8px; }
+    .saved-indicator { font-size:10px; color:#22c55e; font-weight:600; }
+    .controls-bar { display:flex; align-items:center; gap:12px; padding:12px 16px; background:var(--gray-50); border-top:1px solid var(--gray-100); margin-top:24px; border-radius:0 0 var(--radius-lg) var(--radius-lg); }
+    .controls-label { font-size:12px; color:var(--gray-400); flex:1; }
+    .ctrl-btn { padding:6px 14px; border-radius:var(--radius-md); font-size:12px; font-weight:600; border:none; cursor:pointer; }
+    .ctrl-btn-print { background:var(--teal-800); color:white; }
+    .ctrl-btn-clear { background:white; color:#ef4444; border:1.5px solid #fca5a5; }
+    .answer-cell-editable { background:var(--blue-50,#f0f9ff) !important; cursor:text; outline:none; }
+    .answer-cell-editable:empty:before { content:"Click to enter..."; color:#94a3b8; font-style:italic; pointer-events:none; }
+
+    /* ── Added per site-wide handover (26 Sep 2026) ─────────────────────────── */
+    .answer-box img { max-width:100%; height:auto; }
+    .cell-answer { outline:none; background:#f8faff; min-height:36px; }
+    .cell-answer:focus { box-shadow:inset 0 0 0 2px var(--teal-400); background:white; }
+    .data-table tr:nth-child(even) td.cell-answer { background:#f8faff; }
+    .task-download-row { background:var(--gray-50); border-top:1px solid var(--gray-200); padding:9px 20px; text-align:right; }
+    .task-download-btn { display:inline-flex; align-items:center; gap:6px; background:white; border:1.2px solid var(--teal-400); color:var(--teal-800); font-size:10px; font-weight:700; padding:7px 12px; border-radius:999px; cursor:pointer; transition:background .15s; }
+    .task-download-btn:hover { background:var(--teal-50); }
+    .task-download-btn:disabled { opacity:.6; cursor:wait; }
+    /* Specification tables in the challenges */
+    .spec-table { width:100%; border-collapse:collapse; margin:14px 0 20px; font-size:13px; }
+    .spec-table th { background:transparent; padding:8px 6px 8px 0; width:32px; vertical-align:top; }
+    .spec-table td { padding:8px 12px; border-bottom:1px solid var(--gray-200); color:var(--gray-600); vertical-align:top; }
+    .data-badge { display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:50%; background:var(--teal-50); color:var(--teal-800); border:1px solid var(--teal-100); font-size:11px; font-weight:700; }
+    .ctrl-btn-download-all { background:#eef2ff; color:#4338ca; }
+    .ctrl-btn-download-all:hover { background:#e0e7ff; }
+
+    /* Table of contents: floating button + slide-out panel */
+    .toc-fab { position:fixed; right:24px; bottom:76px; z-index:999999; display:flex; align-items:center; justify-content:center; gap:8px; width:120px; box-sizing:border-box; background:#c2410c; color:white; border:none; border-radius:999px; padding:12px 14px; font-size:13px; font-weight:700; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.25); }
+    .toc-fab:hover { background:#9a3412; }
+    .toc-overlay { display:none; position:fixed; inset:0; background:rgba(15,23,42,.45); z-index:999997; }
+    .toc-overlay.open { display:block; }
+    .toc-panel { position:fixed; top:0; right:-340px; width:320px; max-width:85vw; height:100%; background:white; z-index:999998; box-shadow:-8px 0 30px rgba(0,0,0,.2); transition:right .25s ease; display:flex; flex-direction:column; }
+    .toc-panel.open { right:0; }
+    .toc-panel-header { padding:18px 20px 14px; border-bottom:1px solid var(--gray-200); display:flex; align-items:center; justify-content:space-between; }
+    .toc-panel-header h3 { margin:0; font-size:16px; color:var(--teal-800); }
+    .toc-panel-close { background:none; border:none; font-size:22px; line-height:1; color:var(--gray-400); cursor:pointer; padding:4px 6px; }
+    .toc-panel-close:hover { color:var(--gray-700); }
+    .toc-list { overflow-y:auto; padding:8px 0 20px; }
+    .toc-list a { display:block; padding:10px 20px; font-size:14px; color:var(--gray-700); text-decoration:none; border-left:3px solid transparent; }
+    .toc-list a:hover { background:var(--teal-50); color:var(--teal-800); }
+    .toc-list a.toc-active { border-left-color:var(--teal-500,var(--teal-600)); background:var(--teal-50); color:var(--teal-800); font-weight:700; }
+    .toc-list a.toc-sub { padding-left:36px; font-size:13px; color:var(--gray-500); }
+
+    /* Pupil name: floating button + small popup */
+    .name-fab { position:fixed; right:24px; bottom:132px; z-index:999999; display:flex; align-items:center; justify-content:center; gap:8px; width:120px; box-sizing:border-box; background:#4f46e5; color:white; border:none; border-radius:999px; padding:12px 14px; font-size:13px; font-weight:700; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.25); overflow:hidden; }
+    .name-fab-icon { font-size:14px; line-height:1; flex-shrink:0; }
+    #nameFabLabel { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:78px; text-align:left; }
+    .name-fab:hover { background:#3730a3; }
+    .name-overlay { display:none; position:fixed; inset:0; background:rgba(15,23,42,.45); z-index:999997; align-items:center; justify-content:center; padding:20px; }
+    .name-overlay.open { display:flex; }
+    .name-panel { background:white; border-radius:14px; max-width:360px; width:100%; padding:24px 24px 22px; box-shadow:0 20px 60px rgba(0,0,0,.35); position:relative; }
+    .name-panel-close { position:absolute; top:10px; right:12px; background:none; border:none; font-size:22px; line-height:1; color:var(--gray-400); cursor:pointer; padding:4px 6px; }
+    .name-panel-close:hover { color:var(--gray-700); }
+    .name-panel h3 { margin:0 0 8px; font-size:16px; color:#4338ca; }
+    .name-panel p { margin:0 0 14px; font-size:13px; line-height:1.5; color:var(--gray-600); }
+    .name-panel input { width:100%; box-sizing:border-box; padding:10px 12px; border:1.5px solid var(--gray-200); border-radius:8px; font-size:14px; margin-bottom:12px; }
+    .name-panel input:focus { outline:none; border-color:#4338ca; }
+    .name-panel-save { width:100%; background:#4338ca; color:white; border:none; border-radius:8px; padding:10px; font-size:14px; font-weight:700; cursor:pointer; }
+    .name-panel-save:hover { background:#3730a3; }
+    .name-panel-saved-msg { font-size:12px; color:#16a34a; margin-top:8px; text-align:center; display:none; }
+    .name-panel-saved-msg.show { display:block; }
+
+    @media print {
+      .topbar,.sidebar,.footer,.controls-bar,.storage-status,.saved-indicator,.toc-fab,.toc-panel,.toc-overlay,.name-fab,.name-overlay,.task-download-row,.page-nav,.exemplar-thumb,.exemplar-modal { display:none!important; }
+      .layout { display:block!important; }
+      .main { margin:0!important; padding:0!important; }
+      .answer-box { border:1.5px solid #94a3b8!important; background:white!important; }
+      .cell-answer { background:white!important; }
+    }
+    .graph-btn { display:inline-flex; align-items:center; gap:6px; background:#c2410c; color:white; border:none; border-radius:999px; padding:8px 14px; font-size:12.5px; font-weight:700; cursor:pointer; font-family:inherit; }
+    .graph-btn:hover { background:#9a3412; }
+    .sym-wrap { display:flex; gap:8px; align-items:flex-start; }
+    .sym-wrap .answer-box { flex:1; min-width:0; align-self:stretch; }
+    .sym-bar { flex-shrink:0; display:flex; flex-direction:column; gap:4px; align-items:stretch; }
+    .sym-bar.two-col { display:grid; grid-template-columns:1fr 1fr; align-content:start; }
+    .sym-bar.two-col .sym-title { grid-column:1/-1; text-align:center; }
+    .sym-btn sub { font-size:9px; }
+    .sym-title { font-size:9px; font-weight:700; color:var(--teal-600); text-transform:uppercase; letter-spacing:.4px; }
+    .sym-btn { font:inherit; font-size:13px; line-height:1; min-width:30px; height:26px; padding:0 5px; white-space:nowrap; border:1px solid var(--gray-200); border-radius:6px; background:white; color:var(--gray-900); cursor:pointer; }
+    .sym-btn:hover { background:var(--teal-50); border-color:var(--teal-400); }
+    @media (max-width:640px) { .sym-wrap { flex-direction:column; align-items:stretch; } .sym-bar, .sym-bar.two-col { display:flex; flex-direction:row; flex-wrap:wrap; justify-content:flex-end; } }
+    @media print { .sym-bar { display:none!important; } }
+    @media print { .graph-btn { display:none!important; } }
+      /* Pin table */
+    .pin-table { width:100%; border-collapse:collapse; margin:14px 0 20px; font-size:13px; }
+    .pin-table th { background:var(--teal-800); color:white; padding:8px 12px; text-align:left; }
+    .pin-table td { padding:8px 12px; border-bottom:1px solid var(--gray-200); color:var(--gray-600); }
+    .pin-table tr:nth-child(even) td { background:var(--gray-50); }
+    .pin-in { color:#0369a1; font-weight:700; }
+    .pin-out { color:#15803d; font-weight:700; }
+
+    /* Comparison cards */
+    .compare-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:16px 0; }
+    .compare-card { background:white; border:1px solid var(--gray-200); border-radius:10px; overflow:hidden; }
+    .compare-card-header { padding:10px 14px; font-size:13px; font-weight:700; color:white; }
+    .compare-card-body { padding:12px 14px; font-size:13px; color:var(--gray-600); line-height:1.6; }
+    .compare-card-body li { margin-bottom:4px; }
+
+    /* Spec box — for written specifications */
+    .spec-box { background:#f0fdf4; border:2px solid #86efac; border-radius:8px; padding:14px 16px; margin:14px 0; }
+    .spec-box-title { font-size:12px; font-weight:700; color:#15803d; text-transform:uppercase; letter-spacing:.5px; margin-bottom:8px; }
+    .spec-box ol, .spec-box ul { margin:0; padding-left:20px; }
+    .spec-box li { font-size:13px; color:#166534; line-height:1.7; margin-bottom:2px; }
+
+    .code-pair { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:14px 0 6px; }
+    .code-col { min-width:0; }
+    .code-head { font-size:11px; font-weight:700; color:var(--teal-600); text-transform:uppercase; letter-spacing:.5px; margin-bottom:4px; }
+    .code-block { background:#0f172a; color:#e2e8f0; padding:12px 14px; border-radius:8px; font-size:12.5px; line-height:1.55; overflow-x:auto; margin:0; font-family:Consolas,Menlo,'Courier New',monospace; white-space:pre; }
+    .code-block .fault { color:#fca5a5; font-weight:700; text-decoration:underline; }
+    .code-note { font-size:12px; color:var(--gray-500); margin:2px 0 14px; }
+    @media (max-width:700px) { .code-pair { grid-template-columns:1fr; } }
+    .cmd-table td:first-child { font-weight:600; color:var(--gray-900); }
+    .cmd-table code, .notes-p code, .notes-ul code, .task-q code, .key-point code { background:var(--gray-50); border:1px solid var(--gray-200); border-radius:4px; padding:0 4px; font-size:12.5px; }
+    .fig { margin:16px 0 18px; text-align:center; }
+    .fig-cap { font-size:12px; color:var(--gray-500); margin-top:6px; }
+    .fig-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; align-items:end; margin:14px 0; }
+    .beyond { border:2px dashed var(--gray-200); border-radius:12px; padding:14px 18px; margin:22px 0; background:#fcfcfd; }
+    .beyond-title { font-size:12px; font-weight:700; color:#7c3aed; text-transform:uppercase; letter-spacing:.5px; margin-bottom:6px; }
+    .exam-tip { background:#eef2ff; border-left:4px solid #6366f1; border-radius:0 8px 8px 0; padding:12px 16px; margin:14px 0; font-size:14px; color:#3730a3; }
+    .exam-tip strong { color:#312e81; }
+    .marks { float:right; font-weight:700; color:var(--gray-500); font-size:12px; }
+    .ea-lab { background:white; border:2px solid var(--teal-100); border-radius:12px; padding:14px 16px; margin:18px 0; }
+    .ea-head { font-weight:700; color:var(--teal-800); margin-bottom:10px; }
+    .ea-controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:8px 16px; font-size:13px; color:var(--gray-700); }
+    .ea-controls label { display:flex; flex-direction:column; gap:3px; font-weight:600; }
+    .ea-controls input, .ea-controls select { font:inherit; font-weight:400; padding:6px 8px; border:1.5px solid var(--gray-200); border-radius:6px; }
+    .ea-read { font-size:13px; color:var(--teal-800); margin-top:4px; }
+    @media print { .ea-lab { display:none!important; } }
+    .fig-row .fig{margin:6px 0;}
+  
+
+    .sqrt{display:inline-flex;align-items:flex-start;white-space:nowrap}.sqrt-sign{font-size:1.15em;line-height:1}.sqrt-in{border-top:1.6px solid currentColor;padding:1px 2px 0 3px;margin-top:2px;line-height:1.25}
+    .sqrt:has(.frac) .sqrt-sign{font-size:2em;font-weight:300;line-height:1.05}
+    .task-intro{font-size:14px;color:var(--gray-600);line-height:1.7;margin-bottom:14px}
+    .formula .frac{margin:0 6px} .notes-ul a,.notes-ol a,.notes-p a,.key-point a,.task-q a{color:var(--teal-600)}
+    .lab-svg{background:#fff} .ea-controls output{font-weight:700;color:var(--teal-800);font-size:12.5px} .ea-controls input[type=range]{border:0;accent-color:#0f766e}
+    .data-table td svg{margin:0 0 4px!important} .fig svg{height:auto}
+    .notes-p sub,.notes-p sup,.formula sub,.formula sup,.task-q sub,.task-q sup,.step-content sub,.step-content sup,.data-table sub,.data-table sup{line-height:0}
+    .fig .code-block{text-align:left} .data-table a{color:var(--teal-600)} .table-scroll{overflow-x:auto}
+    .ess-model .ans-fig{max-width:560px;margin:8px 0}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../../../index.html" class="logo"><div class="logo-mark"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10h12M10 4v12M4 4l12 12M16 4L4 16" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></div><div class="logo-text"><span class="logo-title">Engineering Science Scotland</span><span class="logo-sub">Resource Hub</span></div></a><div class="level-tabs"><a href="../../../n5/index.html" class="level-tab" data-level="n5">National 5</a><a href="../../../higher/index.html" class="level-tab" data-level="higher">Higher</a><a href="../../../ah/index.html" class="level-tab" data-level="ah">Advanced Higher</a></div><div class="topbar-right"><a href="../../../teacher/login.html" class="teacher-btn"><svg viewBox="0 0 16 16" fill="none"><rect x="3" y="7" width="10" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Teacher area</a></div></nav>
+<div class="layout">
+  <nav class="sidebar" id="sidebar"></nav>
+  <div class="main">
+    <div class="hero" id="top" style="position:relative;">
+      <div style="position:absolute;top:14px;right:20px;font-size:11px;color:#94a3b8;">Last updated: 29 December 2026, 15:59</div>
+      <div class="hero-label">Advanced Higher (trial) &middot; Electronics and Control</div>
+      <h1 class="hero-title">&#x26A1; Generation and Transmission &mdash; Course Notes</h1>
+      <p class="hero-sub">How electricity is generated, matched to demand, transformed and delivered</p>
+      <div class="breadcrumb"><a href="../../../index.html">Home</a> &rsaquo; <a href="../index.html">Advanced Higher (trial)</a> &rsaquo; <a href="index.html">Generation and Transmission</a> &rsaquo; <span>Course notes</span></div>
+    </div>
+    <div class="content">
+    <div class="notes-wrap">
+      <a href="index.html" class="back-link">&larr; Back to Generation and Transmission</a>
+      <div class="key-point"><strong>These notes build on Higher.</strong> At Advanced Higher you are expected to be confident with everything in the <a href="../../../higher/contexts/energy-efficiency/course-notes.html">Higher Energy and Efficiency, and Roles and Impacts notes</a>. Section 1 lists what you need, with links back to the right place. If any of it feels unfamiliar, go back to the Higher notes first.</div>
+      <hr class="divider">
+
+<h1 class="notes-h1" id="section-1">Section 1: What You Should Already Know</h1>
+<p class="notes-p">This topic is new, but it uses ideas from Higher. You should be able to:</p>
+<ul class="notes-ul"><li>use P = VI and P = I<sup>2</sup>R</li><li>calculate efficiency, and combine efficiencies in a chain (<a href="../../../higher/contexts/energy-efficiency/course-notes.html#section-4">Higher Energy and Efficiency, Section 4</a>, and <a href="../systems-energy/course-notes.html#section-4">Section 4 of Systems, Energy and Calculations</a>)</li><li>solve a quadratic equation (<a href="../systems-energy/course-notes.html#section-6">Section 6</a>)</li><li>discuss environmental impacts and sustainability (<a href="../../../higher/contexts/roles-impacts/course-notes.html#section-5">Higher Roles and Impacts, Section 5</a>)</li></ul>
+<hr class="divider">
+<h1 class="notes-h1" id="section-2">Section 2: Generating Electricity</h1>
+<p class="notes-p">Almost all large-scale generation works in the same way: something turns a <strong>turbine</strong>, the turbine turns a <strong>generator</strong>, and magnets moving past coils in the generator produce an alternating voltage. What differs is what turns the turbine. Solar photovoltaic (PV) panels are the main exception: they produce direct current straight from light.</p>
+<figure class="fig"><svg viewBox="0 0 602 106" role="img" aria-label="Block diagram: energy source to turbine to generator to step-up transformer" style="width:100%;max-width:640px;display:block;margin:0 auto;background:#fff;" font-family="Arial,Helvetica,sans-serif"><rect x="20.0" y="30.0" width="100.0" height="46.0" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="70.0" y="50.0" font-size="12" fill="#1e293b" text-anchor="middle">energy</text><text x="70.0" y="64.0" font-size="12" fill="#1e293b" text-anchor="middle">source</text><line x1="120.0" y1="53.0" x2="146.8" y2="53.0" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><polygon points="154.0,53.0 145.6,56.3 145.6,49.7" fill="#1e293b"/><rect x="154.0" y="30.0" width="100.0" height="46.0" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="204.0" y="57.0" font-size="12" fill="#1e293b" text-anchor="middle">turbine</text><line x1="254.0" y1="53.0" x2="280.8" y2="53.0" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><polygon points="288.0,53.0 279.6,56.3 279.6,49.7" fill="#1e293b"/><rect x="288.0" y="30.0" width="100.0" height="46.0" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="338.0" y="57.0" font-size="12" fill="#1e293b" text-anchor="middle">generator</text><line x1="388.0" y1="53.0" x2="414.8" y2="53.0" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><polygon points="422.0,53.0 413.6,56.3 413.6,49.7" fill="#1e293b"/><rect x="422.0" y="30.0" width="100.0" height="46.0" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="472.0" y="50.0" font-size="12" fill="#1e293b" text-anchor="middle">step-up</text><text x="472.0" y="64.0" font-size="12" fill="#1e293b" text-anchor="middle">transformer</text><line x1="522.0" y1="53.0" x2="582.8" y2="53.0" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><polygon points="590.0,53.0 581.6,56.3 581.6,49.7" fill="#1e293b"/><text x="530.0" y="45.0" font-size="11.5" fill="#64748b" text-anchor="start">grid</text></svg><figcaption class="fig-cap">Generation using a turbine</figcaption></figure>
+<div style="overflow-x:auto;"><div class="table-scroll"><table class="data-table cmd-table"><tr><th>Source</th><th>How it works</th><th>Typical size</th><th>Advantages</th><th>Disadvantages</th></tr><tr><td><strong>Nuclear</strong></td><td>Fission heats water to make steam</td><td>about 600 MW per reactor (Torness: about 1200 MW)</td><td>Large, steady output; very low carbon in use</td><td>High capital and decommissioning cost; radioactive waste; cannot follow demand quickly</td></tr><tr><td><strong>Gas (combined cycle)</strong></td><td>Burning gas drives a gas turbine; its waste heat makes steam for a second turbine</td><td>400 to 1200 MW</td><td>Output can be changed within minutes; efficient for a thermal station (up to about 60%)</td><td>Burns a fossil fuel and emits CO<sub>2</sub>; fuel price varies</td></tr><tr><td><strong>Wind</strong></td><td>Moving air turns the blades</td><td>3 to 15 MW per turbine; hundreds of MW per farm</td><td>No fuel cost; no emissions in use</td><td>Output depends on the weather; visual impact; may be far from the users</td></tr><tr><td><strong>Hydro-electric</strong></td><td>Falling water turns a turbine</td><td>under 1 MW to about 150 MW in Scotland</td><td>Very efficient (about 90%); starts in seconds or minutes</td><td>Few suitable sites; affects rivers and valleys</td></tr><tr><td><strong>Pumped storage</strong></td><td>Water is pumped up when demand is low and released when it is high</td><td>Cruachan: 440 MW</td><td>Stores energy; full power in under two minutes</td><td>Uses more energy than it returns; limited running time</td></tr><tr><td><strong>Solar PV</strong></td><td>Light frees electrons in a semiconductor</td><td>4 kW on a house; 5 to 50 MW solar farm</td><td>No moving parts; can be put on roofs</td><td>Nothing at night, and little in a Scottish winter</td></tr><tr><td><strong>Tidal stream</strong></td><td>Tidal currents turn underwater turbines</td><td>1 to 2 MW per turbine</td><td>Completely predictable, years ahead</td><td>Harsh environment; expensive to install and maintain</td></tr><tr><td><strong>Biomass</strong></td><td>Wood or waste is burned to make steam</td><td>up to about 50 MW in Scotland</td><td>Can run when needed; the carbon was recently absorbed from the air</td><td>Needs land and transport; emits CO<sub>2</sub> and particles when burned</td></tr></table></div></div>
+<p class="notes-p"><strong>Small-scale generation</strong> means solar panels, small wind turbines and micro-hydro schemes owned by householders, farms and communities. They connect to the low-voltage part of the network, so power can now flow in both directions.</p>
+<div class="assignment" id="assignment-task1"><div class="assignment-header"><div class="assignment-title">&#x270F;&#xFE0F; Task 1 &mdash; Generation</div></div><div class="assignment-body"><div class="task-item"><div class="task-q">a) Describe the energy changes in a combined cycle gas power station, and explain why it is more efficient than one with a gas turbine alone. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-power-generation-task1a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-power-generation-task1a" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">b) An island community must choose between a 2 MW wind turbine and a 1 MW tidal turbine. Discuss the choice. <span class="marks">5</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-power-generation-task1b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-power-generation-task1b" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">c) A 3.0 MW wind turbine produces 7900 MWh in a year. Calculate its <strong>load factor</strong>: the energy it produced as a percentage of the energy it would produce at full power all year. <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-power-generation-task1c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-power-generation-task1c" data-placeholder="Show your working..."></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-task1', 'Task 1 — Generation')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-3">Section 3: Matching Supply to Demand</h1>
+<p class="notes-p">Electricity cannot be stored on a large scale easily, so generation must match demand <strong>every second</strong>. If demand is greater than supply, all the generators on the grid slow down slightly and the frequency falls below 50 Hz; if supply is greater, it rises. Engineers in a <strong>control centre</strong> watch the frequency and instruct power stations to change their output.</p>
+<ul class="notes-ul"><li><strong>Base load</strong> is the minimum demand on the grid, which is there throughout a 24-hour period.</li><li><strong>Peak load</strong> is the maximum demand on the grid in a 24-hour period.</li></ul>
+<figure class="fig"><svg viewBox="0 0 500 240" role="img" aria-label="Graph of demand (GW) against time of day (hours)" style="width:100%;max-width:500px;display:block;margin:0 auto;background:#fff;" font-family="Arial,Helvetica,sans-serif"><line x1="58.0" y1="22.0" x2="58.0" y2="200.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="58.0" y="215.0" font-size="11" fill="#64748b" text-anchor="middle">0</text><line x1="128.7" y1="22.0" x2="128.7" y2="200.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="128.7" y="215.0" font-size="11" fill="#64748b" text-anchor="middle">4</text><line x1="199.3" y1="22.0" x2="199.3" y2="200.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="199.3" y="215.0" font-size="11" fill="#64748b" text-anchor="middle">8</text><line x1="270.0" y1="22.0" x2="270.0" y2="200.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="270.0" y="215.0" font-size="11" fill="#64748b" text-anchor="middle">12</text><line x1="340.7" y1="22.0" x2="340.7" y2="200.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="340.7" y="215.0" font-size="11" fill="#64748b" text-anchor="middle">16</text><line x1="411.3" y1="22.0" x2="411.3" y2="200.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="411.3" y="215.0" font-size="11" fill="#64748b" text-anchor="middle">20</text><line x1="482.0" y1="22.0" x2="482.0" y2="200.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="482.0" y="215.0" font-size="11" fill="#64748b" text-anchor="middle">24</text><line x1="58.0" y1="200.0" x2="482.0" y2="200.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="51.0" y="204.0" font-size="11" fill="#64748b" text-anchor="end">0</text><line x1="58.0" y1="164.4" x2="482.0" y2="164.4" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="51.0" y="168.4" font-size="11" fill="#64748b" text-anchor="end">10</text><line x1="58.0" y1="128.8" x2="482.0" y2="128.8" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="51.0" y="132.8" font-size="11" fill="#64748b" text-anchor="end">20</text><line x1="58.0" y1="93.2" x2="482.0" y2="93.2" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="51.0" y="97.2" font-size="11" fill="#64748b" text-anchor="end">30</text><line x1="58.0" y1="57.6" x2="482.0" y2="57.6" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="51.0" y="61.6" font-size="11" fill="#64748b" text-anchor="end">40</text><line x1="58.0" y1="22.0" x2="482.0" y2="22.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="51.0" y="26.0" font-size="11" fill="#64748b" text-anchor="end">50</text><line x1="58.0" y1="200.0" x2="482.0" y2="200.0" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/><line x1="58.0" y1="22.0" x2="58.0" y2="200.0" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/><text x="270.0" y="234.0" font-size="12" fill="#1e293b" text-anchor="middle">time of day (hours)</text><text x="14" y="111.0" transform="rotate(-90 14 111.0)" text-anchor="middle" font-size="12" fill="#1e293b">demand (GW)</text><line x1="58.0" y1="111.0" x2="482.0" y2="111.0" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="5 4" stroke-linecap="round"/><line x1="58.0" y1="32.7" x2="482.0" y2="32.7" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 4" stroke-linecap="round"/><polyline points="58.0,96.8 60.9,96.9 63.9,97.5 66.8,98.3 69.8,99.4 72.7,100.7 75.7,102.1 78.6,103.5 81.6,104.8 84.5,105.9 87.4,106.7 90.4,107.3 93.3,107.4 96.3,107.5 99.2,107.7 102.2,108.0 105.1,108.3 108.1,108.8 111.0,109.2 113.9,109.7 116.9,110.1 119.8,110.5 122.8,110.8 125.7,110.9 128.7,111.0 131.6,110.8 134.6,110.3 137.5,109.4 140.4,108.3 143.4,107.0 146.3,105.7 149.3,104.3 152.2,103.0 155.2,101.9 158.1,101.0 161.1,100.5 164.0,100.3 166.9,99.8 169.9,98.2 172.8,95.6 175.8,92.3 178.7,88.4 181.7,84.3 184.6,80.2 187.6,76.3 190.5,73.0 193.4,70.4 196.4,68.8 199.3,68.3 202.3,68.2 205.2,67.8 208.2,67.2 211.1,66.5 214.1,65.6 217.0,64.7 219.9,63.8 222.9,62.9 225.8,62.2 228.8,61.6 231.7,61.3 234.7,61.2 237.6,61.1 240.6,60.9 243.5,60.6 246.4,60.3 249.4,59.8 252.3,59.4 255.3,58.9 258.2,58.5 261.2,58.1 264.1,57.8 267.1,57.7 270.0,57.6 272.9,57.7 275.9,57.8 278.8,58.1 281.8,58.5 284.7,58.9 287.7,59.4 290.6,59.8 293.6,60.3 296.5,60.6 299.4,60.9 302.4,61.1 305.3,61.2 308.3,61.0 311.2,60.4 314.2,59.6 317.1,58.5 320.1,57.2 323.0,55.8 325.9,54.4 328.9,53.2 331.8,52.0 334.8,51.2 337.7,50.7 340.7,50.5 342.9,50.2 345.1,49.3 347.3,47.9 349.5,46.0 351.7,43.9 353.9,41.6 356.1,39.3 358.3,37.1 360.5,35.3 362.8,33.9 365.0,33.0 367.2,32.7 369.4,32.8 371.6,33.2 373.8,33.7 376.0,34.5 378.2,35.3 380.4,36.2 382.6,37.2 384.8,38.0 387.0,38.8 389.2,39.3 391.5,39.7 393.7,39.8 396.6,40.2 399.6,41.2 402.5,42.9 405.4,45.1 408.4,47.7 411.3,50.5 414.3,53.2 417.2,55.8 420.2,58.0 423.1,59.7 426.1,60.8 429.0,61.2 431.9,61.6 434.9,62.8 437.8,64.8 440.8,67.4 443.7,70.4 446.7,73.6 449.6,76.8 452.6,79.8 455.5,82.4 458.4,84.4 461.4,85.7 464.3,86.1 465.8,86.3 467.3,86.8 468.8,87.6 470.2,88.8 471.7,90.0 473.2,91.4 474.6,92.8 476.1,94.1 477.6,95.2 479.1,96.0 480.5,96.6 482.0,96.8" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round"/><text x="111.0" y="126.0" font-size="11.5" fill="#0f766e" text-anchor="start" font-weight="700">base load</text><text x="199.3" y="27.7" font-size="11.5" fill="#dc2626" text-anchor="start" font-weight="700">peak load</text></svg><figcaption class="fig-cap">A typical winter weekday in Great Britain (simplified)</figcaption></figure>
+<div class="exam-tip"><strong>Exam tip.</strong> Course reports say that definitions of these terms are often too vague. Always include the <strong>time period</strong>: “the minimum demand on the grid at any point in a 24-hour period”, not just “the basic amount needed”.</div>
+<div style="overflow-x:auto;"><div class="table-scroll"><table class="data-table cmd-table"><tr><th>Job</th><th>Suitable sources</th><th>Reason</th></tr><tr><td>Base load</td><td>Nuclear; some gas and biomass</td><td>Large, steady output; slow or uneconomic to change</td></tr><tr><td>Following the daily pattern</td><td>Combined cycle gas; hydro</td><td>Output can be changed within minutes to hours</td></tr><tr><td>Sudden peaks</td><td>Pumped storage; batteries; hydro</td><td>Full power in seconds to minutes, for a limited time</td></tr><tr><td>Whenever available</td><td>Wind, solar, tidal</td><td>No fuel cost, so they are used first; other sources fill the gaps</td></tr></table></div></div>
+<p class="notes-p"><strong>Reading a demand graph.</strong> Describe the highest and lowest points <strong>with their times</strong>, then give the reason: demand rises when people wake and start work, peaks around 6 pm when they come home and cook, and is lowest between about midnight and 6 am. For supply, say which sources rise and fall to fill the gaps left by wind and solar: gas stations respond quickly and have a large capacity; pumped storage responds even faster, but runs out and must be refilled; interconnectors import or export the difference.</p>
+<p class="notes-p"><strong>Interconnectors</strong> are cables that join the grids of different countries. Peaks happen at different times in different countries, so each can help the other. With more wind and solar on the grid, storage and interconnectors are becoming more important.</p>
+<div class="assignment" id="assignment-task2"><div class="assignment-header"><div class="assignment-title">&#x270F;&#xFE0F; Task 2 &mdash; Load matching</div></div><div class="assignment-body"><div class="task-item"><div class="task-q">a) Define ‘base load’ and ‘peak load’. <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-power-generation-task2a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-power-generation-task2a" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">b) Explain why a nuclear power station is suited to supplying base load, but not peak load. <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-power-generation-task2b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-power-generation-task2b" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">c) Pumped-storage stations use more electricity than they generate. Explain why they are still worthwhile. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-power-generation-task2c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-power-generation-task2c" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">d) A pumped-storage station generates 440 MW from water falling through 365 m, with an efficiency of 90%. Calculate the mass of water that must flow each second. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-power-generation-task2d"></span></div><div class="answer-box" contenteditable="true" data-key="ah-power-generation-task2d" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">e) Suggest and explain two problems for the grid if 80% of electricity came from wind and solar. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-power-generation-task2e"></span></div><div class="answer-box" contenteditable="true" data-key="ah-power-generation-task2e" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">f) The chart shows a summer day on an island grid. Discuss what it tells you about demand, and how the gas station and the undersea cable are used to balance the solar farm. <span class="marks">4</span></div><figure class="fig"><svg viewBox="0 0 500 270" role="img" aria-label="Graph of power (MW) against time of day (hours)" style="width:100%;max-width:500px;display:block;margin:0 auto;background:#fff;" font-family="Arial,Helvetica,sans-serif"><line x1="58.0" y1="22.0" x2="58.0" y2="230.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="58.0" y="245.0" font-size="11" fill="#64748b" text-anchor="middle">0</text><line x1="128.7" y1="22.0" x2="128.7" y2="230.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="128.7" y="245.0" font-size="11" fill="#64748b" text-anchor="middle">4</text><line x1="199.3" y1="22.0" x2="199.3" y2="230.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="199.3" y="245.0" font-size="11" fill="#64748b" text-anchor="middle">8</text><line x1="270.0" y1="22.0" x2="270.0" y2="230.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="270.0" y="245.0" font-size="11" fill="#64748b" text-anchor="middle">12</text><line x1="340.7" y1="22.0" x2="340.7" y2="230.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="340.7" y="245.0" font-size="11" fill="#64748b" text-anchor="middle">16</text><line x1="411.3" y1="22.0" x2="411.3" y2="230.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="411.3" y="245.0" font-size="11" fill="#64748b" text-anchor="middle">20</text><line x1="482.0" y1="22.0" x2="482.0" y2="230.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="482.0" y="245.0" font-size="11" fill="#64748b" text-anchor="middle">24</text><line x1="58.0" y1="230.0" x2="482.0" y2="230.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="51.0" y="234.0" font-size="11" fill="#64748b" text-anchor="end">0</text><line x1="58.0" y1="200.3" x2="482.0" y2="200.3" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="51.0" y="204.3" font-size="11" fill="#64748b" text-anchor="end">5</text><line x1="58.0" y1="170.6" x2="482.0" y2="170.6" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="51.0" y="174.6" font-size="11" fill="#64748b" text-anchor="end">10</text><line x1="58.0" y1="140.9" x2="482.0" y2="140.9" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="51.0" y="144.9" font-size="11" fill="#64748b" text-anchor="end">15</text><line x1="58.0" y1="111.1" x2="482.0" y2="111.1" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="51.0" y="115.1" font-size="11" fill="#64748b" text-anchor="end">20</text><line x1="58.0" y1="81.4" x2="482.0" y2="81.4" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="51.0" y="85.4" font-size="11" fill="#64748b" text-anchor="end">25</text><line x1="58.0" y1="51.7" x2="482.0" y2="51.7" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="51.0" y="55.7" font-size="11" fill="#64748b" text-anchor="end">30</text><line x1="58.0" y1="22.0" x2="482.0" y2="22.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="51.0" y="26.0" font-size="11" fill="#64748b" text-anchor="end">35</text><line x1="58.0" y1="230.0" x2="482.0" y2="230.0" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/><line x1="58.0" y1="22.0" x2="58.0" y2="230.0" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/><text x="270.0" y="264.0" font-size="12" fill="#1e293b" text-anchor="middle">time of day (hours)</text><text x="14" y="126.0" transform="rotate(-90 14 126.0)" text-anchor="middle" font-size="12" fill="#1e293b">power (MW)</text><polyline points="58.0,122.4 62.4,125.2 66.8,127.9 71.2,130.6 75.7,133.3 80.1,136.0 84.5,138.7 88.9,141.4 93.3,144.1 97.8,146.7 102.2,149.2 106.6,151.6 111.0,153.8 115.4,155.7 119.8,157.2 124.2,158.3 128.7,158.9 133.1,159.0 137.5,158.7 141.9,157.9 146.3,156.8 150.8,155.3 155.2,153.7 159.6,151.8 164.0,149.9 168.4,147.9 172.8,145.8 177.2,143.7 181.7,141.6 186.1,139.4 190.5,137.2 194.9,134.9 199.3,132.5 203.8,130.1 208.2,127.5 212.6,124.9 217.0,122.3 221.4,119.5 225.8,116.7 230.2,113.9 234.7,111.0 239.1,108.1 243.5,105.2 247.9,102.3 252.3,99.4 256.8,96.5 261.2,93.7 265.6,90.9 270.0,88.1 274.4,85.5 278.8,82.9 283.2,80.4 287.7,78.1 292.1,75.8 296.5,73.6 300.9,71.6 305.3,69.7 309.8,67.9 314.2,66.1 318.6,64.4 323.0,62.8 327.4,61.0 331.8,59.2 336.2,57.2 340.7,55.1 345.1,52.9 349.5,50.5 353.9,48.2 358.3,46.2 362.8,44.5 367.2,43.4 371.6,43.2 376.0,43.8 380.4,45.4 384.8,47.9 389.2,51.2 393.7,55.0 398.1,59.2 402.5,63.6 406.9,68.0 411.3,72.2 415.8,76.2 420.2,80.0 424.6,83.5 429.0,86.9 433.4,90.1 437.8,93.2 442.2,96.2 446.7,99.2 451.1,102.2 455.5,105.2 459.9,108.1 464.3,111.0 468.8,113.9 473.2,116.7 477.6,119.5 482.0,122.3" fill="none" stroke="#1e293b" stroke-width="2.4" stroke-linejoin="round"/><polyline points="58.0,122.4 62.4,125.2 66.8,127.9 71.2,130.6 75.7,133.3 80.1,136.0 84.5,138.7 88.9,141.4 93.3,144.1 97.8,146.7 102.2,149.2 106.6,151.6 111.0,153.8 115.4,155.7 119.8,157.2 124.2,158.3 128.7,158.9 133.1,159.0 137.5,158.7 141.9,157.9 146.3,156.8 150.8,155.3 155.2,153.7 159.6,156.8 164.0,159.9 168.4,162.8 172.8,165.6 177.2,168.4 181.7,171.0 186.1,173.5 190.5,175.8 194.9,178.0 199.3,179.9 203.8,181.7 208.2,183.1 212.6,184.3 217.0,185.3 221.4,186.0 225.8,186.4 230.2,186.6 234.7,186.5 239.1,186.1 243.5,185.5 247.9,184.6 252.3,183.5 256.8,182.2 261.2,180.6 265.6,178.8 270.0,176.7 274.4,174.5 278.8,172.1 283.2,169.4 287.7,166.7 292.1,163.7 296.5,160.6 300.9,157.4 305.3,154.1 309.8,150.6 314.2,147.1 318.6,143.5 323.0,139.9 327.4,136.3 331.8,132.7 336.2,129.1 340.7,125.6 345.1,122.3 349.5,119.2 353.9,116.4 358.3,113.9 362.8,111.7 367.2,109.9 371.6,108.3 376.0,106.8 380.4,105.2 384.8,103.4 389.2,101.2 393.7,98.5 398.1,95.2 402.5,91.4 406.9,92.1 411.3,92.5 415.8,92.8 420.2,93.1 424.6,93.6 429.0,94.4 433.4,95.5 437.8,97.0 442.2,98.8 446.7,100.9 451.1,103.3 455.5,105.8 459.9,108.5 464.3,111.2 468.8,114.0 473.2,116.8 477.6,119.6 482.0,122.3" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-linejoin="round"/><polyline points="58.0,230.0 62.4,230.0 66.8,230.0 71.2,230.0 75.7,230.0 80.1,230.0 84.5,230.0 88.9,230.0 93.3,230.0 97.8,230.0 102.2,230.0 106.6,230.0 111.0,230.0 115.4,230.0 119.8,230.0 124.2,230.0 128.7,230.0 133.1,230.0 137.5,230.0 141.9,230.0 146.3,230.0 150.8,230.0 155.2,230.0 159.6,225.0 164.0,220.0 168.4,215.1 172.8,210.2 177.2,205.3 181.7,200.6 186.1,195.9 190.5,191.3 194.9,186.9 199.3,182.6 203.8,178.4 208.2,174.4 212.6,170.6 217.0,167.0 221.4,163.5 225.8,160.3 230.2,157.3 234.7,154.5 239.1,152.0 243.5,149.7 247.9,147.6 252.3,145.9 256.8,144.3 261.2,143.1 265.6,142.1 270.0,141.4 274.4,141.0 278.8,140.9 283.2,141.0 287.7,141.4 292.1,142.1 296.5,143.1 300.9,144.3 305.3,145.9 309.8,147.6 314.2,149.7 318.6,152.0 323.0,154.5 327.4,157.3 331.8,160.3 336.2,163.5 340.7,167.0 345.1,170.6 349.5,174.4 353.9,178.4 358.3,182.6 362.8,186.9 367.2,191.3 371.6,195.9 376.0,200.6 380.4,205.3 384.8,210.2 389.2,215.1 393.7,220.0 398.1,225.0 402.5,230.0 406.9,230.0 411.3,230.0 415.8,230.0 420.2,230.0 424.6,230.0 429.0,230.0 433.4,230.0 437.8,230.0 442.2,230.0 446.7,230.0 451.1,230.0 455.5,230.0 459.9,230.0 464.3,230.0 468.8,230.0 473.2,230.0 477.6,230.0 482.0,230.0" fill="none" stroke="#c2410c" stroke-width="2.4" stroke-linejoin="round"/><polyline points="58.0,230.0 62.4,230.0 66.8,230.0 71.2,230.0 75.7,230.0 80.1,230.0 84.5,230.0 88.9,230.0 93.3,230.0 97.8,230.0 102.2,230.0 106.6,230.0 111.0,230.0 115.4,230.0 119.8,230.0 124.2,230.0 128.7,230.0 133.1,230.0 137.5,230.0 141.9,230.0 146.3,230.0 150.8,230.0 155.2,230.0 159.6,230.0 164.0,230.0 168.4,230.0 172.8,230.0 177.2,230.0 181.7,230.0 186.1,230.0 190.5,230.0 194.9,230.0 199.3,230.0 203.8,230.0 208.2,230.0 212.6,230.0 217.0,230.0 221.4,230.0 225.8,230.0 230.2,230.0 234.7,230.0 239.1,230.0 243.5,230.0 247.9,230.0 252.3,230.0 256.8,230.0 261.2,230.0 265.6,230.0 270.0,230.0 274.4,230.0 278.8,230.0 283.2,230.0 287.7,230.0 292.1,230.0 296.5,229.9 300.9,229.9 305.3,229.8 309.8,229.6 314.2,229.3 318.6,228.9 323.0,228.3 327.4,227.5 331.8,226.2 336.2,224.6 340.7,222.5 345.1,219.9 349.5,216.9 353.9,213.4 358.3,209.7 362.8,205.9 367.2,202.2 371.6,199.0 376.0,196.5 380.4,194.9 384.8,194.3 389.2,194.9 393.7,196.5 398.1,199.0 402.5,202.2 406.9,205.9 411.3,209.7 415.8,213.4 420.2,216.9 424.6,219.9 429.0,222.5 433.4,224.6 437.8,226.2 442.2,227.5 446.7,228.3 451.1,228.9 455.5,229.3 459.9,229.6 464.3,229.8 468.8,229.9 473.2,229.9 477.6,230.0 482.0,230.0" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round"/><text x="213.0" y="116.3" font-size="11.5" fill="#1e293b" text-anchor="end" font-weight="700">demand</text><text x="96.2" y="165.2" font-size="11.5" fill="#dc2626" text-anchor="start" font-weight="700">gas</text><text x="224.2" y="156.5" font-size="11.5" fill="#c2410c" text-anchor="end" font-weight="700">solar</text><text x="433.0" y="216.5" font-size="11.5" fill="#2563eb" text-anchor="start" font-weight="700">cable</text></svg></figure><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-power-generation-task2f"></span></div><div class="answer-box" contenteditable="true" data-key="ah-power-generation-task2f" data-placeholder="Show your working..." style="min-height:100px;"></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-task2', 'Task 2 — Load matching')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-4">Section 4: The National Grid</h1>
+<p class="notes-p">The grid is drawn as a <strong>single-line diagram</strong>: one line stands for all the conductors of a three-phase circuit.</p>
+<figure class="fig"><svg viewBox="0 0 760 360" role="img" aria-label="Single-line diagram of the grid" style="width:100%;max-width:760px;display:block;margin:0 auto;background:#fff;" font-family="Arial,Helvetica,sans-serif"><circle cx="40.0" cy="70.0" r="18" fill="#fff" stroke="#1e293b" stroke-width="2"/><text x="40.0" y="75.0" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="700">G</text><text x="40.0" y="104.0" font-size="11" fill="#1e293b" text-anchor="middle">power station</text><circle cx="40.0" cy="170.0" r="18" fill="#fff" stroke="#1e293b" stroke-width="2"/><text x="40.0" y="175.0" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="700">G</text><text x="40.0" y="204.0" font-size="11" fill="#1e293b" text-anchor="middle">power station</text><circle cx="40.0" cy="280.0" r="18" fill="#fff" stroke="#1e293b" stroke-width="2"/><text x="40.0" y="285.0" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="700">G</text><text x="40.0" y="314.0" font-size="11" fill="#1e293b" text-anchor="middle">wind farm</text><line x1="58.0" y1="70.0" x2="92.0" y2="70.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><circle cx="103.0" cy="70.0" r="11" fill="none" stroke="#1e293b" stroke-width="2"/><circle cx="117.0" cy="70.0" r="11" fill="none" stroke="#1e293b" stroke-width="2"/><line x1="128.0" y1="70.0" x2="190.0" y2="70.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="150.0" y="64.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="1.6"/><line x1="150.0" y1="64.0" x2="162.0" y2="76.0" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round"/><line x1="150.0" y1="76.0" x2="162.0" y2="64.0" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round"/><line x1="58.0" y1="170.0" x2="92.0" y2="170.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><circle cx="103.0" cy="170.0" r="11" fill="none" stroke="#1e293b" stroke-width="2"/><circle cx="117.0" cy="170.0" r="11" fill="none" stroke="#1e293b" stroke-width="2"/><line x1="128.0" y1="170.0" x2="190.0" y2="170.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="150.0" y="164.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="1.6"/><line x1="150.0" y1="164.0" x2="162.0" y2="176.0" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round"/><line x1="150.0" y1="176.0" x2="162.0" y2="164.0" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round"/><line x1="58.0" y1="280.0" x2="92.0" y2="280.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><circle cx="103.0" cy="280.0" r="11" fill="none" stroke="#1e293b" stroke-width="2"/><circle cx="117.0" cy="280.0" r="11" fill="none" stroke="#1e293b" stroke-width="2"/><line x1="128.0" y1="280.0" x2="470.0" y2="280.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="150.0" y="274.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="1.6"/><line x1="150.0" y1="274.0" x2="162.0" y2="286.0" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round"/><line x1="150.0" y1="286.0" x2="162.0" y2="274.0" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round"/><line x1="190.0" y1="44.0" x2="190.0" y2="196.0" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/><text x="190.0" y="34.0" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">400 kV busbar</text><text x="82.0" y="48.0" font-size="11" fill="#64748b" text-anchor="middle">25 kV</text><line x1="190.0" y1="90.0" x2="340.0" y2="90.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="206.0" y="84.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="1.6"/><line x1="206.0" y1="84.0" x2="218.0" y2="96.0" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round"/><line x1="206.0" y1="96.0" x2="218.0" y2="84.0" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round"/><rect x="312.0" y="84.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="1.6"/><line x1="312.0" y1="84.0" x2="324.0" y2="96.0" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round"/><line x1="312.0" y1="96.0" x2="324.0" y2="84.0" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round"/><line x1="190.0" y1="150.0" x2="340.0" y2="150.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="206.0" y="144.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="1.6"/><line x1="206.0" y1="144.0" x2="218.0" y2="156.0" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round"/><line x1="206.0" y1="156.0" x2="218.0" y2="144.0" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round"/><rect x="312.0" y="144.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="1.6"/><line x1="312.0" y1="144.0" x2="324.0" y2="156.0" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round"/><line x1="312.0" y1="156.0" x2="324.0" y2="144.0" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round"/><text x="265.0" y="82.0" font-size="11" fill="#64748b" text-anchor="middle">transmission lines</text><text x="265.0" y="170.0" font-size="11" fill="#64748b" text-anchor="middle">(two feeders)</text><line x1="340.0" y1="60.0" x2="340.0" y2="180.0" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/><text x="340.0" y="50.0" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">400 kV</text><line x1="340.0" y1="100.0" x2="372.0" y2="100.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><circle cx="383.0" cy="100.0" r="11" fill="none" stroke="#1e293b" stroke-width="2"/><circle cx="397.0" cy="100.0" r="11" fill="none" stroke="#1e293b" stroke-width="2"/><line x1="408.0" y1="100.0" x2="470.0" y2="100.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="430.0" y="94.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="1.6"/><line x1="430.0" y1="94.0" x2="442.0" y2="106.0" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round"/><line x1="430.0" y1="106.0" x2="442.0" y2="94.0" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round"/><line x1="340.0" y1="140.0" x2="372.0" y2="140.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><circle cx="383.0" cy="140.0" r="11" fill="none" stroke="#1e293b" stroke-width="2"/><circle cx="397.0" cy="140.0" r="11" fill="none" stroke="#1e293b" stroke-width="2"/><line x1="408.0" y1="140.0" x2="470.0" y2="140.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="430.0" y="134.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="1.6"/><line x1="430.0" y1="134.0" x2="442.0" y2="146.0" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round"/><line x1="430.0" y1="146.0" x2="442.0" y2="134.0" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round"/><line x1="470.0" y1="80.0" x2="470.0" y2="300.0" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/><text x="470.0" y="70.0" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">132 kV busbar</text><line x1="470.0" y1="110.0" x2="560.0" y2="110.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="490.0" y="104.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="1.6"/><line x1="490.0" y1="104.0" x2="502.0" y2="116.0" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round"/><line x1="490.0" y1="116.0" x2="502.0" y2="104.0" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round"/><circle cx="525.0" cy="110.0" r="11" fill="none" stroke="#1e293b" stroke-width="2"/><circle cx="539.0" cy="110.0" r="11" fill="none" stroke="#1e293b" stroke-width="2"/><line x1="560.0" y1="110.0" x2="570.0" y2="110.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><text x="576.0" y="106.0" font-size="11" fill="#64748b" text-anchor="start">33 kV</text><rect x="626.0" y="94.0" width="112.0" height="32.0" rx="4" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/><text x="682.0" y="114.0" font-size="11.5" fill="#1e293b" text-anchor="middle">heavy industry</text><line x1="570.0" y1="110.0" x2="626.0" y2="110.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="470.0" y1="190.0" x2="512.0" y2="190.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="484.0" y="184.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="1.6"/><line x1="484.0" y1="184.0" x2="496.0" y2="196.0" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round"/><line x1="484.0" y1="196.0" x2="496.0" y2="184.0" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round"/><circle cx="523.0" cy="190.0" r="11" fill="none" stroke="#1e293b" stroke-width="2"/><circle cx="537.0" cy="190.0" r="11" fill="none" stroke="#1e293b" stroke-width="2"/><line x1="548.0" y1="190.0" x2="580.0" y2="190.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="470.0" y1="230.0" x2="512.0" y2="230.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="484.0" y="224.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="1.6"/><line x1="484.0" y1="224.0" x2="496.0" y2="236.0" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round"/><line x1="484.0" y1="236.0" x2="496.0" y2="224.0" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round"/><circle cx="523.0" cy="230.0" r="11" fill="none" stroke="#1e293b" stroke-width="2"/><circle cx="537.0" cy="230.0" r="11" fill="none" stroke="#1e293b" stroke-width="2"/><line x1="548.0" y1="230.0" x2="580.0" y2="230.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="580.0" y1="175.0" x2="580.0" y2="300.0" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/><text x="580.0" y="166.0" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">11 kV</text><line x1="580.0" y1="205.0" x2="608.0" y2="205.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><circle cx="619.0" cy="205.0" r="11" fill="none" stroke="#1e293b" stroke-width="2"/><circle cx="633.0" cy="205.0" r="11" fill="none" stroke="#1e293b" stroke-width="2"/><line x1="644.0" y1="205.0" x2="660.0" y2="205.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="660.0" y="190.0" width="84.0" height="30.0" rx="4" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/><text x="702.0" y="209.0" font-size="11" fill="#1e293b" text-anchor="middle">homes 230 V</text><line x1="580.0" y1="270.0" x2="608.0" y2="270.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><circle cx="619.0" cy="270.0" r="11" fill="none" stroke="#1e293b" stroke-width="2"/><circle cx="633.0" cy="270.0" r="11" fill="none" stroke="#1e293b" stroke-width="2"/><line x1="644.0" y1="270.0" x2="660.0" y2="270.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="660.0" y="255.0" width="84.0" height="30.0" rx="4" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/><text x="702.0" y="274.0" font-size="11" fill="#1e293b" text-anchor="middle">farm 400 V</text><text x="636.0" y="300.0" font-size="11" fill="#64748b" text-anchor="middle">spur feeder</text><line x1="702.0" y1="220.0" x2="702.0" y2="232.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><circle cx="702.0" cy="240.0" r="8" fill="#fff" stroke="#1e293b" stroke-width="1.6"/><text x="702.0" y="244.0" font-size="10" fill="#1e293b" text-anchor="middle" font-weight="700">G</text><text x="716.0" y="244.0" font-size="10.5" fill="#64748b" text-anchor="start">solar</text><text x="30.0" y="340.0" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">Key:</text><circle cx="76.0" cy="336.0" r="12" fill="#fff" stroke="#1e293b" stroke-width="1.6"/><text x="76.0" y="340.0" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="700">G</text><text x="94.0" y="340.0" font-size="11" fill="#1e293b" text-anchor="start">generator</text><circle cx="173.0" cy="336.0" r="11" fill="none" stroke="#1e293b" stroke-width="2"/><circle cx="187.0" cy="336.0" r="11" fill="none" stroke="#1e293b" stroke-width="2"/><text x="204.0" y="340.0" font-size="11" fill="#1e293b" text-anchor="start">transformer</text><rect x="288.0" y="330.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="1.6"/><line x1="288.0" y1="330.0" x2="300.0" y2="342.0" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round"/><line x1="288.0" y1="342.0" x2="300.0" y2="330.0" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round"/><text x="308.0" y="340.0" font-size="11" fill="#1e293b" text-anchor="start">circuit breaker</text><line x1="410.0" y1="326.0" x2="410.0" y2="346.0" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/><text x="420.0" y="340.0" font-size="11" fill="#1e293b" text-anchor="start">busbar</text></svg><figcaption class="fig-cap">Simplified single-line diagram. The voltages are those used in Great Britain</figcaption></figure>
+<div style="overflow-x:auto;"><div class="table-scroll"><table class="data-table cmd-table"><tr><th>Part</th><th>Function</th></tr><tr><td><strong>Step-up transformer</strong></td><td>Raises the voltage at the power station (typically from about 25 kV to 400 kV or 275 kV), so that the current, and the power lost in the lines, is small</td></tr><tr><td><strong>Busbar</strong></td><td>A heavy conductor in a substation to which several circuits are connected, so that power from any incoming circuit can be shared among all the outgoing ones</td></tr><tr><td><strong>Circuit breaker</strong></td><td>Automatically disconnects a circuit when a fault makes the current too large, protecting people and equipment.; it acts at very high speed, and can be closed again when the fault has been cleared</td></tr><tr><td><strong>Transmission lines</strong></td><td>Carry large amounts of power over long distances, at 400, 275 and (in Scotland) 132 kV</td></tr><tr><td><strong>Step-down transformer</strong></td><td>Lowers the voltage in stages, to levels that are safe and suitable for the user</td></tr><tr><td><strong>Control centre</strong></td><td>Matches generation to demand, and re-routes power around faults</td></tr></table></div></div>
+<p class="notes-p">There are at least <strong>two feeders</strong> to each important point. If one is damaged, the breakers at each end open and the other carries the load. A <strong>spur feeder</strong> is a single line to a small number of customers, such as a remote glen. It is cheaper, but if it fails there is no alternative route.</p>
+<div class="exam-tip"><strong>Exam tip.</strong> Do not write “a busbar is where wires join”, or “a circuit breaker is like a fuse”: these answers are too vague for a mark. Say what each does <em>in the grid</em>. A circuit breaker protects against a <strong>fault current</strong>; do not describe it as the switch that is opened for maintenance, which is a separate device (an isolator).</div>
+<div class="assignment" id="assignment-task3"><div class="assignment-header"><div class="assignment-title">&#x270F;&#xFE0F; Task 3 &mdash; The grid</div></div><div class="assignment-body"><div class="task-item"><div class="task-q">a) Draw the symbols for a generator, a transformer, a circuit breaker and a busbar. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-power-generation-task3a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-power-generation-task3a" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">b) Describe the function of a busbar and of a circuit breaker in a substation. <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-power-generation-task3b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-power-generation-task3b" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">c) A tree falls on one of the two transmission lines in the diagram. Describe what happens, and explain why the customers do not lose their supply. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-power-generation-task3c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-power-generation-task3c" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">d) A new wind farm will be built in the far north of Scotland, 60 km from the nearest 132 kV busbar. Draw a single-line diagram showing how it could be connected to the grid, and explain each item you add. <span class="marks">5</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-power-generation-task3d"></span></div><div class="answer-box" contenteditable="true" data-key="ah-power-generation-task3d" data-placeholder="Show your working..." style="min-height:100px;"></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-task3', 'Task 3 — The grid')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-5">Section 5: Transformers</h1>
+<p class="notes-p">A transformer has two coils on an iron core. An alternating current in the <strong>primary</strong> coil produces a changing magnetic field in the core, which induces an alternating voltage in the <strong>secondary</strong> coil. If the current did not change there would be no induced voltage, so <strong>a transformer does not work with DC</strong>. This is the main reason why the grid uses AC.</p>
+<figure class="fig"><svg viewBox="0 0 420 190" role="img" aria-label="Transformer" style="width:100%;max-width:420px;display:block;margin:0 auto;background:#fff;" font-family="Arial,Helvetica,sans-serif"><rect x="130.0" y="30.0" width="160.0" height="130.0" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/><rect x="166.0" y="62.0" width="88.0" height="66.0" rx="0" fill="#fff" stroke="#64748b" stroke-width="2"/><path d="M 130 54 C 112 54, 112 64, 130 64 L 166 60" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 130 68 C 112 68, 112 78, 130 78 L 166 74" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 130 82 C 112 82, 112 92, 130 92 L 166 88" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 130 96 C 112 96, 112 106, 130 106 L 166 102" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 130 110 C 112 110, 112 120, 130 120 L 166 116" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 130 124 C 112 124, 112 134, 130 134 L 166 130" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 290 68 C 308 68, 308 80, 290 80 L 254 74" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 290 86 C 308 86, 308 98, 290 98 L 254 92" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 290 104 C 308 104, 308 116, 290 116 L 254 110" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><line x1="60.0" y1="54.0" x2="130.0" y2="54.0" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/><line x1="60.0" y1="146.0" x2="130.0" y2="146.0" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/><line x1="130.0" y1="134.0" x2="130.0" y2="146.0" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/><line x1="290.0" y1="68.0" x2="360.0" y2="68.0" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/><line x1="290.0" y1="120.0" x2="360.0" y2="120.0" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/><line x1="290.0" y1="116.0" x2="290.0" y2="120.0" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/><text x="48.0" y="104.0" font-size="13" fill="#1e293b" text-anchor="middle">V<tspan dy="4" font-size="75%">1</tspan><tspan dy="-4">&#8203;</tspan>, I<tspan dy="4" font-size="75%">1</tspan><tspan dy="-4">&#8203;</tspan></text><text x="378.0" y="98.0" font-size="13" fill="#1e293b" text-anchor="middle">V<tspan dy="4" font-size="75%">2</tspan><tspan dy="-4">&#8203;</tspan>, I<tspan dy="4" font-size="75%">2</tspan><tspan dy="-4">&#8203;</tspan></text><text x="148.0" y="48.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="700">N<tspan dy="4" font-size="75%">1</tspan><tspan dy="-4">&#8203;</tspan></text><text x="272.0" y="48.0" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="700">N<tspan dy="4" font-size="75%">2</tspan><tspan dy="-4">&#8203;</tspan></text><text x="210.0" y="178.0" font-size="11.5" fill="#64748b" text-anchor="middle">iron core</text></svg><figcaption class="fig-cap">A step-down transformer</figcaption></figure>
+<div class="formula-box"><div class="formula"><span class="frac"><span class="frac-n">V<sub>1</sub></span><span class="frac-d">V<sub>2</sub></span></span> = <span class="frac"><span class="frac-n">N<sub>1</sub></span><span class="frac-d">N<sub>2</sub></span></span> = <span class="frac"><span class="frac-n">I<sub>2</sub></span><span class="frac-d">I<sub>1</sub></span></span></div><div class="formula-sub">for an ideal transformer: V<sub>1</sub>I<sub>1</sub> = V<sub>2</sub>I<sub>2</sub>, so no power is lost</div></div>
+<p class="notes-p">Notice that the current ratio is upside down. When the voltage goes up, the current comes down by the same factor.</p>
+<p class="notes-p"><strong>Real transformers</strong> are very efficient (up to 99% for large ones), but they do lose some power:</p>
+<ul class="notes-ul"><li><strong>copper loss:</strong> the resistance of the coils, P = I<sup>2</sup>R in each winding</li><li><strong>iron (core) loss:</strong> eddy currents and repeated magnetising of the core; reduced by building the core from thin insulated sheets (laminations)</li></ul>
+<div class="worked-example"><div class="worked-example-title">Worked example &mdash; the efficiency of a real transformer</div><p class="notes-p">A transformer has 920 turns on its primary winding and 96 on its secondary. The input is 230 V and it supplies 360 W. The winding resistances are 0.80 Ω (primary) and 0.030 Ω (secondary), and the core loss is 4.2 W. Calculate its efficiency.</p><div class="step"><div class="step-num">1</div><div class="step-content">V<sub>2</sub> = 230 × <span class="frac"><span class="frac-n">96</span><span class="frac-d">920</span></span> = 24 V, so I<sub>2</sub> = <span class="frac"><span class="frac-n">360</span><span class="frac-d">24</span></span> = 15 A</div></div><div class="step"><div class="step-num">2</div><div class="step-content">Loss in the secondary = I<sub>2</sub><sup>2</sup>R<sub>2</sub> = 15<sup>2</sup> × 0.030 = 6.75 W</div></div><div class="step"><div class="step-num">3</div><div class="step-content">Power in = power out + all losses. The primary loss depends on I<sub>1</sub>, which is unknown: 230I<sub>1</sub> = 360 + 6.75 + 4.2 + 0.80I<sub>1</sub><sup>2</sup></div></div><div class="step"><div class="step-num">4</div><div class="step-content">0.80I<sub>1</sub><sup>2</sup> − 230I<sub>1</sub> + 370.95 = 0</div></div><div class="step"><div class="step-num">5</div><div class="step-content">I<sub>1</sub> = <span class="frac"><span class="frac-n">230 − <span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-in">230<sup>2</sup> − 4 × 0.80 × 370.95</span></span></span><span class="frac-d">2 × 0.80</span></span> = 1.62198… A (the smaller root)</div></div><div class="step"><div class="step-num">6</div><div class="step-content">P<sub>in</sub> = 230 × 1.62198… = 373.055… W</div></div><div class="step"><div class="step-num">7</div><div class="step-content">η = <span class="frac"><span class="frac-n">360</span><span class="frac-d">373.055…</span></span> = 0.965006… = <strong>96.5%</strong></div></div></div>
+<div class="assignment" id="assignment-task4"><div class="assignment-header"><div class="assignment-title">&#x270F;&#xFE0F; Task 4 &mdash; Transformers</div></div><div class="assignment-body"><div class="task-item"><div class="task-q">a) An ideal transformer changes 11 kV to 400 V. The secondary has 60 turns and supplies 150 A. Calculate the number of primary turns and the primary current. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-power-generation-task4a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-power-generation-task4a" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">b) Explain why a transformer does not work with a direct current. <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-power-generation-task4b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-power-generation-task4b" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">c) A step-down transformer in a croft has an input of 230 V, 690 primary turns and 72 secondary turns. It supplies 240 W. Its primary resistance is 1.2 Ω, its secondary resistance is 0.050 Ω and its core loss is 3.5 W. Calculate its efficiency. <span class="marks">6</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-power-generation-task4c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-power-generation-task4c" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">d) State one way to reduce each type of loss in a transformer. <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-power-generation-task4d"></span></div><div class="answer-box" contenteditable="true" data-key="ah-power-generation-task4d" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">e) A transformer at a data centre takes 3.6 MVA from an 11 kV supply (1 MVA can be treated as 1 MW). Its output is 690 V. The core loss is 4.0 kW, and the winding resistances are 0.18 Ω (primary) and 0.0011 Ω (secondary). Calculate the current in the secondary winding, and the power lost in it. <span class="marks">5</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-power-generation-task4e"></span></div><div class="answer-box" contenteditable="true" data-key="ah-power-generation-task4e" data-placeholder="Show your working..." style="min-height:100px;"></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-task4', 'Task 4 — Transformers')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-6">Section 6: Transmission Losses</h1>
+<p class="notes-p">Every line has resistance, and wastes power as heat. The loss depends on the <strong>square</strong> of the current:</p>
+<div class="formula-box"><div class="formula">P<sub>loss</sub> = I<sup>2</sup>R</div><div class="formula-sub">with I = <span class="frac"><span class="frac-n">P</span><span class="frac-d">V</span></span>, so doubling the voltage halves the current and cuts the loss to a quarter</div></div>
+<ul class="notes-ul"><li><strong>High voltage</strong> for transmission: small current, small loss, thinner and lighter cables.</li><li><strong>Low voltage</strong> for homes: safer, and cheaper to insulate.</li></ul>
+<div class="worked-example"><div class="worked-example-title">Worked example &mdash; the effect of voltage</div><p class="notes-p">A power station sends 50 MW along a line with a total resistance of 4.0 Ω. Compare the power lost at 33 kV and at 132 kV. (Use the sending voltage, and treat the line as a single circuit.)</p><div class="step"><div class="step-num">1</div><div class="step-content">At 33 kV: I = <span class="frac"><span class="frac-n">50 × 10<sup>6</sup></span><span class="frac-d">33 × 10<sup>3</sup></span></span> = 1515.15… A. P<sub>loss</sub> = 1515.15…<sup>2</sup> × 4.0 = 9.18274… MW = <strong>9.2 MW</strong>, or 18% of the power</div></div><div class="step"><div class="step-num">2</div><div class="step-content">At 132 kV: I = 378.788… A. P<sub>loss</sub> = 0.573921… MW = <strong>0.57 MW</strong>, or 1.1%</div></div><div class="step"><div class="step-num">3</div><div class="step-content">The voltage is 4 times larger, so the loss is 4<sup>2</sup> = 16 times smaller.</div></div></div>
+<div class="warning">Be careful with efficiency. If you are told the power <strong>used by the customer</strong>, then P<sub>in</sub> = P<sub>out</sub> + P<sub>loss</sub>. If you are told the power <strong>sent</strong>, then P<sub>out</sub> = P<sub>in</sub> − P<sub>loss</sub>. The course reports pick this out as a weakness.</div>
+<div class="ea-lab" id="lab-tx"><div class="ea-head">&#x1F9EA; Try it: choosing a transmission voltage</div><p class="notes-p" style="margin-bottom:8px;">The line has a resistance of 0.050 Ω for each kilometre. Find the lowest voltage that keeps the loss below 5%.</p><div class="ea-controls"><label><span>Power sent</span><span style="font-weight:400"><input type="range" data-c="p" min="5" max="200" step="5" value="50" style="width:100%;padding:0;"><output data-o="p" data-u=" MW"></output></span></label><label><span>Length of line</span><span style="font-weight:400"><input type="range" data-c="len" min="10" max="300" step="10" value="100" style="width:100%;padding:0;"><output data-o="len" data-u=" km"></output></span></label><label><span>Voltage</span><select data-c="vk"><option value="0"> 11 kV</option><option value="1"> 33 kV</option><option value="2"> 132 kV</option><option value="3"> 275 kV</option><option value="4"> 400 kV</option></select></label></div><svg class="lab-svg" viewBox="0 0 640 250" role="img" aria-label="choosing a transmission voltage" style="width:100%;max-width:640px;display:block;margin:10px auto 4px;font-family:Arial,Helvetica,sans-serif;"></svg><div class="ea-read" aria-live="polite"></div></div>
+<div class="assignment" id="assignment-task5"><div class="assignment-header"><div class="assignment-title">&#x270F;&#xFE0F; Task 5 &mdash; Line losses</div></div><div class="assignment-body"><div class="task-item"><div class="task-q">a) A house uses 12.5 kW at 230 V. It is supplied by a line 150 m long with a total resistance of 0.65 Ω km<sup>−1</sup>. Calculate the power lost in the line and the efficiency of the line. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-power-generation-task5a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-power-generation-task5a" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">b) A 25 MW wind farm sends its power at 33 kV through a cable with a resistance of 1.8 Ω. Calculate the power that reaches the grid and the efficiency of the cable. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-power-generation-task5b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-power-generation-task5b" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">c) Explain why electricity is transmitted at 400 kV but is supplied to homes at 230 V. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-power-generation-task5c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-power-generation-task5c" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">d) A line loses 8.0% of the power sent at 66 kV. Calculate the percentage lost if the same power is sent at 132 kV. <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-power-generation-task5d"></span></div><div class="answer-box" contenteditable="true" data-key="ah-power-generation-task5d" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">e) Two underground cables could supply a farm with 24 kW at a current of 60 A over 800 m. The power lost in a cable with three cores is P = <span class="frac"><span class="frac-n">3I<sup>2</sup>ρL</span><span class="frac-d">A</span></span>, where ρ is 1.7 × 10<sup>−2</sup> Ω mm<sup>2</sup> m<sup>−1</sup> for copper and 2.8 × 10<sup>−2</sup> for aluminium, and A is the area of each core. Calculate the efficiency with 50 mm<sup>2</sup> copper, and the area of aluminium that gives the same loss. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-power-generation-task5e"></span></div><div class="answer-box" contenteditable="true" data-key="ah-power-generation-task5e" data-placeholder="Show your working..." style="min-height:100px;"></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-task5', 'Task 5 — Line losses')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-7">Section 7: Converting Between AC and DC</h1>
+<div style="overflow-x:auto;"><div class="table-scroll"><table class="data-table cmd-table"><tr><th></th><th>AC</th><th>DC</th></tr><tr><td>Changing the voltage</td><td>Easy and efficient, with a transformer</td><td>Needs electronic converters</td></tr><tr><td>Used for</td><td>The grid; most motors</td><td>Batteries, electronics, LEDs, electric vehicles, PV panels</td></tr><tr><td>Very long or undersea cables</td><td>Extra losses, because the cable behaves like a capacitor</td><td>Lower losses; can join grids that are not in step</td></tr></table></div></div>
+<h2 class="notes-h2">AC to DC: rectification</h2>
+<figure class="fig"><svg viewBox="0 0 684 106" role="img" aria-label="Block diagram: step-down transformer to rectifier to smoothing capacitor to voltage regulator" style="width:100%;max-width:700px;display:block;margin:0 auto;background:#fff;" font-family="Arial,Helvetica,sans-serif"><line x1="6.0" y1="53.0" x2="72.8" y2="53.0" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><polygon points="80.0,53.0 71.6,56.3 71.6,49.7" fill="#1e293b"/><text x="4.0" y="45.0" font-size="11.5" fill="#64748b" text-anchor="start">230 V AC</text><rect x="80.0" y="30.0" width="104.0" height="46.0" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="132.0" y="50.0" font-size="12" fill="#1e293b" text-anchor="middle">step-down</text><text x="132.0" y="64.0" font-size="12" fill="#1e293b" text-anchor="middle">transformer</text><line x1="184.0" y1="53.0" x2="212.8" y2="53.0" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><polygon points="220.0,53.0 211.6,56.3 211.6,49.7" fill="#1e293b"/><rect x="220.0" y="30.0" width="104.0" height="46.0" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="272.0" y="57.0" font-size="12" fill="#1e293b" text-anchor="middle">rectifier</text><line x1="324.0" y1="53.0" x2="352.8" y2="53.0" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><polygon points="360.0,53.0 351.6,56.3 351.6,49.7" fill="#1e293b"/><rect x="360.0" y="30.0" width="104.0" height="46.0" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="412.0" y="50.0" font-size="12" fill="#1e293b" text-anchor="middle">smoothing</text><text x="412.0" y="64.0" font-size="12" fill="#1e293b" text-anchor="middle">capacitor</text><line x1="464.0" y1="53.0" x2="492.8" y2="53.0" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><polygon points="500.0,53.0 491.6,56.3 491.6,49.7" fill="#1e293b"/><rect x="500.0" y="30.0" width="104.0" height="46.0" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="552.0" y="50.0" font-size="12" fill="#1e293b" text-anchor="middle">voltage</text><text x="552.0" y="64.0" font-size="12" fill="#1e293b" text-anchor="middle">regulator</text><line x1="604.0" y1="53.0" x2="666.8" y2="53.0" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><polygon points="674.0,53.0 665.6,56.3 665.6,49.7" fill="#1e293b"/><text x="612.0" y="45.0" font-size="11.5" fill="#64748b" text-anchor="start">DC</text></svg><figcaption class="fig-cap">A DC power supply</figcaption></figure>
+<div class="fig-row"><figure class="fig"><svg viewBox="0 0 230 150" role="img" aria-label="Graph of V against time" style="width:100%;max-width:230px;display:block;margin:0 auto;background:#fff;" font-family="Arial,Helvetica,sans-serif"><line x1="58.0" y1="110.0" x2="212.0" y2="110.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="51.0" y="114.0" font-size="11" fill="#64748b" text-anchor="end">−10</text><line x1="58.0" y1="66.0" x2="212.0" y2="66.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="51.0" y="70.0" font-size="11" fill="#64748b" text-anchor="end">0</text><line x1="58.0" y1="22.0" x2="212.0" y2="22.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="51.0" y="26.0" font-size="11" fill="#64748b" text-anchor="end">10</text><line x1="58.0" y1="66.0" x2="212.0" y2="66.0" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/><line x1="58.0" y1="22.0" x2="58.0" y2="110.0" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/><text x="135.0" y="144.0" font-size="12" fill="#1e293b" text-anchor="middle">time</text><text x="14" y="66.0" transform="rotate(-90 14 66.0)" text-anchor="middle" font-size="12" fill="#1e293b">V</text><polyline points="58.0,66.0 58.4,64.8 58.8,63.5 59.2,62.3 59.5,61.0 59.9,59.8 60.3,58.6 60.7,57.4 61.1,56.2 61.5,55.0 61.9,53.8 62.2,52.6 62.6,51.4 63.0,50.3 63.4,49.1 63.8,48.0 64.2,46.9 64.5,45.8 64.9,44.8 65.3,43.7 65.7,42.7 66.1,41.7 66.5,40.8 66.9,39.8 67.2,38.9 67.6,38.0 68.0,37.1 68.4,36.3 68.8,35.5 69.2,34.7 69.5,34.0 69.9,33.2 70.3,32.6 70.7,31.9 71.1,31.3 71.5,30.7 71.9,30.2 72.2,29.7 72.6,29.2 73.0,28.7 73.4,28.3 73.8,28.0 74.2,27.6 74.6,27.4 74.9,27.1 75.3,26.9 75.7,26.7 76.1,26.6 76.5,26.5 76.9,26.4 77.2,26.4 77.6,26.4 78.0,26.5 78.4,26.6 78.8,26.7 79.2,26.9 79.6,27.1 79.9,27.4 80.3,27.6 80.7,28.0 81.1,28.3 81.5,28.7 81.9,29.2 82.3,29.7 82.6,30.2 83.0,30.7 83.4,31.3 83.8,31.9 84.2,32.6 84.6,33.2 85.0,34.0 85.3,34.7 85.7,35.5 86.1,36.3 86.5,37.1 86.9,38.0 87.3,38.9 87.6,39.8 88.0,40.8 88.4,41.7 88.8,42.7 89.2,43.7 89.6,44.8 90.0,45.8 90.3,46.9 90.7,48.0 91.1,49.1 91.5,50.3 91.9,51.4 92.3,52.6 92.7,53.8 93.0,55.0 93.4,56.2 93.8,57.4 94.2,58.6 94.6,59.8 95.0,61.0 95.3,62.3 95.7,63.5 96.1,64.8 96.5,66.0 96.9,67.2 97.3,68.5 97.7,69.7 98.0,71.0 98.4,72.2 98.8,73.4 99.2,74.6 99.6,75.8 100.0,77.0 100.3,78.2 100.7,79.4 101.1,80.6 101.5,81.7 101.9,82.9 102.3,84.0 102.7,85.1 103.0,86.2 103.4,87.2 103.8,88.3 104.2,89.3 104.6,90.3 105.0,91.2 105.4,92.2 105.7,93.1 106.1,94.0 106.5,94.9 106.9,95.7 107.3,96.5 107.7,97.3 108.1,98.0 108.4,98.8 108.8,99.4 109.2,100.1 109.6,100.7 110.0,101.3 110.4,101.8 110.7,102.3 111.1,102.8 111.5,103.3 111.9,103.7 112.3,104.0 112.7,104.4 113.1,104.6 113.4,104.9 113.8,105.1 114.2,105.3 114.6,105.4 115.0,105.5 115.4,105.6 115.8,105.6 116.1,105.6 116.5,105.5 116.9,105.4 117.3,105.3 117.7,105.1 118.1,104.9 118.4,104.6 118.8,104.4 119.2,104.0 119.6,103.7 120.0,103.3 120.4,102.8 120.8,102.3 121.1,101.8 121.5,101.3 121.9,100.7 122.3,100.1 122.7,99.4 123.1,98.8 123.5,98.0 123.8,97.3 124.2,96.5 124.6,95.7 125.0,94.9 125.4,94.0 125.8,93.1 126.1,92.2 126.5,91.2 126.9,90.3 127.3,89.3 127.7,88.3 128.1,87.2 128.5,86.2 128.8,85.1 129.2,84.0 129.6,82.9 130.0,81.7 130.4,80.6 130.8,79.4 131.1,78.2 131.5,77.0 131.9,75.8 132.3,74.6 132.7,73.4 133.1,72.2 133.5,71.0 133.8,69.7 134.2,68.5 134.6,67.2 135.0,66.0 135.4,64.8 135.8,63.5 136.2,62.3 136.5,61.0 136.9,59.8 137.3,58.6 137.7,57.4 138.1,56.2 138.5,55.0 138.9,53.8 139.2,52.6 139.6,51.4 140.0,50.3 140.4,49.1 140.8,48.0 141.2,46.9 141.5,45.8 141.9,44.8 142.3,43.7 142.7,42.7 143.1,41.7 143.5,40.8 143.9,39.8 144.2,38.9 144.6,38.0 145.0,37.1 145.4,36.3 145.8,35.5 146.2,34.7 146.6,34.0 146.9,33.2 147.3,32.6 147.7,31.9 148.1,31.3 148.5,30.7 148.9,30.2 149.2,29.7 149.6,29.2 150.0,28.7 150.4,28.3 150.8,28.0 151.2,27.6 151.6,27.4 151.9,27.1 152.3,26.9 152.7,26.7 153.1,26.6 153.5,26.5 153.9,26.4 154.2,26.4 154.6,26.4 155.0,26.5 155.4,26.6 155.8,26.7 156.2,26.9 156.6,27.1 156.9,27.4 157.3,27.6 157.7,28.0 158.1,28.3 158.5,28.7 158.9,29.2 159.3,29.7 159.6,30.2 160.0,30.7 160.4,31.3 160.8,31.9 161.2,32.6 161.6,33.2 161.9,34.0 162.3,34.7 162.7,35.5 163.1,36.3 163.5,37.1 163.9,38.0 164.3,38.9 164.6,39.8 165.0,40.8 165.4,41.7 165.8,42.7 166.2,43.7 166.6,44.8 167.0,45.8 167.3,46.9 167.7,48.0 168.1,49.1 168.5,50.3 168.9,51.4 169.3,52.6 169.6,53.8 170.0,55.0 170.4,56.2 170.8,57.4 171.2,58.6 171.6,59.8 172.0,61.0 172.3,62.3 172.7,63.5 173.1,64.8 173.5,66.0 173.9,67.2 174.3,68.5 174.7,69.7 175.0,71.0 175.4,72.2 175.8,73.4 176.2,74.6 176.6,75.8 177.0,77.0 177.4,78.2 177.7,79.4 178.1,80.6 178.5,81.7 178.9,82.9 179.3,84.0 179.7,85.1 180.0,86.2 180.4,87.2 180.8,88.3 181.2,89.3 181.6,90.3 182.0,91.2 182.4,92.2 182.7,93.1 183.1,94.0 183.5,94.9 183.9,95.7 184.3,96.5 184.7,97.3 185.1,98.0 185.4,98.8 185.8,99.4 186.2,100.1 186.6,100.7 187.0,101.3 187.4,101.8 187.7,102.3 188.1,102.8 188.5,103.3 188.9,103.7 189.3,104.0 189.7,104.4 190.1,104.6 190.4,104.9 190.8,105.1 191.2,105.3 191.6,105.4 192.0,105.5 192.4,105.6 192.8,105.6 193.1,105.6 193.5,105.5 193.9,105.4 194.3,105.3 194.7,105.1 195.1,104.9 195.4,104.6 195.8,104.4 196.2,104.0 196.6,103.7 197.0,103.3 197.4,102.8 197.8,102.3 198.1,101.8 198.5,101.3 198.9,100.7 199.3,100.1 199.7,99.4 200.1,98.8 200.5,98.0 200.8,97.3 201.2,96.5 201.6,95.7 202.0,94.9 202.4,94.0 202.8,93.1 203.1,92.2 203.5,91.2 203.9,90.3 204.3,89.3 204.7,88.3 205.1,87.2 205.5,86.2 205.8,85.1 206.2,84.0 206.6,82.9 207.0,81.7 207.4,80.6 207.8,79.4 208.2,78.2 208.5,77.0 208.9,75.8 209.3,74.6 209.7,73.4 210.1,72.2 210.5,71.0 210.8,69.7 211.2,68.5 211.6,67.2 212.0,66.0" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round"/></svg><figcaption class="fig-cap">After the transformer</figcaption></figure><figure class="fig"><svg viewBox="0 0 230 150" role="img" aria-label="Graph of V against time" style="width:100%;max-width:230px;display:block;margin:0 auto;background:#fff;" font-family="Arial,Helvetica,sans-serif"><line x1="58.0" y1="110.0" x2="212.0" y2="110.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="51.0" y="114.0" font-size="11" fill="#64748b" text-anchor="end">−10</text><line x1="58.0" y1="66.0" x2="212.0" y2="66.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="51.0" y="70.0" font-size="11" fill="#64748b" text-anchor="end">0</text><line x1="58.0" y1="22.0" x2="212.0" y2="22.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="51.0" y="26.0" font-size="11" fill="#64748b" text-anchor="end">10</text><line x1="58.0" y1="66.0" x2="212.0" y2="66.0" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/><line x1="58.0" y1="22.0" x2="58.0" y2="110.0" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/><text x="135.0" y="144.0" font-size="12" fill="#1e293b" text-anchor="middle">time</text><text x="14" y="66.0" transform="rotate(-90 14 66.0)" text-anchor="middle" font-size="12" fill="#1e293b">V</text><polyline points="58.0,66.0 58.4,64.8 58.8,63.5 59.2,62.3 59.5,61.0 59.9,59.8 60.3,58.6 60.7,57.4 61.1,56.2 61.5,55.0 61.9,53.8 62.2,52.6 62.6,51.4 63.0,50.3 63.4,49.1 63.8,48.0 64.2,46.9 64.5,45.8 64.9,44.8 65.3,43.7 65.7,42.7 66.1,41.7 66.5,40.8 66.9,39.8 67.2,38.9 67.6,38.0 68.0,37.1 68.4,36.3 68.8,35.5 69.2,34.7 69.5,34.0 69.9,33.2 70.3,32.6 70.7,31.9 71.1,31.3 71.5,30.7 71.9,30.2 72.2,29.7 72.6,29.2 73.0,28.7 73.4,28.3 73.8,28.0 74.2,27.6 74.6,27.4 74.9,27.1 75.3,26.9 75.7,26.7 76.1,26.6 76.5,26.5 76.9,26.4 77.2,26.4 77.6,26.4 78.0,26.5 78.4,26.6 78.8,26.7 79.2,26.9 79.6,27.1 79.9,27.4 80.3,27.6 80.7,28.0 81.1,28.3 81.5,28.7 81.9,29.2 82.3,29.7 82.6,30.2 83.0,30.7 83.4,31.3 83.8,31.9 84.2,32.6 84.6,33.2 85.0,34.0 85.3,34.7 85.7,35.5 86.1,36.3 86.5,37.1 86.9,38.0 87.3,38.9 87.6,39.8 88.0,40.8 88.4,41.7 88.8,42.7 89.2,43.7 89.6,44.8 90.0,45.8 90.3,46.9 90.7,48.0 91.1,49.1 91.5,50.3 91.9,51.4 92.3,52.6 92.7,53.8 93.0,55.0 93.4,56.2 93.8,57.4 94.2,58.6 94.6,59.8 95.0,61.0 95.3,62.3 95.7,63.5 96.1,64.8 96.5,66.0 96.9,64.8 97.3,63.5 97.7,62.3 98.0,61.0 98.4,59.8 98.8,58.6 99.2,57.4 99.6,56.2 100.0,55.0 100.3,53.8 100.7,52.6 101.1,51.4 101.5,50.3 101.9,49.1 102.3,48.0 102.7,46.9 103.0,45.8 103.4,44.8 103.8,43.7 104.2,42.7 104.6,41.7 105.0,40.8 105.4,39.8 105.7,38.9 106.1,38.0 106.5,37.1 106.9,36.3 107.3,35.5 107.7,34.7 108.1,34.0 108.4,33.2 108.8,32.6 109.2,31.9 109.6,31.3 110.0,30.7 110.4,30.2 110.7,29.7 111.1,29.2 111.5,28.7 111.9,28.3 112.3,28.0 112.7,27.6 113.1,27.4 113.4,27.1 113.8,26.9 114.2,26.7 114.6,26.6 115.0,26.5 115.4,26.4 115.8,26.4 116.1,26.4 116.5,26.5 116.9,26.6 117.3,26.7 117.7,26.9 118.1,27.1 118.4,27.4 118.8,27.6 119.2,28.0 119.6,28.3 120.0,28.7 120.4,29.2 120.8,29.7 121.1,30.2 121.5,30.7 121.9,31.3 122.3,31.9 122.7,32.6 123.1,33.2 123.5,34.0 123.8,34.7 124.2,35.5 124.6,36.3 125.0,37.1 125.4,38.0 125.8,38.9 126.1,39.8 126.5,40.8 126.9,41.7 127.3,42.7 127.7,43.7 128.1,44.8 128.5,45.8 128.8,46.9 129.2,48.0 129.6,49.1 130.0,50.3 130.4,51.4 130.8,52.6 131.1,53.8 131.5,55.0 131.9,56.2 132.3,57.4 132.7,58.6 133.1,59.8 133.5,61.0 133.8,62.3 134.2,63.5 134.6,64.8 135.0,66.0 135.4,64.8 135.8,63.5 136.2,62.3 136.5,61.0 136.9,59.8 137.3,58.6 137.7,57.4 138.1,56.2 138.5,55.0 138.9,53.8 139.2,52.6 139.6,51.4 140.0,50.3 140.4,49.1 140.8,48.0 141.2,46.9 141.5,45.8 141.9,44.8 142.3,43.7 142.7,42.7 143.1,41.7 143.5,40.8 143.9,39.8 144.2,38.9 144.6,38.0 145.0,37.1 145.4,36.3 145.8,35.5 146.2,34.7 146.6,34.0 146.9,33.2 147.3,32.6 147.7,31.9 148.1,31.3 148.5,30.7 148.9,30.2 149.2,29.7 149.6,29.2 150.0,28.7 150.4,28.3 150.8,28.0 151.2,27.6 151.6,27.4 151.9,27.1 152.3,26.9 152.7,26.7 153.1,26.6 153.5,26.5 153.9,26.4 154.2,26.4 154.6,26.4 155.0,26.5 155.4,26.6 155.8,26.7 156.2,26.9 156.6,27.1 156.9,27.4 157.3,27.6 157.7,28.0 158.1,28.3 158.5,28.7 158.9,29.2 159.3,29.7 159.6,30.2 160.0,30.7 160.4,31.3 160.8,31.9 161.2,32.6 161.6,33.2 161.9,34.0 162.3,34.7 162.7,35.5 163.1,36.3 163.5,37.1 163.9,38.0 164.3,38.9 164.6,39.8 165.0,40.8 165.4,41.7 165.8,42.7 166.2,43.7 166.6,44.8 167.0,45.8 167.3,46.9 167.7,48.0 168.1,49.1 168.5,50.3 168.9,51.4 169.3,52.6 169.6,53.8 170.0,55.0 170.4,56.2 170.8,57.4 171.2,58.6 171.6,59.8 172.0,61.0 172.3,62.3 172.7,63.5 173.1,64.8 173.5,66.0 173.9,64.8 174.3,63.5 174.7,62.3 175.0,61.0 175.4,59.8 175.8,58.6 176.2,57.4 176.6,56.2 177.0,55.0 177.4,53.8 177.7,52.6 178.1,51.4 178.5,50.3 178.9,49.1 179.3,48.0 179.7,46.9 180.0,45.8 180.4,44.8 180.8,43.7 181.2,42.7 181.6,41.7 182.0,40.8 182.4,39.8 182.7,38.9 183.1,38.0 183.5,37.1 183.9,36.3 184.3,35.5 184.7,34.7 185.1,34.0 185.4,33.2 185.8,32.6 186.2,31.9 186.6,31.3 187.0,30.7 187.4,30.2 187.7,29.7 188.1,29.2 188.5,28.7 188.9,28.3 189.3,28.0 189.7,27.6 190.1,27.4 190.4,27.1 190.8,26.9 191.2,26.7 191.6,26.6 192.0,26.5 192.4,26.4 192.8,26.4 193.1,26.4 193.5,26.5 193.9,26.6 194.3,26.7 194.7,26.9 195.1,27.1 195.4,27.4 195.8,27.6 196.2,28.0 196.6,28.3 197.0,28.7 197.4,29.2 197.8,29.7 198.1,30.2 198.5,30.7 198.9,31.3 199.3,31.9 199.7,32.6 200.1,33.2 200.5,34.0 200.8,34.7 201.2,35.5 201.6,36.3 202.0,37.1 202.4,38.0 202.8,38.9 203.1,39.8 203.5,40.8 203.9,41.7 204.3,42.7 204.7,43.7 205.1,44.8 205.5,45.8 205.8,46.9 206.2,48.0 206.6,49.1 207.0,50.3 207.4,51.4 207.8,52.6 208.2,53.8 208.5,55.0 208.9,56.2 209.3,57.4 209.7,58.6 210.1,59.8 210.5,61.0 210.8,62.3 211.2,63.5 211.6,64.8 212.0,66.0" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round"/></svg><figcaption class="fig-cap">After the bridge rectifier</figcaption></figure><figure class="fig"><svg viewBox="0 0 230 150" role="img" aria-label="Graph of V against time" style="width:100%;max-width:230px;display:block;margin:0 auto;background:#fff;" font-family="Arial,Helvetica,sans-serif"><line x1="58.0" y1="110.0" x2="212.0" y2="110.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="51.0" y="114.0" font-size="11" fill="#64748b" text-anchor="end">−10</text><line x1="58.0" y1="66.0" x2="212.0" y2="66.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="51.0" y="70.0" font-size="11" fill="#64748b" text-anchor="end">0</text><line x1="58.0" y1="22.0" x2="212.0" y2="22.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="51.0" y="26.0" font-size="11" fill="#64748b" text-anchor="end">10</text><line x1="58.0" y1="66.0" x2="212.0" y2="66.0" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/><line x1="58.0" y1="22.0" x2="58.0" y2="110.0" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/><text x="135.0" y="144.0" font-size="12" fill="#1e293b" text-anchor="middle">time</text><text x="14" y="66.0" transform="rotate(-90 14 66.0)" text-anchor="middle" font-size="12" fill="#1e293b">V</text><polyline points="58.0,66.0 58.4,64.8 58.8,63.5 59.2,62.3 59.5,61.0 59.9,59.8 60.3,58.6 60.7,57.4 61.1,56.2 61.5,55.0 61.9,53.8 62.2,52.6 62.6,51.4 63.0,50.3 63.4,49.1 63.8,48.0 64.2,46.9 64.5,45.8 64.9,44.8 65.3,43.7 65.7,42.7 66.1,41.7 66.5,40.8 66.9,39.8 67.2,38.9 67.6,38.0 68.0,37.1 68.4,36.3 68.8,35.5 69.2,34.7 69.5,34.0 69.9,33.2 70.3,32.6 70.7,31.9 71.1,31.3 71.5,30.7 71.9,30.2 72.2,29.7 72.6,29.2 73.0,28.7 73.4,28.3 73.8,28.0 74.2,27.6 74.6,27.4 74.9,27.1 75.3,26.9 75.7,26.7 76.1,26.6 76.5,26.5 76.9,26.4 77.2,26.4 77.6,26.4 78.0,26.5 78.4,26.6 78.8,26.7 79.2,26.9 79.6,27.1 79.9,27.4 80.3,27.6 80.7,28.0 81.1,28.3 81.5,28.7 81.9,29.2 82.3,29.7 82.6,30.2 83.0,30.7 83.4,31.3 83.8,31.9 84.2,32.6 84.6,33.2 85.0,34.0 85.3,34.7 85.7,35.5 86.1,36.3 86.5,37.1 86.9,38.0 87.3,38.9 87.6,39.8 88.0,40.8 88.4,41.7 88.8,42.7 89.2,43.7 89.6,44.8 90.0,45.8 90.3,46.9 90.7,48.0 91.1,49.1 91.5,50.3 91.9,51.4 92.3,52.6 92.7,53.8 93.0,55.0 93.4,56.2 93.8,57.4 94.2,58.6 94.6,59.8 95.0,61.0 95.3,62.3 95.7,63.5 96.1,64.8 96.5,66.0 96.9,64.8 97.3,63.5 97.7,62.3 98.0,61.0 98.4,59.8 98.8,58.6 99.2,57.4 99.6,56.2 100.0,55.0 100.3,53.8 100.7,52.6 101.1,51.4 101.5,50.3 101.9,49.1 102.3,48.0 102.7,46.9 103.0,45.8 103.4,44.8 103.8,43.7 104.2,42.7 104.6,41.7 105.0,40.8 105.4,39.8 105.7,38.9 106.1,38.0 106.5,37.1 106.9,36.3 107.3,35.5 107.7,34.7 108.1,34.0 108.4,33.2 108.8,32.6 109.2,31.9 109.6,31.3 110.0,30.7 110.4,30.2 110.7,29.7 111.1,29.2 111.5,28.7 111.9,28.3 112.3,28.0 112.7,27.6 113.1,27.4 113.4,27.1 113.8,26.9 114.2,26.7 114.6,26.6 115.0,26.5 115.4,26.4 115.8,26.4 116.1,26.4 116.5,26.5 116.9,26.6 117.3,26.7 117.7,26.9 118.1,27.1 118.4,27.4 118.8,27.6 119.2,28.0 119.6,28.3 120.0,28.7 120.4,29.2 120.8,29.7 121.1,30.2 121.5,30.7 121.9,31.3 122.3,31.9 122.7,32.6 123.1,33.2 123.5,34.0 123.8,34.7 124.2,35.5 124.6,36.3 125.0,37.1 125.4,38.0 125.8,38.9 126.1,39.8 126.5,40.8 126.9,41.7 127.3,42.7 127.7,43.7 128.1,44.8 128.5,45.8 128.8,46.9 129.2,48.0 129.6,49.1 130.0,50.3 130.4,51.4 130.8,52.6 131.1,53.8 131.5,55.0 131.9,56.2 132.3,57.4 132.7,58.6 133.1,59.8 133.5,61.0 133.8,62.3 134.2,63.5 134.6,64.8 135.0,66.0 135.4,64.8 135.8,63.5 136.2,62.3 136.5,61.0 136.9,59.8 137.3,58.6 137.7,57.4 138.1,56.2 138.5,55.0 138.9,53.8 139.2,52.6 139.6,51.4 140.0,50.3 140.4,49.1 140.8,48.0 141.2,46.9 141.5,45.8 141.9,44.8 142.3,43.7 142.7,42.7 143.1,41.7 143.5,40.8 143.9,39.8 144.2,38.9 144.6,38.0 145.0,37.1 145.4,36.3 145.8,35.5 146.2,34.7 146.6,34.0 146.9,33.2 147.3,32.6 147.7,31.9 148.1,31.3 148.5,30.7 148.9,30.2 149.2,29.7 149.6,29.2 150.0,28.7 150.4,28.3 150.8,28.0 151.2,27.6 151.6,27.4 151.9,27.1 152.3,26.9 152.7,26.7 153.1,26.6 153.5,26.5 153.9,26.4 154.2,26.4 154.6,26.4 155.0,26.5 155.4,26.6 155.8,26.7 156.2,26.9 156.6,27.1 156.9,27.4 157.3,27.6 157.7,28.0 158.1,28.3 158.5,28.7 158.9,29.2 159.3,29.7 159.6,30.2 160.0,30.7 160.4,31.3 160.8,31.9 161.2,32.6 161.6,33.2 161.9,34.0 162.3,34.7 162.7,35.5 163.1,36.3 163.5,37.1 163.9,38.0 164.3,38.9 164.6,39.8 165.0,40.8 165.4,41.7 165.8,42.7 166.2,43.7 166.6,44.8 167.0,45.8 167.3,46.9 167.7,48.0 168.1,49.1 168.5,50.3 168.9,51.4 169.3,52.6 169.6,53.8 170.0,55.0 170.4,56.2 170.8,57.4 171.2,58.6 171.6,59.8 172.0,61.0 172.3,62.3 172.7,63.5 173.1,64.8 173.5,66.0 173.9,64.8 174.3,63.5 174.7,62.3 175.0,61.0 175.4,59.8 175.8,58.6 176.2,57.4 176.6,56.2 177.0,55.0 177.4,53.8 177.7,52.6 178.1,51.4 178.5,50.3 178.9,49.1 179.3,48.0 179.7,46.9 180.0,45.8 180.4,44.8 180.8,43.7 181.2,42.7 181.6,41.7 182.0,40.8 182.4,39.8 182.7,38.9 183.1,38.0 183.5,37.1 183.9,36.3 184.3,35.5 184.7,34.7 185.1,34.0 185.4,33.2 185.8,32.6 186.2,31.9 186.6,31.3 187.0,30.7 187.4,30.2 187.7,29.7 188.1,29.2 188.5,28.7 188.9,28.3 189.3,28.0 189.7,27.6 190.1,27.4 190.4,27.1 190.8,26.9 191.2,26.7 191.6,26.6 192.0,26.5 192.4,26.4 192.8,26.4 193.1,26.4 193.5,26.5 193.9,26.6 194.3,26.7 194.7,26.9 195.1,27.1 195.4,27.4 195.8,27.6 196.2,28.0 196.6,28.3 197.0,28.7 197.4,29.2 197.8,29.7 198.1,30.2 198.5,30.7 198.9,31.3 199.3,31.9 199.7,32.6 200.1,33.2 200.5,34.0 200.8,34.7 201.2,35.5 201.6,36.3 202.0,37.1 202.4,38.0 202.8,38.9 203.1,39.8 203.5,40.8 203.9,41.7 204.3,42.7 204.7,43.7 205.1,44.8 205.5,45.8 205.8,46.9 206.2,48.0 206.6,49.1 207.0,50.3 207.4,51.4 207.8,52.6 208.2,53.8 208.5,55.0 208.9,56.2 209.3,57.4 209.7,58.6 210.1,59.8 210.5,61.0 210.8,62.3 211.2,63.5 211.6,64.8 212.0,66.0" fill="none" stroke="#bfdbfe" stroke-width="2.4" stroke-linejoin="round"/><polyline points="58.0,66.0 58.4,64.8 58.8,63.5 59.2,62.3 59.5,61.0 59.9,59.8 60.3,58.6 60.7,57.4 61.1,56.2 61.5,55.0 61.9,53.8 62.2,52.6 62.6,51.4 63.0,50.3 63.4,49.1 63.8,48.0 64.2,46.9 64.5,45.8 64.9,44.8 65.3,43.7 65.7,42.7 66.1,41.7 66.5,40.8 66.9,39.8 67.2,38.9 67.6,38.0 68.0,37.1 68.4,36.3 68.8,35.5 69.2,34.7 69.5,34.0 69.9,33.2 70.3,32.6 70.7,31.9 71.1,31.3 71.5,30.7 71.9,30.2 72.2,29.7 72.6,29.2 73.0,28.7 73.4,28.3 73.8,28.0 74.2,27.6 74.6,27.4 74.9,27.1 75.3,26.9 75.7,26.7 76.1,26.6 76.5,26.5 76.9,26.4 77.2,26.4 77.6,26.4 78.0,26.5 78.4,26.6 78.8,26.7 79.2,26.9 79.6,27.0 79.9,27.2 80.3,27.4 80.7,27.5 81.1,27.7 81.5,27.9 81.9,28.0 82.3,28.2 82.6,28.3 83.0,28.5 83.4,28.6 83.8,28.8 84.2,29.0 84.6,29.1 85.0,29.3 85.3,29.4 85.7,29.6 86.1,29.7 86.5,29.9 86.9,30.0 87.3,30.2 87.6,30.3 88.0,30.5 88.4,30.6 88.8,30.8 89.2,30.9 89.6,31.1 90.0,31.2 90.3,31.4 90.7,31.5 91.1,31.7 91.5,31.8 91.9,31.9 92.3,32.1 92.7,32.2 93.0,32.4 93.4,32.5 93.8,32.6 94.2,32.8 94.6,32.9 95.0,33.1 95.3,33.2 95.7,33.3 96.1,33.5 96.5,33.6 96.9,33.8 97.3,33.9 97.7,34.0 98.0,34.2 98.4,34.3 98.8,34.4 99.2,34.6 99.6,34.7 100.0,34.8 100.3,34.9 100.7,35.1 101.1,35.2 101.5,35.3 101.9,35.5 102.3,35.6 102.7,35.7 103.0,35.8 103.4,36.0 103.8,36.1 104.2,36.2 104.6,36.3 105.0,36.5 105.4,36.6 105.7,36.7 106.1,36.8 106.5,37.0 106.9,36.3 107.3,35.5 107.7,34.7 108.1,34.0 108.4,33.2 108.8,32.6 109.2,31.9 109.6,31.3 110.0,30.7 110.4,30.2 110.7,29.7 111.1,29.2 111.5,28.7 111.9,28.3 112.3,28.0 112.7,27.6 113.1,27.4 113.4,27.1 113.8,26.9 114.2,26.7 114.6,26.6 115.0,26.5 115.4,26.4 115.8,26.4 116.1,26.4 116.5,26.5 116.9,26.6 117.3,26.7 117.7,26.9 118.1,27.0 118.4,27.2 118.8,27.4 119.2,27.5 119.6,27.7 120.0,27.9 120.4,28.0 120.8,28.2 121.1,28.3 121.5,28.5 121.9,28.6 122.3,28.8 122.7,29.0 123.1,29.1 123.5,29.3 123.8,29.4 124.2,29.6 124.6,29.7 125.0,29.9 125.4,30.0 125.8,30.2 126.1,30.3 126.5,30.5 126.9,30.6 127.3,30.8 127.7,30.9 128.1,31.1 128.5,31.2 128.8,31.4 129.2,31.5 129.6,31.7 130.0,31.8 130.4,31.9 130.8,32.1 131.1,32.2 131.5,32.4 131.9,32.5 132.3,32.6 132.7,32.8 133.1,32.9 133.5,33.1 133.8,33.2 134.2,33.3 134.6,33.5 135.0,33.6 135.4,33.8 135.8,33.9 136.2,34.0 136.5,34.2 136.9,34.3 137.3,34.4 137.7,34.6 138.1,34.7 138.5,34.8 138.9,34.9 139.2,35.1 139.6,35.2 140.0,35.3 140.4,35.5 140.8,35.6 141.2,35.7 141.5,35.8 141.9,36.0 142.3,36.1 142.7,36.2 143.1,36.3 143.5,36.5 143.9,36.6 144.2,36.7 144.6,36.8 145.0,37.0 145.4,36.3 145.8,35.5 146.2,34.7 146.6,34.0 146.9,33.2 147.3,32.6 147.7,31.9 148.1,31.3 148.5,30.7 148.9,30.2 149.2,29.7 149.6,29.2 150.0,28.7 150.4,28.3 150.8,28.0 151.2,27.6 151.6,27.4 151.9,27.1 152.3,26.9 152.7,26.7 153.1,26.6 153.5,26.5 153.9,26.4 154.2,26.4 154.6,26.4 155.0,26.5 155.4,26.6 155.8,26.7 156.2,26.9 156.6,27.0 156.9,27.2 157.3,27.4 157.7,27.5 158.1,27.7 158.5,27.9 158.9,28.0 159.3,28.2 159.6,28.3 160.0,28.5 160.4,28.6 160.8,28.8 161.2,29.0 161.6,29.1 161.9,29.3 162.3,29.4 162.7,29.6 163.1,29.7 163.5,29.9 163.9,30.0 164.3,30.2 164.6,30.3 165.0,30.5 165.4,30.6 165.8,30.8 166.2,30.9 166.6,31.1 167.0,31.2 167.3,31.4 167.7,31.5 168.1,31.7 168.5,31.8 168.9,31.9 169.3,32.1 169.6,32.2 170.0,32.4 170.4,32.5 170.8,32.6 171.2,32.8 171.6,32.9 172.0,33.1 172.3,33.2 172.7,33.3 173.1,33.5 173.5,33.6 173.9,33.8 174.3,33.9 174.7,34.0 175.0,34.2 175.4,34.3 175.8,34.4 176.2,34.6 176.6,34.7 177.0,34.8 177.4,34.9 177.7,35.1 178.1,35.2 178.5,35.3 178.9,35.5 179.3,35.6 179.7,35.7 180.0,35.8 180.4,36.0 180.8,36.1 181.2,36.2 181.6,36.3 182.0,36.5 182.4,36.6 182.7,36.7 183.1,36.8 183.5,37.0 183.9,36.3 184.3,35.5 184.7,34.7 185.1,34.0 185.4,33.2 185.8,32.6 186.2,31.9 186.6,31.3 187.0,30.7 187.4,30.2 187.7,29.7 188.1,29.2 188.5,28.7 188.9,28.3 189.3,28.0 189.7,27.6 190.1,27.4 190.4,27.1 190.8,26.9 191.2,26.7 191.6,26.6 192.0,26.5 192.4,26.4 192.8,26.4 193.1,26.4 193.5,26.5 193.9,26.6 194.3,26.7 194.7,26.9 195.1,27.0 195.4,27.2 195.8,27.4 196.2,27.5 196.6,27.7 197.0,27.9 197.4,28.0 197.8,28.2 198.1,28.3 198.5,28.5 198.9,28.6 199.3,28.8 199.7,29.0 200.1,29.1 200.5,29.3 200.8,29.4 201.2,29.6 201.6,29.7 202.0,29.9 202.4,30.0 202.8,30.2 203.1,30.3 203.5,30.5 203.9,30.6 204.3,30.8 204.7,30.9 205.1,31.1 205.5,31.2 205.8,31.4 206.2,31.5 206.6,31.7 207.0,31.8 207.4,31.9 207.8,32.1 208.2,32.2 208.5,32.4 208.9,32.5 209.3,32.6 209.7,32.8 210.1,32.9 210.5,33.1 210.8,33.2 211.2,33.3 211.6,33.5 212.0,33.6" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round"/></svg><figcaption class="fig-cap">After smoothing</figcaption></figure><figure class="fig"><svg viewBox="0 0 230 150" role="img" aria-label="Graph of V against time" style="width:100%;max-width:230px;display:block;margin:0 auto;background:#fff;" font-family="Arial,Helvetica,sans-serif"><line x1="58.0" y1="110.0" x2="212.0" y2="110.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="51.0" y="114.0" font-size="11" fill="#64748b" text-anchor="end">−10</text><line x1="58.0" y1="66.0" x2="212.0" y2="66.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="51.0" y="70.0" font-size="11" fill="#64748b" text-anchor="end">0</text><line x1="58.0" y1="22.0" x2="212.0" y2="22.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="51.0" y="26.0" font-size="11" fill="#64748b" text-anchor="end">10</text><line x1="58.0" y1="66.0" x2="212.0" y2="66.0" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/><line x1="58.0" y1="22.0" x2="58.0" y2="110.0" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/><text x="135.0" y="144.0" font-size="12" fill="#1e293b" text-anchor="middle">time</text><text x="14" y="66.0" transform="rotate(-90 14 66.0)" text-anchor="middle" font-size="12" fill="#1e293b">V</text><polyline points="58.0,44.0 212.0,44.0" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round"/></svg><figcaption class="fig-cap">After the regulator</figcaption></figure></div>
+<figure class="fig"><svg viewBox="0 0 330 220" role="img" aria-label="Bridge rectifier" style="width:100%;max-width:330px;display:block;margin:0 auto;background:#fff;" font-family="Arial,Helvetica,sans-serif"><line x1="80.0" y1="110.0" x2="150.0" y2="40.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><polygon points="115.0,87.7 102.3,75.0 120.7,69.3" fill="#1e293b" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/><line x1="127.0" y1="75.7" x2="114.3" y2="63.0" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/><line x1="220.0" y1="110.0" x2="150.0" y2="40.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><polygon points="197.7,75.0 185.0,87.7 179.3,69.3" fill="#1e293b" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/><line x1="185.7" y1="63.0" x2="173.0" y2="75.7" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/><line x1="150.0" y1="180.0" x2="80.0" y2="110.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><polygon points="127.7,145.0 115.0,157.7 109.3,139.3" fill="#1e293b" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/><line x1="115.7" y1="133.0" x2="103.0" y2="145.7" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/><line x1="150.0" y1="180.0" x2="220.0" y2="110.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><polygon points="185.0,157.7 172.3,145.0 190.7,139.3" fill="#1e293b" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/><line x1="197.0" y1="145.7" x2="184.3" y2="133.0" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/><circle cx="80.0" cy="110.0" r="3.6" fill="#1e293b"/><circle cx="150.0" cy="40.0" r="3.6" fill="#1e293b"/><circle cx="220.0" cy="110.0" r="3.6" fill="#1e293b"/><circle cx="150.0" cy="180.0" r="3.6" fill="#1e293b"/><line x1="20.0" y1="110.0" x2="80.0" y2="110.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><text x="14.0" y="100.0" font-size="12" fill="#1e293b" text-anchor="start">AC in</text><path d="M 220 110 L 246 110 L 246 206 L 20 206" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="150.0" y1="40.0" x2="300.0" y2="40.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><text x="306.0" y="44.0" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="700">+</text><line x1="150.0" y1="180.0" x2="300.0" y2="180.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><text x="306.0" y="184.0" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="700">−</text><text x="300.0" y="114.0" font-size="12" fill="#1e293b" text-anchor="middle">DC out</text></svg><figcaption class="fig-cap">Bridge rectifier. Two diodes conduct in each half cycle, so the current in the load always flows in the same direction</figcaption></figure>
+<ul class="notes-ul"><li>The <strong>transformer</strong> lowers the voltage.</li><li>The <strong>rectifier</strong> (four diodes) makes the current flow in one direction only.</li><li>The <strong>smoothing capacitor</strong> charges at the peaks and supplies the load between them, which leaves only a small ripple.</li><li>The <strong>regulator</strong> gives a constant output voltage when the load or the mains voltage changes.</li></ul>
+<h2 class="notes-h2">DC to AC: the inverter</h2>
+<p class="notes-p">An <strong>inverter</strong> uses transistors to switch the DC supply first one way round and then the other, 50 times a second. The simplest gives a square wave; a good inverter uses PWM and a filter to produce a smooth sine wave. Solar panels, batteries and electric cars that return power to the grid all need inverters. A three-phase inverter can also produce AC of <strong>any chosen frequency</strong>. An inverter connected to the grid must match its <strong>voltage, frequency and phase</strong>.</p>
+<h2 class="notes-h2">AC to DC to AC</h2>
+<p class="notes-p">AC cannot easily be changed from one frequency to another. Engineers convert it to DC first, and then back to AC:</p>
+<figure class="fig"><svg viewBox="0 0 688 106" role="img" aria-label="Block diagram: AC at one frequency to rectifier to DC link to inverter to AC at another frequency" style="width:100%;max-width:700px;display:block;margin:0 auto;background:#fff;" font-family="Arial,Helvetica,sans-serif"><rect x="20.0" y="30.0" width="104.0" height="46.0" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="72.0" y="50.0" font-size="12" fill="#1e293b" text-anchor="middle">AC at one</text><text x="72.0" y="64.0" font-size="12" fill="#1e293b" text-anchor="middle">frequency</text><line x1="124.0" y1="53.0" x2="148.8" y2="53.0" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><polygon points="156.0,53.0 147.6,56.3 147.6,49.7" fill="#1e293b"/><rect x="156.0" y="30.0" width="104.0" height="46.0" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="208.0" y="57.0" font-size="12" fill="#1e293b" text-anchor="middle">rectifier</text><line x1="260.0" y1="53.0" x2="284.8" y2="53.0" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><polygon points="292.0,53.0 283.6,56.3 283.6,49.7" fill="#1e293b"/><rect x="292.0" y="30.0" width="104.0" height="46.0" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="344.0" y="57.0" font-size="12" fill="#1e293b" text-anchor="middle">DC link</text><line x1="396.0" y1="53.0" x2="420.8" y2="53.0" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><polygon points="428.0,53.0 419.6,56.3 419.6,49.7" fill="#1e293b"/><rect x="428.0" y="30.0" width="104.0" height="46.0" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="480.0" y="57.0" font-size="12" fill="#1e293b" text-anchor="middle">inverter</text><line x1="532.0" y1="53.0" x2="556.8" y2="53.0" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><polygon points="564.0,53.0 555.6,56.3 555.6,49.7" fill="#1e293b"/><rect x="564.0" y="30.0" width="104.0" height="46.0" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="616.0" y="50.0" font-size="12" fill="#1e293b" text-anchor="middle">AC at another</text><text x="616.0" y="64.0" font-size="12" fill="#1e293b" text-anchor="middle">frequency</text></svg><figcaption class="fig-cap">Changing the frequency of an AC supply</figcaption></figure>
+<ul class="notes-ul"><li><strong>Wind turbines:</strong> the speed of the wind varies, so the generator produces AC of varying frequency. The rectifier and inverter turn it into steady 50 Hz.</li><li><strong>Electric trains and factory motors:</strong> the supply is a steady 50 Hz, but the speed of an AC motor depends on its frequency. The inverter varies the frequency, and so controls the speed.</li></ul>
+<h2 class="notes-h2">High-voltage direct current (HVDC)</h2>
+<p class="notes-p">HVDC links are used for long undersea cables and for connecting grids that are not synchronised. AC is converted to DC at one end and back to AC at the other. The converter stations are expensive, so HVDC is only economic for long distances. The Western HVDC Link carries power from Hunterston in Ayrshire to north Wales, mostly under the sea.</p>
+<div class="assignment" id="assignment-task6"><div class="assignment-header"><div class="assignment-title">&#x270F;&#xFE0F; Task 6 &mdash; AC and DC</div></div><div class="assignment-body"><div class="task-item"><div class="task-q">a) Describe the function of each block in a DC power supply that charges a phone from the mains. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-power-generation-task6a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-power-generation-task6a" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">b) Sketch the voltage after the rectifier and after the smoothing capacitor. Show what happens if one of the four diodes fails open circuit. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-power-generation-task6b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-power-generation-task6b" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">c) A farmer’s solar panels produce 48 V DC. Explain what is needed before the power can be sold to the grid. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-power-generation-task6c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-power-generation-task6c" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">d) An HVDC link delivers 2000 MW at 600 kV (use a single circuit). The cable resistance is 4.0 Ω and each converter station loses 0.80% of the power passing through it. Estimate the overall efficiency. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-power-generation-task6d"></span></div><div class="answer-box" contenteditable="true" data-key="ah-power-generation-task6d" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">e) The motors of an electric locomotive are three-phase AC motors, and the overhead cable supplies 25 kV at 50 Hz. Name the two converters needed after the transformer, state the function of each, and explain why both are necessary. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-power-generation-task6e"></span></div><div class="answer-box" contenteditable="true" data-key="ah-power-generation-task6e" data-placeholder="Show your working..." style="min-height:100px;"></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-task6', 'Task 6 — AC and DC')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-8">Section 8: Exam-Style Questions</h1>
+<p class="notes-p">Next, try real questions: <a href="../exam/index.html#bytopic">past paper questions by topic</a> lists the ones that match this topic.</p>
+<div class="assignment" id="assignment-x1"><div class="assignment-header"><div class="assignment-title">&#x1F4DD; Exam-style question 1 &mdash; Island wind farm</div></div><div class="assignment-body"><div class="task-item"><div class="task-q">a) An 8.0 MW wind farm on an island is connected to the mainland by a 33 kV undersea cable with a total resistance of 2.6 Ω. Each turbine generates at 690 V. State the turns ratio N<sub>1</sub> : N<sub>2</sub> of the transformer at the wind farm. <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-power-generation-x1a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-power-generation-x1a" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">b) Calculate the current in the undersea cable at full output, and the power lost. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-power-generation-x1b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-power-generation-x1b" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">c) Calculate the efficiency of transmission. <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-power-generation-x1c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-power-generation-x1c" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">d) An engineer suggests generating at 690 V and sending the power along the cable without a transformer. Use a calculation to show why this is impossible. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-power-generation-x1d"></span></div><div class="answer-box" contenteditable="true" data-key="ah-power-generation-x1d" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">e) The cable is damaged by a ship’s anchor. Describe how circuit breakers and a battery store on the island could keep the lights on. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-power-generation-x1e"></span></div><div class="answer-box" contenteditable="true" data-key="ah-power-generation-x1e" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">f) Discuss two environmental effects of building the wind farm and cable. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-power-generation-x1f"></span></div><div class="answer-box" contenteditable="true" data-key="ah-power-generation-x1f" data-placeholder="Show your working..." style="min-height:100px;"></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-x1', 'Exam-style question 1 — Island wind farm')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-9">Section 9: Design Challenges</h1>
+<h2 class="notes-h2" id="dc1">Challenge 1 &mdash; A self-sufficient island</h2>
+<div class="assignment" id="assignment-x2"><div class="assignment-header"><div class="assignment-title">&#x1F3D7;&#xFE0F; Challenge 1 &mdash; A self-sufficient island</div></div><div class="assignment-body"><div class="task-intro">Design an electricity system for a community of 120 homes on an island with no connection to the mainland. Average demand is 0.50 kW per home, and peak demand is 1.8 kW per home.</div><div class="task-item"><div class="task-q">a) Calculate the average and peak power, and the energy used in a day.</div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-power-generation-x2a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-power-generation-x2a" data-placeholder="Type your answer..."></div></div><div class="task-item"><div class="task-q">b) Choose a mixture of sources. Use typical load factors that you have researched to justify the rating of each.</div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-power-generation-x2b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-power-generation-x2b" data-placeholder="Type your answer..."></div></div><div class="task-item"><div class="task-q">c) Decide how much storage is needed to cover two calm days, and compare at least two ways of providing it.</div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-power-generation-x2c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-power-generation-x2c" data-placeholder="Type your answer..."></div></div><div class="task-item"><div class="task-q">d) Draw a single-line diagram of your system with voltages, transformers, breakers and inverters. Evaluate it for reliability, cost and environmental impact.</div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-power-generation-x2d"></span></div><div class="answer-box" contenteditable="true" data-key="ah-power-generation-x2d" data-placeholder="Type your answer..."></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-x2', 'Challenge 1 — A self-sufficient island')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+
+      <hr class="divider">
+      <h1 class="notes-h1" id="section-review">Section 10: Review and Reflect</h1>
+      <p class="notes-p">You have reached the end of the Generation and Transmission notes. Now turn them into <strong>your own revision notes</strong>: a one-page <strong>aide-memoire</strong>, or a set of <strong>revision cards</strong>.</p>
+      <div class="key-point">Making the notes yourself is what helps you remember. Have a genuine go before you look at the exemplar.</div>
+      <div class="assignment" id="assignment-review">
+        <div class="assignment-header"><div class="assignment-title">&#x1F4DD; Final Task &mdash; Make your own aide-memoire</div></div>
+        <div class="assignment-body">
+          <div class="task-item">
+            <div class="task-q">a) Look back through every section of these notes. On one sheet of A4 or A3 paper (or a set of revision cards), make your own aide-memoire for <strong>Generation and Transmission</strong>. It should include:</div>
+            <ul class="am-list">
+              <li><strong>written content</strong> &mdash; short key points and keywords in your own words, not whole sentences copied from the notes</li>
+              <li><strong>sketches</strong> &mdash; simple labelled diagrams that show how things work or what they look like</li>
+              <li>every <strong>formula</strong> you need, with the units of each quantity, and a note of which ones are not in the data booklet</li>
+              <li>colour, boxes and arrows to group ideas and show how they link together</li>
+            </ul>
+            <p class="am-cover">Use the section headings as a checklist: Generating Electricity &middot; Matching Supply to Demand &middot; The National Grid &middot; Transformers &middot; Transmission Losses &middot; Converting Between AC and DC.</p>
+          </div>
+          <div class="task-item">
+            <div class="task-q">b) Only once you have made a genuine attempt of your own, click the blurred panel below to see an exemplar aide-memoire. Compare it with yours, then write down anything important you missed and add it to your own version.</div>
+            <button type="button" class="am-thumb" data-src="aide-memoire.html" data-title="Generation and Transmission" aria-label="Open the exemplar aide-memoire for Generation and Transmission">
+              <span class="am-thumb-frame" aria-hidden="true"><iframe src="aide-memoire.html?thumb=1" tabindex="-1" loading="lazy" title="Exemplar aide-memoire preview"></iframe></span>
+              <span class="am-thumb-msg"><strong>Exemplar aide-memoire</strong>Made your own first? Click to open the exemplar and compare.<br><span class="am-go">Show the exemplar</span></span>
+            </button>
+            <div class="answer-label">What I missed and will add <span class="saved-indicator" id="ind-ah-power-generation-aide"></span></div>
+            <div class="answer-box" contenteditable="true" data-key="ah-power-generation-aide" data-placeholder="Things I missed or got wrong, and will add to my aide-memoire&hellip;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <span class="controls-label">&#x1F4BE; Answers saved automatically in this browser on this device.</span>
+        <button class="ctrl-btn ctrl-btn-download-all" id="downloadAllBtn" onclick="downloadAllAnswersPDF()">&#x2B07;&#xFE0F; Download ALL my answers (PDF)</button>
+        <button class="ctrl-btn ctrl-btn-print" onclick="window.print()">&#x1F5A8; Print</button>
+        <button class="ctrl-btn ctrl-btn-clear" id="btn-clear-all">&#x1F5D1; Clear all answers</button>
+      </div>
+      <div class="storage-status" id="storage-status">Last saved: never</div>
+      <div class="page-nav" style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:36px 0 8px;">
+        <button class="ctrl-btn ctrl-btn-print" onclick="document.getElementById('top').scrollIntoView({behavior:'smooth'});">&#x2B06;&#xFE0F; Back to top</button>
+        <a href="../programmable-control/index.html" class="ctrl-btn ctrl-btn-print" style="text-decoration:none; display:inline-flex;">&#x2190; Previous topic</a>
+        <a href="../index.html" class="ctrl-btn ctrl-btn-print" style="text-decoration:none; display:inline-flex;">&#x2302; Main menu</a>
+        <a href="../drive-systems/index.html" class="ctrl-btn ctrl-btn-print" style="text-decoration:none; display:inline-flex;">Next topic &#x2192;</a>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+<footer class="footer"><span>Engineering Science Scotland &middot; Aligned to Qualifications Scotland course specifications</span><a href="../../../teacher/login.html">Teacher area</a></footer>
+<script src="../../../js/site.js"></script><script src="../../../js/nav.js"></script>
+<script>document.getElementById("sidebar").innerHTML=buildSidebar("ahtrial","../../../");</script>
+<script>
+/* "Try it" labs: small models that redraw when a control is moved */
+window.ESS_S={
+  t:function(x,y,s,sz,c,a,b){return '<text x="'+x+'" y="'+y+'" font-size="'+(sz||13)+'" fill="'+(c||'#1e293b')+'" text-anchor="'+(a||'middle')+'"'+(b?' font-weight="700"':'')+'>'+s+'</text>'},
+  line:function(a,b,c,d,col,w,da){return '<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+(col||'#1e293b')+'" stroke-width="'+(w||2)+'"'+(da?' stroke-dasharray="'+da+'"':'')+' stroke-linecap="round"/>'},
+  dot:function(x,y,r,c){return '<circle cx="'+x+'" cy="'+y+'" r="'+(r||4)+'" fill="'+(c||'#1e293b')+'"/>'},
+  arrow:function(x1,y1,x2,y2,c,w){var L=Math.hypot(x2-x1,y2-y1);if(L<1)return '';w=w||2;var a=Math.atan2(y2-y1,x2-x1),h=Math.min(6+2.2*w,L),k=.42,bx=x2-h*.8*Math.cos(a),by=y2-h*.8*Math.sin(a);
+    return this.line(x1,y1,bx,by,c,w)+'<polygon points="'+x2+','+y2+' '+(x2-h*Math.cos(a-k))+','+(y2-h*Math.sin(a-k))+' '+(x2-h*Math.cos(a+k))+','+(y2-h*Math.sin(a+k))+'" fill="'+(c||'#1e293b')+'"/>'},
+  axes:function(x,y,w,h,x0,x1,y0,y1,xl,yl,xt,yt){var S=this,X=function(v){return x+(v-x0)/(x1-x0)*w},Y=function(v){return y+h-(v-y0)/(y1-y0)*h},f=function(v){return String(v).replace('-','\u2212')},g='';
+    (yt||[]).forEach(function(v){g+=S.line(x,Y(v),x+w,Y(v),'#e2e8f0',1)+S.t(x-7,Y(v)+4,f(v),11,'#475569','end')});
+    (xt||[]).forEach(function(v){g+=S.line(X(v),y,X(v),y+h,'#f1f5f9',1)+S.t(X(v),y+h+15,f(v),11,'#475569')});
+    var zy=(y0<0&&y1>0)?Y(0):y+h;g+=S.line(x,y,x,y+h,'#1e293b',1.6)+S.line(x,zy,x+w,zy,'#1e293b',1.6);
+    if(xl)g+=S.t(x+w/2,y+h+31,xl,12);if(yl)g+='<text transform="rotate(-90 '+Math.max(13,x-40)+' '+(y+h/2)+')" x="'+Math.max(13,x-40)+'" y="'+(y+h/2)+'" font-size="12" text-anchor="middle" fill="#1e293b">'+yl+'</text>';
+    return {g:g,X:X,Y:Y,line:function(p,c,wd,da){return '<polyline points="'+p.map(function(q){return X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1)}).join(' ')+'" fill="none" stroke="'+(c||'#2563eb')+'" stroke-width="'+(wd||2.4)+'" stroke-linejoin="round"'+(da?' stroke-dasharray="'+da+'"':'')+'/>'}}}
+};
+window.essLab=function(id,fn){var box=document.getElementById('lab-'+id);if(!box)return;var svg=box.querySelector('.lab-svg'),read=box.querySelector('.ea-read');
+  function go(){var v={};box.querySelectorAll('[data-c]').forEach(function(c){v[c.dataset.c]=+c.value;var o=box.querySelector('[data-o="'+c.dataset.c+'"]');if(o)o.textContent=c.value.replace('-','\u2212')+(o.dataset.u||'')});var r=fn(v,window.ESS_S);svg.innerHTML=r[0];read.innerHTML=r[1]}
+  box.addEventListener('input',go);box.addEventListener('change',go);go()};
+
+essLab("tx",function(v,S){
+var K=[11,33,132,275,400],R=.05*v.len,h='',i=+v.vk,V=K[i]*1e3,P=v.p*1e6,I=P/V,L=I*I*R;var a=S.axes(60,14,560,200,-.6,4.6,0,100,'','power lost (%)',[],[0,20,40,60,80,100]);h+=a.g;
+K.forEach(function(k,j){var l=Math.min(100,Math.pow(P/(k*1e3),2)*R/P*100),x=a.X(j);h+='<rect x="'+(x-32)+'" y="'+a.Y(l)+'" width="64" height="'+(a.Y(0)-a.Y(l))+'" fill="'+(j==i?'#dc2626':'#fca5a5')+'"/>'+S.t(x,a.Y(0)+16,k+' kV',12)+S.t(x,a.Y(l)-6,l>=100?'impossible':l.toFixed(l<10?1:0)+'%',11.5,'#1e293b','middle',1)});
+return [h,'Line resistance '+R.toFixed(1)+' Ω. At '+K[i]+' kV the current is <strong>'+(I>=1000?(I/1000).toFixed(2)+' kA':I.toFixed(0)+' A')+'</strong> and the loss is <strong>'+(L>=P?'more than the power sent: the line could not deliver this power':(L/1e6).toFixed(2)+' MW ('+(L/P*100).toFixed(1)+'%)')+'</strong>.']
+});</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+// ── localStorage saving for all answer boxes and cells ─────────────────────
+const STORAGE_PREFIX = 'ess_answers_';
+function saveValue(k, v) { try { localStorage.setItem(STORAGE_PREFIX + k, v); updateStatusBar(); window._essSaveFail = null; } catch(e) { window._essSaveFail = k; } }
+function loadValue(k) { try { return localStorage.getItem(STORAGE_PREFIX + k) || ''; } catch(e) { return ''; } }
+function updateStatusBar() { const el = document.getElementById('storage-status'); if (el) el.textContent = 'Last saved: ' + new Date().toLocaleTimeString(); }
+function showSaved(key) {
+  const ind = document.getElementById('ind-' + key);
+  if (!ind) return;
+  if (window._essSaveFail === key) { ind.textContent = 'Not saved: browser storage is full. Remove an image, or download your answers as a PDF now.'; ind.style.color = '#b91c1c'; return; }
+  ind.style.color = '';
+  ind.textContent = '\u2713 Saved';
+  setTimeout(() => { ind.textContent = ''; }, 2000);
+}
+function clearAllAnswers() {
+  if (!confirm('Clear all saved answers on this page? This cannot be undone.')) return;
+  document.querySelectorAll('[data-key]').forEach(el => {
+    const k = el.dataset.key;
+    if (k) { try { localStorage.removeItem(STORAGE_PREFIX + k); } catch(e) {} el.innerHTML = ''; }
+  });
+  const el = document.getElementById('storage-status');
+  if (el) el.textContent = 'Answers cleared.';
+}
+function debounce(fn, d) { let t; return function() { clearTimeout(t); const a = arguments, c = this; t = setTimeout(() => fn.apply(c, a), d); }; }
+
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('[data-key]').forEach(box => {
+    const key = box.dataset.key;
+    if (!key) return;
+    const saved = loadValue(key);
+    if (saved) box.innerHTML = saved;
+    const ds = debounce(() => { saveValue(key, box.innerHTML); showSaved(key); }, 800);
+    box.addEventListener('input', ds);
+    box.addEventListener('blur', () => { saveValue(key, box.innerHTML); showSaved(key); });
+  });
+  const clearBtn = document.getElementById('btn-clear-all');
+  if (clearBtn) clearBtn.addEventListener('click', clearAllAnswers);
+});
+
+/* ── PDF export ─────────────────────────────────────────────── */
+function pdfSafe(s) {
+  if (!s) return '';
+  return String(s)
+    .replace(/[\u2018\u2019\u201B\u2032]/g, "'")
+    .replace(/[\u201C\u201D\u201F\u2033]/g, '"')
+    .replace(/[\u2013\u2014\u2212]/g, '-')
+    .replace(/\u2026/g, '...')
+    .replace(/\u00A0/g, ' ')
+    .replace(/\u2713/g, '')
+    .replace(/\u200B/g, '').replace(/\u221A/g, 'sqrt').replace(/\u2248/g, '~').replace(/\u2192/g, '->').replace(/\u03A9/g, 'ohm').replace(/\u03C3/g, 'sigma').replace(/\u03B5/g, 'epsilon').replace(/\u0394/g, 'delta').replace(/\u03C0/g, 'pi')
+    .replace(/[^\x00-\xFF]/g, '');
+}
+
+const PUPIL_NAME_KEY = 'ah-pupil-name';
+function getPupilName() { try { return localStorage.getItem(PUPIL_NAME_KEY) || ''; } catch(e) { return ''; } }
+
+function pdfNewDoc() {
+  const doc = new window.jspdf.jsPDF({ unit: 'pt', format: 'a4' });
+  const state = { margin: 48, pageWidth: doc.internal.pageSize.getWidth(), pageHeight: doc.internal.pageSize.getHeight() };
+  state.usableWidth = state.pageWidth - state.margin * 2;
+  state.y = state.margin;
+  return { doc, state };
+}
+
+function pdfAddHeader(doc, state, taskLabel) {
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(16); doc.setTextColor(15, 90, 68);
+  doc.text('Engineering Science Scotland - Advanced Higher Generation and Transmission', state.margin, state.y); state.y += 20;
+  doc.setFontSize(14); doc.setTextColor(30, 30, 30);
+  const tLines = doc.splitTextToSize(pdfSafe(taskLabel), state.usableWidth);
+  doc.text(tLines, state.margin, state.y); state.y += tLines.length * 16 + 6;
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(11); doc.setTextColor(90, 90, 90);
+  const pupilName = getPupilName();
+  const todayStr = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  const nameLine = pupilName ? ('Name: ' + pdfSafe(pupilName) + '      Date: ' + todayStr) : ('Name: _________________________________      Date: _______________');
+  doc.text(nameLine, state.margin, state.y); state.y += 20;
+  doc.setDrawColor(200, 200, 200); doc.line(state.margin, state.y, state.pageWidth - state.margin, state.y); state.y += 18;
+}
+
+function pdfEnsureSpace(doc, state, h) { if (state.y + h > state.pageHeight - state.margin) { doc.addPage(); state.y = state.margin; } }
+
+function pdfWriteAnswer(doc, state, el) {
+  const imgs = el.querySelectorAll('img'); const img = imgs.length ? imgs[0] : null;
+  imgs.forEach(function (img) {
+    if (!img.src) return;
+    try {
+      const props = doc.getImageProperties(img.src);
+      const ratio = Math.min(state.usableWidth / props.width, 260 / props.height, 1);
+      const w = props.width * ratio, h = props.height * ratio;
+      pdfEnsureSpace(doc, state, h + 14);
+      doc.addImage(img.src, props.fileType || 'PNG', state.margin, state.y, w, h);
+      state.y += h + 10;
+    } catch (e) {
+      doc.setFont('helvetica', 'italic'); doc.setFontSize(11); doc.setTextColor(160, 60, 60);
+      pdfEnsureSpace(doc, state, 14); doc.text('[Could not embed pasted image - try pasting it again]', state.margin, state.y); state.y += 16;
+    }
+  });
+  let text = pdfSafe(el.innerText.trim());
+  if (img && !text) return;
+  doc.setFontSize(11);
+  if (!text) { doc.setFont('helvetica', 'italic'); doc.setTextColor(160, 160, 160); text = '(no answer entered yet)'; }
+  else { doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40); }
+  const lines = doc.splitTextToSize(text, state.usableWidth);
+  for (let i = 0; i < lines.length; i++) { pdfEnsureSpace(doc, state, 14); doc.text(lines[i], state.margin, state.y); state.y += 14; }
+  state.y += 6;
+}
+
+function pdfRenderPanelItems(doc, state, panel) {
+  const items = panel.querySelectorAll('.task-item');
+  for (let i = 0; i < items.length; i++) {
+    const qEl = items[i].querySelector('.task-q');
+    const qText = qEl ? pdfSafe(qEl.innerText.trim()) : '';
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor(15, 90, 68);
+    const qLines = doc.splitTextToSize(qText, state.usableWidth);
+    pdfEnsureSpace(doc, state, qLines.length * 14 + 6);
+    doc.text(qLines, state.margin, state.y); state.y += qLines.length * 14 + 6;
+    const fields = items[i].querySelectorAll('[data-key]');
+    for (let f = 0; f < fields.length; f++) {
+      const lab = fields[f].dataset.label;
+      if (lab) {
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(10); doc.setTextColor(90, 90, 90);
+        pdfEnsureSpace(doc, state, 28); doc.text(pdfSafe(lab) + ':', state.margin, state.y); state.y += 13;
+      }
+      pdfWriteAnswer(doc, state, fields[f]);
+    }
+    state.y += 6;
+  }
+}
+
+function pdfAddFooters(doc, state) {
+  const n = doc.internal.getNumberOfPages();
+  for (let p = 1; p <= n; p++) {
+    doc.setPage(p); doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(150, 150, 150);
+    doc.text('Page ' + p + ' of ' + n + '  -  engineeringsciencescotland.co.uk', state.margin, state.pageHeight - 24);
+  }
+}
+
+function downloadTaskPDF(panelId, taskLabel) {
+  const panel = document.getElementById(panelId); if (!panel) return;
+  const btn = panel.querySelector('.task-download-btn'); const orig = btn ? btn.innerHTML : '';
+  if (btn) { btn.disabled = true; btn.innerHTML = 'Building PDF&hellip;'; }
+  setTimeout(() => {
+    try {
+      const o = pdfNewDoc();
+      pdfAddHeader(o.doc, o.state, taskLabel);
+      pdfRenderPanelItems(o.doc, o.state, panel);
+      pdfAddFooters(o.doc, o.state);
+      o.doc.save(pdfSafe(taskLabel).replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-') + '.pdf');
+    } catch (err) { console.error(err); alert('Sorry, something went wrong building the PDF. Please try again, or take a screenshot of your answers instead.'); }
+    finally { if (btn) { btn.disabled = false; btn.innerHTML = orig; } }
+  }, 30);
+}
+
+/* Keep this list in sync with the task panels on the page, in page order */
+const ALL_TASK_PANELS = [
+  ["assignment-task1", "Task 1 \u2014 Generation"],
+  ["assignment-task2", "Task 2 \u2014 Load matching"],
+  ["assignment-task3", "Task 3 \u2014 The grid"],
+  ["assignment-task4", "Task 4 \u2014 Transformers"],
+  ["assignment-task5", "Task 5 \u2014 Line losses"],
+  ["assignment-task6", "Task 6 \u2014 AC and DC"],
+  ["assignment-x1", "Exam-style question 1 \u2014 Island wind farm"],
+  ["assignment-x2", "Challenge 1 \u2014 A self-sufficient island"]
+];
+
+function downloadAllAnswersPDF() {
+  const btn = document.getElementById('downloadAllBtn'); const orig = btn ? btn.innerHTML : '';
+  if (btn) { btn.disabled = true; btn.innerHTML = 'Building PDF&hellip;'; }
+  setTimeout(() => {
+    try {
+      const o = pdfNewDoc(), doc = o.doc, state = o.state;
+      pdfAddHeader(doc, state, 'Advanced Higher Generation and Transmission \u2014 All my answers');
+      for (let i = 0; i < ALL_TASK_PANELS.length; i++) {
+        const panel = document.getElementById(ALL_TASK_PANELS[i][0]); if (!panel) continue;
+        pdfEnsureSpace(doc, state, 40);
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(13); doc.setTextColor(194, 65, 12);
+        doc.text(pdfSafe(ALL_TASK_PANELS[i][1]), state.margin, state.y); state.y += 8;
+        doc.setDrawColor(230, 200, 180); doc.line(state.margin, state.y, state.pageWidth - state.margin, state.y); state.y += 16;
+        pdfRenderPanelItems(doc, state, panel); state.y += 10;
+      }
+      pdfAddFooters(doc, state);
+      doc.save('Advanced-Higher-Generation-and-Transmission-All-My-Answers.pdf');
+    } catch (err) { console.error(err); alert('Sorry, something went wrong building the PDF. Please try again, or take a screenshot of your answers instead.'); }
+    finally { if (btn) { btn.disabled = false; btn.innerHTML = orig; } }
+  }, 30);
+}
+
+/* ── Contents panel ─────────────────────────────────────────── */
+function openToc() { document.getElementById('tocPanel').classList.add('open'); document.getElementById('tocOverlay').classList.add('open'); }
+function closeToc() { document.getElementById('tocPanel').classList.remove('open'); document.getElementById('tocOverlay').classList.remove('open'); }
+
+/* ── My Name ────────────────────────────────────────────────── */
+function updateNameFabLabel() { const l = document.getElementById('nameFabLabel'); if (!l) return; const n = getPupilName(); l.textContent = n ? n : 'My Name'; }
+function openNamePanel() {
+  const input = document.getElementById('nameInput'); if (input) input.value = getPupilName();
+  const msg = document.getElementById('nameSavedMsg'); if (msg) msg.classList.remove('show');
+  document.getElementById('nameOverlay').classList.add('open');
+  if (input) setTimeout(() => input.focus(), 50);
+}
+function closeNamePanel() { document.getElementById('nameOverlay').classList.remove('open'); }
+function closeNameOverlayClick(e) { if (e.target.id === 'nameOverlay') closeNamePanel(); }
+function saveNameInput() {
+  const input = document.getElementById('nameInput'); const name = input ? input.value.trim() : '';
+  try { localStorage.setItem(PUPIL_NAME_KEY, name); } catch(e) {}
+  updateNameFabLabel();
+  const msg = document.getElementById('nameSavedMsg'); if (msg) msg.classList.add('show');
+}
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') { closeToc(); closeNamePanel(); } });
+</script>
+
+<button class="toc-fab" id="tocFab" onclick="openToc()">&#x2630; Contents</button>
+
+<button class="name-fab" id="nameFab" onclick="openNamePanel()"><span class="name-fab-icon">&#x1F464;</span><span id="nameFabLabel">My Name</span></button>
+
+<div class="name-overlay" id="nameOverlay" onclick="closeNameOverlayClick(event)">
+  <div class="name-panel">
+    <button class="name-panel-close" onclick="closeNamePanel()" aria-label="Close">&times;</button>
+    <h3>Your name</h3>
+    <p>Enter your name once and it&rsquo;ll be added to the top of every task&rsquo;s downloaded PDF &mdash; no need to write it in by hand each time.</p>
+    <input type="text" id="nameInput" placeholder="e.g. Jamie Smith" maxlength="60">
+    <button class="name-panel-save" onclick="saveNameInput()">Save name</button>
+    <div class="name-panel-saved-msg" id="nameSavedMsg">&#x2713; Saved &mdash; it&rsquo;ll now appear on your PDFs</div>
+  </div>
+</div>
+
+<div class="toc-overlay" id="tocOverlay" onclick="closeToc()"></div>
+<div class="toc-panel" id="tocPanel">
+  <div class="toc-panel-header">
+    <h3>Contents</h3>
+    <button class="toc-panel-close" onclick="closeToc()" aria-label="Close">&times;</button>
+  </div>
+  <nav class="toc-list" id="tocList">
+    <a href="#section-1" onclick="closeToc()">Section 1: What You Should Already Know</a>
+    <a href="#section-2" onclick="closeToc()">Section 2: Generating Electricity</a>
+    <a href="#section-3" onclick="closeToc()">Section 3: Matching Supply to Demand</a>
+    <a href="#section-4" onclick="closeToc()">Section 4: The National Grid</a>
+    <a href="#section-5" onclick="closeToc()">Section 5: Transformers</a>
+    <a href="#section-6" onclick="closeToc()">Section 6: Transmission Losses</a>
+    <a href="#section-7" onclick="closeToc()">Section 7: Converting Between AC and DC</a>
+    <a href="#section-8" onclick="closeToc()">Section 8: Exam-Style Questions</a>
+    <a href="#section-9" onclick="closeToc()">Section 9: Design Challenges</a>
+    <a href="#dc1" class="toc-sub" onclick="closeToc()">Challenge 1 &mdash; A self-sufficient island</a>
+    <a href="#section-review" onclick="closeToc()">Section 10: Review and Reflect</a>
+  </nav>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', updateNameFabLabel);
+(function() {
+  const nameInputEl = document.getElementById('nameInput');
+  if (nameInputEl) nameInputEl.addEventListener('keydown', function(e) { if (e.key === 'Enter') saveNameInput(); });
+  const links = Array.prototype.slice.call(document.querySelectorAll('.toc-list a'));
+  const targets = links.map(a => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+  if (!targets.length || !('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      const link = document.querySelector('.toc-list a[href="#' + entry.target.id + '"]');
+      if (link && entry.isIntersecting) { links.forEach(a => a.classList.remove('toc-active')); link.classList.add('toc-active'); }
+    });
+  }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
+  targets.forEach(t => observer.observe(t));
+})();
+</script>
+
+<script>
+// ── Simulator zoom-lock + recentre ─────────────────────────────────────────
+// Trackpads/Magic Mouse send wheel events with ctrlKey=true for a pinch
+// gesture, which browsers treat as a page-zoom request. Blocking that only
+// while the pointer is over an embedded simulator stops the circuit from
+// zooming while the person scrolls the page, without disabling zoom
+// everywhere else. Each simulator also gets a small "Recentre" button that
+// reloads its iframe, which resets any pan/zoom state inside it.
+(function() {
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.sim-wrap').forEach(function(wrap) {
+      wrap.addEventListener('wheel', function(e) {
+        if (e.ctrlKey) e.preventDefault();
+      }, { passive: false });
+    });
+
+    document.querySelectorAll('.sim-embed-header').forEach(function(header) {
+      const iframe = header.closest('.sim-embed-section')?.querySelector('.sim-iframe');
+      if (!iframe) return;
+      const btn = document.createElement('button');
+      btn.className = 'sim-fullscreen-btn';
+      btn.type = 'button';
+      btn.style.background = 'var(--gray-50)';
+      btn.style.color = 'var(--teal-800)';
+      btn.style.border = '1px solid var(--gray-200)';
+      btn.textContent = '⟳ Recentre';
+      btn.addEventListener('click', function() {
+        const src = iframe.getAttribute('src');
+        iframe.setAttribute('src', src);
+      });
+      header.appendChild(btn);
+    });
+  });
+})();
+</script>
+
+
+<script>
+/* Symbol buttons beside calculation answer boxes: click to insert at the cursor */
+(function () {
+  var TITLES = {'Ω':'ohms','°':'degrees','²':'squared','µ':'micro'};
+  function place(box) {
+    var sel = window.getSelection();
+    if (!sel.rangeCount || !box.contains(sel.anchorNode)) {
+      var r = document.createRange(); r.selectNodeContents(box); r.collapse(false); sel.removeAllRanges(); sel.addRange(r);
+    }
+  }
+  function btn(label, title, fn) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'sym-btn'; b.innerHTML = label; b.title = title; b.setAttribute('aria-label', title);
+    b.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    b.addEventListener('click', fn); return b;
+  }
+  document.querySelectorAll('.answer-box[data-symbols]').forEach(function (box) {
+    var toks = box.getAttribute('data-symbols').split('|');
+    var wrap = document.createElement('div'); wrap.className = 'sym-wrap';
+    box.parentNode.insertBefore(wrap, box); wrap.appendChild(box);
+    var bar = document.createElement('div'); bar.className = 'sym-bar' + (toks.length > 4 ? ' two-col' : '');
+    var t = document.createElement('div'); t.className = 'sym-title'; t.textContent = 'Add'; bar.appendChild(t);
+    toks.forEach(function (tok) {
+      var isHtml = tok.indexOf('<') >= 0;
+      var plain = tok.replace(/<[^>]+>/g, '');
+      bar.appendChild(btn(tok, TITLES[tok] || ('add ' + plain), function () {
+        box.focus(); place(box);
+        if (isHtml) document.execCommand('insertHTML', false, tok + '​');
+        else document.execCommand('insertText', false, tok);
+      }));
+    });
+    wrap.appendChild(bar);
+  });
+})();
+</script>
+<script>
+/* Screenshots pasted or dropped into answer boxes: read the image file itself (Safari otherwise inserts an
+   unreadable webkit-fake-url image), shrink it so it fits in browser storage, and warn if an answer cannot be saved. */
+(function () {
+  function shrink(file, cb) {
+    var r = new FileReader();
+    r.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var s = Math.min(1, 1200 / Math.max(img.width, img.height));
+        var c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+        var x = c.getContext('2d'); x.fillStyle = '#ffffff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+        cb(c.toDataURL('image/jpeg', 0.82));
+      };
+      img.onerror = function () { cb(null); };
+      img.src = r.result;
+    };
+    r.onerror = function () { cb(null); };
+    r.readAsDataURL(file);
+  }
+  function add(box, files) {
+    for (var i = 0; i < files.length; i++) {
+      if (files[i] && files[i].type && files[i].type.indexOf('image/') === 0) {
+        shrink(files[i], function (url) {
+          if (!url) return;
+          box.focus();
+          document.execCommand('insertHTML', false, '<img src="' + url + '" alt="Pasted image"><br>');
+          box.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+        return true;
+      }
+    }
+    return false;
+  }
+  document.addEventListener('paste', function (e) {
+    var box = e.target && e.target.closest ? e.target.closest('.answer-box') : null; if (!box || !e.clipboardData) return;
+    var files = [];
+    if (e.clipboardData.files && e.clipboardData.files.length) files = Array.prototype.slice.call(e.clipboardData.files);
+    else Array.prototype.forEach.call(e.clipboardData.items || [], function (it) { if (it.kind === 'file') files.push(it.getAsFile()); });
+    if (files.length && add(box, files)) e.preventDefault();
+  }, true);
+  document.addEventListener('drop', function (e) {
+    var box = e.target && e.target.closest ? e.target.closest('.answer-box') : null; if (!box || !e.dataTransfer) return;
+    if (e.dataTransfer.files && e.dataTransfer.files.length && add(box, e.dataTransfer.files)) e.preventDefault();
+  }, true);
+})();
+</script>
+<script src="../../../js/aide-memoire.js"></script>
+</body>
+</html>

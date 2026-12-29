@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Bending Stress and Deflection &mdash; Advanced Higher Course Notes &mdash; Engineering Science Scotland</title>
+  <link rel="stylesheet" href="../../../css/style.css">
+  <style>
+    .notes-wrap { max-width: 860px; margin: 0 auto; padding: 16px 32px 80px; }
+    .back-link { display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--teal-600);text-decoration:none;margin-bottom:6px; }
+    .back-link:hover { color:var(--teal-800); }
+
+    .notes-h1 { font-family:"DM Serif Display",serif; font-size:26px; letter-spacing:-.5px; color:var(--teal-800); margin:32px 0 12px; padding-bottom:8px; border-bottom:2px solid var(--teal-100); scroll-margin-top:100px; }
+    .notes-h2 { font-family:"DM Serif Display",serif; font-size:20px; color:var(--teal-600); margin:24px 0 10px; scroll-margin-top:100px; }
+    .notes-h3 { font-size:15px; font-weight:600; color:var(--gray-900); margin:18px 0 8px; }
+    .notes-p { font-size:14px; color:var(--gray-600); line-height:1.8; margin-bottom:12px; }
+    .notes-p strong { color:var(--gray-900); }
+    .notes-ul, .notes-ol { padding-left:22px; margin-bottom:14px; }
+    .notes-ul li, .notes-ol li { font-size:14px; color:var(--gray-600); line-height:1.7; margin-bottom:5px; }
+
+    .key-point { background:var(--teal-50); border-left:4px solid var(--teal-400); border-radius:0 var(--radius-md) var(--radius-md) 0; padding:12px 16px; margin:14px 0; font-size:14px; color:var(--teal-800); font-weight:500; }
+    .warning { background:#FFF7ED; border-left:4px solid #F97316; border-radius:0 var(--radius-md) var(--radius-md) 0; padding:12px 16px; margin:14px 0; font-size:14px; color:#9A3412; }
+    .spec-note { background:var(--gray-50); border:1px solid var(--gray-200); border-radius:var(--radius-md); padding:10px 14px; margin:10px 0; font-size:12px; color:var(--gray-500); }
+    .spec-note strong { color:var(--gray-900); }
+    .extension-note { background:#faf5ff; border-left:4px solid #8b5cf6; border-radius:0 var(--radius-md) var(--radius-md) 0; padding:12px 16px; margin:14px 0; font-size:13px; color:#5b21b6; }
+
+    /* Component symbol grid */
+    .comp-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:12px; margin:16px auto; justify-items:center; justify-content:center; text-align:center; }
+    .comp-card-sym { background:white; border:1px solid var(--gray-200); border-radius:var(--radius-md); padding:14px 12px 10px; text-align:center; width:100%; }
+    .comp-card-sym svg { display:block; margin:0 auto 8px; }
+    .comp-card-sym .comp-name { font-size:12px; font-weight:700; color:var(--gray-900); }
+    .comp-card-sym .comp-unit { font-size:11px; color:var(--gray-400); margin-top:2px; }
+
+    /* Formula boxes */
+    .formula-box { background:white; border:2px solid var(--teal-100); border-radius:var(--radius-lg); padding:16px 20px; margin:16px 0; text-align:center; }
+    .formula { font-size:18px; font-weight:600; color:var(--teal-800); font-family:monospace; letter-spacing:.02em; }
+    .formula-sub { font-size:12px; color:var(--gray-400); margin-top:6px; }
+    .triangle-box { display:inline-block; background:var(--teal-50); border:2px solid var(--teal-200); border-radius:var(--radius-md); padding:16px 24px; margin:10px 0; }
+    .triangle-top { font-size:20px; font-weight:900; color:var(--teal-800); font-family:monospace; border-bottom:2px solid var(--teal-400); padding-bottom:8px; margin-bottom:8px; text-align:center; }
+    .triangle-bottom { display:flex; gap:0; }
+    .triangle-cell { flex:1; font-size:20px; font-weight:900; color:var(--teal-800); font-family:monospace; text-align:center; padding:0 8px; }
+    .triangle-cell + .triangle-cell { border-left:2px solid var(--teal-400); }
+
+    /* Inline fraction (for any calculation that divides one value by another —
+       used instead of the ÷ symbol or a forward slash, in both formula boxes
+       and inline within worked-example steps) */
+    .frac { display:inline-flex; flex-direction:column; align-items:center; justify-content:center; vertical-align:middle; margin:0 4px; line-height:1.25; font-weight:inherit; }
+    .frac .frac-n { padding:0 4px 2px; border-bottom:1.5px solid currentColor; }
+    .frac .frac-d { padding:2px 4px 0; }
+
+    /* Worked examples */
+    .worked-example { background:var(--gray-50); border:1px solid var(--gray-200); border-radius:var(--radius-lg); padding:18px 20px; margin:16px 0; }
+    .worked-example-title { font-size:13px; font-weight:600; color:var(--teal-600); margin-bottom:10px; text-transform:uppercase; letter-spacing:.5px; }
+    .step { display:flex; gap:12px; margin-bottom:10px; }
+    .step-num { width:24px; height:24px; border-radius:50%; background:var(--teal-400); color:white; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px; }
+    .step-content { font-size:13px; color:var(--gray-600); line-height:1.6; flex:1; }
+    .step-content strong { color:var(--gray-900); }
+
+    /* Tables */
+    .data-table { width:100%; border-collapse:collapse; margin:14px 0 20px; font-size:13px; }
+    .data-table th { background:var(--teal-800); color:white; padding:8px 12px; text-align:left; }
+    .data-table td { padding:8px 12px; border-bottom:1px solid var(--gray-200); color:var(--gray-600); }
+    .data-table tr:nth-child(even) td { background:var(--gray-50); }
+    .data-table td.answer-cell { background:var(--gray-50); min-width:80px; min-height:32px; }
+
+    /* Assignment boxes */
+    .assignment { background:white; border:2px solid var(--teal-400); border-radius:var(--radius-lg); margin:24px 0; overflow:hidden; }
+    .assignment-header { background:var(--teal-400); padding:12px 18px; display:flex; align-items:center; gap:10px; }
+    .assignment-title { font-size:14px; font-weight:700; color:white; }
+    .assignment-body { padding:18px 20px; }
+    .task-item { margin-bottom:16px; padding-bottom:16px; border-bottom:1px solid var(--gray-100); }
+    .task-item:last-child { border-bottom:none; margin-bottom:0; padding-bottom:0; }
+    .task-q { font-size:13px; color:var(--gray-900); margin-bottom:8px; font-weight:500; }
+    .task-q-sub { font-size:13px; color:var(--gray-700); margin:6px 0 6px 16px; }
+    .task-space { background:var(--gray-50); border:1px dashed var(--gray-300); border-radius:var(--radius-sm); min-height:60px; padding:10px; margin-top:6px; font-size:11px; color:var(--gray-400); }
+    .task-space-sm { background:var(--gray-50); border:1px dashed var(--gray-300); border-radius:var(--radius-sm); min-height:36px; padding:8px; margin-top:4px; font-size:11px; color:var(--gray-400); }
+    .extension-task { border:2px solid #8b5cf6; border-radius:var(--radius-lg); margin:16px 0; overflow:hidden; }
+    .extension-header { background:#8b5cf6; padding:8px 14px; }
+    .extension-header-text { font-size:13px; font-weight:700; color:white; }
+    .extension-body { padding:14px 16px; background:#faf5ff; }
+
+    /* Simulator embed */
+    .sim-embed-section { margin:24px 0; }
+    .sim-embed-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; flex-wrap:wrap; gap:8px; }
+    .sim-embed-title { font-size:14px; font-weight:500; color:var(--gray-900); display:flex; align-items:center; gap:8px; }
+    .sim-embed-title span { font-size:18px; }
+    .sim-fullscreen-btn { display:inline-flex; align-items:center; gap:5px; padding:6px 14px; background:var(--teal-800); color:white; border-radius:var(--radius-md); font-size:12px; font-weight:500; text-decoration:none; transition:all var(--transition); border:none; cursor:pointer; }
+    .sim-fullscreen-btn:hover { background:var(--teal-600); }
+    .sim-wrap { border-radius:var(--radius-lg); overflow:hidden; border:2px solid #eab30840; }
+    .sim-iframe { width:100%; height:540px; border:none; display:block; }
+    .sim-credit { font-size:11px; color:var(--gray-400); margin-top:5px; text-align:right; }
+    .sim-instruction { background:#fefce8; border:1px solid #fde047; border-radius:var(--radius-md); padding:10px 14px; margin-bottom:10px; font-size:13px; color:#78350f; }
+
+    .divider { height:2px; background:linear-gradient(to right, var(--teal-100), transparent); margin:32px 0; border:none; }
+
+    /* Circuit diagram SVGs inline */
+    .circuit-figure { background:white; border:1px solid var(--gray-200); border-radius:var(--radius-lg); padding:16px; margin:16px 0; text-align:center; }
+    .circuit-figure figcaption { font-size:12px; color:var(--gray-400); margin-top:8px; font-style:italic; }
+  
+    /* localStorage answer boxes */
+    .answer-box { background:var(--blue-50,#f0f9ff); border:1.5px solid #7dd3fc; border-radius:var(--radius-sm); min-height:60px; padding:10px 12px; margin-top:6px; font-size:13px; color:var(--gray-700); line-height:1.6; cursor:text; outline:none; }
+    .answer-box:empty:before { content:attr(data-placeholder); color:#94a3b8; font-style:italic; pointer-events:none; }
+    .answer-box-sm { min-height:36px; }
+    .answer-box-xs { min-height:28px; }
+    .answer-label { font-size:11px; font-weight:700; color:#0ea5e9; text-transform:uppercase; letter-spacing:.4px; margin-top:8px; margin-bottom:2px; display:flex; align-items:center; gap:8px; }
+    .saved-indicator { font-size:10px; color:#22c55e; font-weight:600; }
+    .controls-bar { display:flex; align-items:center; gap:12px; padding:12px 16px; background:var(--gray-50); border-top:1px solid var(--gray-100); margin-top:24px; border-radius:0 0 var(--radius-lg) var(--radius-lg); }
+    .controls-label { font-size:12px; color:var(--gray-400); flex:1; }
+    .ctrl-btn { padding:6px 14px; border-radius:var(--radius-md); font-size:12px; font-weight:600; border:none; cursor:pointer; }
+    .ctrl-btn-print { background:var(--teal-800); color:white; }
+    .ctrl-btn-clear { background:white; color:#ef4444; border:1.5px solid #fca5a5; }
+    .answer-cell-editable { background:var(--blue-50,#f0f9ff) !important; cursor:text; outline:none; }
+    .answer-cell-editable:empty:before { content:"Click to enter..."; color:#94a3b8; font-style:italic; pointer-events:none; }
+
+    /* ── Added per site-wide handover (26 Sep 2026) ─────────────────────────── */
+    .answer-box img { max-width:100%; height:auto; }
+    .cell-answer { outline:none; background:#f8faff; min-height:36px; }
+    .cell-answer:focus { box-shadow:inset 0 0 0 2px var(--teal-400); background:white; }
+    .data-table tr:nth-child(even) td.cell-answer { background:#f8faff; }
+    .task-download-row { background:var(--gray-50); border-top:1px solid var(--gray-200); padding:9px 20px; text-align:right; }
+    .task-download-btn { display:inline-flex; align-items:center; gap:6px; background:white; border:1.2px solid var(--teal-400); color:var(--teal-800); font-size:10px; font-weight:700; padding:7px 12px; border-radius:999px; cursor:pointer; transition:background .15s; }
+    .task-download-btn:hover { background:var(--teal-50); }
+    .task-download-btn:disabled { opacity:.6; cursor:wait; }
+    /* Specification tables in the challenges */
+    .spec-table { width:100%; border-collapse:collapse; margin:14px 0 20px; font-size:13px; }
+    .spec-table th { background:transparent; padding:8px 6px 8px 0; width:32px; vertical-align:top; }
+    .spec-table td { padding:8px 12px; border-bottom:1px solid var(--gray-200); color:var(--gray-600); vertical-align:top; }
+    .data-badge { display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:50%; background:var(--teal-50); color:var(--teal-800); border:1px solid var(--teal-100); font-size:11px; font-weight:700; }
+    .ctrl-btn-download-all { background:#eef2ff; color:#4338ca; }
+    .ctrl-btn-download-all:hover { background:#e0e7ff; }
+
+    /* Table of contents: floating button + slide-out panel */
+    .toc-fab { position:fixed; right:24px; bottom:76px; z-index:999999; display:flex; align-items:center; justify-content:center; gap:8px; width:120px; box-sizing:border-box; background:#c2410c; color:white; border:none; border-radius:999px; padding:12px 14px; font-size:13px; font-weight:700; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.25); }
+    .toc-fab:hover { background:#9a3412; }
+    .toc-overlay { display:none; position:fixed; inset:0; background:rgba(15,23,42,.45); z-index:999997; }
+    .toc-overlay.open { display:block; }
+    .toc-panel { position:fixed; top:0; right:-340px; width:320px; max-width:85vw; height:100%; background:white; z-index:999998; box-shadow:-8px 0 30px rgba(0,0,0,.2); transition:right .25s ease; display:flex; flex-direction:column; }
+    .toc-panel.open { right:0; }
+    .toc-panel-header { padding:18px 20px 14px; border-bottom:1px solid var(--gray-200); display:flex; align-items:center; justify-content:space-between; }
+    .toc-panel-header h3 { margin:0; font-size:16px; color:var(--teal-800); }
+    .toc-panel-close { background:none; border:none; font-size:22px; line-height:1; color:var(--gray-400); cursor:pointer; padding:4px 6px; }
+    .toc-panel-close:hover { color:var(--gray-700); }
+    .toc-list { overflow-y:auto; padding:8px 0 20px; }
+    .toc-list a { display:block; padding:10px 20px; font-size:14px; color:var(--gray-700); text-decoration:none; border-left:3px solid transparent; }
+    .toc-list a:hover { background:var(--teal-50); color:var(--teal-800); }
+    .toc-list a.toc-active { border-left-color:var(--teal-500,var(--teal-600)); background:var(--teal-50); color:var(--teal-800); font-weight:700; }
+    .toc-list a.toc-sub { padding-left:36px; font-size:13px; color:var(--gray-500); }
+
+    /* Pupil name: floating button + small popup */
+    .name-fab { position:fixed; right:24px; bottom:132px; z-index:999999; display:flex; align-items:center; justify-content:center; gap:8px; width:120px; box-sizing:border-box; background:#4f46e5; color:white; border:none; border-radius:999px; padding:12px 14px; font-size:13px; font-weight:700; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.25); overflow:hidden; }
+    .name-fab-icon { font-size:14px; line-height:1; flex-shrink:0; }
+    #nameFabLabel { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:78px; text-align:left; }
+    .name-fab:hover { background:#3730a3; }
+    .name-overlay { display:none; position:fixed; inset:0; background:rgba(15,23,42,.45); z-index:999997; align-items:center; justify-content:center; padding:20px; }
+    .name-overlay.open { display:flex; }
+    .name-panel { background:white; border-radius:14px; max-width:360px; width:100%; padding:24px 24px 22px; box-shadow:0 20px 60px rgba(0,0,0,.35); position:relative; }
+    .name-panel-close { position:absolute; top:10px; right:12px; background:none; border:none; font-size:22px; line-height:1; color:var(--gray-400); cursor:pointer; padding:4px 6px; }
+    .name-panel-close:hover { color:var(--gray-700); }
+    .name-panel h3 { margin:0 0 8px; font-size:16px; color:#4338ca; }
+    .name-panel p { margin:0 0 14px; font-size:13px; line-height:1.5; color:var(--gray-600); }
+    .name-panel input { width:100%; box-sizing:border-box; padding:10px 12px; border:1.5px solid var(--gray-200); border-radius:8px; font-size:14px; margin-bottom:12px; }
+    .name-panel input:focus { outline:none; border-color:#4338ca; }
+    .name-panel-save { width:100%; background:#4338ca; color:white; border:none; border-radius:8px; padding:10px; font-size:14px; font-weight:700; cursor:pointer; }
+    .name-panel-save:hover { background:#3730a3; }
+    .name-panel-saved-msg { font-size:12px; color:#16a34a; margin-top:8px; text-align:center; display:none; }
+    .name-panel-saved-msg.show { display:block; }
+
+    @media print {
+      .topbar,.sidebar,.footer,.controls-bar,.storage-status,.saved-indicator,.toc-fab,.toc-panel,.toc-overlay,.name-fab,.name-overlay,.task-download-row,.page-nav,.exemplar-thumb,.exemplar-modal { display:none!important; }
+      .layout { display:block!important; }
+      .main { margin:0!important; padding:0!important; }
+      .answer-box { border:1.5px solid #94a3b8!important; background:white!important; }
+      .cell-answer { background:white!important; }
+    }
+    .graph-btn { display:inline-flex; align-items:center; gap:6px; background:#c2410c; color:white; border:none; border-radius:999px; padding:8px 14px; font-size:12.5px; font-weight:700; cursor:pointer; font-family:inherit; }
+    .graph-btn:hover { background:#9a3412; }
+    .sym-wrap { display:flex; gap:8px; align-items:flex-start; }
+    .sym-wrap .answer-box { flex:1; min-width:0; align-self:stretch; }
+    .sym-bar { flex-shrink:0; display:flex; flex-direction:column; gap:4px; align-items:stretch; }
+    .sym-bar.two-col { display:grid; grid-template-columns:1fr 1fr; align-content:start; }
+    .sym-bar.two-col .sym-title { grid-column:1/-1; text-align:center; }
+    .sym-btn sub { font-size:9px; }
+    .sym-title { font-size:9px; font-weight:700; color:var(--teal-600); text-transform:uppercase; letter-spacing:.4px; }
+    .sym-btn { font:inherit; font-size:13px; line-height:1; min-width:30px; height:26px; padding:0 5px; white-space:nowrap; border:1px solid var(--gray-200); border-radius:6px; background:white; color:var(--gray-900); cursor:pointer; }
+    .sym-btn:hover { background:var(--teal-50); border-color:var(--teal-400); }
+    @media (max-width:640px) { .sym-wrap { flex-direction:column; align-items:stretch; } .sym-bar, .sym-bar.two-col { display:flex; flex-direction:row; flex-wrap:wrap; justify-content:flex-end; } }
+    @media print { .sym-bar { display:none!important; } }
+    @media print { .graph-btn { display:none!important; } }
+      /* Pin table */
+    .pin-table { width:100%; border-collapse:collapse; margin:14px 0 20px; font-size:13px; }
+    .pin-table th { background:var(--teal-800); color:white; padding:8px 12px; text-align:left; }
+    .pin-table td { padding:8px 12px; border-bottom:1px solid var(--gray-200); color:var(--gray-600); }
+    .pin-table tr:nth-child(even) td { background:var(--gray-50); }
+    .pin-in { color:#0369a1; font-weight:700; }
+    .pin-out { color:#15803d; font-weight:700; }
+
+    /* Comparison cards */
+    .compare-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:16px 0; }
+    .compare-card { background:white; border:1px solid var(--gray-200); border-radius:10px; overflow:hidden; }
+    .compare-card-header { padding:10px 14px; font-size:13px; font-weight:700; color:white; }
+    .compare-card-body { padding:12px 14px; font-size:13px; color:var(--gray-600); line-height:1.6; }
+    .compare-card-body li { margin-bottom:4px; }
+
+    /* Spec box — for written specifications */
+    .spec-box { background:#f0fdf4; border:2px solid #86efac; border-radius:8px; padding:14px 16px; margin:14px 0; }
+    .spec-box-title { font-size:12px; font-weight:700; color:#15803d; text-transform:uppercase; letter-spacing:.5px; margin-bottom:8px; }
+    .spec-box ol, .spec-box ul { margin:0; padding-left:20px; }
+    .spec-box li { font-size:13px; color:#166534; line-height:1.7; margin-bottom:2px; }
+
+    .code-pair { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:14px 0 6px; }
+    .code-col { min-width:0; }
+    .code-head { font-size:11px; font-weight:700; color:var(--teal-600); text-transform:uppercase; letter-spacing:.5px; margin-bottom:4px; }
+    .code-block { background:#0f172a; color:#e2e8f0; padding:12px 14px; border-radius:8px; font-size:12.5px; line-height:1.55; overflow-x:auto; margin:0; font-family:Consolas,Menlo,'Courier New',monospace; white-space:pre; }
+    .code-block .fault { color:#fca5a5; font-weight:700; text-decoration:underline; }
+    .code-note { font-size:12px; color:var(--gray-500); margin:2px 0 14px; }
+    @media (max-width:700px) { .code-pair { grid-template-columns:1fr; } }
+    .cmd-table td:first-child { font-weight:600; color:var(--gray-900); }
+    .cmd-table code, .notes-p code, .notes-ul code, .task-q code, .key-point code { background:var(--gray-50); border:1px solid var(--gray-200); border-radius:4px; padding:0 4px; font-size:12.5px; }
+    .fig { margin:16px 0 18px; text-align:center; }
+    .fig-cap { font-size:12px; color:var(--gray-500); margin-top:6px; }
+    .fig-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; align-items:end; margin:14px 0; }
+    .beyond { border:2px dashed var(--gray-200); border-radius:12px; padding:14px 18px; margin:22px 0; background:#fcfcfd; }
+    .beyond-title { font-size:12px; font-weight:700; color:#7c3aed; text-transform:uppercase; letter-spacing:.5px; margin-bottom:6px; }
+    .exam-tip { background:#eef2ff; border-left:4px solid #6366f1; border-radius:0 8px 8px 0; padding:12px 16px; margin:14px 0; font-size:14px; color:#3730a3; }
+    .exam-tip strong { color:#312e81; }
+    .marks { float:right; font-weight:700; color:var(--gray-500); font-size:12px; }
+    .ea-lab { background:white; border:2px solid var(--teal-100); border-radius:12px; padding:14px 16px; margin:18px 0; }
+    .ea-head { font-weight:700; color:var(--teal-800); margin-bottom:10px; }
+    .ea-controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:8px 16px; font-size:13px; color:var(--gray-700); }
+    .ea-controls label { display:flex; flex-direction:column; gap:3px; font-weight:600; }
+    .ea-controls input, .ea-controls select { font:inherit; font-weight:400; padding:6px 8px; border:1.5px solid var(--gray-200); border-radius:6px; }
+    .ea-read { font-size:13px; color:var(--teal-800); margin-top:4px; }
+    @media print { .ea-lab { display:none!important; } }
+    .fig-row .fig{margin:6px 0;}
+  
+
+    .sqrt{display:inline-flex;align-items:flex-start;white-space:nowrap}.sqrt-sign{font-size:1.15em;line-height:1}.sqrt-in{border-top:1.6px solid currentColor;padding:1px 2px 0 3px;margin-top:2px;line-height:1.25}
+    .sqrt:has(.frac) .sqrt-sign{font-size:2em;font-weight:300;line-height:1.05}
+    .task-intro{font-size:14px;color:var(--gray-600);line-height:1.7;margin-bottom:14px}
+    .formula .frac{margin:0 6px} .notes-ul a,.notes-ol a,.notes-p a,.key-point a,.task-q a{color:var(--teal-600)}
+    .lab-svg{background:#fff} .ea-controls output{font-weight:700;color:var(--teal-800);font-size:12.5px} .ea-controls input[type=range]{border:0;accent-color:#0f766e}
+    .data-table td svg{margin:0 0 4px!important} .fig svg{height:auto}
+    .notes-p sub,.notes-p sup,.formula sub,.formula sup,.task-q sub,.task-q sup,.step-content sub,.step-content sup,.data-table sub,.data-table sup{line-height:0}
+    .fig .code-block{text-align:left} .data-table a{color:var(--teal-600)} .table-scroll{overflow-x:auto}
+    .ess-model .ans-fig{max-width:560px;margin:8px 0}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../../../index.html" class="logo"><div class="logo-mark"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10h12M10 4v12M4 4l12 12M16 4L4 16" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></div><div class="logo-text"><span class="logo-title">Engineering Science Scotland</span><span class="logo-sub">Resource Hub</span></div></a><div class="level-tabs"><a href="../../../n5/index.html" class="level-tab" data-level="n5">National 5</a><a href="../../../higher/index.html" class="level-tab" data-level="higher">Higher</a><a href="../../../ah/index.html" class="level-tab" data-level="ah">Advanced Higher</a></div><div class="topbar-right"><a href="../../../teacher/login.html" class="teacher-btn"><svg viewBox="0 0 16 16" fill="none"><rect x="3" y="7" width="10" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Teacher area</a></div></nav>
+<div class="layout">
+  <nav class="sidebar" id="sidebar"></nav>
+  <div class="main">
+    <div class="hero" id="top" style="position:relative;">
+      <div style="position:absolute;top:14px;right:20px;font-size:11px;color:#94a3b8;">Last updated: 29 December 2026, 15:59</div>
+      <div class="hero-label">Advanced Higher (trial) &middot; Mechanisms and Structures</div>
+      <h1 class="hero-title">&#x1F4CF; Bending Stress and Deflection &mdash; Course Notes</h1>
+      <p class="hero-sub">Choosing the shape, size and material of a beam so that it does not break or bend too far</p>
+      <div class="breadcrumb"><a href="../../../index.html">Home</a> &rsaquo; <a href="../index.html">Advanced Higher (trial)</a> &rsaquo; <a href="index.html">Bending Stress and Deflection</a> &rsaquo; <span>Course notes</span></div>
+    </div>
+    <div class="content">
+    <div class="notes-wrap">
+      <a href="index.html" class="back-link">&larr; Back to Bending Stress and Deflection</a>
+      <div class="key-point"><strong>These notes build on Higher.</strong> At Advanced Higher you are expected to be confident with everything in the <a href="../../../higher/mechanisms/materials/course-notes.html">Higher Materials, and Structures and Forces notes</a>. Section 1 lists what you need, with links back to the right place. If any of it feels unfamiliar, go back to the Higher notes first.</div>
+      <hr class="divider">
+
+<h1 class="notes-h1" id="section-1">Section 1: What You Should Already Know</h1>
+<p class="notes-p">This topic brings together three things you have met. You should be able to:</p>
+<ul class="notes-ul"><li>use stress, strain, Young’s modulus and factor of safety (<a href="../../../higher/mechanisms/materials/course-notes.html#section-2">Higher Materials, Sections 2 and 3</a>)</li><li>find the properties of materials in the data booklet (<a href="../../../higher/mechanisms/materials/course-notes.html#section-1">Higher Materials</a>)</li><li>find the maximum bending moment in a beam (<a href="../shear-bending/course-notes.html#section-4">Shear Force and Bending Moment, Section 4</a>)</li></ul>
+<div class="key-point"><strong>Work in N and mm throughout this topic.</strong> Then stress and Young’s modulus are in Nmm<sup>−2</sup>, which is how the data booklet gives them. Convert bending moments: <strong>1 kNm = 1 × 10<sup>6</sup> Nmm</strong>. Convert UDLs: <strong>1 kNm<sup>−1</sup> = 1 Nmm<sup>−1</sup></strong>. Convert Young’s modulus: <strong>1 kNmm<sup>−2</sup> = 1 GNm<sup>−2</sup> = 1000 Nmm<sup>−2</sup></strong>.</div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-2">Section 2: Stress in a Bent Beam</h1>
+<p class="notes-p">When a beam sags, its top surface is squashed (compression) and its bottom surface is stretched (tension). Somewhere between the two there is a layer that does not change length at all, so it has no stress. This is the <strong>neutral axis</strong>. For a symmetrical section it is at half the depth.</p>
+<figure class="fig"><svg viewBox="0 0 620 230" role="img" aria-label="Stress across a beam in bending" style="width:100%;max-width:620px;display:block;margin:0 auto;background:#fff;" font-family="Arial,Helvetica,sans-serif"><path d="M 30 60 Q 170 112 310 60 L 322 122 Q 170 180 18 122 Z" fill="#e2e8f0" stroke="#1e293b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 24 91 Q 170 146 316 91" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="170.0" y="72.0" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="700">compression</text><text x="170.0" y="180.0" font-size="12.5" fill="#c2410c" text-anchor="middle" font-weight="700">tension</text><text x="326.0" y="95.0" font-size="12" fill="#dc2626" text-anchor="start">neutral axis</text><line x1="500.0" y1="40.0" x2="500.0" y2="180.0" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/><polygon points="500.0,40.0 438.0,40.0 500.0,110.0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" stroke-linejoin="round"/><polygon points="500.0,180.0 562.0,180.0 500.0,110.0" fill="#ffedd5" stroke="#c2410c" stroke-width="1.6" stroke-linejoin="round"/><line x1="438.0" y1="44.0" x2="494.2" y2="44.0" stroke="#2563eb" stroke-width="1.4" stroke-linecap="round"/><polygon points="499.0,44.0 493.4,46.2 493.4,41.8" fill="#2563eb"/><line x1="501.0" y1="176.0" x2="555.2" y2="176.0" stroke="#c2410c" stroke-width="1.4" stroke-linecap="round"/><polygon points="560.0,176.0 554.4,178.2 554.4,173.8" fill="#c2410c"/><line x1="458.0" y1="66.0" x2="494.2" y2="66.0" stroke="#2563eb" stroke-width="1.4" stroke-linecap="round"/><polygon points="499.0,66.0 493.4,68.2 493.4,63.8" fill="#2563eb"/><line x1="501.0" y1="154.0" x2="535.2" y2="154.0" stroke="#c2410c" stroke-width="1.4" stroke-linecap="round"/><polygon points="540.0,154.0 534.4,156.2 534.4,151.8" fill="#c2410c"/><line x1="478.0" y1="88.0" x2="494.2" y2="88.0" stroke="#2563eb" stroke-width="1.4" stroke-linecap="round"/><polygon points="499.0,88.0 493.4,90.2 493.4,85.8" fill="#2563eb"/><line x1="501.0" y1="132.0" x2="515.2" y2="132.0" stroke="#c2410c" stroke-width="1.4" stroke-linecap="round"/><polygon points="520.0,132.0 514.4,134.2 514.4,129.8" fill="#c2410c"/><line x1="424.0" y1="110.0" x2="576.0" y2="110.0" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="6 4" stroke-linecap="round"/><text x="500.0" y="28.0" font-size="12" fill="#1e293b" text-anchor="middle">maximum compressive stress</text><text x="500.0" y="200.0" font-size="12" fill="#1e293b" text-anchor="middle">maximum tensile stress</text><line x1="584.0" y1="110.0" x2="596.0" y2="110.0" stroke="#64748b" stroke-width="1" stroke-linecap="round"/><line x1="584.0" y1="180.0" x2="596.0" y2="180.0" stroke="#64748b" stroke-width="1" stroke-linecap="round"/><line x1="590.0" y1="115.6" x2="590.0" y2="174.4" stroke="#64748b" stroke-width="1.2" stroke-linecap="round"/><polygon points="590.0,180.0 587.4,173.5 592.6,173.5" fill="#64748b"/><polygon points="590.0,110.0 592.6,116.5 587.4,116.5" fill="#64748b"/><text x="598.0" y="149.0" font-size="12" fill="#1e293b" text-anchor="start">y</text></svg><figcaption class="fig-cap">Left: a sagging beam. Right: the stress across its depth. The stress is proportional to y, the distance from the neutral axis</figcaption></figure>
+<p class="notes-p">The material near the neutral axis does very little work. That is why efficient beams put most of their material as <strong>far</strong> from the neutral axis as possible: I-beams, tubes and box sections.</p>
+<p class="notes-p">The equations in this topic assume that:</p>
+<ul class="notes-ul"><li>the beam is straight, and has the same cross-section along its length</li><li>the material is the same throughout, and has the same Young’s modulus in tension and compression</li><li>the stress stays below the yield stress, so that stress is proportional to strain</li><li>flat cross-sections stay flat when the beam bends</li></ul>
+<div class="assignment" id="assignment-task1"><div class="assignment-header"><div class="assignment-title">&#x270F;&#xFE0F; Task 1 &mdash; Stress in a beam</div></div><div class="assignment-body"><div class="task-item"><div class="task-q">a) Define ‘neutral axis’. <span class="marks">1</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-bending-stress-task1a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-bending-stress-task1a" data-placeholder="Type your answer..."></div></div><div class="task-item"><div class="task-q">b) A cantilever carries a load at its free end. State whether its top surface is in tension or compression. <span class="marks">1</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-bending-stress-task1b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-bending-stress-task1b" data-placeholder="Type your answer..."></div></div><div class="task-item"><div class="task-q">c) The stress at the bottom surface of a rectangular beam 60 mm deep is 90 Nmm<sup>−2</sup>. Calculate the stress 10 mm above the bottom surface, and at half the depth. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-bending-stress-task1c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-bending-stress-task1c" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">d) Explain why a hole for a cable is drilled through a wooden joist at half its depth, and not near its edge. <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-bending-stress-task1d"></span></div><div class="answer-box" contenteditable="true" data-key="ah-bending-stress-task1d" data-placeholder="Show your working..."></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-task1', 'Task 1 — Stress in a beam')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-3">Section 3: Second Moment of Area</h1>
+<p class="notes-p">The <strong>second moment of area</strong>, I, measures how well the <strong>shape</strong> of a cross-section resists bending. It depends only on the shape and its orientation, not on the material. Its unit is mm<sup>4</sup>.</p>
+<figure class="fig"><svg viewBox="0 0 560 210" role="img" aria-label="Rectangular and circular sections" style="width:100%;max-width:560px;display:block;margin:0 auto;background:#fff;" font-family="Arial,Helvetica,sans-serif"><rect x="70.0" y="50.0" width="70.0" height="110.0" rx="0" fill="#dbeafe" stroke="#1e293b" stroke-width="2"/><line x1="44.0" y1="105.0" x2="166.0" y2="105.0" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="8 4" stroke-linecap="round"/><text x="34.0" y="109.0" font-size="13" fill="#dc2626" text-anchor="middle">x</text><text x="176.0" y="109.0" font-size="13" fill="#dc2626" text-anchor="middle">x</text><line x1="70.0" y1="18.0" x2="70.0" y2="30.0" stroke="#64748b" stroke-width="1" stroke-linecap="round"/><line x1="140.0" y1="18.0" x2="140.0" y2="30.0" stroke="#64748b" stroke-width="1" stroke-linecap="round"/><line x1="75.6" y1="24.0" x2="134.4" y2="24.0" stroke="#64748b" stroke-width="1.2" stroke-linecap="round"/><polygon points="140.0,24.0 133.5,26.6 133.5,21.4" fill="#64748b"/><polygon points="70.0,24.0 76.5,21.4 76.5,26.6" fill="#64748b"/><text x="105.0" y="40.0" font-size="12" fill="#1e293b" text-anchor="middle">B</text><line x1="190.0" y1="50.0" x2="202.0" y2="50.0" stroke="#64748b" stroke-width="1" stroke-linecap="round"/><line x1="190.0" y1="160.0" x2="202.0" y2="160.0" stroke="#64748b" stroke-width="1" stroke-linecap="round"/><line x1="196.0" y1="55.6" x2="196.0" y2="154.4" stroke="#64748b" stroke-width="1.2" stroke-linecap="round"/><polygon points="196.0,160.0 193.4,153.5 198.6,153.5" fill="#64748b"/><polygon points="196.0,50.0 198.6,56.5 193.4,56.5" fill="#64748b"/><text x="204.0" y="109.0" font-size="12" fill="#1e293b" text-anchor="start">D</text><text x="105.0" y="196.0" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">rectangle</text><circle cx="340.0" cy="105.0" r="52" fill="#dbeafe" stroke="#1e293b" stroke-width="2"/><line x1="274.0" y1="105.0" x2="406.0" y2="105.0" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="8 4" stroke-linecap="round"/><line x1="414.0" y1="53.0" x2="426.0" y2="53.0" stroke="#64748b" stroke-width="1" stroke-linecap="round"/><line x1="414.0" y1="157.0" x2="426.0" y2="157.0" stroke="#64748b" stroke-width="1" stroke-linecap="round"/><line x1="420.0" y1="58.6" x2="420.0" y2="151.4" stroke="#64748b" stroke-width="1.2" stroke-linecap="round"/><polygon points="420.0,157.0 417.4,150.5 422.6,150.5" fill="#64748b"/><polygon points="420.0,53.0 422.6,59.5 417.4,59.5" fill="#64748b"/><text x="428.0" y="109.0" font-size="12" fill="#1e293b" text-anchor="start">D</text><text x="340.0" y="196.0" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">circle</text></svg><figcaption class="fig-cap">B is always parallel to the neutral axis (x–x), and D is always at right angles to it</figcaption></figure>
+<div class="formula-box"><div class="formula">rectangle: I = <span class="frac"><span class="frac-n">BD<sup>3</sup></span><span class="frac-d">12</span></span>&emsp;&ensp;circle: I = <span class="frac"><span class="frac-n">πD<sup>4</sup></span><span class="frac-d">64</span></span></div></div>
+<p class="notes-p">The depth is <strong>cubed</strong>. Doubling the breadth doubles I, but doubling the depth multiplies it by 8. This is why floor joists stand on edge.</p>
+<div class="worked-example"><div class="worked-example-title">Worked example &mdash; on edge or flat?</div><p class="notes-p">A wooden joist measures 45 mm × 170 mm. Compare its second moment of area when it stands on edge and when it lies flat.</p><div class="step"><div class="step-num">1</div><div class="step-content">On edge: I = <span class="frac"><span class="frac-n">45 × 170<sup>3</sup></span><span class="frac-d">12</span></span> = 18.4237… × 10<sup>6</sup> mm<sup>4</sup> = <strong>18 × 10<sup>6</sup> mm<sup>4</sup></strong></div></div><div class="step"><div class="step-num">2</div><div class="step-content">Flat: I = <span class="frac"><span class="frac-n">170 × 45<sup>3</sup></span><span class="frac-d">12</span></span> = 1.29094… × 10<sup>6</sup> mm<sup>4</sup> = <strong>1.3 × 10<sup>6</sup> mm<sup>4</sup></strong></div></div><div class="step"><div class="step-num">3</div><div class="step-content">The same piece of wood resists bending 14.2716… = <strong>14 times</strong> as well on edge.</div></div></div>
+<h2 class="notes-h2">Hollow and I-shaped sections</h2>
+<p class="notes-p">For a symmetrical section, calculate I for the outer shape and <strong>subtract</strong> I for the empty spaces.</p>
+<div class="worked-example"><div class="worked-example-title">Worked example &mdash; a hollow section</div><p class="notes-p">A box section is 100 mm deep and 60 mm wide, with walls 6 mm thick. Calculate its second moment of area.</p><figure class="fig"><svg viewBox="0 0 230 218" role="img" aria-label="Box section" style="width:100%;max-width:230px;display:block;margin:0 auto;background:#fff;" font-family="Arial,Helvetica,sans-serif"><rect x="68.0" y="46.0" width="78.0" height="130.0" rx="0" fill="#dbeafe" stroke="#1e293b" stroke-width="2"/><rect x="75.8" y="53.8" width="62.4" height="114.4" rx="0" fill="#fff" stroke="#1e293b" stroke-width="2"/><line x1="50.0" y1="111.0" x2="164.0" y2="111.0" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="8 4" stroke-linecap="round"/><line x1="68.0" y1="14.0" x2="68.0" y2="26.0" stroke="#64748b" stroke-width="1" stroke-linecap="round"/><line x1="146.0" y1="14.0" x2="146.0" y2="26.0" stroke="#64748b" stroke-width="1" stroke-linecap="round"/><line x1="73.6" y1="20.0" x2="140.4" y2="20.0" stroke="#64748b" stroke-width="1.2" stroke-linecap="round"/><polygon points="146.0,20.0 139.5,22.6 139.5,17.4" fill="#64748b"/><polygon points="68.0,20.0 74.5,17.4 74.5,22.6" fill="#64748b"/><text x="107.0" y="36.0" font-size="12" fill="#1e293b" text-anchor="middle">60</text><line x1="166.0" y1="46.0" x2="178.0" y2="46.0" stroke="#64748b" stroke-width="1" stroke-linecap="round"/><line x1="166.0" y1="176.0" x2="178.0" y2="176.0" stroke="#64748b" stroke-width="1" stroke-linecap="round"/><line x1="172.0" y1="51.6" x2="172.0" y2="170.4" stroke="#64748b" stroke-width="1.2" stroke-linecap="round"/><polygon points="172.0,176.0 169.4,169.5 174.6,169.5" fill="#64748b"/><polygon points="172.0,46.0 174.6,52.5 169.4,52.5" fill="#64748b"/><text x="180.0" y="115.0" font-size="12" fill="#1e293b" text-anchor="start">100</text><text x="107.0" y="206.0" font-size="12" fill="#1e293b" text-anchor="middle">walls 6 mm thick</text></svg><figcaption class="fig-cap">Dimensions in mm</figcaption></figure><div class="step"><div class="step-num">1</div><div class="step-content">Hollow part: breadth = 60 − 12 = 48 mm; depth = 100 − 12 = 88 mm (there is a wall on <strong>both</strong> sides)</div></div><div class="step"><div class="step-num">2</div><div class="step-content">I = <span class="frac"><span class="frac-n">BD<sup>3</sup> − bd<sup>3</sup></span><span class="frac-d">12</span></span> = <span class="frac"><span class="frac-n">60 × 100<sup>3</sup> − 48 × 88<sup>3</sup></span><span class="frac-d">12</span></span></div></div><div class="step"><div class="step-num">3</div><div class="step-content">I = 2.27411… × 10<sup>6</sup> mm<sup>4</sup> = <strong>2.3 × 10<sup>6</sup> mm<sup>4</sup></strong></div></div></div>
+<div class="worked-example"><div class="worked-example-title">Worked example &mdash; an I-section</div><p class="notes-p">An I-section is 120 mm deep and 80 mm wide, with flanges and web all 8 mm thick. Calculate its second moment of area.</p><figure class="fig"><svg viewBox="0 0 230 218" role="img" aria-label="I-section" style="width:100%;max-width:230px;display:block;margin:0 auto;background:#fff;" font-family="Arial,Helvetica,sans-serif"><polygon points="63.7,46.0 150.3,46.0 150.3,54.7 111.3,54.7 111.3,167.3 150.3,167.3 150.3,176.0 63.7,176.0 63.7,167.3 102.7,167.3 102.7,54.7 63.7,54.7" fill="#dbeafe" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/><line x1="45.7" y1="111.0" x2="168.3" y2="111.0" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="8 4" stroke-linecap="round"/><line x1="63.7" y1="14.0" x2="63.7" y2="26.0" stroke="#64748b" stroke-width="1" stroke-linecap="round"/><line x1="150.3" y1="14.0" x2="150.3" y2="26.0" stroke="#64748b" stroke-width="1" stroke-linecap="round"/><line x1="69.3" y1="20.0" x2="144.7" y2="20.0" stroke="#64748b" stroke-width="1.2" stroke-linecap="round"/><polygon points="150.3,20.0 143.8,22.6 143.8,17.4" fill="#64748b"/><polygon points="63.7,20.0 70.2,17.4 70.2,22.6" fill="#64748b"/><text x="107.0" y="36.0" font-size="12" fill="#1e293b" text-anchor="middle">80</text><line x1="170.3" y1="46.0" x2="182.3" y2="46.0" stroke="#64748b" stroke-width="1" stroke-linecap="round"/><line x1="170.3" y1="176.0" x2="182.3" y2="176.0" stroke="#64748b" stroke-width="1" stroke-linecap="round"/><line x1="176.3" y1="51.6" x2="176.3" y2="170.4" stroke="#64748b" stroke-width="1.2" stroke-linecap="round"/><polygon points="176.3,176.0 173.7,169.5 178.9,169.5" fill="#64748b"/><polygon points="176.3,46.0 178.9,52.5 173.7,52.5" fill="#64748b"/><text x="184.3" y="115.0" font-size="12" fill="#1e293b" text-anchor="start">120</text><text x="107.0" y="206.0" font-size="12" fill="#1e293b" text-anchor="middle">flanges 8, web 8</text></svg><figcaption class="fig-cap">Dimensions in mm</figcaption></figure><div class="step"><div class="step-num">1</div><div class="step-content">The two empty spaces have a total breadth of 80 − 8 = 72 mm, and a depth of 120 − 16 = 104 mm</div></div><div class="step"><div class="step-num">2</div><div class="step-content">I = <span class="frac"><span class="frac-n">80 × 120<sup>3</sup> − 72 × 104<sup>3</sup></span><span class="frac-d">12</span></span> = 4.77082… × 10<sup>6</sup> mm<sup>4</sup> = <strong>4.8 × 10<sup>6</sup> mm<sup>4</sup></strong></div></div></div>
+<div class="warning">Subtract the values of <strong>I</strong>, not the dimensions. (60 − 48) × (100 − 88)<sup>3</sup> is completely wrong.</div>
+<h2 class="notes-h2">Standard sections</h2>
+<p class="notes-p">Steel tubes and joists are made in standard sizes. The data booklet lists I for each, in units of <strong>10<sup>4</sup> mm<sup>4</sup></strong>. For example, an 80 × 40 rectangular hollow section with walls 4.0 mm thick has I<sub>xx</sub> = 69.60 × 10<sup>4</sup> mm<sup>4</sup> = 6.96 × 10<sup>5</sup> mm<sup>4</sup>. The x–x axis is for a section used on edge, and the y–y axis is for a section used on its side.</p>
+<h2 class="notes-h2">Sections made from several shapes</h2>
+<ul class="notes-ul"><li><strong>Empty spaces centred on the neutral axis</strong> (a hole, a slot or an opening in a web): subtract the I of each space from the I of the whole shape. This also works with a table value: I = I<sub>table</sub> − I<sub>hole</sub>.</li><li><strong>One section fitted inside another</strong>, of the same material, so that both bend together: <strong>add</strong> the two values of I.</li><li><strong>Triangles and other shapes:</strong> the question gives the formula for I about the neutral axis of the whole section. Count how many pieces are removed before you subtract.</li></ul>
+<div class="assignment" id="assignment-task2"><div class="assignment-header"><div class="assignment-title">&#x270F;&#xFE0F; Task 2 &mdash; Second moment of area</div></div><div class="assignment-body"><div class="task-item"><div class="task-q">a) Calculate the second moment of area of a solid shaft of diameter 25 mm, and of a tube of outside diameter 48 mm and wall thickness 4.0 mm. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-bending-stress-task2a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-bending-stress-task2a" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">b) An I-section has two flanges 90 mm × 10 mm and a web 6.0 mm thick. Its total depth is 140 mm. Calculate I. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-bending-stress-task2b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-bending-stress-task2b" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">c) A solid square bar of side 40 mm and a square tube of side 80 mm with walls 5.4 mm thick contain almost the same amount of steel. Compare their second moments of area, and comment. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-bending-stress-task2c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-bending-stress-task2c" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">d) State the second moment of area, in mm<sup>4</sup>, of a 60 × 60 square hollow section with walls 4.0 mm thick. <span class="marks">1</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-bending-stress-task2d"></span></div><div class="answer-box" contenteditable="true" data-key="ah-bending-stress-task2d" data-placeholder="Type your answer..."></div></div><div class="task-item"><div class="task-q">e) A 102 × 64 steel joist has a web 5.0 mm thick. A round opening of diameter 50 mm is cut through the centre of the web for a cable. Calculate I<sub>xx</sub> of the cross-section through the middle of the opening, and the percentage reduction. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-bending-stress-task2e"></span></div><div class="answer-box" contenteditable="true" data-key="ah-bending-stress-task2e" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">f) A 60 × 60 × 4.0 square hollow section is strengthened by sliding a tightly fitting steel tube inside it. The inner tube measures 52 mm × 52 mm with walls 3.0 mm thick. Calculate the total second moment of area. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-bending-stress-task2f"></span></div><div class="answer-box" contenteditable="true" data-key="ah-bending-stress-task2f" data-placeholder="Show your working..."></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-task2', 'Task 2 — Second moment of area')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-4">Section 4: The General Bending Equation</h1>
+<div class="formula-box"><div class="formula"><span class="frac"><span class="frac-n">M</span><span class="frac-d">I</span></span> = <span class="frac"><span class="frac-n">σ</span><span class="frac-d">y</span></span> = <span class="frac"><span class="frac-n">E</span><span class="frac-d">R</span></span></div></div>
+<div style="overflow-x:auto;"><div class="table-scroll"><table class="data-table cmd-table"><tr><th>Symbol</th><th>Quantity</th><th>Unit to use</th></tr><tr><td>M</td><td>Bending moment at the section</td><td>Nmm</td></tr><tr><td>I</td><td>Second moment of area</td><td>mm<sup>4</sup></td></tr><tr><td>σ</td><td>Stress at a distance y from the neutral axis</td><td>Nmm<sup>−2</sup></td></tr><tr><td>y</td><td>Distance from the neutral axis (half the depth, for the maximum stress in a symmetrical section)</td><td>mm</td></tr><tr><td>E</td><td>Young’s modulus</td><td>Nmm<sup>−2</sup></td></tr><tr><td>R</td><td>Radius of curvature of the bent beam</td><td>mm</td></tr></table></div></div>
+<p class="notes-p">Use any two of the three parts. For the maximum stress in a beam, use M<sub>max</sub> and y<sub>max</sub>:</p>
+<div class="formula-box"><div class="formula">σ<sub>max</sub> = <span class="frac"><span class="frac-n">M<sub>max</sub> y<sub>max</sub></span><span class="frac-d">I</span></span></div></div>
+<div class="worked-example"><div class="worked-example-title">Worked example &mdash; the maximum stress in a beam</div><p class="notes-p">A simply supported wooden beam spans 2.4 m and carries a load of 1.8 kN at its centre. Its section is 45 mm wide and 145 mm deep. Calculate the maximum stress due to bending.</p><div class="step"><div class="step-num">1</div><div class="step-content">M<sub>max</sub> = <span class="frac"><span class="frac-n">FL</span><span class="frac-d">4</span></span> = <span class="frac"><span class="frac-n">1800 × 2400</span><span class="frac-d">4</span></span> = 1.08 × 10<sup>6</sup> Nmm</div></div><div class="step"><div class="step-num">2</div><div class="step-content">I = <span class="frac"><span class="frac-n">45 × 145<sup>3</sup></span><span class="frac-d">12</span></span> = 11.4323… × 10<sup>6</sup> mm<sup>4</sup></div></div><div class="step"><div class="step-num">3</div><div class="step-content">y = <span class="frac"><span class="frac-n">145</span><span class="frac-d">2</span></span> = 72.5 mm</div></div><div class="step"><div class="step-num">4</div><div class="step-content">σ = <span class="frac"><span class="frac-n">My</span><span class="frac-d">I</span></span> = <span class="frac"><span class="frac-n">1.08 × 10<sup>6</sup> × 72.5</span><span class="frac-d">11.4323… × 10<sup>6</sup></span></span> = 6.84899… Nmm<sup>−2</sup> = <strong>6.8 Nmm<sup>−2</sup></strong></div></div></div>
+<div class="worked-example"><div class="worked-example-title">Worked example &mdash; the largest safe load</div><p class="notes-p">An 80 × 40 × 4.0 mild steel hollow section is used on edge as a simply supported beam with a span of 3.0 m. Calculate the largest UDL it can carry with a factor of safety of 2 on the yield stress.</p><div class="step"><div class="step-num">1</div><div class="step-content">Data booklet: σ<sub>y</sub> = 220 Nmm<sup>−2</sup>, so the working stress = <span class="frac"><span class="frac-n">220</span><span class="frac-d">2</span></span> = 110 Nmm<sup>−2</sup>. I<sub>xx</sub> = 69.60 × 10<sup>4</sup> mm<sup>4</sup>. y = 40 mm.</div></div><div class="step"><div class="step-num">2</div><div class="step-content">M<sub>max</sub> = <span class="frac"><span class="frac-n">σI</span><span class="frac-d">y</span></span> = <span class="frac"><span class="frac-n">110 × 69.60 × 10<sup>4</sup></span><span class="frac-d">40</span></span> = 1.914 × 10<sup>6</sup> Nmm</div></div><div class="step"><div class="step-num">3</div><div class="step-content">M<sub>max</sub> = <span class="frac"><span class="frac-n">ωL<sup>2</sup></span><span class="frac-d">8</span></span>, so ω = <span class="frac"><span class="frac-n">8M</span><span class="frac-d">L<sup>2</sup></span></span> = <span class="frac"><span class="frac-n">8 × 1.914 × 10<sup>6</sup></span><span class="frac-d">3000<sup>2</sup></span></span> = 1.70133… Nmm<sup>−1</sup> = <strong>1.7 kNm<sup>−1</sup></strong></div></div></div>
+<h2 class="notes-h2">Factor of safety: based on which stress?</h2>
+<p class="notes-p">The data booklet defines factor of safety using the <strong>ultimate</strong> stress:</p>
+<div class="formula-box"><div class="formula">safe working stress = <span class="frac"><span class="frac-n">ultimate stress</span><span class="frac-d">factor of safety</span></span></div></div>
+<p class="notes-p">Use the ultimate stress <strong>unless the question tells you to use the yield stress</strong>, as the example above does. If it does not say, write down which one you have used. Two more choices matter:</p>
+<ul class="notes-ul"><li><strong>A range of values.</strong> The booklet gives a range for some materials, such as 120 to 160 Nmm<sup>−2</sup> for cast iron. Design for the <strong>worst case</strong>: use the lowest strength. For deflection, use the lowest Young’s modulus.</li><li><strong>Brittle materials.</strong> Cast iron and concrete are much weaker in tension than in compression. One surface of a beam is always in tension, so for a symmetrical section the <strong>tensile</strong> value decides.</li></ul>
+<h2 class="notes-h2">When the neutral axis is not at half the depth</h2>
+<p class="notes-p">A T-section is not symmetrical, so the distances from the neutral axis to the top and bottom surfaces are different. The question will give you the position of the neutral axis and I, or a formula for them. Calculate <strong>two</strong> stresses, using a different y for each.</p>
+<div class="worked-example"><div class="worked-example-title">Worked example &mdash; a cast iron T-section</div><p class="notes-p">A cast iron machine bed rests on supports at its ends, and carries a maximum bending moment of 1.6 kNm. For the section shown, I = 1.392 × 10<sup>6</sup> mm<sup>4</sup>. Calculate the factor of safety. Then find what it would be if the section were turned upside down.</p><figure class="fig"><svg viewBox="0 0 420 236" role="img" aria-label="T-section" style="width:100%;max-width:420px;display:block;margin:0 auto;background:#fff;" font-family="Arial,Helvetica,sans-serif"><polygon points="70.0,30.0 270.0,30.0 270.0,60.0 180.0,60.0 180.0,210.0 160.0,210.0 160.0,60.0 70.0,60.0" fill="#dbeafe" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/><line x1="44.0" y1="75.0" x2="300.0" y2="75.0" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="8 4" stroke-linecap="round"/><text x="300.0" y="66.0" font-size="12" fill="#dc2626" text-anchor="start">neutral axis</text><line x1="286.0" y1="30.0" x2="298.0" y2="30.0" stroke="#64748b" stroke-width="1" stroke-linecap="round"/><line x1="286.0" y1="75.0" x2="298.0" y2="75.0" stroke="#64748b" stroke-width="1" stroke-linecap="round"/><line x1="292.0" y1="35.6" x2="292.0" y2="69.4" stroke="#64748b" stroke-width="1.2" stroke-linecap="round"/><polygon points="292.0,75.0 289.4,68.5 294.6,68.5" fill="#64748b"/><polygon points="292.0,30.0 294.6,36.5 289.4,36.5" fill="#64748b"/><text x="300.0" y="56.5" font-size="12" fill="#1e293b" text-anchor="start"></text><text x="302.0" y="44.0" font-size="12.5" fill="#1e293b" text-anchor="start">22.5</text><line x1="286.0" y1="75.0" x2="298.0" y2="75.0" stroke="#64748b" stroke-width="1" stroke-linecap="round"/><line x1="286.0" y1="210.0" x2="298.0" y2="210.0" stroke="#64748b" stroke-width="1" stroke-linecap="round"/><line x1="292.0" y1="80.6" x2="292.0" y2="204.4" stroke="#64748b" stroke-width="1.2" stroke-linecap="round"/><polygon points="292.0,210.0 289.4,203.5 294.6,203.5" fill="#64748b"/><polygon points="292.0,75.0 294.6,81.5 289.4,81.5" fill="#64748b"/><text x="300.0" y="146.5" font-size="12" fill="#1e293b" text-anchor="start"></text><text x="302.0" y="148.0" font-size="12.5" fill="#1e293b" text-anchor="start">67.5</text></svg><figcaption class="fig-cap">Distances in mm. The web is 10 mm wide and the flange is 100 mm × 15 mm</figcaption></figure><div class="step"><div class="step-num">1</div><div class="step-content">The beam sags, so the bottom surface is in tension and the top is in compression. Worst-case strengths: 120 Nmm<sup>−2</sup> in tension, 600 Nmm<sup>−2</sup> in compression.</div></div><div class="step"><div class="step-num">2</div><div class="step-content">Bottom: σ = <span class="frac"><span class="frac-n">1.6 × 10<sup>6</sup> × 67.5</span><span class="frac-d">1.392 × 10<sup>6</sup></span></span> = 77.5862… Nmm<sup>−2</sup> (tension)</div></div><div class="step"><div class="step-num">3</div><div class="step-content">Top: σ = <span class="frac"><span class="frac-n">1.6 × 10<sup>6</sup> × 22.5</span><span class="frac-d">1.392 × 10<sup>6</sup></span></span> = 25.8621… Nmm<sup>−2</sup> (compression)</div></div><div class="step"><div class="step-num">4</div><div class="step-content">Tension: <span class="frac"><span class="frac-n">120</span><span class="frac-d">77.5862…</span></span> = 1.54667…. Compression: <span class="frac"><span class="frac-n">600</span><span class="frac-d">25.8621…</span></span> = 23.2. The smaller value counts: <strong>1.5</strong></div></div><div class="step"><div class="step-num">5</div><div class="step-content">Upside down, the tension is only 25.8621… Nmm<sup>−2</sup>. Tension: <span class="frac"><span class="frac-n">120</span><span class="frac-d">25.8621…</span></span> = 4.64. Compression: <span class="frac"><span class="frac-n">600</span><span class="frac-d">77.5862…</span></span> = 7.73333…. The factor of safety becomes <strong>4.6</strong>.</div></div><div class="step"><div class="step-num">6</div><div class="step-content">The wide flange belongs on the <strong>tension</strong> side of a cast iron beam.</div></div></div>
+<p class="notes-p"><strong>Radius of curvature.</strong> The third part of the equation is used when something is bent to a known curve, such as a saw blade, a cable or a spring strip. A tighter bend (smaller R) produces more stress.</p>
+<div class="worked-example"><div class="worked-example-title">Worked example &mdash; bending round a pulley</div><p class="notes-p">A band-saw blade 0.80 mm thick runs round a wheel of radius 300 mm. It is made from steel with E = 196 kNmm<sup>−2</sup>. Calculate the maximum bending stress.</p><div class="step"><div class="step-num">1</div><div class="step-content">y = <span class="frac"><span class="frac-n">0.80</span><span class="frac-d">2</span></span> = 0.40 mm; E = 196 000 Nmm<sup>−2</sup></div></div><div class="step"><div class="step-num">2</div><div class="step-content"><span class="frac"><span class="frac-n">σ</span><span class="frac-d">y</span></span> = <span class="frac"><span class="frac-n">E</span><span class="frac-d">R</span></span>, so σ = <span class="frac"><span class="frac-n">196 000 × 0.40</span><span class="frac-d">300</span></span> = 261.333… Nmm<sup>−2</sup> = <strong>260 Nmm<sup>−2</sup></strong></div></div><div class="step"><div class="step-num">3</div><div class="step-content">This is more than the yield stress of mild steel (220 Nmm<sup>−2</sup>), so the blade must be made from a stronger steel, or be thinner, or run on a larger wheel.</div></div></div>
+<div class="exam-tip"><strong>Exam tip.</strong> The course reports of 2024, 2025 and 2026 all mention bending questions that were lost through units that were not consistent. Write every value in N and mm <strong>before</strong> you substitute. Check two more things: y is <strong>half</strong> the depth, and B and D are the right way round.</div>
+<div class="assignment" id="assignment-task3"><div class="assignment-header"><div class="assignment-title">&#x270F;&#xFE0F; Task 3 &mdash; The bending equation</div></div><div class="assignment-body"><div class="task-item"><div class="task-q">a) A solid steel shaft of diameter 30 mm carries a maximum bending moment of 180 Nm. Calculate the maximum stress. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-bending-stress-task3a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-bending-stress-task3a" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">b) An aluminium alloy cantilever 600 mm long carries 350 N at its free end. The section is a rectangle 20 mm wide. Calculate the depth needed for a factor of safety of 4 on the yield stress. <span class="marks">5</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-bending-stress-task3b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-bending-stress-task3b" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">c) A 102 × 64 steel joist is used on edge as a simply supported beam of span 4.0 m with a load F at its centre. The maximum stress allowed is 140 Nmm<sup>−2</sup>. Calculate F. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-bending-stress-task3c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-bending-stress-task3c" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">d) A strip of polypropylene 1.5 mm thick is bent round a former. The stress must not exceed 15 Nmm<sup>−2</sup>. Calculate the smallest radius of the former. (E = 0.9 kNmm<sup>−2</sup>) <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-bending-stress-task3d"></span></div><div class="answer-box" contenteditable="true" data-key="ah-bending-stress-task3d" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">e) A titanium alloy wing strut has a solid circular section of diameter 32 mm. Its maximum bending moment is 420 Nm. Calculate its factor of safety. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-bending-stress-task3e"></span></div><div class="answer-box" contenteditable="true" data-key="ah-bending-stress-task3e" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">f) A nickel alloy furnace rail has a rectangular section 25 mm wide and 40 mm deep. The exact alloy is not known. Use the data booklet to calculate the largest safe bending moment, with a factor of safety of 5. Justify the strength you use. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-bending-stress-task3f"></span></div><div class="answer-box" contenteditable="true" data-key="ah-bending-stress-task3f" data-placeholder="Show your working..." style="min-height:100px;"></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-task3', 'Task 3 — The bending equation')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-5">Section 5: Choosing a Beam</h1>
+<p class="notes-p">Design questions work the other way round: you know the loads, and you choose the section.</p>
+<ol class="notes-ol"><li>Find M<sub>max</sub> (from a formula in the data booklet, or from a bending moment diagram).</li><li>Find the working stress: <span class="frac"><span class="frac-n">ultimate stress</span><span class="frac-d">factor of safety</span></span>, or use the yield stress if the question says so.</li><li>The section must satisfy <span class="frac"><span class="frac-n">I</span><span class="frac-d">y</span></span> ≥ <span class="frac"><span class="frac-n">M<sub>max</sub></span><span class="frac-d">σ<sub>working</sub></span></span>. Calculate this value.</li><li>Go through the table. For each section calculate I and divide by half the depth.</li><li>Choose the <strong>smallest</strong> section that is large enough. Then check the deflection.</li></ol>
+<p class="notes-p">The quantity <span class="frac"><span class="frac-n">I</span><span class="frac-d">y</span></span> is sometimes called the <strong>section modulus</strong>, Z (in mm<sup>3</sup>). It turns the choice into a single comparison.</p>
+<div class="worked-example"><div class="worked-example-title">Worked example &mdash; choosing a steel section</div><p class="notes-p">A shelf beam 2.8 m long is simply supported and carries a UDL of 2.2 kNm<sup>−1</sup>. It is to be made from a mild steel hollow section, with a factor of safety of 2.5 on the yield stress. Choose a section.</p><div class="step"><div class="step-num">1</div><div class="step-content">M<sub>max</sub> = <span class="frac"><span class="frac-n">ωL<sup>2</sup></span><span class="frac-d">8</span></span> = <span class="frac"><span class="frac-n">2.2 × 2800<sup>2</sup></span><span class="frac-d">8</span></span> = 2.156 × 10<sup>6</sup> Nmm</div></div><div class="step"><div class="step-num">2</div><div class="step-content">Working stress = <span class="frac"><span class="frac-n">220</span><span class="frac-d">2.5</span></span> = 88 Nmm<sup>−2</sup></div></div><div class="step"><div class="step-num">3</div><div class="step-content">Needed: <span class="frac"><span class="frac-n">I</span><span class="frac-d">y</span></span> = <span class="frac"><span class="frac-n">2.156 × 10<sup>6</sup></span><span class="frac-d">88</span></span> = 24 500 mm<sup>3</sup></div></div><div class="step"><div class="step-num">4</div><div class="step-content">80 × 40 × 4.0: <span class="frac"><span class="frac-n">69.60 × 10<sup>4</sup></span><span class="frac-d">40</span></span> = 17 400 mm<sup>3</sup>: too small.</div></div><div class="step"><div class="step-num">5</div><div class="step-content">90 × 50 × 3.6: <span class="frac"><span class="frac-n">99.80 × 10<sup>4</sup></span><span class="frac-d">45</span></span> = 22 177.8… mm<sup>3</sup>: too small.</div></div><div class="step"><div class="step-num">6</div><div class="step-content">100 × 50 × 3.2: <span class="frac"><span class="frac-n">117 × 10<sup>4</sup></span><span class="frac-d">50</span></span> = 23 400 mm<sup>3</sup>: too small.</div></div><div class="step"><div class="step-num">7</div><div class="step-content">100 × 50 × 4.0: <span class="frac"><span class="frac-n">142 × 10<sup>4</sup></span><span class="frac-d">50</span></span> = 28 400 mm<sup>3</sup>: large enough. 90 × 50 × 5.0 also passes (<span class="frac"><span class="frac-n">130 × 10<sup>4</sup></span><span class="frac-d">45</span></span> = 28 888.9… mm<sup>3</sup>), but it contains more steel.</div></div><div class="step"><div class="step-num">8</div><div class="step-content">Choose <strong>100 × 50 × 4.0</strong>, used on edge.</div></div></div>
+<div class="ea-lab" id="lab-sec"><div class="ea-head">&#x1F9EA; Try it: the shape of a beam</div><p class="notes-p" style="margin-bottom:8px;">Find the lightest steel section you can that keeps the stress below 110 Nmm<sup>−2</sup> for a bending moment of 4.0 kNm. (The model ignores buckling, which limits how thin the walls of a real beam can be.)</p><div class="ea-controls"><label><span>Section</span><select data-c="k"><option value="0">solid rectangle</option><option value="1">hollow box</option><option value="2">I-section</option><option value="3">solid circle</option><option value="4">tube</option></select></label><label><span>Breadth B</span><span style="font-weight:400"><input type="range" data-c="b" min="20" max="120" step="2" value="60" style="width:100%;padding:0;"><output data-o="b" data-u=" mm"></output></span></label><label><span>Depth D</span><span style="font-weight:400"><input type="range" data-c="d" min="20" max="160" step="2" value="100" style="width:100%;padding:0;"><output data-o="d" data-u=" mm"></output></span></label><label><span>Thickness</span><span style="font-weight:400"><input type="range" data-c="th" min="2" max="20" step="1" value="6" style="width:100%;padding:0;"><output data-o="th" data-u=" mm"></output></span></label><label><span>Bending moment</span><span style="font-weight:400"><input type="range" data-c="m" min="0.1" max="10" step="0.1" value="2" style="width:100%;padding:0;"><output data-o="m" data-u=" kNm"></output></span></label></div><svg class="lab-svg" viewBox="0 0 640 290" role="img" aria-label="the shape of a beam" style="width:100%;max-width:640px;display:block;margin:10px auto 4px;font-family:Arial,Helvetica,sans-serif;"></svg><div class="ea-read" aria-live="polite"></div></div>
+<div class="assignment" id="assignment-task4"><div class="assignment-header"><div class="assignment-title">&#x270F;&#xFE0F; Task 4 &mdash; Choosing a beam</div></div><div class="assignment-body"><div class="task-item"><div class="task-q">a) A garage lifting beam is simply supported over a span of 2.2 m. It must lift 6.5 kN at its centre with a maximum stress of 120 Nmm<sup>−2</sup>. Choose the most suitable <strong>joist</strong> from the data booklet. <span class="marks">5</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-bending-stress-task4a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-bending-stress-task4a" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">b) A balcony is supported by cantilevered steel box sections 1.2 m long. Each carries a UDL of 3.6 kNm<sup>−1</sup>. The factor of safety on yield is 3. Choose a rectangular hollow section in mild steel. <span class="marks">6</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-bending-stress-task4b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-bending-stress-task4b" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">c) Explain why an I-section is a good choice for a beam that is loaded vertically, but a poor choice for one that may be loaded in any direction. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-bending-stress-task4c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-bending-stress-task4c" data-placeholder="Show your working..."></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-task4', 'Task 4 — Choosing a beam')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-6">Section 6: Deflection</h1>
+<p class="notes-p">A beam may be strong enough but still bend too much. A springy floor feels unsafe, cracks plaster, and may stop doors and machines from working. The <strong>stiffness</strong> of a beam depends on the product <strong>EI</strong>: the material and the shape.</p>
+<p class="notes-p">These formulae are in the data booklet. Your job is to choose the right one.</p>
+<div style="overflow-x:auto;"><div class="table-scroll"><table class="data-table cmd-table"><tr><th>Beam</th><th>Maximum bending moment</th><th>Maximum deflection</th></tr><tr><td><svg viewBox="0 0 150 56" role="img" aria-label="Beam configuration" style="width:100%;max-width:150px;display:block;margin:0 auto;background:#fff;" font-family="Arial,Helvetica,sans-serif"><rect x="22.0" y="28.0" width="106.0" height="5.0" rx="0" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.4"/><line x1="22.0" y1="10.0" x2="22.0" y2="52.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="22.0" y1="14.0" x2="15.0" y2="20.0" stroke="#1e293b" stroke-width="1" stroke-linecap="round"/><line x1="22.0" y1="22.0" x2="15.0" y2="28.0" stroke="#1e293b" stroke-width="1" stroke-linecap="round"/><line x1="22.0" y1="30.0" x2="15.0" y2="36.0" stroke="#1e293b" stroke-width="1" stroke-linecap="round"/><line x1="22.0" y1="38.0" x2="15.0" y2="44.0" stroke="#1e293b" stroke-width="1" stroke-linecap="round"/><line x1="22.0" y1="46.0" x2="15.0" y2="52.0" stroke="#1e293b" stroke-width="1" stroke-linecap="round"/><line x1="126.0" y1="4.0" x2="126.0" y2="21.4" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/><polygon points="126.0,27.0 123.4,20.5 128.6,20.5" fill="#dc2626"/></svg>Cantilever, load at end</td><td>FL, at the wall</td><td><span class="frac"><span class="frac-n">FL<sup>3</sup></span><span class="frac-d">3EI</span></span>, at the free end</td></tr><tr><td><svg viewBox="0 0 150 56" role="img" aria-label="Beam configuration" style="width:100%;max-width:150px;display:block;margin:0 auto;background:#fff;" font-family="Arial,Helvetica,sans-serif"><rect x="22.0" y="28.0" width="106.0" height="5.0" rx="0" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.4"/><line x1="22.0" y1="10.0" x2="22.0" y2="52.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="22.0" y1="14.0" x2="15.0" y2="20.0" stroke="#1e293b" stroke-width="1" stroke-linecap="round"/><line x1="22.0" y1="22.0" x2="15.0" y2="28.0" stroke="#1e293b" stroke-width="1" stroke-linecap="round"/><line x1="22.0" y1="30.0" x2="15.0" y2="36.0" stroke="#1e293b" stroke-width="1" stroke-linecap="round"/><line x1="22.0" y1="38.0" x2="15.0" y2="44.0" stroke="#1e293b" stroke-width="1" stroke-linecap="round"/><line x1="22.0" y1="46.0" x2="15.0" y2="52.0" stroke="#1e293b" stroke-width="1" stroke-linecap="round"/><path d="M 22.0 28 a 5.3 5 0 0 1 10.6 0" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 32.6 28 a 5.3 5 0 0 1 10.6 0" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 43.2 28 a 5.3 5 0 0 1 10.6 0" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 53.8 28 a 5.3 5 0 0 1 10.6 0" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 64.4 28 a 5.3 5 0 0 1 10.6 0" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 75.0 28 a 5.3 5 0 0 1 10.6 0" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 85.6 28 a 5.3 5 0 0 1 10.6 0" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 96.2 28 a 5.3 5 0 0 1 10.6 0" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 106.8 28 a 5.3 5 0 0 1 10.6 0" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 117.4 28 a 5.3 5 0 0 1 10.6 0" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Cantilever, UDL</td><td><span class="frac"><span class="frac-n">ωL<sup>2</sup></span><span class="frac-d">2</span></span>, at the wall</td><td><span class="frac"><span class="frac-n">ωL<sup>4</sup></span><span class="frac-d">8EI</span></span>, at the free end</td></tr><tr><td><svg viewBox="0 0 150 56" role="img" aria-label="Beam configuration" style="width:100%;max-width:150px;display:block;margin:0 auto;background:#fff;" font-family="Arial,Helvetica,sans-serif"><rect x="22.0" y="28.0" width="106.0" height="5.0" rx="0" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.4"/><polygon points="26.0,34.0 19.0,46.0 33.0,46.0" fill="#fff" stroke="#1e293b" stroke-width="1.3" stroke-linejoin="round"/><polygon points="124.0,34.0 117.0,46.0 131.0,46.0" fill="#fff" stroke="#1e293b" stroke-width="1.3" stroke-linejoin="round"/><line x1="75.0" y1="4.0" x2="75.0" y2="21.4" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/><polygon points="75.0,27.0 72.4,20.5 77.6,20.5" fill="#dc2626"/></svg>Simply supported, central load</td><td><span class="frac"><span class="frac-n">FL</span><span class="frac-d">4</span></span>, at the centre</td><td><span class="frac"><span class="frac-n">FL<sup>3</sup></span><span class="frac-d">48EI</span></span>, at the centre</td></tr><tr><td><svg viewBox="0 0 150 56" role="img" aria-label="Beam configuration" style="width:100%;max-width:150px;display:block;margin:0 auto;background:#fff;" font-family="Arial,Helvetica,sans-serif"><rect x="22.0" y="28.0" width="106.0" height="5.0" rx="0" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.4"/><polygon points="26.0,34.0 19.0,46.0 33.0,46.0" fill="#fff" stroke="#1e293b" stroke-width="1.3" stroke-linejoin="round"/><polygon points="124.0,34.0 117.0,46.0 131.0,46.0" fill="#fff" stroke="#1e293b" stroke-width="1.3" stroke-linejoin="round"/><path d="M 22.0 28 a 5.3 5 0 0 1 10.6 0" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 32.6 28 a 5.3 5 0 0 1 10.6 0" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 43.2 28 a 5.3 5 0 0 1 10.6 0" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 53.8 28 a 5.3 5 0 0 1 10.6 0" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 64.4 28 a 5.3 5 0 0 1 10.6 0" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 75.0 28 a 5.3 5 0 0 1 10.6 0" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 85.6 28 a 5.3 5 0 0 1 10.6 0" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 96.2 28 a 5.3 5 0 0 1 10.6 0" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 106.8 28 a 5.3 5 0 0 1 10.6 0" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 117.4 28 a 5.3 5 0 0 1 10.6 0" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Simply supported, UDL</td><td><span class="frac"><span class="frac-n">ωL<sup>2</sup></span><span class="frac-d">8</span></span>, at the centre</td><td><span class="frac"><span class="frac-n">5ωL<sup>4</sup></span><span class="frac-d">384EI</span></span>, at the centre</td></tr><tr><td><svg viewBox="0 0 150 56" role="img" aria-label="Beam configuration" style="width:100%;max-width:150px;display:block;margin:0 auto;background:#fff;" font-family="Arial,Helvetica,sans-serif"><rect x="22.0" y="28.0" width="106.0" height="5.0" rx="0" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.4"/><line x1="22.0" y1="10.0" x2="22.0" y2="52.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="22.0" y1="14.0" x2="15.0" y2="20.0" stroke="#1e293b" stroke-width="1" stroke-linecap="round"/><line x1="22.0" y1="22.0" x2="15.0" y2="28.0" stroke="#1e293b" stroke-width="1" stroke-linecap="round"/><line x1="22.0" y1="30.0" x2="15.0" y2="36.0" stroke="#1e293b" stroke-width="1" stroke-linecap="round"/><line x1="22.0" y1="38.0" x2="15.0" y2="44.0" stroke="#1e293b" stroke-width="1" stroke-linecap="round"/><line x1="22.0" y1="46.0" x2="15.0" y2="52.0" stroke="#1e293b" stroke-width="1" stroke-linecap="round"/><line x1="128.0" y1="10.0" x2="128.0" y2="52.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="128.0" y1="20.0" x2="135.0" y2="14.0" stroke="#1e293b" stroke-width="1" stroke-linecap="round"/><line x1="128.0" y1="28.0" x2="135.0" y2="22.0" stroke="#1e293b" stroke-width="1" stroke-linecap="round"/><line x1="128.0" y1="36.0" x2="135.0" y2="30.0" stroke="#1e293b" stroke-width="1" stroke-linecap="round"/><line x1="128.0" y1="44.0" x2="135.0" y2="38.0" stroke="#1e293b" stroke-width="1" stroke-linecap="round"/><line x1="128.0" y1="52.0" x2="135.0" y2="46.0" stroke="#1e293b" stroke-width="1" stroke-linecap="round"/><line x1="75.0" y1="4.0" x2="75.0" y2="21.4" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/><polygon points="75.0,27.0 72.4,20.5 77.6,20.5" fill="#dc2626"/></svg>Built-in at both ends, central load</td><td><span class="frac"><span class="frac-n">FL</span><span class="frac-d">8</span></span> at the centre; −<span class="frac"><span class="frac-n">FL</span><span class="frac-d">8</span></span> at the ends</td><td><span class="frac"><span class="frac-n">FL<sup>3</sup></span><span class="frac-d">192EI</span></span>, at the centre</td></tr><tr><td><svg viewBox="0 0 150 56" role="img" aria-label="Beam configuration" style="width:100%;max-width:150px;display:block;margin:0 auto;background:#fff;" font-family="Arial,Helvetica,sans-serif"><rect x="22.0" y="28.0" width="106.0" height="5.0" rx="0" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.4"/><line x1="22.0" y1="10.0" x2="22.0" y2="52.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="22.0" y1="14.0" x2="15.0" y2="20.0" stroke="#1e293b" stroke-width="1" stroke-linecap="round"/><line x1="22.0" y1="22.0" x2="15.0" y2="28.0" stroke="#1e293b" stroke-width="1" stroke-linecap="round"/><line x1="22.0" y1="30.0" x2="15.0" y2="36.0" stroke="#1e293b" stroke-width="1" stroke-linecap="round"/><line x1="22.0" y1="38.0" x2="15.0" y2="44.0" stroke="#1e293b" stroke-width="1" stroke-linecap="round"/><line x1="22.0" y1="46.0" x2="15.0" y2="52.0" stroke="#1e293b" stroke-width="1" stroke-linecap="round"/><line x1="128.0" y1="10.0" x2="128.0" y2="52.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="128.0" y1="20.0" x2="135.0" y2="14.0" stroke="#1e293b" stroke-width="1" stroke-linecap="round"/><line x1="128.0" y1="28.0" x2="135.0" y2="22.0" stroke="#1e293b" stroke-width="1" stroke-linecap="round"/><line x1="128.0" y1="36.0" x2="135.0" y2="30.0" stroke="#1e293b" stroke-width="1" stroke-linecap="round"/><line x1="128.0" y1="44.0" x2="135.0" y2="38.0" stroke="#1e293b" stroke-width="1" stroke-linecap="round"/><line x1="128.0" y1="52.0" x2="135.0" y2="46.0" stroke="#1e293b" stroke-width="1" stroke-linecap="round"/><path d="M 22.0 28 a 5.3 5 0 0 1 10.6 0" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 32.6 28 a 5.3 5 0 0 1 10.6 0" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 43.2 28 a 5.3 5 0 0 1 10.6 0" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 53.8 28 a 5.3 5 0 0 1 10.6 0" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 64.4 28 a 5.3 5 0 0 1 10.6 0" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 75.0 28 a 5.3 5 0 0 1 10.6 0" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 85.6 28 a 5.3 5 0 0 1 10.6 0" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 96.2 28 a 5.3 5 0 0 1 10.6 0" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 106.8 28 a 5.3 5 0 0 1 10.6 0" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 117.4 28 a 5.3 5 0 0 1 10.6 0" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Built-in at both ends, UDL</td><td><span class="frac"><span class="frac-n">ωL<sup>2</sup></span><span class="frac-d">24</span></span> at the centre; −<span class="frac"><span class="frac-n">ωL<sup>2</sup></span><span class="frac-d">12</span></span> at the ends</td><td><span class="frac"><span class="frac-n">ωL<sup>4</sup></span><span class="frac-d">384EI</span></span>, at the centre</td></tr></table></div></div>
+<p class="notes-p">Notice that:</p>
+<ul class="notes-ul"><li>deflection depends on <strong>L<sup>3</sup></strong> or <strong>L<sup>4</sup></strong>, so a small increase in span makes a large difference</li><li>building in both ends makes a beam with a central load 4 times stiffer, and a beam with a UDL 5 times stiffer</li><li>changing from mild steel to a stronger steel does <strong>not</strong> reduce the deflection, because E is almost the same</li></ul>
+<div class="worked-example"><div class="worked-example-title">Worked example &mdash; checking the deflection</div><p class="notes-p">The 100 × 50 × 4.0 beam chosen in Section 5 has a span of 2.8 m and a UDL of 2.2 kNm<sup>−1</sup>. The deflection must not exceed <span class="frac"><span class="frac-n">L</span><span class="frac-d">360</span></span>. Is it stiff enough?</p><div class="step"><div class="step-num">1</div><div class="step-content">In N and mm: ω = 2.2 Nmm<sup>−1</sup>, L = 2800 mm, E = 196 000 Nmm<sup>−2</sup>, I = 142 × 10<sup>4</sup> mm<sup>4</sup></div></div><div class="step"><div class="step-num">2</div><div class="step-content">Deflection = <span class="frac"><span class="frac-n">5ωL<sup>4</sup></span><span class="frac-d">384EI</span></span> = <span class="frac"><span class="frac-n">5 × 2.2 × 2800<sup>4</sup></span><span class="frac-d">384 × 196 000 × 142 × 10<sup>4</sup></span></span> = 6.32629… mm = <strong>6.3 mm</strong></div></div><div class="step"><div class="step-num">3</div><div class="step-content">Limit = <span class="frac"><span class="frac-n">2800</span><span class="frac-d">360</span></span> = 7.77778… mm. The deflection is less than the limit, so the beam <strong>is stiff enough</strong>.</div></div></div>
+<h2 class="notes-h2">Two loads at once</h2>
+<p class="notes-p">If a beam carries both a point load and a UDL, calculate the deflection for each and <strong>add</strong> them. This works only if both maximum deflections are at the same place, and the stress stays below the yield stress.</p>
+<h2 class="notes-h2">Building a model from the standard cases</h2>
+<p class="notes-p">A real beam may not match any of the six cases. Look for the cases <strong>inside</strong> it:</p>
+<figure class="fig"><svg viewBox="0 0 620 150" role="img" aria-label="Beams made from standard cases" style="width:100%;max-width:620px;display:block;margin:0 auto;background:#fff;" font-family="Arial,Helvetica,sans-serif"><polygon points="150.0,62.0 140.0,84.0 160.0,84.0" fill="#fff" stroke="#1e293b" stroke-width="1.5" stroke-linejoin="round"/><rect x="30.0" y="54.0" width="240.0" height="8.0" rx="0" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.5"/><line x1="36.0" y1="16.0" x2="36.0" y2="46.4" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/><polygon points="36.0,52.0 33.4,45.5 38.6,45.5" fill="#dc2626"/><line x1="264.0" y1="16.0" x2="264.0" y2="46.4" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/><polygon points="264.0,52.0 261.4,45.5 266.6,45.5" fill="#dc2626"/><text x="36.0" y="12.0" font-size="13" fill="#dc2626" text-anchor="middle">F</text><text x="264.0" y="12.0" font-size="13" fill="#dc2626" text-anchor="middle">F</text><line x1="30.0" y1="106.0" x2="30.0" y2="118.0" stroke="#64748b" stroke-width="1" stroke-linecap="round"/><line x1="150.0" y1="106.0" x2="150.0" y2="118.0" stroke="#64748b" stroke-width="1" stroke-linecap="round"/><line x1="35.6" y1="112.0" x2="144.4" y2="112.0" stroke="#64748b" stroke-width="1.2" stroke-linecap="round"/><polygon points="150.0,112.0 143.5,114.6 143.5,109.4" fill="#64748b"/><polygon points="30.0,112.0 36.5,109.4 36.5,114.6" fill="#64748b"/><text x="90.0" y="128.0" font-size="12" fill="#1e293b" text-anchor="middle">a</text><line x1="150.0" y1="106.0" x2="150.0" y2="118.0" stroke="#64748b" stroke-width="1" stroke-linecap="round"/><line x1="270.0" y1="106.0" x2="270.0" y2="118.0" stroke="#64748b" stroke-width="1" stroke-linecap="round"/><line x1="155.6" y1="112.0" x2="264.4" y2="112.0" stroke="#64748b" stroke-width="1.2" stroke-linecap="round"/><polygon points="270.0,112.0 263.5,114.6 263.5,109.4" fill="#64748b"/><polygon points="150.0,112.0 156.5,109.4 156.5,114.6" fill="#64748b"/><text x="210.0" y="128.0" font-size="12" fill="#1e293b" text-anchor="middle">a</text><text x="150.0" y="142.0" font-size="12.5" fill="#1e293b" text-anchor="middle">two cantilevers, back to back</text><line x1="340.0" y1="30.0" x2="340.0" y2="96.0" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/><line x1="600.0" y1="30.0" x2="600.0" y2="96.0" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/><rect x="340.0" y="66.0" width="50.0" height="7.0" rx="0" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.4"/><rect x="550.0" y="66.0" width="50.0" height="7.0" rx="0" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.4"/><rect x="384.0" y="56.0" width="172.0" height="8.0" rx="0" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.5"/><line x1="470.0" y1="16.0" x2="470.0" y2="48.4" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/><polygon points="470.0,54.0 467.4,47.5 472.6,47.5" fill="#dc2626"/><text x="470.0" y="12.0" font-size="13" fill="#dc2626" text-anchor="middle">F</text><text x="470.0" y="142.0" font-size="12.5" fill="#1e293b" text-anchor="middle">a beam resting on two cantilevers</text><text x="374.0" y="92.0" font-size="12" fill="#64748b" text-anchor="middle">½F each</text><text x="566.0" y="92.0" font-size="12" fill="#64748b" text-anchor="middle">½F each</text></svg><figcaption class="fig-cap">Two ways of combining the standard cases</figcaption></figure>
+<ul class="notes-ul"><li><strong>A board balanced at its middle</strong> bends like two cantilevers of length a, each with a load F at its end. Each end drops by <span class="frac"><span class="frac-n">Fa<sup>3</sup></span><span class="frac-d">3EI</span></span>.</li><li><strong>A beam that rests on brackets:</strong> the brackets bend, which lowers the whole beam, and the beam bends as well. <strong>Add</strong> the deflection of the end of a bracket to the deflection at the centre of the beam.</li></ul>
+<div class="ea-lab" id="lab-defl"><div class="ea-head">&#x1F9EA; Try it: stiff enough?</div><p class="notes-p" style="margin-bottom:8px;">Double the span. How many times larger is the deflection? Then compare the simply supported and built-in beams.</p><div class="ea-controls"><label><span>Beam</span><select data-c="k"><option value="0">cantilever, load at end</option><option value="1">cantilever, UDL</option><option value="2">simply supported, central load</option><option value="3">simply supported, UDL</option><option value="4">built-in, central load</option><option value="5">built-in, UDL</option></select></label><label><span>Material</span><select data-c="e"><option value="0">mild steel (196)</option><option value="1">aluminium alloy (70)</option><option value="2">titanium alloy (110)</option><option value="3">wood (10)</option></select></label><label><span>Total load</span><span style="font-weight:400"><input type="range" data-c="f" min="0.1" max="10" step="0.1" value="2" style="width:100%;padding:0;"><output data-o="f" data-u=" kN"></output></span></label><label><span>Span L</span><span style="font-weight:400"><input type="range" data-c="l" min="0.5" max="5" step="0.1" value="2" style="width:100%;padding:0;"><output data-o="l" data-u=" m"></output></span></label><label><span>I</span><span style="font-weight:400"><input type="range" data-c="i" min="5" max="900" step="5" value="70" style="width:100%;padding:0;"><output data-o="i" data-u=" × 10⁴ mm⁴"></output></span></label></div><svg class="lab-svg" viewBox="0 0 640 240" role="img" aria-label="stiff enough?" style="width:100%;max-width:640px;display:block;margin:10px auto 4px;font-family:Arial,Helvetica,sans-serif;"></svg><div class="ea-read" aria-live="polite"></div></div>
+<div class="assignment" id="assignment-task5"><div class="assignment-header"><div class="assignment-title">&#x270F;&#xFE0F; Task 5 &mdash; Deflection</div></div><div class="assignment-body"><div class="task-item"><div class="task-q">a) A square aluminium alloy tube 40 mm × 40 mm with walls 3.0 mm thick is used as a cantilever 700 mm long, with a load of 250 N at its end. Calculate the deflection of the free end. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-bending-stress-task5a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-bending-stress-task5a" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">b) A wooden floor joist is 47 mm wide and 195 mm deep, with E = 11 kNmm<sup>−2</sup>. It spans 3.2 m, simply supported, and carries a UDL of 1.4 kNm<sup>−1</sup> and a piano leg of 900 N at its centre. Calculate the total deflection and compare it with a limit of <span class="frac"><span class="frac-n">L</span><span class="frac-d">360</span></span>. <span class="marks">6</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-bending-stress-task5b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-bending-stress-task5b" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">c) The span of a simply supported beam with a UDL is increased by 20%. Calculate the percentage increase in its deflection. <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-bending-stress-task5c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-bending-stress-task5c" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">d) A mild steel beam bends too much. A student suggests changing to a low-alloy steel with twice the yield stress. Explain why this will not help, and suggest two changes that will. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-bending-stress-task5d"></span></div><div class="answer-box" contenteditable="true" data-key="ah-bending-stress-task5d" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">e) A wooden see-saw is 3.6 m long and pivots at its centre. Its section is 220 mm wide and 50 mm deep, with E = 10 kNmm<sup>−2</sup>. A child of weight 320 N sits at each end. Calculate the deflection of each end and the maximum stress. <span class="marks">6</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-bending-stress-task5e"></span></div><div class="answer-box" contenteditable="true" data-key="ah-bending-stress-task5e" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">f) A steel rail 1.6 m long rests at each end on the tip of a steel bracket that projects 400 mm from a wall. All three are 60 × 60 × 4.0 square hollow sections. A chain hoist applies 3.0 kN at the centre of the rail. Calculate how far the hoist moves down. <span class="marks">5</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-bending-stress-task5f"></span></div><div class="answer-box" contenteditable="true" data-key="ah-bending-stress-task5f" data-placeholder="Show your working..." style="min-height:100px;"></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-task5', 'Task 5 — Deflection')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-7">Section 7: Unfamiliar Formulae</h1>
+<p class="notes-p">Some questions give a formula that you have not met. This may be for buckling, a riveted joint, a snap-fit clip or a loaded column. You are not expected to know it. You are being tested on reading it, choosing values, and using <strong>consistent units</strong>.</p>
+<ol class="notes-ol"><li>List every symbol with its value and unit, and convert to N and mm.</li><li>Rearrange before you substitute.</li><li>Decide whether the result should be rounded <strong>up</strong> or <strong>down</strong> to be safe.</li></ol>
+<h2 class="notes-h2">Example: buckling</h2>
+<p class="notes-p">A long, thin strut in compression can fail by bending sideways, long before the stress reaches the yield value. The load at which this happens is the <strong>critical buckling load</strong>:</p>
+<div class="formula-box"><div class="formula">F<sub>crit</sub> = <span class="frac"><span class="frac-n">π<sup>2</sup>EI</span><span class="frac-d">(KL)<sup>2</sup></span></span></div><div class="formula-sub">K depends on how the ends are held, for example 1.0 if both are pinned and 0.5 if both are fixed. Use the SMALLER value of I</div></div>
+<div class="worked-example"><div class="worked-example-title">Worked example &mdash; a strut that might buckle</div><p class="notes-p">An aluminium alloy tube 1.1 m long with outside diameter 25 mm and walls 2.0 mm thick is pinned at both ends (K = 1.0). Calculate the load at which it buckles.</p><div class="step"><div class="step-num">1</div><div class="step-content">I = <span class="frac"><span class="frac-n">π(25<sup>4</sup> − 21<sup>4</sup>)</span><span class="frac-d">64</span></span> = 9628.2… mm<sup>4</sup></div></div><div class="step"><div class="step-num">2</div><div class="step-content">F<sub>crit</sub> = <span class="frac"><span class="frac-n">π<sup>2</sup> × 70 000 × 9628.2…</span><span class="frac-d">(1.0 × 1100)<sup>2</sup></span></span> = 5497.4… N = <strong>5.5 kN</strong></div></div><div class="step"><div class="step-num">3</div><div class="step-content">Compare: the load to reach the yield stress is 250 × <span class="frac"><span class="frac-n">π(25<sup>2</sup> − 21<sup>2</sup>)</span><span class="frac-d">4</span></span> = 36 kN, so the strut buckles long before the material yields.</div></div></div>
+<h2 class="notes-h2">Example: a snap-fit clip</h2>
+<p class="notes-p">A plastic clip is a small cantilever that is pushed aside and springs back. If its rectangular arm has thickness h and length L, the largest strain when its tip is deflected by δ is:</p>
+<div class="formula-box"><div class="formula">ε = <span class="frac"><span class="frac-n">3hδ</span><span class="frac-d">2L<sup>2</sup></span></span></div></div>
+<div class="assignment" id="assignment-task6"><div class="assignment-header"><div class="assignment-title">&#x270F;&#xFE0F; Task 6 &mdash; Unfamiliar formulae</div></div><div class="assignment-body"><div class="task-item"><div class="task-q">a) An ABS clip has an arm 18 mm long and 2.0 mm thick, and its tip must deflect by 1.2 mm. Calculate the largest strain, and the stress if E = 2.6 kNmm<sup>−2</sup>. Comment on the result. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-bending-stress-task6a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-bending-stress-task6a" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">b) Show that ε = <span class="frac"><span class="frac-n">3hδ</span><span class="frac-d">2L<sup>2</sup></span></span>, starting from the data booklet formulae for a cantilever with an end load. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-bending-stress-task6b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-bending-stress-task6b" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">c) A mild steel strut has a rectangular section 40 mm × 12 mm and is 850 mm long, with both ends fixed (K = 0.5). Calculate the critical buckling load. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-bending-stress-task6c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-bending-stress-task6c" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">d) The strut in part c) is replaced by a round tube with the same mass and length. Explain why the critical load increases. <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-bending-stress-task6d"></span></div><div class="answer-box" contenteditable="true" data-key="ah-bending-stress-task6d" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">e) The stiffness of a coil spring is k = <span class="frac"><span class="frac-n">Gd<sup>4</sup></span><span class="frac-d">8nD<sup>3</sup></span></span>, where G is the shear modulus of the wire, d its diameter, n the number of coils and D the mean diameter of the coil. A spring has G = 79 GNm<sup>−2</sup>, d = 3.0 mm, D = 24 mm and 8 coils. Calculate k, and the wire diameter that would double the stiffness. <span class="marks">5</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-bending-stress-task6e"></span></div><div class="answer-box" contenteditable="true" data-key="ah-bending-stress-task6e" data-placeholder="Show your working..." style="min-height:100px;"></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-task6', 'Task 6 — Unfamiliar formulae')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-8">Section 8: Exam-Style Questions</h1>
+<p class="notes-p">Next, try real questions: <a href="../exam/index.html#bytopic">past paper questions by topic</a> lists the ones that match this topic.</p>
+<div class="assignment" id="assignment-x1"><div class="assignment-header"><div class="assignment-title">&#x1F4DD; Exam-style question 1 &mdash; Cantilevered bus shelter roof</div></div><div class="assignment-body"><div class="task-item"><div class="task-q">a) Each roof beam in a bus shelter is a mild steel 90 × 50 × 5.0 hollow section, 1.5 m long, fixed to a post at one end. It carries a UDL of 1.8 kNm<sup>−1</sup> (snow and glass) and a light fitting of 1.1 kN at its free end. Calculate the maximum bending moment. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-bending-stress-x1a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-bending-stress-x1a" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">b) Calculate the maximum stress in the beam, which is used on edge. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-bending-stress-x1b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-bending-stress-x1b" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">c) Calculate the factor of safety on the yield stress. <span class="marks">1</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-bending-stress-x1c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-bending-stress-x1c" data-placeholder="Type your answer..."></div></div><div class="task-item"><div class="task-q">d) Calculate the deflection at the free end. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-bending-stress-x1d"></span></div><div class="answer-box" contenteditable="true" data-key="ah-bending-stress-x1d" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">e) A designer proposes an aluminium alloy beam of the same size to reduce the mass. Evaluate this proposal, using suitable calculations. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-bending-stress-x1e"></span></div><div class="answer-box" contenteditable="true" data-key="ah-bending-stress-x1e" data-placeholder="Show your working..." style="min-height:100px;"></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-x1', 'Exam-style question 1 — Cantilevered bus shelter roof')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-9">Section 9: Design Challenges</h1>
+<h2 class="notes-h2" id="dc1">Challenge 1 &mdash; A lighter shelf bracket</h2>
+<div class="assignment" id="assignment-x2"><div class="assignment-header"><div class="assignment-title">&#x1F3D7;&#xFE0F; Challenge 1 &mdash; A lighter shelf bracket</div></div><div class="assignment-body"><div class="task-intro">Design a cantilevered bracket that supports 200 N at 250 mm from a wall, using as little material as possible. Make it by 3D printing, laser cutting or folding.</div><div class="task-item"><div class="task-q">a) Write a specification. Include the load, the largest deflection you will accept, a factor of safety and the material.</div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-bending-stress-x2a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-bending-stress-x2a" data-placeholder="Type your answer..."></div></div><div class="task-item"><div class="task-q">b) Calculate the depth of a rectangular section that meets your specification for strength, and then for stiffness. State which one controls the design.</div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-bending-stress-x2b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-bending-stress-x2b" data-placeholder="Type your answer..."></div></div><div class="task-item"><div class="task-q">c) The bending moment falls to zero at the free end. Use this to design a tapered bracket. Estimate the material saved.</div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-bending-stress-x2c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-bending-stress-x2c" data-placeholder="Type your answer..."></div></div><div class="task-item"><div class="task-q">d) Test your bracket. Plot load against deflection, compare the gradient with your calculated value, and explain the differences.</div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-bending-stress-x2d"></span></div><div class="answer-box" contenteditable="true" data-key="ah-bending-stress-x2d" data-placeholder="Type your answer..."></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-x2', 'Challenge 1 — A lighter shelf bracket')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<div class="extension-note"><strong>For your project.</strong> This topic is a rich source of mathematical modelling. A spreadsheet that compares sections by stress, deflection and mass, followed by a physical load test, gives you separate evidence for the modelling and the testing parts of the project.</div>
+
+      <hr class="divider">
+      <h1 class="notes-h1" id="section-review">Section 10: Review and Reflect</h1>
+      <p class="notes-p">You have reached the end of the Bending Stress and Deflection notes. Now turn them into <strong>your own revision notes</strong>: a one-page <strong>aide-memoire</strong>, or a set of <strong>revision cards</strong>.</p>
+      <div class="key-point">Making the notes yourself is what helps you remember. Have a genuine go before you look at the exemplar.</div>
+      <div class="assignment" id="assignment-review">
+        <div class="assignment-header"><div class="assignment-title">&#x1F4DD; Final Task &mdash; Make your own aide-memoire</div></div>
+        <div class="assignment-body">
+          <div class="task-item">
+            <div class="task-q">a) Look back through every section of these notes. On one sheet of A4 or A3 paper (or a set of revision cards), make your own aide-memoire for <strong>Bending Stress and Deflection</strong>. It should include:</div>
+            <ul class="am-list">
+              <li><strong>written content</strong> &mdash; short key points and keywords in your own words, not whole sentences copied from the notes</li>
+              <li><strong>sketches</strong> &mdash; simple labelled diagrams that show how things work or what they look like</li>
+              <li>every <strong>formula</strong> you need, with the units of each quantity, and a note of which ones are not in the data booklet</li>
+              <li>colour, boxes and arrows to group ideas and show how they link together</li>
+            </ul>
+            <p class="am-cover">Use the section headings as a checklist: Stress in a Bent Beam &middot; Second Moment of Area &middot; The General Bending Equation &middot; Choosing a Beam &middot; Deflection &middot; Unfamiliar Formulae.</p>
+          </div>
+          <div class="task-item">
+            <div class="task-q">b) Only once you have made a genuine attempt of your own, click the blurred panel below to see an exemplar aide-memoire. Compare it with yours, then write down anything important you missed and add it to your own version.</div>
+            <button type="button" class="am-thumb" data-src="aide-memoire.html" data-title="Bending Stress and Deflection" aria-label="Open the exemplar aide-memoire for Bending Stress and Deflection">
+              <span class="am-thumb-frame" aria-hidden="true"><iframe src="aide-memoire.html?thumb=1" tabindex="-1" loading="lazy" title="Exemplar aide-memoire preview"></iframe></span>
+              <span class="am-thumb-msg"><strong>Exemplar aide-memoire</strong>Made your own first? Click to open the exemplar and compare.<br><span class="am-go">Show the exemplar</span></span>
+            </button>
+            <div class="answer-label">What I missed and will add <span class="saved-indicator" id="ind-ah-bending-stress-aide"></span></div>
+            <div class="answer-box" contenteditable="true" data-key="ah-bending-stress-aide" data-placeholder="Things I missed or got wrong, and will add to my aide-memoire&hellip;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <span class="controls-label">&#x1F4BE; Answers saved automatically in this browser on this device.</span>
+        <button class="ctrl-btn ctrl-btn-download-all" id="downloadAllBtn" onclick="downloadAllAnswersPDF()">&#x2B07;&#xFE0F; Download ALL my answers (PDF)</button>
+        <button class="ctrl-btn ctrl-btn-print" onclick="window.print()">&#x1F5A8; Print</button>
+        <button class="ctrl-btn ctrl-btn-clear" id="btn-clear-all">&#x1F5D1; Clear all answers</button>
+      </div>
+      <div class="storage-status" id="storage-status">Last saved: never</div>
+      <div class="page-nav" style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:36px 0 8px;">
+        <button class="ctrl-btn ctrl-btn-print" onclick="document.getElementById('top').scrollIntoView({behavior:'smooth'});">&#x2B06;&#xFE0F; Back to top</button>
+        <a href="../shear-bending/index.html" class="ctrl-btn ctrl-btn-print" style="text-decoration:none; display:inline-flex;">&#x2190; Previous topic</a>
+        <a href="../index.html" class="ctrl-btn ctrl-btn-print" style="text-decoration:none; display:inline-flex;">&#x2302; Main menu</a>
+        <a href="../exam/index.html" class="ctrl-btn ctrl-btn-print" style="text-decoration:none; display:inline-flex;">The exam &#x2192;</a>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+<footer class="footer"><span>Engineering Science Scotland &middot; Aligned to Qualifications Scotland course specifications</span><a href="../../../teacher/login.html">Teacher area</a></footer>
+<script src="../../../js/site.js"></script><script src="../../../js/nav.js"></script>
+<script>document.getElementById("sidebar").innerHTML=buildSidebar("ahtrial","../../../");</script>
+<script>
+/* "Try it" labs: small models that redraw when a control is moved */
+window.ESS_S={
+  t:function(x,y,s,sz,c,a,b){return '<text x="'+x+'" y="'+y+'" font-size="'+(sz||13)+'" fill="'+(c||'#1e293b')+'" text-anchor="'+(a||'middle')+'"'+(b?' font-weight="700"':'')+'>'+s+'</text>'},
+  line:function(a,b,c,d,col,w,da){return '<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+(col||'#1e293b')+'" stroke-width="'+(w||2)+'"'+(da?' stroke-dasharray="'+da+'"':'')+' stroke-linecap="round"/>'},
+  dot:function(x,y,r,c){return '<circle cx="'+x+'" cy="'+y+'" r="'+(r||4)+'" fill="'+(c||'#1e293b')+'"/>'},
+  arrow:function(x1,y1,x2,y2,c,w){var L=Math.hypot(x2-x1,y2-y1);if(L<1)return '';w=w||2;var a=Math.atan2(y2-y1,x2-x1),h=Math.min(6+2.2*w,L),k=.42,bx=x2-h*.8*Math.cos(a),by=y2-h*.8*Math.sin(a);
+    return this.line(x1,y1,bx,by,c,w)+'<polygon points="'+x2+','+y2+' '+(x2-h*Math.cos(a-k))+','+(y2-h*Math.sin(a-k))+' '+(x2-h*Math.cos(a+k))+','+(y2-h*Math.sin(a+k))+'" fill="'+(c||'#1e293b')+'"/>'},
+  axes:function(x,y,w,h,x0,x1,y0,y1,xl,yl,xt,yt){var S=this,X=function(v){return x+(v-x0)/(x1-x0)*w},Y=function(v){return y+h-(v-y0)/(y1-y0)*h},f=function(v){return String(v).replace('-','\u2212')},g='';
+    (yt||[]).forEach(function(v){g+=S.line(x,Y(v),x+w,Y(v),'#e2e8f0',1)+S.t(x-7,Y(v)+4,f(v),11,'#475569','end')});
+    (xt||[]).forEach(function(v){g+=S.line(X(v),y,X(v),y+h,'#f1f5f9',1)+S.t(X(v),y+h+15,f(v),11,'#475569')});
+    var zy=(y0<0&&y1>0)?Y(0):y+h;g+=S.line(x,y,x,y+h,'#1e293b',1.6)+S.line(x,zy,x+w,zy,'#1e293b',1.6);
+    if(xl)g+=S.t(x+w/2,y+h+31,xl,12);if(yl)g+='<text transform="rotate(-90 '+Math.max(13,x-40)+' '+(y+h/2)+')" x="'+Math.max(13,x-40)+'" y="'+(y+h/2)+'" font-size="12" text-anchor="middle" fill="#1e293b">'+yl+'</text>';
+    return {g:g,X:X,Y:Y,line:function(p,c,wd,da){return '<polyline points="'+p.map(function(q){return X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1)}).join(' ')+'" fill="none" stroke="'+(c||'#2563eb')+'" stroke-width="'+(wd||2.4)+'" stroke-linejoin="round"'+(da?' stroke-dasharray="'+da+'"':'')+'/>'}}}
+};
+window.essLab=function(id,fn){var box=document.getElementById('lab-'+id);if(!box)return;var svg=box.querySelector('.lab-svg'),read=box.querySelector('.ea-read');
+  function go(){var v={};box.querySelectorAll('[data-c]').forEach(function(c){v[c.dataset.c]=+c.value;var o=box.querySelector('[data-o="'+c.dataset.c+'"]');if(o)o.textContent=c.value.replace('-','\u2212')+(o.dataset.u||'')});var r=fn(v,window.ESS_S);svg.innerHTML=r[0];read.innerHTML=r[1]}
+  box.addEventListener('input',go);box.addEventListener('change',go);go()};
+
+essLab("sec",function(v,S){
+var k=+v.k,B=v.b,D=v.d,T=v.th,I,A,h='',cx=170,cy=145,s=1.55,f='#dbeafe',e='" stroke="#1e293b" stroke-width="2"/>';if(k>2)B=D;var bi=Math.max(0,k==2?B-T:B-2*T),di=Math.max(0,D-2*T);
+function R(w,hh,c){return '<rect x="'+(cx-w*s/2)+'" y="'+(cy-hh*s/2)+'" width="'+w*s+'" height="'+hh*s+'" fill="'+c+e}function C(d,c){return '<circle cx="'+cx+'" cy="'+cy+'" r="'+d*s/2+'" fill="'+c+e}
+if(k<3){I=B*D*D*D/12;A=B*D;if(k){I-=bi*di*di*di/12;A-=bi*di}}else{I=Math.PI*Math.pow(D,4)/64;A=Math.PI*D*D/4;if(k==4){I-=Math.PI*Math.pow(di,4)/64;A-=Math.PI*di*di/4}}
+if(k==0)h+=R(B,D,f);if(k==1)h+=R(B,D,f)+(bi*di?R(bi,di,'#fff'):'');if(k==2){var x=cx-B*s/2,y=cy-D*s/2,w=B*s,H=D*s,q=Math.min(T,D/2)*s,u=(w-Math.min(T,B)*s)/2;h+='<path d="M'+x+' '+y+'h'+w+'v'+q+'h'+(-u)+'v'+(H-2*q)+'h'+u+'v'+q+'h'+(-w)+'v'+(-q)+'h'+u+'v'+(-(H-2*q))+'h'+(-u)+'z" fill="'+f+e}if(k==3)h+=C(D,f);if(k==4)h+=C(D,f)+(di?C(di,'#fff'):'');
+h+=S.line(40,cy,300,cy,'#dc2626',1.4,'8 4');var sg=v.m*1e6*(D/2)/I,m=A*7.85e-3,ok=sg<=220,W=Math.min(sg/220,1.6)*120;
+h+=S.line(440,cy-D*s/2,440,cy+D*s/2,'#1e293b',1.6)+'<polygon points="440,'+(cy-D*s/2)+' '+(440-W/2)+','+(cy-D*s/2)+' 440,'+cy+'" fill="'+(ok?'#bfdbfe':'#fecaca')+'"/><polygon points="440,'+(cy+D*s/2)+' '+(440+W/2)+','+(cy+D*s/2)+' 440,'+cy+'" fill="'+(ok?'#fed7aa':'#fecaca')+'"/>'+S.t(440,16,'stress',12.5)+S.t(170,16,'cross-section',12.5);
+return [h,'I = <strong>'+(I/1e4).toPrecision(4)+' × 10<sup>4</sup> mm<sup>4</sup></strong>. Maximum stress = <strong style="color:'+(ok?'#0f766e':'#b91c1c')+'">'+sg.toPrecision(3)+' Nmm<sup>−2</sup></strong> '+(ok?'(below':'(ABOVE')+' the yield stress of mild steel, 220 Nmm<sup>−2</sup>). Mass of steel: '+m.toFixed(1)+' kg for each metre. For a circle or a tube, B is not used.']
+});
+essLab("defl",function(v,S){
+var k=+v.k,E=[196,70,110,10][+v.e]*1e3,L=v.l*1e3,F=v.f*1e3,I=v.i*1e4,co=[1/3,1/8,1/48,5/384,1/192,1/384][k],mc=[1,1/2,1/4,1/8,1/8,1/12][k],d=co*F*L*L*L/(E*I),M=mc*F*L/1e6,h='',x0=70,W=500,y=90,ds=Math.min(d/L*W*4,120);
+function sh(u){if(k==0)return (3*u*u-u*u*u)/2;if(k==1)return (6*u*u-4*u*u*u+u*u*u*u)/3;if(k==2){var w=u<=.5?u:1-u;return 3*w-4*w*w*w}if(k==3)return 3.2*(u-2*u*u*u+u*u*u*u);if(k==4){var z=u<=.5?u:1-u;return 12*z*z-16*z*z*z}return 16*u*u*(1-u)*(1-u)}
+var p='',i;for(i=0;i<=60;i++){var u=i/60;p+=(x0+u*W)+','+(y+ds*sh(u))+' '}h+=S.line(x0,y,x0+W,y,'#94a3b8',1.4,'6 4')+'<polyline points="'+p+'" fill="none" stroke="#2563eb" stroke-width="6" stroke-linecap="round"/>';
+if(k<2||k>3){h+='<rect x="52" y="50" width="16" height="80" fill="#64748b"/>'}if(k>3)h+='<rect x="572" y="50" width="16" height="80" fill="#64748b"/>';if(k==2||k==3)h+='<path d="M70 94l-10 18h20z M570 94l-10 18h20z" fill="#fff" stroke="#1e293b" stroke-width="2"/>';
+if(k%2){for(i=0;i<11;i++){var q=(i+.0)/10;h+=S.arrow(x0+q*W,y+ds*sh(q)-30,x0+q*W,y+ds*sh(q)-5,'#dc2626',1.6)}}else{var a=k==0?1:.5;h+=S.arrow(x0+a*W,y+ds-52,x0+a*W,y+ds-5,'#dc2626',3)}
+var lim=L/360;return [h,'Maximum bending moment '+M.toPrecision(3)+' kNm. Maximum deflection <strong>'+d.toPrecision(3)+' mm</strong>. '+(k>1?(d<=lim?'This is within the usual limit of L/360 = ':'<strong style="color:#b91c1c">This is more than the usual limit</strong> of L/360 = ')+lim.toFixed(1)+' mm.':'')+' (The drawing exaggerates the deflection by 4 times, up to a limit.)']
+});</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+// ── localStorage saving for all answer boxes and cells ─────────────────────
+const STORAGE_PREFIX = 'ess_answers_';
+function saveValue(k, v) { try { localStorage.setItem(STORAGE_PREFIX + k, v); updateStatusBar(); window._essSaveFail = null; } catch(e) { window._essSaveFail = k; } }
+function loadValue(k) { try { return localStorage.getItem(STORAGE_PREFIX + k) || ''; } catch(e) { return ''; } }
+function updateStatusBar() { const el = document.getElementById('storage-status'); if (el) el.textContent = 'Last saved: ' + new Date().toLocaleTimeString(); }
+function showSaved(key) {
+  const ind = document.getElementById('ind-' + key);
+  if (!ind) return;
+  if (window._essSaveFail === key) { ind.textContent = 'Not saved: browser storage is full. Remove an image, or download your answers as a PDF now.'; ind.style.color = '#b91c1c'; return; }
+  ind.style.color = '';
+  ind.textContent = '\u2713 Saved';
+  setTimeout(() => { ind.textContent = ''; }, 2000);
+}
+function clearAllAnswers() {
+  if (!confirm('Clear all saved answers on this page? This cannot be undone.')) return;
+  document.querySelectorAll('[data-key]').forEach(el => {
+    const k = el.dataset.key;
+    if (k) { try { localStorage.removeItem(STORAGE_PREFIX + k); } catch(e) {} el.innerHTML = ''; }
+  });
+  const el = document.getElementById('storage-status');
+  if (el) el.textContent = 'Answers cleared.';
+}
+function debounce(fn, d) { let t; return function() { clearTimeout(t); const a = arguments, c = this; t = setTimeout(() => fn.apply(c, a), d); }; }
+
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('[data-key]').forEach(box => {
+    const key = box.dataset.key;
+    if (!key) return;
+    const saved = loadValue(key);
+    if (saved) box.innerHTML = saved;
+    const ds = debounce(() => { saveValue(key, box.innerHTML); showSaved(key); }, 800);
+    box.addEventListener('input', ds);
+    box.addEventListener('blur', () => { saveValue(key, box.innerHTML); showSaved(key); });
+  });
+  const clearBtn = document.getElementById('btn-clear-all');
+  if (clearBtn) clearBtn.addEventListener('click', clearAllAnswers);
+});
+
+/* ── PDF export ─────────────────────────────────────────────── */
+function pdfSafe(s) {
+  if (!s) return '';
+  return String(s)
+    .replace(/[\u2018\u2019\u201B\u2032]/g, "'")
+    .replace(/[\u201C\u201D\u201F\u2033]/g, '"')
+    .replace(/[\u2013\u2014\u2212]/g, '-')
+    .replace(/\u2026/g, '...')
+    .replace(/\u00A0/g, ' ')
+    .replace(/\u2713/g, '')
+    .replace(/\u200B/g, '').replace(/\u221A/g, 'sqrt').replace(/\u2248/g, '~').replace(/\u2192/g, '->').replace(/\u03A9/g, 'ohm').replace(/\u03C3/g, 'sigma').replace(/\u03B5/g, 'epsilon').replace(/\u0394/g, 'delta').replace(/\u03C0/g, 'pi')
+    .replace(/[^\x00-\xFF]/g, '');
+}
+
+const PUPIL_NAME_KEY = 'ah-pupil-name';
+function getPupilName() { try { return localStorage.getItem(PUPIL_NAME_KEY) || ''; } catch(e) { return ''; } }
+
+function pdfNewDoc() {
+  const doc = new window.jspdf.jsPDF({ unit: 'pt', format: 'a4' });
+  const state = { margin: 48, pageWidth: doc.internal.pageSize.getWidth(), pageHeight: doc.internal.pageSize.getHeight() };
+  state.usableWidth = state.pageWidth - state.margin * 2;
+  state.y = state.margin;
+  return { doc, state };
+}
+
+function pdfAddHeader(doc, state, taskLabel) {
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(16); doc.setTextColor(15, 90, 68);
+  doc.text('Engineering Science Scotland - Advanced Higher Bending Stress and Deflection', state.margin, state.y); state.y += 20;
+  doc.setFontSize(14); doc.setTextColor(30, 30, 30);
+  const tLines = doc.splitTextToSize(pdfSafe(taskLabel), state.usableWidth);
+  doc.text(tLines, state.margin, state.y); state.y += tLines.length * 16 + 6;
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(11); doc.setTextColor(90, 90, 90);
+  const pupilName = getPupilName();
+  const todayStr = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  const nameLine = pupilName ? ('Name: ' + pdfSafe(pupilName) + '      Date: ' + todayStr) : ('Name: _________________________________      Date: _______________');
+  doc.text(nameLine, state.margin, state.y); state.y += 20;
+  doc.setDrawColor(200, 200, 200); doc.line(state.margin, state.y, state.pageWidth - state.margin, state.y); state.y += 18;
+}
+
+function pdfEnsureSpace(doc, state, h) { if (state.y + h > state.pageHeight - state.margin) { doc.addPage(); state.y = state.margin; } }
+
+function pdfWriteAnswer(doc, state, el) {
+  const imgs = el.querySelectorAll('img'); const img = imgs.length ? imgs[0] : null;
+  imgs.forEach(function (img) {
+    if (!img.src) return;
+    try {
+      const props = doc.getImageProperties(img.src);
+      const ratio = Math.min(state.usableWidth / props.width, 260 / props.height, 1);
+      const w = props.width * ratio, h = props.height * ratio;
+      pdfEnsureSpace(doc, state, h + 14);
+      doc.addImage(img.src, props.fileType || 'PNG', state.margin, state.y, w, h);
+      state.y += h + 10;
+    } catch (e) {
+      doc.setFont('helvetica', 'italic'); doc.setFontSize(11); doc.setTextColor(160, 60, 60);
+      pdfEnsureSpace(doc, state, 14); doc.text('[Could not embed pasted image - try pasting it again]', state.margin, state.y); state.y += 16;
+    }
+  });
+  let text = pdfSafe(el.innerText.trim());
+  if (img && !text) return;
+  doc.setFontSize(11);
+  if (!text) { doc.setFont('helvetica', 'italic'); doc.setTextColor(160, 160, 160); text = '(no answer entered yet)'; }
+  else { doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40); }
+  const lines = doc.splitTextToSize(text, state.usableWidth);
+  for (let i = 0; i < lines.length; i++) { pdfEnsureSpace(doc, state, 14); doc.text(lines[i], state.margin, state.y); state.y += 14; }
+  state.y += 6;
+}
+
+function pdfRenderPanelItems(doc, state, panel) {
+  const items = panel.querySelectorAll('.task-item');
+  for (let i = 0; i < items.length; i++) {
+    const qEl = items[i].querySelector('.task-q');
+    const qText = qEl ? pdfSafe(qEl.innerText.trim()) : '';
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor(15, 90, 68);
+    const qLines = doc.splitTextToSize(qText, state.usableWidth);
+    pdfEnsureSpace(doc, state, qLines.length * 14 + 6);
+    doc.text(qLines, state.margin, state.y); state.y += qLines.length * 14 + 6;
+    const fields = items[i].querySelectorAll('[data-key]');
+    for (let f = 0; f < fields.length; f++) {
+      const lab = fields[f].dataset.label;
+      if (lab) {
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(10); doc.setTextColor(90, 90, 90);
+        pdfEnsureSpace(doc, state, 28); doc.text(pdfSafe(lab) + ':', state.margin, state.y); state.y += 13;
+      }
+      pdfWriteAnswer(doc, state, fields[f]);
+    }
+    state.y += 6;
+  }
+}
+
+function pdfAddFooters(doc, state) {
+  const n = doc.internal.getNumberOfPages();
+  for (let p = 1; p <= n; p++) {
+    doc.setPage(p); doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(150, 150, 150);
+    doc.text('Page ' + p + ' of ' + n + '  -  engineeringsciencescotland.co.uk', state.margin, state.pageHeight - 24);
+  }
+}
+
+function downloadTaskPDF(panelId, taskLabel) {
+  const panel = document.getElementById(panelId); if (!panel) return;
+  const btn = panel.querySelector('.task-download-btn'); const orig = btn ? btn.innerHTML : '';
+  if (btn) { btn.disabled = true; btn.innerHTML = 'Building PDF&hellip;'; }
+  setTimeout(() => {
+    try {
+      const o = pdfNewDoc();
+      pdfAddHeader(o.doc, o.state, taskLabel);
+      pdfRenderPanelItems(o.doc, o.state, panel);
+      pdfAddFooters(o.doc, o.state);
+      o.doc.save(pdfSafe(taskLabel).replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-') + '.pdf');
+    } catch (err) { console.error(err); alert('Sorry, something went wrong building the PDF. Please try again, or take a screenshot of your answers instead.'); }
+    finally { if (btn) { btn.disabled = false; btn.innerHTML = orig; } }
+  }, 30);
+}
+
+/* Keep this list in sync with the task panels on the page, in page order */
+const ALL_TASK_PANELS = [
+  ["assignment-task1", "Task 1 \u2014 Stress in a beam"],
+  ["assignment-task2", "Task 2 \u2014 Second moment of area"],
+  ["assignment-task3", "Task 3 \u2014 The bending equation"],
+  ["assignment-task4", "Task 4 \u2014 Choosing a beam"],
+  ["assignment-task5", "Task 5 \u2014 Deflection"],
+  ["assignment-task6", "Task 6 \u2014 Unfamiliar formulae"],
+  ["assignment-x1", "Exam-style question 1 \u2014 Cantilevered bus shelter roof"],
+  ["assignment-x2", "Challenge 1 \u2014 A lighter shelf bracket"]
+];
+
+function downloadAllAnswersPDF() {
+  const btn = document.getElementById('downloadAllBtn'); const orig = btn ? btn.innerHTML : '';
+  if (btn) { btn.disabled = true; btn.innerHTML = 'Building PDF&hellip;'; }
+  setTimeout(() => {
+    try {
+      const o = pdfNewDoc(), doc = o.doc, state = o.state;
+      pdfAddHeader(doc, state, 'Advanced Higher Bending Stress and Deflection \u2014 All my answers');
+      for (let i = 0; i < ALL_TASK_PANELS.length; i++) {
+        const panel = document.getElementById(ALL_TASK_PANELS[i][0]); if (!panel) continue;
+        pdfEnsureSpace(doc, state, 40);
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(13); doc.setTextColor(194, 65, 12);
+        doc.text(pdfSafe(ALL_TASK_PANELS[i][1]), state.margin, state.y); state.y += 8;
+        doc.setDrawColor(230, 200, 180); doc.line(state.margin, state.y, state.pageWidth - state.margin, state.y); state.y += 16;
+        pdfRenderPanelItems(doc, state, panel); state.y += 10;
+      }
+      pdfAddFooters(doc, state);
+      doc.save('Advanced-Higher-Bending-Stress-and-Deflection-All-My-Answers.pdf');
+    } catch (err) { console.error(err); alert('Sorry, something went wrong building the PDF. Please try again, or take a screenshot of your answers instead.'); }
+    finally { if (btn) { btn.disabled = false; btn.innerHTML = orig; } }
+  }, 30);
+}
+
+/* ── Contents panel ─────────────────────────────────────────── */
+function openToc() { document.getElementById('tocPanel').classList.add('open'); document.getElementById('tocOverlay').classList.add('open'); }
+function closeToc() { document.getElementById('tocPanel').classList.remove('open'); document.getElementById('tocOverlay').classList.remove('open'); }
+
+/* ── My Name ────────────────────────────────────────────────── */
+function updateNameFabLabel() { const l = document.getElementById('nameFabLabel'); if (!l) return; const n = getPupilName(); l.textContent = n ? n : 'My Name'; }
+function openNamePanel() {
+  const input = document.getElementById('nameInput'); if (input) input.value = getPupilName();
+  const msg = document.getElementById('nameSavedMsg'); if (msg) msg.classList.remove('show');
+  document.getElementById('nameOverlay').classList.add('open');
+  if (input) setTimeout(() => input.focus(), 50);
+}
+function closeNamePanel() { document.getElementById('nameOverlay').classList.remove('open'); }
+function closeNameOverlayClick(e) { if (e.target.id === 'nameOverlay') closeNamePanel(); }
+function saveNameInput() {
+  const input = document.getElementById('nameInput'); const name = input ? input.value.trim() : '';
+  try { localStorage.setItem(PUPIL_NAME_KEY, name); } catch(e) {}
+  updateNameFabLabel();
+  const msg = document.getElementById('nameSavedMsg'); if (msg) msg.classList.add('show');
+}
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') { closeToc(); closeNamePanel(); } });
+</script>
+
+<button class="toc-fab" id="tocFab" onclick="openToc()">&#x2630; Contents</button>
+
+<button class="name-fab" id="nameFab" onclick="openNamePanel()"><span class="name-fab-icon">&#x1F464;</span><span id="nameFabLabel">My Name</span></button>
+
+<div class="name-overlay" id="nameOverlay" onclick="closeNameOverlayClick(event)">
+  <div class="name-panel">
+    <button class="name-panel-close" onclick="closeNamePanel()" aria-label="Close">&times;</button>
+    <h3>Your name</h3>
+    <p>Enter your name once and it&rsquo;ll be added to the top of every task&rsquo;s downloaded PDF &mdash; no need to write it in by hand each time.</p>
+    <input type="text" id="nameInput" placeholder="e.g. Jamie Smith" maxlength="60">
+    <button class="name-panel-save" onclick="saveNameInput()">Save name</button>
+    <div class="name-panel-saved-msg" id="nameSavedMsg">&#x2713; Saved &mdash; it&rsquo;ll now appear on your PDFs</div>
+  </div>
+</div>
+
+<div class="toc-overlay" id="tocOverlay" onclick="closeToc()"></div>
+<div class="toc-panel" id="tocPanel">
+  <div class="toc-panel-header">
+    <h3>Contents</h3>
+    <button class="toc-panel-close" onclick="closeToc()" aria-label="Close">&times;</button>
+  </div>
+  <nav class="toc-list" id="tocList">
+    <a href="#section-1" onclick="closeToc()">Section 1: What You Should Already Know</a>
+    <a href="#section-2" onclick="closeToc()">Section 2: Stress in a Bent Beam</a>
+    <a href="#section-3" onclick="closeToc()">Section 3: Second Moment of Area</a>
+    <a href="#section-4" onclick="closeToc()">Section 4: The General Bending Equation</a>
+    <a href="#section-5" onclick="closeToc()">Section 5: Choosing a Beam</a>
+    <a href="#section-6" onclick="closeToc()">Section 6: Deflection</a>
+    <a href="#section-7" onclick="closeToc()">Section 7: Unfamiliar Formulae</a>
+    <a href="#section-8" onclick="closeToc()">Section 8: Exam-Style Questions</a>
+    <a href="#section-9" onclick="closeToc()">Section 9: Design Challenges</a>
+    <a href="#dc1" class="toc-sub" onclick="closeToc()">Challenge 1 &mdash; A lighter shelf bracket</a>
+    <a href="#section-review" onclick="closeToc()">Section 10: Review and Reflect</a>
+  </nav>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', updateNameFabLabel);
+(function() {
+  const nameInputEl = document.getElementById('nameInput');
+  if (nameInputEl) nameInputEl.addEventListener('keydown', function(e) { if (e.key === 'Enter') saveNameInput(); });
+  const links = Array.prototype.slice.call(document.querySelectorAll('.toc-list a'));
+  const targets = links.map(a => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+  if (!targets.length || !('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      const link = document.querySelector('.toc-list a[href="#' + entry.target.id + '"]');
+      if (link && entry.isIntersecting) { links.forEach(a => a.classList.remove('toc-active')); link.classList.add('toc-active'); }
+    });
+  }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
+  targets.forEach(t => observer.observe(t));
+})();
+</script>
+
+<script>
+// ── Simulator zoom-lock + recentre ─────────────────────────────────────────
+// Trackpads/Magic Mouse send wheel events with ctrlKey=true for a pinch
+// gesture, which browsers treat as a page-zoom request. Blocking that only
+// while the pointer is over an embedded simulator stops the circuit from
+// zooming while the person scrolls the page, without disabling zoom
+// everywhere else. Each simulator also gets a small "Recentre" button that
+// reloads its iframe, which resets any pan/zoom state inside it.
+(function() {
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.sim-wrap').forEach(function(wrap) {
+      wrap.addEventListener('wheel', function(e) {
+        if (e.ctrlKey) e.preventDefault();
+      }, { passive: false });
+    });
+
+    document.querySelectorAll('.sim-embed-header').forEach(function(header) {
+      const iframe = header.closest('.sim-embed-section')?.querySelector('.sim-iframe');
+      if (!iframe) return;
+      const btn = document.createElement('button');
+      btn.className = 'sim-fullscreen-btn';
+      btn.type = 'button';
+      btn.style.background = 'var(--gray-50)';
+      btn.style.color = 'var(--teal-800)';
+      btn.style.border = '1px solid var(--gray-200)';
+      btn.textContent = '⟳ Recentre';
+      btn.addEventListener('click', function() {
+        const src = iframe.getAttribute('src');
+        iframe.setAttribute('src', src);
+      });
+      header.appendChild(btn);
+    });
+  });
+})();
+</script>
+
+
+<script>
+/* Symbol buttons beside calculation answer boxes: click to insert at the cursor */
+(function () {
+  var TITLES = {'Ω':'ohms','°':'degrees','²':'squared','µ':'micro'};
+  function place(box) {
+    var sel = window.getSelection();
+    if (!sel.rangeCount || !box.contains(sel.anchorNode)) {
+      var r = document.createRange(); r.selectNodeContents(box); r.collapse(false); sel.removeAllRanges(); sel.addRange(r);
+    }
+  }
+  function btn(label, title, fn) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'sym-btn'; b.innerHTML = label; b.title = title; b.setAttribute('aria-label', title);
+    b.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    b.addEventListener('click', fn); return b;
+  }
+  document.querySelectorAll('.answer-box[data-symbols]').forEach(function (box) {
+    var toks = box.getAttribute('data-symbols').split('|');
+    var wrap = document.createElement('div'); wrap.className = 'sym-wrap';
+    box.parentNode.insertBefore(wrap, box); wrap.appendChild(box);
+    var bar = document.createElement('div'); bar.className = 'sym-bar' + (toks.length > 4 ? ' two-col' : '');
+    var t = document.createElement('div'); t.className = 'sym-title'; t.textContent = 'Add'; bar.appendChild(t);
+    toks.forEach(function (tok) {
+      var isHtml = tok.indexOf('<') >= 0;
+      var plain = tok.replace(/<[^>]+>/g, '');
+      bar.appendChild(btn(tok, TITLES[tok] || ('add ' + plain), function () {
+        box.focus(); place(box);
+        if (isHtml) document.execCommand('insertHTML', false, tok + '​');
+        else document.execCommand('insertText', false, tok);
+      }));
+    });
+    wrap.appendChild(bar);
+  });
+})();
+</script>
+<script>
+/* Screenshots pasted or dropped into answer boxes: read the image file itself (Safari otherwise inserts an
+   unreadable webkit-fake-url image), shrink it so it fits in browser storage, and warn if an answer cannot be saved. */
+(function () {
+  function shrink(file, cb) {
+    var r = new FileReader();
+    r.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var s = Math.min(1, 1200 / Math.max(img.width, img.height));
+        var c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+        var x = c.getContext('2d'); x.fillStyle = '#ffffff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+        cb(c.toDataURL('image/jpeg', 0.82));
+      };
+      img.onerror = function () { cb(null); };
+      img.src = r.result;
+    };
+    r.onerror = function () { cb(null); };
+    r.readAsDataURL(file);
+  }
+  function add(box, files) {
+    for (var i = 0; i < files.length; i++) {
+      if (files[i] && files[i].type && files[i].type.indexOf('image/') === 0) {
+        shrink(files[i], function (url) {
+          if (!url) return;
+          box.focus();
+          document.execCommand('insertHTML', false, '<img src="' + url + '" alt="Pasted image"><br>');
+          box.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+        return true;
+      }
+    }
+    return false;
+  }
+  document.addEventListener('paste', function (e) {
+    var box = e.target && e.target.closest ? e.target.closest('.answer-box') : null; if (!box || !e.clipboardData) return;
+    var files = [];
+    if (e.clipboardData.files && e.clipboardData.files.length) files = Array.prototype.slice.call(e.clipboardData.files);
+    else Array.prototype.forEach.call(e.clipboardData.items || [], function (it) { if (it.kind === 'file') files.push(it.getAsFile()); });
+    if (files.length && add(box, files)) e.preventDefault();
+  }, true);
+  document.addEventListener('drop', function (e) {
+    var box = e.target && e.target.closest ? e.target.closest('.answer-box') : null; if (!box || !e.dataTransfer) return;
+    if (e.dataTransfer.files && e.dataTransfer.files.length && add(box, e.dataTransfer.files)) e.preventDefault();
+  }, true);
+})();
+</script>
+<script src="../../../js/aide-memoire.js"></script>
+</body>
+</html>

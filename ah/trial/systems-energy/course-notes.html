@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Systems, Energy and Calculations &mdash; Advanced Higher Course Notes &mdash; Engineering Science Scotland</title>
+  <link rel="stylesheet" href="../../../css/style.css">
+  <style>
+    .notes-wrap { max-width: 860px; margin: 0 auto; padding: 16px 32px 80px; }
+    .back-link { display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--teal-600);text-decoration:none;margin-bottom:6px; }
+    .back-link:hover { color:var(--teal-800); }
+
+    .notes-h1 { font-family:"DM Serif Display",serif; font-size:26px; letter-spacing:-.5px; color:var(--teal-800); margin:32px 0 12px; padding-bottom:8px; border-bottom:2px solid var(--teal-100); scroll-margin-top:100px; }
+    .notes-h2 { font-family:"DM Serif Display",serif; font-size:20px; color:var(--teal-600); margin:24px 0 10px; scroll-margin-top:100px; }
+    .notes-h3 { font-size:15px; font-weight:600; color:var(--gray-900); margin:18px 0 8px; }
+    .notes-p { font-size:14px; color:var(--gray-600); line-height:1.8; margin-bottom:12px; }
+    .notes-p strong { color:var(--gray-900); }
+    .notes-ul, .notes-ol { padding-left:22px; margin-bottom:14px; }
+    .notes-ul li, .notes-ol li { font-size:14px; color:var(--gray-600); line-height:1.7; margin-bottom:5px; }
+
+    .key-point { background:var(--teal-50); border-left:4px solid var(--teal-400); border-radius:0 var(--radius-md) var(--radius-md) 0; padding:12px 16px; margin:14px 0; font-size:14px; color:var(--teal-800); font-weight:500; }
+    .warning { background:#FFF7ED; border-left:4px solid #F97316; border-radius:0 var(--radius-md) var(--radius-md) 0; padding:12px 16px; margin:14px 0; font-size:14px; color:#9A3412; }
+    .spec-note { background:var(--gray-50); border:1px solid var(--gray-200); border-radius:var(--radius-md); padding:10px 14px; margin:10px 0; font-size:12px; color:var(--gray-500); }
+    .spec-note strong { color:var(--gray-900); }
+    .extension-note { background:#faf5ff; border-left:4px solid #8b5cf6; border-radius:0 var(--radius-md) var(--radius-md) 0; padding:12px 16px; margin:14px 0; font-size:13px; color:#5b21b6; }
+
+    /* Component symbol grid */
+    .comp-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:12px; margin:16px auto; justify-items:center; justify-content:center; text-align:center; }
+    .comp-card-sym { background:white; border:1px solid var(--gray-200); border-radius:var(--radius-md); padding:14px 12px 10px; text-align:center; width:100%; }
+    .comp-card-sym svg { display:block; margin:0 auto 8px; }
+    .comp-card-sym .comp-name { font-size:12px; font-weight:700; color:var(--gray-900); }
+    .comp-card-sym .comp-unit { font-size:11px; color:var(--gray-400); margin-top:2px; }
+
+    /* Formula boxes */
+    .formula-box { background:white; border:2px solid var(--teal-100); border-radius:var(--radius-lg); padding:16px 20px; margin:16px 0; text-align:center; }
+    .formula { font-size:18px; font-weight:600; color:var(--teal-800); font-family:monospace; letter-spacing:.02em; }
+    .formula-sub { font-size:12px; color:var(--gray-400); margin-top:6px; }
+    .triangle-box { display:inline-block; background:var(--teal-50); border:2px solid var(--teal-200); border-radius:var(--radius-md); padding:16px 24px; margin:10px 0; }
+    .triangle-top { font-size:20px; font-weight:900; color:var(--teal-800); font-family:monospace; border-bottom:2px solid var(--teal-400); padding-bottom:8px; margin-bottom:8px; text-align:center; }
+    .triangle-bottom { display:flex; gap:0; }
+    .triangle-cell { flex:1; font-size:20px; font-weight:900; color:var(--teal-800); font-family:monospace; text-align:center; padding:0 8px; }
+    .triangle-cell + .triangle-cell { border-left:2px solid var(--teal-400); }
+
+    /* Inline fraction (for any calculation that divides one value by another —
+       used instead of the ÷ symbol or a forward slash, in both formula boxes
+       and inline within worked-example steps) */
+    .frac { display:inline-flex; flex-direction:column; align-items:center; justify-content:center; vertical-align:middle; margin:0 4px; line-height:1.25; font-weight:inherit; }
+    .frac .frac-n { padding:0 4px 2px; border-bottom:1.5px solid currentColor; }
+    .frac .frac-d { padding:2px 4px 0; }
+
+    /* Worked examples */
+    .worked-example { background:var(--gray-50); border:1px solid var(--gray-200); border-radius:var(--radius-lg); padding:18px 20px; margin:16px 0; }
+    .worked-example-title { font-size:13px; font-weight:600; color:var(--teal-600); margin-bottom:10px; text-transform:uppercase; letter-spacing:.5px; }
+    .step { display:flex; gap:12px; margin-bottom:10px; }
+    .step-num { width:24px; height:24px; border-radius:50%; background:var(--teal-400); color:white; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px; }
+    .step-content { font-size:13px; color:var(--gray-600); line-height:1.6; flex:1; }
+    .step-content strong { color:var(--gray-900); }
+
+    /* Tables */
+    .data-table { width:100%; border-collapse:collapse; margin:14px 0 20px; font-size:13px; }
+    .data-table th { background:var(--teal-800); color:white; padding:8px 12px; text-align:left; }
+    .data-table td { padding:8px 12px; border-bottom:1px solid var(--gray-200); color:var(--gray-600); }
+    .data-table tr:nth-child(even) td { background:var(--gray-50); }
+    .data-table td.answer-cell { background:var(--gray-50); min-width:80px; min-height:32px; }
+
+    /* Assignment boxes */
+    .assignment { background:white; border:2px solid var(--teal-400); border-radius:var(--radius-lg); margin:24px 0; overflow:hidden; }
+    .assignment-header { background:var(--teal-400); padding:12px 18px; display:flex; align-items:center; gap:10px; }
+    .assignment-title { font-size:14px; font-weight:700; color:white; }
+    .assignment-body { padding:18px 20px; }
+    .task-item { margin-bottom:16px; padding-bottom:16px; border-bottom:1px solid var(--gray-100); }
+    .task-item:last-child { border-bottom:none; margin-bottom:0; padding-bottom:0; }
+    .task-q { font-size:13px; color:var(--gray-900); margin-bottom:8px; font-weight:500; }
+    .task-q-sub { font-size:13px; color:var(--gray-700); margin:6px 0 6px 16px; }
+    .task-space { background:var(--gray-50); border:1px dashed var(--gray-300); border-radius:var(--radius-sm); min-height:60px; padding:10px; margin-top:6px; font-size:11px; color:var(--gray-400); }
+    .task-space-sm { background:var(--gray-50); border:1px dashed var(--gray-300); border-radius:var(--radius-sm); min-height:36px; padding:8px; margin-top:4px; font-size:11px; color:var(--gray-400); }
+    .extension-task { border:2px solid #8b5cf6; border-radius:var(--radius-lg); margin:16px 0; overflow:hidden; }
+    .extension-header { background:#8b5cf6; padding:8px 14px; }
+    .extension-header-text { font-size:13px; font-weight:700; color:white; }
+    .extension-body { padding:14px 16px; background:#faf5ff; }
+
+    /* Simulator embed */
+    .sim-embed-section { margin:24px 0; }
+    .sim-embed-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; flex-wrap:wrap; gap:8px; }
+    .sim-embed-title { font-size:14px; font-weight:500; color:var(--gray-900); display:flex; align-items:center; gap:8px; }
+    .sim-embed-title span { font-size:18px; }
+    .sim-fullscreen-btn { display:inline-flex; align-items:center; gap:5px; padding:6px 14px; background:var(--teal-800); color:white; border-radius:var(--radius-md); font-size:12px; font-weight:500; text-decoration:none; transition:all var(--transition); border:none; cursor:pointer; }
+    .sim-fullscreen-btn:hover { background:var(--teal-600); }
+    .sim-wrap { border-radius:var(--radius-lg); overflow:hidden; border:2px solid #eab30840; }
+    .sim-iframe { width:100%; height:540px; border:none; display:block; }
+    .sim-credit { font-size:11px; color:var(--gray-400); margin-top:5px; text-align:right; }
+    .sim-instruction { background:#fefce8; border:1px solid #fde047; border-radius:var(--radius-md); padding:10px 14px; margin-bottom:10px; font-size:13px; color:#78350f; }
+
+    .divider { height:2px; background:linear-gradient(to right, var(--teal-100), transparent); margin:32px 0; border:none; }
+
+    /* Circuit diagram SVGs inline */
+    .circuit-figure { background:white; border:1px solid var(--gray-200); border-radius:var(--radius-lg); padding:16px; margin:16px 0; text-align:center; }
+    .circuit-figure figcaption { font-size:12px; color:var(--gray-400); margin-top:8px; font-style:italic; }
+  
+    /* localStorage answer boxes */
+    .answer-box { background:var(--blue-50,#f0f9ff); border:1.5px solid #7dd3fc; border-radius:var(--radius-sm); min-height:60px; padding:10px 12px; margin-top:6px; font-size:13px; color:var(--gray-700); line-height:1.6; cursor:text; outline:none; }
+    .answer-box:empty:before { content:attr(data-placeholder); color:#94a3b8; font-style:italic; pointer-events:none; }
+    .answer-box-sm { min-height:36px; }
+    .answer-box-xs { min-height:28px; }
+    .answer-label { font-size:11px; font-weight:700; color:#0ea5e9; text-transform:uppercase; letter-spacing:.4px; margin-top:8px; margin-bottom:2px; display:flex; align-items:center; gap:8px; }
+    .saved-indicator { font-size:10px; color:#22c55e; font-weight:600; }
+    .controls-bar { display:flex; align-items:center; gap:12px; padding:12px 16px; background:var(--gray-50); border-top:1px solid var(--gray-100); margin-top:24px; border-radius:0 0 var(--radius-lg) var(--radius-lg); }
+    .controls-label { font-size:12px; color:var(--gray-400); flex:1; }
+    .ctrl-btn { padding:6px 14px; border-radius:var(--radius-md); font-size:12px; font-weight:600; border:none; cursor:pointer; }
+    .ctrl-btn-print { background:var(--teal-800); color:white; }
+    .ctrl-btn-clear { background:white; color:#ef4444; border:1.5px solid #fca5a5; }
+    .answer-cell-editable { background:var(--blue-50,#f0f9ff) !important; cursor:text; outline:none; }
+    .answer-cell-editable:empty:before { content:"Click to enter..."; color:#94a3b8; font-style:italic; pointer-events:none; }
+
+    /* ── Added per site-wide handover (26 Sep 2026) ─────────────────────────── */
+    .answer-box img { max-width:100%; height:auto; }
+    .cell-answer { outline:none; background:#f8faff; min-height:36px; }
+    .cell-answer:focus { box-shadow:inset 0 0 0 2px var(--teal-400); background:white; }
+    .data-table tr:nth-child(even) td.cell-answer { background:#f8faff; }
+    .task-download-row { background:var(--gray-50); border-top:1px solid var(--gray-200); padding:9px 20px; text-align:right; }
+    .task-download-btn { display:inline-flex; align-items:center; gap:6px; background:white; border:1.2px solid var(--teal-400); color:var(--teal-800); font-size:10px; font-weight:700; padding:7px 12px; border-radius:999px; cursor:pointer; transition:background .15s; }
+    .task-download-btn:hover { background:var(--teal-50); }
+    .task-download-btn:disabled { opacity:.6; cursor:wait; }
+    /* Specification tables in the challenges */
+    .spec-table { width:100%; border-collapse:collapse; margin:14px 0 20px; font-size:13px; }
+    .spec-table th { background:transparent; padding:8px 6px 8px 0; width:32px; vertical-align:top; }
+    .spec-table td { padding:8px 12px; border-bottom:1px solid var(--gray-200); color:var(--gray-600); vertical-align:top; }
+    .data-badge { display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:50%; background:var(--teal-50); color:var(--teal-800); border:1px solid var(--teal-100); font-size:11px; font-weight:700; }
+    .ctrl-btn-download-all { background:#eef2ff; color:#4338ca; }
+    .ctrl-btn-download-all:hover { background:#e0e7ff; }
+
+    /* Table of contents: floating button + slide-out panel */
+    .toc-fab { position:fixed; right:24px; bottom:76px; z-index:999999; display:flex; align-items:center; justify-content:center; gap:8px; width:120px; box-sizing:border-box; background:#c2410c; color:white; border:none; border-radius:999px; padding:12px 14px; font-size:13px; font-weight:700; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.25); }
+    .toc-fab:hover { background:#9a3412; }
+    .toc-overlay { display:none; position:fixed; inset:0; background:rgba(15,23,42,.45); z-index:999997; }
+    .toc-overlay.open { display:block; }
+    .toc-panel { position:fixed; top:0; right:-340px; width:320px; max-width:85vw; height:100%; background:white; z-index:999998; box-shadow:-8px 0 30px rgba(0,0,0,.2); transition:right .25s ease; display:flex; flex-direction:column; }
+    .toc-panel.open { right:0; }
+    .toc-panel-header { padding:18px 20px 14px; border-bottom:1px solid var(--gray-200); display:flex; align-items:center; justify-content:space-between; }
+    .toc-panel-header h3 { margin:0; font-size:16px; color:var(--teal-800); }
+    .toc-panel-close { background:none; border:none; font-size:22px; line-height:1; color:var(--gray-400); cursor:pointer; padding:4px 6px; }
+    .toc-panel-close:hover { color:var(--gray-700); }
+    .toc-list { overflow-y:auto; padding:8px 0 20px; }
+    .toc-list a { display:block; padding:10px 20px; font-size:14px; color:var(--gray-700); text-decoration:none; border-left:3px solid transparent; }
+    .toc-list a:hover { background:var(--teal-50); color:var(--teal-800); }
+    .toc-list a.toc-active { border-left-color:var(--teal-500,var(--teal-600)); background:var(--teal-50); color:var(--teal-800); font-weight:700; }
+    .toc-list a.toc-sub { padding-left:36px; font-size:13px; color:var(--gray-500); }
+
+    /* Pupil name: floating button + small popup */
+    .name-fab { position:fixed; right:24px; bottom:132px; z-index:999999; display:flex; align-items:center; justify-content:center; gap:8px; width:120px; box-sizing:border-box; background:#4f46e5; color:white; border:none; border-radius:999px; padding:12px 14px; font-size:13px; font-weight:700; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.25); overflow:hidden; }
+    .name-fab-icon { font-size:14px; line-height:1; flex-shrink:0; }
+    #nameFabLabel { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:78px; text-align:left; }
+    .name-fab:hover { background:#3730a3; }
+    .name-overlay { display:none; position:fixed; inset:0; background:rgba(15,23,42,.45); z-index:999997; align-items:center; justify-content:center; padding:20px; }
+    .name-overlay.open { display:flex; }
+    .name-panel { background:white; border-radius:14px; max-width:360px; width:100%; padding:24px 24px 22px; box-shadow:0 20px 60px rgba(0,0,0,.35); position:relative; }
+    .name-panel-close { position:absolute; top:10px; right:12px; background:none; border:none; font-size:22px; line-height:1; color:var(--gray-400); cursor:pointer; padding:4px 6px; }
+    .name-panel-close:hover { color:var(--gray-700); }
+    .name-panel h3 { margin:0 0 8px; font-size:16px; color:#4338ca; }
+    .name-panel p { margin:0 0 14px; font-size:13px; line-height:1.5; color:var(--gray-600); }
+    .name-panel input { width:100%; box-sizing:border-box; padding:10px 12px; border:1.5px solid var(--gray-200); border-radius:8px; font-size:14px; margin-bottom:12px; }
+    .name-panel input:focus { outline:none; border-color:#4338ca; }
+    .name-panel-save { width:100%; background:#4338ca; color:white; border:none; border-radius:8px; padding:10px; font-size:14px; font-weight:700; cursor:pointer; }
+    .name-panel-save:hover { background:#3730a3; }
+    .name-panel-saved-msg { font-size:12px; color:#16a34a; margin-top:8px; text-align:center; display:none; }
+    .name-panel-saved-msg.show { display:block; }
+
+    @media print {
+      .topbar,.sidebar,.footer,.controls-bar,.storage-status,.saved-indicator,.toc-fab,.toc-panel,.toc-overlay,.name-fab,.name-overlay,.task-download-row,.page-nav,.exemplar-thumb,.exemplar-modal { display:none!important; }
+      .layout { display:block!important; }
+      .main { margin:0!important; padding:0!important; }
+      .answer-box { border:1.5px solid #94a3b8!important; background:white!important; }
+      .cell-answer { background:white!important; }
+    }
+    .graph-btn { display:inline-flex; align-items:center; gap:6px; background:#c2410c; color:white; border:none; border-radius:999px; padding:8px 14px; font-size:12.5px; font-weight:700; cursor:pointer; font-family:inherit; }
+    .graph-btn:hover { background:#9a3412; }
+    .sym-wrap { display:flex; gap:8px; align-items:flex-start; }
+    .sym-wrap .answer-box { flex:1; min-width:0; align-self:stretch; }
+    .sym-bar { flex-shrink:0; display:flex; flex-direction:column; gap:4px; align-items:stretch; }
+    .sym-bar.two-col { display:grid; grid-template-columns:1fr 1fr; align-content:start; }
+    .sym-bar.two-col .sym-title { grid-column:1/-1; text-align:center; }
+    .sym-btn sub { font-size:9px; }
+    .sym-title { font-size:9px; font-weight:700; color:var(--teal-600); text-transform:uppercase; letter-spacing:.4px; }
+    .sym-btn { font:inherit; font-size:13px; line-height:1; min-width:30px; height:26px; padding:0 5px; white-space:nowrap; border:1px solid var(--gray-200); border-radius:6px; background:white; color:var(--gray-900); cursor:pointer; }
+    .sym-btn:hover { background:var(--teal-50); border-color:var(--teal-400); }
+    @media (max-width:640px) { .sym-wrap { flex-direction:column; align-items:stretch; } .sym-bar, .sym-bar.two-col { display:flex; flex-direction:row; flex-wrap:wrap; justify-content:flex-end; } }
+    @media print { .sym-bar { display:none!important; } }
+    @media print { .graph-btn { display:none!important; } }
+      /* Pin table */
+    .pin-table { width:100%; border-collapse:collapse; margin:14px 0 20px; font-size:13px; }
+    .pin-table th { background:var(--teal-800); color:white; padding:8px 12px; text-align:left; }
+    .pin-table td { padding:8px 12px; border-bottom:1px solid var(--gray-200); color:var(--gray-600); }
+    .pin-table tr:nth-child(even) td { background:var(--gray-50); }
+    .pin-in { color:#0369a1; font-weight:700; }
+    .pin-out { color:#15803d; font-weight:700; }
+
+    /* Comparison cards */
+    .compare-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:16px 0; }
+    .compare-card { background:white; border:1px solid var(--gray-200); border-radius:10px; overflow:hidden; }
+    .compare-card-header { padding:10px 14px; font-size:13px; font-weight:700; color:white; }
+    .compare-card-body { padding:12px 14px; font-size:13px; color:var(--gray-600); line-height:1.6; }
+    .compare-card-body li { margin-bottom:4px; }
+
+    /* Spec box — for written specifications */
+    .spec-box { background:#f0fdf4; border:2px solid #86efac; border-radius:8px; padding:14px 16px; margin:14px 0; }
+    .spec-box-title { font-size:12px; font-weight:700; color:#15803d; text-transform:uppercase; letter-spacing:.5px; margin-bottom:8px; }
+    .spec-box ol, .spec-box ul { margin:0; padding-left:20px; }
+    .spec-box li { font-size:13px; color:#166534; line-height:1.7; margin-bottom:2px; }
+
+    .code-pair { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:14px 0 6px; }
+    .code-col { min-width:0; }
+    .code-head { font-size:11px; font-weight:700; color:var(--teal-600); text-transform:uppercase; letter-spacing:.5px; margin-bottom:4px; }
+    .code-block { background:#0f172a; color:#e2e8f0; padding:12px 14px; border-radius:8px; font-size:12.5px; line-height:1.55; overflow-x:auto; margin:0; font-family:Consolas,Menlo,'Courier New',monospace; white-space:pre; }
+    .code-block .fault { color:#fca5a5; font-weight:700; text-decoration:underline; }
+    .code-note { font-size:12px; color:var(--gray-500); margin:2px 0 14px; }
+    @media (max-width:700px) { .code-pair { grid-template-columns:1fr; } }
+    .cmd-table td:first-child { font-weight:600; color:var(--gray-900); }
+    .cmd-table code, .notes-p code, .notes-ul code, .task-q code, .key-point code { background:var(--gray-50); border:1px solid var(--gray-200); border-radius:4px; padding:0 4px; font-size:12.5px; }
+    .fig { margin:16px 0 18px; text-align:center; }
+    .fig-cap { font-size:12px; color:var(--gray-500); margin-top:6px; }
+    .fig-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; align-items:end; margin:14px 0; }
+    .beyond { border:2px dashed var(--gray-200); border-radius:12px; padding:14px 18px; margin:22px 0; background:#fcfcfd; }
+    .beyond-title { font-size:12px; font-weight:700; color:#7c3aed; text-transform:uppercase; letter-spacing:.5px; margin-bottom:6px; }
+    .exam-tip { background:#eef2ff; border-left:4px solid #6366f1; border-radius:0 8px 8px 0; padding:12px 16px; margin:14px 0; font-size:14px; color:#3730a3; }
+    .exam-tip strong { color:#312e81; }
+    .marks { float:right; font-weight:700; color:var(--gray-500); font-size:12px; }
+    .ea-lab { background:white; border:2px solid var(--teal-100); border-radius:12px; padding:14px 16px; margin:18px 0; }
+    .ea-head { font-weight:700; color:var(--teal-800); margin-bottom:10px; }
+    .ea-controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:8px 16px; font-size:13px; color:var(--gray-700); }
+    .ea-controls label { display:flex; flex-direction:column; gap:3px; font-weight:600; }
+    .ea-controls input, .ea-controls select { font:inherit; font-weight:400; padding:6px 8px; border:1.5px solid var(--gray-200); border-radius:6px; }
+    .ea-read { font-size:13px; color:var(--teal-800); margin-top:4px; }
+    @media print { .ea-lab { display:none!important; } }
+    .fig-row .fig{margin:6px 0;}
+  
+
+    .sqrt{display:inline-flex;align-items:flex-start;white-space:nowrap}.sqrt-sign{font-size:1.15em;line-height:1}.sqrt-in{border-top:1.6px solid currentColor;padding:1px 2px 0 3px;margin-top:2px;line-height:1.25}
+    .sqrt:has(.frac) .sqrt-sign{font-size:2em;font-weight:300;line-height:1.05}
+    .task-intro{font-size:14px;color:var(--gray-600);line-height:1.7;margin-bottom:14px}
+    .formula .frac{margin:0 6px} .notes-ul a,.notes-ol a,.notes-p a,.key-point a,.task-q a{color:var(--teal-600)}
+    .lab-svg{background:#fff} .ea-controls output{font-weight:700;color:var(--teal-800);font-size:12.5px} .ea-controls input[type=range]{border:0;accent-color:#0f766e}
+    .data-table td svg{margin:0 0 4px!important} .fig svg{height:auto}
+    .notes-p sub,.notes-p sup,.formula sub,.formula sup,.task-q sub,.task-q sup,.step-content sub,.step-content sup,.data-table sub,.data-table sup{line-height:0}
+    .fig .code-block{text-align:left} .data-table a{color:var(--teal-600)} .table-scroll{overflow-x:auto}
+    .ess-model .ans-fig{max-width:560px;margin:8px 0}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../../../index.html" class="logo"><div class="logo-mark"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10h12M10 4v12M4 4l12 12M16 4L4 16" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></div><div class="logo-text"><span class="logo-title">Engineering Science Scotland</span><span class="logo-sub">Resource Hub</span></div></a><div class="level-tabs"><a href="../../../n5/index.html" class="level-tab" data-level="n5">National 5</a><a href="../../../higher/index.html" class="level-tab" data-level="higher">Higher</a><a href="../../../ah/index.html" class="level-tab" data-level="ah">Advanced Higher</a></div><div class="topbar-right"><a href="../../../teacher/login.html" class="teacher-btn"><svg viewBox="0 0 16 16" fill="none"><rect x="3" y="7" width="10" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Teacher area</a></div></nav>
+<div class="layout">
+  <nav class="sidebar" id="sidebar"></nav>
+  <div class="main">
+    <div class="hero" id="top" style="position:relative;">
+      <div style="position:absolute;top:14px;right:20px;font-size:11px;color:#94a3b8;">Last updated: 29 December 2026, 15:59</div>
+      <div class="hero-label">Advanced Higher (trial) &middot; Engineering Project Management</div>
+      <h1 class="hero-title">&#x1F9EE; Systems, Energy and Calculations &mdash; Course Notes</h1>
+      <p class="hero-sub">Complex systems, energy audits with costs, and the mathematics you need for the rest of the course</p>
+      <div class="breadcrumb"><a href="../../../index.html">Home</a> &rsaquo; <a href="../index.html">Advanced Higher (trial)</a> &rsaquo; <a href="index.html">Systems, Energy and Calculations</a> &rsaquo; <span>Course notes</span></div>
+    </div>
+    <div class="content">
+    <div class="notes-wrap">
+      <a href="index.html" class="back-link">&larr; Back to Systems, Energy and Calculations</a>
+      <div class="key-point"><strong>These notes build on Higher.</strong> At Advanced Higher you are expected to be confident with everything in the <a href="../../../higher/contexts/energy-efficiency/course-notes.html">Higher Systems Approach and Energy and Efficiency notes</a>. Section 1 lists what you need, with links back to the right place. If any of it feels unfamiliar, go back to the Higher notes first.</div>
+      <hr class="divider">
+
+<h1 class="notes-h1" id="section-1">Section 1: What You Should Already Know</h1>
+<p class="notes-p">Three course themes run through every part of Advanced Higher: the systems approach, energy and efficiency, and calculations. This topic brings them together. You should already be able to:</p>
+<ul class="notes-ul"><li>draw system, sub-system and control diagrams, and describe open-loop, two-state and proportional control (<a href="../../../higher/contexts/systems-approach/course-notes.html">Higher Systems Approach</a>)</li><li>use E<sub>w</sub> = Fd, E<sub>p</sub> = mgh, E<sub>k</sub> = ½mv<sup>2</sup>, E<sub>e</sub> = VIt, E<sub>h</sub> = cmΔT, P = <span class="frac"><span class="frac-n">E</span><span class="frac-d">t</span></span> and P = Fv (<a href="../../../higher/contexts/energy-efficiency/course-notes.html#section-1">Higher Energy, Section 1</a>)</li><li>carry out an energy audit and combine two or three formulae (<a href="../../../higher/contexts/energy-efficiency/course-notes.html#section-2">Higher Energy, Sections 2 to 4</a>)</li></ul>
+<div class="key-point"><strong>What is new at Advanced Higher?</strong> The formulae hardly change. The situations are more complex, several efficiencies act in a chain, engineering decisions depend on cost, and the mathematics now includes quadratics, simultaneous equations and calculus.</div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-2">Section 2: Analysing Complex Systems</h1>
+<p class="notes-p">At Advanced Higher a single product may contain several control loops, working together with sequences of actions. It helps to ask of each part: what makes it change?</p>
+<div style="overflow-x:auto;"><div class="table-scroll"><table class="data-table cmd-table"><tr><th>Type of system</th><th>What makes it move to the next action</th><th>Example</th></tr><tr><td><strong>Time-based</strong></td><td>A set time has passed</td><td>A traffic signal that gives 30 s to each road; a greenhouse mister that runs for 10 s every hour</td></tr><tr><td><strong>Event-based</strong></td><td>Something happens: a sensor or switch changes state</td><td>A lift that moves when a button is pressed and stops when it reaches the floor</td></tr><tr><td><strong>Both</strong></td><td>An event, but with a time limit or delay</td><td>Automatic doors that open when a person is detected and close 5 s after the last detection</td></tr></table></div></div>
+<p class="notes-p">A <strong>sub-system diagram</strong> shows what each part does and how the signals pass between the parts. A <strong>control diagram</strong> shows how feedback is used. Draw both when you analyse a complex system: the first tells you what to build, the second tells you how it will behave.</p>
+<figure class="fig"><svg viewBox="0 0 720 230" role="img" aria-label="Control diagram for a tank-filling system with proportional, event and time control" style="width:100%;max-width:720px;display:block;margin:0 auto;background:#fff;" font-family="Arial,Helvetica,sans-serif"><rect x="10.0" y="30.0" width="104.0" height="40.0" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="62.0" y="47.5" font-size="11.5" fill="#1e293b" text-anchor="middle">set level</text><text x="62.0" y="60.5" font-size="11.5" fill="#1e293b" text-anchor="middle">(potentiometer)</text><rect x="10.0" y="150.0" width="104.0" height="40.0" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="62.0" y="174.0" font-size="11.5" fill="#1e293b" text-anchor="middle">level sensor</text><circle cx="168.0" cy="50.0" r="15" fill="#fff" stroke="#1e293b" stroke-width="2"/><text x="168.0" y="45.0" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="700">+</text><text x="166.0" y="62.0" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="700">−</text><line x1="114.0" y1="50.0" x2="145.8" y2="50.0" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><polygon points="153.0,50.0 144.6,53.3 144.6,46.7" fill="#1e293b"/><rect x="214.0" y="30.0" width="96.0" height="40.0" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="262.0" y="54.0" font-size="11.5" fill="#1e293b" text-anchor="middle">ADC</text><line x1="183.0" y1="50.0" x2="206.8" y2="50.0" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><polygon points="214.0,50.0 205.6,53.3 205.6,46.7" fill="#1e293b"/><rect x="334.0" y="30.0" width="96.0" height="40.0" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="382.0" y="47.5" font-size="11.5" fill="#1e293b" text-anchor="middle">micro-</text><text x="382.0" y="60.5" font-size="11.5" fill="#1e293b" text-anchor="middle">controller</text><line x1="310.0" y1="50.0" x2="326.8" y2="50.0" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><polygon points="334.0,50.0 325.6,53.3 325.6,46.7" fill="#1e293b"/><rect x="454.0" y="30.0" width="96.0" height="40.0" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="502.0" y="54.0" font-size="11.5" fill="#1e293b" text-anchor="middle">PWM driver</text><line x1="430.0" y1="50.0" x2="446.8" y2="50.0" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><polygon points="454.0,50.0 445.6,53.3 445.6,46.7" fill="#1e293b"/><rect x="574.0" y="30.0" width="96.0" height="40.0" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="622.0" y="54.0" font-size="11.5" fill="#1e293b" text-anchor="middle">pump</text><line x1="550.0" y1="50.0" x2="566.8" y2="50.0" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><polygon points="574.0,50.0 565.6,53.3 565.6,46.7" fill="#1e293b"/><line x1="670.0" y1="50.0" x2="704.8" y2="50.0" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><polygon points="712.0,50.0 703.6,53.3 703.6,46.7" fill="#1e293b"/><text x="690.0" y="42.0" font-size="11.5" fill="#64748b" text-anchor="middle">flow</text><rect x="334.0" y="110.0" width="96.0" height="40.0" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="382.0" y="127.5" font-size="11.5" fill="#1e293b" text-anchor="middle">float switch</text><text x="382.0" y="140.5" font-size="11.5" fill="#1e293b" text-anchor="middle">(event)</text><line x1="382.0" y1="110.0" x2="382.0" y2="78.2" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><polygon points="382.0,71.0 385.3,79.4 378.7,79.4" fill="#1e293b"/><rect x="454.0" y="110.0" width="96.0" height="40.0" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="502.0" y="127.5" font-size="11.5" fill="#1e293b" text-anchor="middle">timer</text><text x="502.0" y="140.5" font-size="11.5" fill="#1e293b" text-anchor="middle">(time)</text><path d="M 502 110 L 502 90 L 412 90 L 412 73" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="412.0" y1="86.0" x2="412.0" y2="78.2" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><polygon points="412.0,71.0 415.3,79.4 408.7,79.4" fill="#1e293b"/><path d="M 690 50 L 690 170 L 114 170" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="140.0" y1="170.0" x2="122.2" y2="170.0" stroke="#64748b" stroke-width="2.2" stroke-linecap="round"/><polygon points="115.0,170.0 123.4,166.7 123.4,173.3" fill="#64748b"/><path d="M 62 150 L 62 128 L 168 128 L 168 72" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="168.0" y1="90.0" x2="168.0" y2="73.2" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><polygon points="168.0,66.0 171.3,74.4 164.7,74.4" fill="#1e293b"/><text x="400.0" y="186.0" font-size="11.5" fill="#64748b" text-anchor="middle">feedback: water level</text></svg><figcaption class="fig-cap">Water-tower control. The pump speed is proportional to the error; the float switch (an event) and the timer (a time limit) both stop the pump if something goes wrong</figcaption></figure>
+<div class="assignment" id="assignment-task1"><div class="assignment-header"><div class="assignment-title">&#x270F;&#xFE0F; Task 1 &mdash; Complex systems</div></div><div class="assignment-body"><div class="task-item"><div class="task-q">a) State whether each action is time-based, event-based or both: (i) a washing machine drum spins for 6 minutes; (ii) a car park barrier rises when a ticket is read; (iii) a hand dryer runs until 3 s after the hands are removed. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-systems-energy-task1a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-systems-energy-task1a" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">b) In the water-tower diagram, explain why a float switch and a timer are used as well as the level sensor. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-systems-energy-task1b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-systems-energy-task1b" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">c) An automatic ferry gangway lowers when a ferry is detected, follows the deck up and down as the tide changes, and lifts 2 minutes after the last passenger. Draw a sub-system diagram for the gangway, and identify one time-based and one event-based action. <span class="marks">5</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-systems-energy-task1c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-systems-energy-task1c" data-placeholder="Show your working..." style="min-height:100px;"></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-task1', 'Task 1 — Complex systems')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-3">Section 3: Energy Audits and Cost Decisions</h1>
+<p class="notes-p">An energy audit tells you where the energy goes. A decision about whether to improve a system also depends on <strong>cost</strong>. Two quantities are used most often:</p>
+<div class="formula-box"><div class="formula">cost of energy = energy (kWh) × price per kWh</div><div class="formula-sub">1 kWh = 1000 W × 3600 s = 3.6 MJ</div></div>
+<div class="formula-box"><div class="formula">payback time = <span class="frac"><span class="frac-n">cost of the improvement</span><span class="frac-d">saving per year</span></span></div></div>
+<div class="worked-example"><div class="worked-example-title">Worked example &mdash; replacing a pump motor</div><p class="notes-p">A water company runs a pump that needs a mechanical input of 5.5 kW for 6200 hours a year. The existing motor is 84% efficient. A new motor, 93% efficient, costs £980 to buy and fit. Electricity costs 24p per kWh. Should the motor be replaced?</p><div class="step"><div class="step-num">1</div><div class="step-content">Electrical power now: P<sub>in</sub> = <span class="frac"><span class="frac-n">P<sub>out</sub></span><span class="frac-d">η</span></span> = <span class="frac"><span class="frac-n">5500</span><span class="frac-d">0.84</span></span> = 6547.62… W</div></div><div class="step"><div class="step-num">2</div><div class="step-content">With the new motor: P<sub>in</sub> = <span class="frac"><span class="frac-n">5500</span><span class="frac-d">0.93</span></span> = 5913.98… W</div></div><div class="step"><div class="step-num">3</div><div class="step-content">Energy saved each year = <span class="frac"><span class="frac-n">(6547.62… − 5913.98…)</span><span class="frac-d">1000</span></span> × 6200 = 3928.57… kWh</div></div><div class="step"><div class="step-num">4</div><div class="step-content">Money saved each year = 3928.57… × 0.24 = £942.86</div></div><div class="step"><div class="step-num">5</div><div class="step-content">Payback time = <span class="frac"><span class="frac-n">980</span><span class="frac-d">942.86</span></span> = <strong>1.0 years</strong>. The motor should last far longer than this, so replacing it is worthwhile. It also reduces the demand on the grid.</div></div></div>
+<div class="exam-tip"><strong>Exam tip.</strong> When a question asks you to justify a decision, finish with a sentence that uses your numbers: “The payback time of 1.0 years is much shorter than the 15-year life of the motor, so…”. A calculation on its own does not justify anything.</div>
+<div class="assignment" id="assignment-task2"><div class="assignment-header"><div class="assignment-title">&#x270F;&#xFE0F; Task 2 &mdash; Audits and costs</div></div><div class="assignment-body"><div class="task-item"><div class="task-q">a) A sports hall has sixty 58 W lamps which are replaced by 22 W LED lamps giving the same light. The lamps are on for 3000 hours a year. Calculate the energy saved in a year, in kWh. <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-systems-energy-task2a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-systems-energy-task2a" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">b) The LED lamps cost £2900 to buy and fit, and electricity costs 26p per kWh. Calculate the payback time. <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-systems-energy-task2b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-systems-energy-task2b" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">c) The old lamps also warmed the hall. Explain how this affects the decision, and suggest what the engineer should do. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-systems-energy-task2c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-systems-energy-task2c" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">d) Two heat pumps deliver the same heat. Pump X costs £7200 and uses 3900 kWh a year. Pump Y costs £9100 and uses 3100 kWh a year. Electricity costs 25p per kWh. Calculate the total cost of each over 12 years and recommend one. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-systems-energy-task2d"></span></div><div class="answer-box" contenteditable="true" data-key="ah-systems-energy-task2d" data-placeholder="Show your working..." style="min-height:100px;"></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-task2', 'Task 2 — Audits and costs')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-4">Section 4: Efficiency Chains and Combined Formulae</h1>
+<p class="notes-p">When energy passes through several sub-systems, the overall efficiency is the <strong>product</strong> of the individual efficiencies. Never add them or take an average.</p>
+<div class="formula-box"><div class="formula">η<sub>overall</sub> = η<sub>1</sub> × η<sub>2</sub> × η<sub>3</sub> …</div></div>
+<div class="worked-example"><div class="worked-example-title">Worked example &mdash; pumped storage</div><p class="notes-p">A pumped-storage scheme raises 1.6 × 10<sup>6</sup> kg of water through 290 m overnight. The motor and pump together are 88% efficient, and 0.70% of the energy given to the water is lost in the pipes on the way up. On the way down, 0.90% is lost in the pipes, and the turbine and generator together are 91% efficient. Calculate the electrical energy used, the electrical energy returned, and the overall efficiency.</p><figure class="fig"><svg viewBox="0 0 734 106" role="img" aria-label="Block diagram: motor and pump to pipes up to upper reservoir to pipes down to turbine and generator" style="width:100%;max-width:720px;display:block;margin:0 auto;background:#fff;" font-family="Arial,Helvetica,sans-serif"><line x1="6.0" y1="53.0" x2="72.8" y2="53.0" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><polygon points="80.0,53.0 71.6,56.3 71.6,49.7" fill="#1e293b"/><text x="4.0" y="45.0" font-size="11.5" fill="#64748b" text-anchor="start">E<tspan dy="4" font-size="75%">in</tspan><tspan dy="-4">&#8203;</tspan></text><rect x="80.0" y="30.0" width="94.0" height="46.0" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="127.0" y="50.0" font-size="12" fill="#1e293b" text-anchor="middle">motor</text><text x="127.0" y="64.0" font-size="12" fill="#1e293b" text-anchor="middle">and pump</text><line x1="174.0" y1="53.0" x2="192.8" y2="53.0" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><polygon points="200.0,53.0 191.6,56.3 191.6,49.7" fill="#1e293b"/><rect x="200.0" y="30.0" width="94.0" height="46.0" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="247.0" y="57.0" font-size="12" fill="#1e293b" text-anchor="middle">pipes up</text><line x1="294.0" y1="53.0" x2="312.8" y2="53.0" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><polygon points="320.0,53.0 311.6,56.3 311.6,49.7" fill="#1e293b"/><rect x="320.0" y="30.0" width="94.0" height="46.0" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="367.0" y="50.0" font-size="12" fill="#1e293b" text-anchor="middle">upper</text><text x="367.0" y="64.0" font-size="12" fill="#1e293b" text-anchor="middle">reservoir</text><line x1="414.0" y1="53.0" x2="432.8" y2="53.0" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><polygon points="440.0,53.0 431.6,56.3 431.6,49.7" fill="#1e293b"/><rect x="440.0" y="30.0" width="94.0" height="46.0" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="487.0" y="57.0" font-size="12" fill="#1e293b" text-anchor="middle">pipes down</text><line x1="534.0" y1="53.0" x2="552.8" y2="53.0" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><polygon points="560.0,53.0 551.6,56.3 551.6,49.7" fill="#1e293b"/><rect x="560.0" y="30.0" width="94.0" height="46.0" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="607.0" y="50.0" font-size="12" fill="#1e293b" text-anchor="middle">turbine and</text><text x="607.0" y="64.0" font-size="12" fill="#1e293b" text-anchor="middle">generator</text><line x1="654.0" y1="53.0" x2="706.8" y2="53.0" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><polygon points="714.0,53.0 705.6,56.3 705.6,49.7" fill="#1e293b"/><text x="662.0" y="45.0" font-size="11.5" fill="#64748b" text-anchor="start">E<tspan dy="4" font-size="75%">out</tspan><tspan dy="-4">&#8203;</tspan></text></svg></figure><div class="step"><div class="step-num">1</div><div class="step-content">Potential energy stored: E<sub>p</sub> = mgh = 1.6 × 10<sup>6</sup> × 9.8 × 290 = 4.5472 GJ</div></div><div class="step"><div class="step-num">2</div><div class="step-content">Pumping: η = 0.88 × 0.993 = 0.87384, so E<sub>in</sub> = <span class="frac"><span class="frac-n">4.5472</span><span class="frac-d">0.87384</span></span> = 5.2037… GJ</div></div><div class="step"><div class="step-num">3</div><div class="step-content">Generating: η = 0.991 × 0.91 = 0.90181, so E<sub>out</sub> = 4.5472 × 0.90181 = 4.10071… GJ</div></div><div class="step"><div class="step-num">4</div><div class="step-content">Overall: η = 0.88 × 0.993 × 0.991 × 0.91 = 0.788038…, so <strong>η = 79%</strong>. About a fifth of the energy is lost, but the scheme can supply power at the moment it is most needed.</div></div></div>
+<p class="notes-p">Problems at this level often mix energy (joules) with power (watts), and give you data in the form of a rate, such as litres per minute or metres per second. A reliable method:</p>
+<ol class="notes-ol"><li>Sketch the energy flow and mark the efficiency of each step.</li><li>Decide whether to work with energy over a stated time, or with energy per second (power). Do not mix them.</li><li>Work <strong>with</strong> the flow by multiplying by η, and <strong>against</strong> the flow by dividing by η.</li><li>Convert every quantity to its base unit before substituting.</li></ol>
+<h2 class="notes-h2">Rates of flow, ratios and energy per unit</h2>
+<p class="notes-p">Three ideas turn a long problem into a short one:</p>
+<ul class="notes-ul"><li><strong>Flow:</strong> if m is the mass <strong>each second</strong>, then mcΔT is a power in watts. Divide kg min<sup>−1</sup> by 60 first.</li><li><strong>Heat balance:</strong> in a heat exchanger, heat lost by the hot fluid = heat gained by the cold fluid. If you are given the <em>ratio</em> of two values, the actual values often cancel.</li><li><strong>Per unit:</strong> if no energy is given, start with 1 unit and multiply along the chain.</li></ul>
+<div class="worked-example"><div class="worked-example-title">Worked example &mdash; a heat exchanger in a distillery</div><p class="notes-p">Hot liquid leaves a still at 2.4 kg min<sup>−1</sup> and is cooled from 78 °C to 31 °C. It heats water from 12 °C to 52 °C. The specific heat capacity of the liquid is 0.55 times that of water. Calculate the mass of water that flows each second.</p><div class="step"><div class="step-num">1</div><div class="step-content">m<sub>hot</sub> = <span class="frac"><span class="frac-n">2.4</span><span class="frac-d">60</span></span> = 0.040 kg s<sup>−1</sup></div></div><div class="step"><div class="step-num">2</div><div class="step-content">(mcΔT)<sub>hot</sub> = (mcΔT)<sub>cold</sub>, and c<sub>hot</sub> = 0.55c<sub>water</sub></div></div><div class="step"><div class="step-num">3</div><div class="step-content">0.040 × 0.55c × (78 − 31) = m × c × (52 − 12). The c cancels.</div></div><div class="step"><div class="step-num">4</div><div class="step-content">m = <span class="frac"><span class="frac-n">0.040 × 0.55 × 47</span><span class="frac-d">40</span></span> = 0.02585 = <strong>26 × 10<sup>−3</sup> kg s<sup>−1</sup></strong></div></div></div>
+<div class="assignment" id="assignment-task3"><div class="assignment-header"><div class="assignment-title">&#x270F;&#xFE0F; Task 3 &mdash; Efficiency chains</div></div><div class="assignment-body"><div class="task-item"><div class="task-q">a) Two systems convert fuel to motion. System P has stages with efficiencies 0.62, 0.93 and 0.91. System Q has stages with efficiencies 0.58 and 0.96. Show by calculation which is the more efficient overall. <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-systems-energy-task3a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-systems-energy-task3a" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">b) An electric car of mass 1450 kg slows from 24 ms<sup>−1</sup> to 11 ms<sup>−1</sup>. Regenerative braking returns 62% of the kinetic energy lost to the battery. Calculate the energy returned. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-systems-energy-task3b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-systems-energy-task3b" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">c) A fire pump lifts 85 litres of water per minute through 9.5 m and sends it out of a nozzle at 18 ms<sup>−1</sup>. The pump is 71% efficient and is driven by a motor that is 88% efficient. Calculate the electrical power needed. (1 litre of water has a mass of 1 kg.) <span class="marks">5</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-systems-energy-task3c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-systems-energy-task3c" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">d) State two energy losses that the calculation in part c) does not include. <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-systems-energy-task3d"></span></div><div class="answer-box" contenteditable="true" data-key="ah-systems-energy-task3d" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">e) An energy store raises a heavy weight up a tower with a motor (94% efficient). When power is needed the weight falls and drives a generator (92% efficient). The cable and drum lose 4.0% of the energy on the way up and 4.0% on the way down. Calculate the energy returned for each 1.0 kWh stored. <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-systems-energy-task3e"></span></div><div class="answer-box" contenteditable="true" data-key="ah-systems-energy-task3e" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">f) A combined heat and power plant at a hospital takes in 14 MW of fuel and is 85% efficient overall. The ratio of useful heat to electricity is 9:5. Calculate the efficiency of the plant for generating electricity. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-systems-energy-task3f"></span></div><div class="answer-box" contenteditable="true" data-key="ah-systems-energy-task3f" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">g) A solar water heater has an area of 1.8 m<sup>2</sup>. Sunlight supplies 950 W m<sup>−2</sup> and the pump uses 40 W. The water flows at 0.032 kg s<sup>−1</sup> and its temperature rises by 7.5 °C. Compare its efficiency with a system of solar panels (21% efficient) that power an electric heater (99% efficient). <span class="marks">5</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-systems-energy-task3g"></span></div><div class="answer-box" contenteditable="true" data-key="ah-systems-energy-task3g" data-placeholder="Show your working..." style="min-height:100px;"></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-task3', 'Task 3 — Efficiency chains')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-5">Section 5: Units, Rounding and Engineering Notation</h1>
+<p class="notes-p">Every course report mentions the same problem: correct methods spoiled by units that are not <strong>consistent</strong>. Before you substitute, choose one set and convert everything to it.</p>
+<div style="overflow-x:auto;"><div class="table-scroll"><table class="data-table cmd-table"><tr><th>Topic</th><th>Work in</th><th>Convert</th></tr><tr><td>Beams</td><td>N and mm, so stress and E are in Nmm<sup>−2</sup></td><td>kNm to Nmm: × 10<sup>6</sup>; kNm<sup>−1</sup> to Nmm<sup>−1</sup>: × 1; E in kNmm<sup>−2</sup> to Nmm<sup>−2</sup>: × 10<sup>3</sup>; m to mm: × 10<sup>3</sup></td></tr><tr><td>Drives</td><td>N, m and revs sec<sup>−1</sup></td><td>mm to m: × 10<sup>−3</sup>; revs min<sup>−1</sup> to revs sec<sup>−1</sup>: divide by 60</td></tr><tr><td>Electronics</td><td>V, A and Ω, F and s</td><td>kΩ: × 10<sup>3</sup>; μF: × 10<sup>−6</sup>; nF: × 10<sup>−9</sup>; mA: × 10<sup>−3</sup></td></tr></table></div></div>
+<div class="key-point">A load of 14 kN per metre is <strong>14 N per millimetre</strong>: both the force and the length change by 1000, so the number stays the same. This is worth remembering for beam questions.</div>
+<p class="notes-p"><strong>Engineering notation</strong> uses powers of ten that are multiples of three, so that they match the prefixes in the data booklet. The ENG button on your calculator does this for you.</p>
+<div style="overflow-x:auto;"><div class="table-scroll"><table class="data-table cmd-table"><tr><th>Calculator</th><th>Standard form (Maths and Physics)</th><th>Engineering notation</th><th>Final answer</th></tr><tr><td>0.0000318</td><td>3.18 × 10<sup>−5</sup></td><td>31.8 × 10<sup>−6</sup></td><td>32 μF</td></tr><tr><td>2140000</td><td>2.14 × 10<sup>6</sup></td><td>2.14 × 10<sup>6</sup></td><td>2.1 MN</td></tr><tr><td>0.0874</td><td>8.74 × 10<sup>−2</sup></td><td>87.4 × 10<sup>−3</sup></td><td>87 mA</td></tr></table></div></div>
+<p class="notes-p">Do not round until the end. Then use the smallest number of significant figures in the data you were given. Marking instructions accept one figure fewer or two more.</p>
+<div class="assignment" id="assignment-task4"><div class="assignment-header"><div class="assignment-title">&#x270F;&#xFE0F; Task 4 &mdash; Units and notation</div></div><div class="assignment-body"><div class="task-item"><div class="task-q">a) Convert: (i) 3.6 kNm to Nmm; (ii) 196 kNmm<sup>−2</sup> to Nmm<sup>−2</sup>; (iii) 1450 revs min<sup>−1</sup> to revs sec<sup>−1</sup>; (iv) 22 nF to F, in engineering notation; (v) 7.5 kNm<sup>−1</sup> to Nmm<sup>−1</sup>. <span class="marks">5</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-systems-energy-task4a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-systems-energy-task4a" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">b) A student calculates a deflection as 0.000412 when working in metres. Write the answer in millimetres to 2 significant figures. <span class="marks">1</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-systems-energy-task4b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-systems-energy-task4b" data-placeholder="Type your answer..."></div></div><div class="task-item"><div class="task-q">c) Another student substitutes ω = 9 kNm<sup>−1</sup>, L = 2000 mm and E = 70 kNmm<sup>−2</sup> into a deflection formula. Explain what is wrong and state the values that should be used. <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-systems-energy-task4c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-systems-energy-task4c" data-placeholder="Show your working..."></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-task4', 'Task 4 — Units and notation')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-6">Section 6: Simultaneous Equations and Quadratics</h1>
+<p class="notes-p">Two unknowns need two independent equations. You will use this in <a href="../nodal-analysis/course-notes.html">nodal analysis</a> (two node voltages) and in <a href="../drive-systems/course-notes.html">drive systems</a> (two belt tensions). <strong>Substitution</strong> is best when one equation is simple; <strong>elimination</strong> when the coefficients can be matched.</p>
+<div class="worked-example"><div class="worked-example-title">Worked example &mdash; two belt tensions</div><p class="notes-p">A pulley of effective radius 65 mm transmits a torque of 26 Nm. The slack-side tension F<sub>2</sub> is 24% of the tight-side tension F<sub>1</sub>. Find both tensions.</p><div class="step"><div class="step-num">1</div><div class="step-content">From the torque: (F<sub>1</sub> − F<sub>2</sub>) × 0.065 = 26, so F<sub>1</sub> − F<sub>2</sub> = 400 … (1)</div></div><div class="step"><div class="step-num">2</div><div class="step-content">From the ratio: F<sub>2</sub> = 0.24F<sub>1</sub> … (2)</div></div><div class="step"><div class="step-num">3</div><div class="step-content">Substitute (2) into (1): F<sub>1</sub> − 0.24F<sub>1</sub> = 400, so 0.76F<sub>1</sub> = 400</div></div><div class="step"><div class="step-num">4</div><div class="step-content">F<sub>1</sub> = 526.316… N = <strong>530 N</strong> and F<sub>2</sub> = 0.24 × 526.316… = <strong>130 N</strong></div></div></div>
+<p class="notes-p"><strong>Quadratic equations</strong> appear when a quantity depends on the square of an unknown. The most common case is power lost in a cable, P = I<sup>2</sup>R. Arrange the equation as ax<sup>2</sup> + bx + c = 0 and use the formula from the data booklet:</p>
+<div class="formula-box"><div class="formula">x = <span class="frac"><span class="frac-n">−b ± <span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-in">b<sup>2</sup> − 4ac</span></span></span><span class="frac-d">2a</span></span></div></div>
+<div class="worked-example"><div class="worked-example-title">Worked example &mdash; a machine on a long cable</div><p class="notes-p">A machine on a farm needs 3.3 kW. It is connected to a 230 V supply by a cable of total resistance 0.65 Ω. Find the current.</p><div class="step"><div class="step-num">1</div><div class="step-content">Power from the supply = power to the machine + power lost in the cable: 230I = 3300 + 0.65I<sup>2</sup></div></div><div class="step"><div class="step-num">2</div><div class="step-content">Rearrange: 0.65I<sup>2</sup> − 230I + 3300 = 0, so a = 0.65, b = −230, c = 3300</div></div><div class="step"><div class="step-num">3</div><div class="step-content">I = <span class="frac"><span class="frac-n">230 ± <span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-in">230<sup>2</sup> − 4 × 0.65 × 3300</span></span></span><span class="frac-d">2 × 0.65</span></span>, giving I = 14.9822… A or I = 338.864… A</div></div><div class="step"><div class="step-num">4</div><div class="step-content"><strong>Choose the sensible root.</strong> 340 A would mean that almost all the power was lost in the cable. The answer is <strong>I = 15 A</strong>. (Ignoring the cable gives 14 A, a useful check.)</div></div></div>
+<div class="assignment" id="assignment-task5"><div class="assignment-header"><div class="assignment-title">&#x270F;&#xFE0F; Task 5 &mdash; Simultaneous and quadratic equations</div></div><div class="assignment-body"><div class="task-item"><div class="task-q">a) Solve 3V<sub>1</sub> − V<sub>2</sub> = 14 and −2V<sub>1</sub> + 5V<sub>2</sub> = 8. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-systems-energy-task5a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-systems-energy-task5a" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">b) A belt transmits 480 W to a pulley of effective diameter 90 mm running at 1200 revs min<sup>−1</sup>. The slack tension is 30% of the tight tension. Calculate both tensions. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-systems-energy-task5b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-systems-energy-task5b" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">c) A 230 V supply feeds a 2.6 kW load through a cable of total resistance 0.90 Ω. Form a quadratic equation and find the current. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-systems-energy-task5c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-systems-energy-task5c" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">d) Calculate the efficiency of the cable in part c). <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-systems-energy-task5d"></span></div><div class="answer-box" contenteditable="true" data-key="ah-systems-energy-task5d" data-placeholder="Show your working..."></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-task5', 'Task 5 — Simultaneous and quadratic equations')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-7">Section 7: Calculus in Engineering</h1>
+<p class="notes-p">You will only meet calculus in a few familiar places, and always with simple functions.</p>
+<div style="overflow-x:auto;"><div class="table-scroll"><table class="data-table cmd-table"><tr><th>Idea</th><th>What it tells you</th><th>Where you will use it</th></tr><tr><td>Differentiation: <span class="frac"><span class="frac-n">dy</span><span class="frac-d">dx</span></span></td><td>the <strong>gradient</strong> or rate of change</td><td>shear force is the rate of change of bending moment, F<sub>S</sub> = <span class="frac"><span class="frac-n">dM</span><span class="frac-d">dx</span></span></td></tr><tr><td>Setting <span class="frac"><span class="frac-n">dy</span><span class="frac-d">dx</span></span> = 0</td><td>where a quantity is a <strong>maximum</strong> or minimum</td><td>the position of the maximum bending moment; the best size for a component</td></tr><tr><td>Integration: ∫ y dx</td><td>the <strong>area</strong> under a graph; a running total</td><td>the output of an integrating amplifier; charge from current; energy from power</td></tr></table></div></div>
+<div class="worked-example"><div class="worked-example-title">Worked example &mdash; the largest gutter</div><p class="notes-p">A flat aluminium strip 300 mm wide is folded into an open channel with vertical sides of height x and a flat base. Find the height that gives the largest cross-sectional area.</p><div class="step"><div class="step-num">1</div><div class="step-content">Base = 300 − 2x, so the area is A = x(300 − 2x) = 300x − 2x<sup>2</sup></div></div><div class="step"><div class="step-num">2</div><div class="step-content">Differentiate: <span class="frac"><span class="frac-n">dA</span><span class="frac-d">dx</span></span> = 300 − 4x</div></div><div class="step"><div class="step-num">3</div><div class="step-content">At a maximum <span class="frac"><span class="frac-n">dA</span><span class="frac-d">dx</span></span> = 0, so 4x = 300 and <strong>x = 75 mm</strong></div></div><div class="step"><div class="step-num">4</div><div class="step-content">Check that it is a maximum: <span class="frac"><span class="frac-n">d<sup>2</sup>A</span><span class="frac-d">dx<sup>2</sup></span></span> = −4, which is less than zero. The area is 75 × 150 = 11 250 mm<sup>2</sup>.</div></div></div>
+<div class="assignment" id="assignment-task6"><div class="assignment-header"><div class="assignment-title">&#x270F;&#xFE0F; Task 6 &mdash; Calculus</div></div><div class="assignment-body"><div class="task-item"><div class="task-q">a) Differentiate M = 24x − 4.5x<sup>2</sup> and find the value of x where M is a maximum. Calculate the maximum value of M. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-systems-energy-task6a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-systems-energy-task6a" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">b) The power delivered by a source of 12 V with internal resistance 0.50 Ω is P = 12I − 0.50I<sup>2</sup>. Find the current for maximum power, and the maximum power. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-systems-energy-task6b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-systems-energy-task6b" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">c) A motor’s power rises steadily with time: P = 150t watts, where t is in seconds. Use integration to find the energy it uses in the first 8.0 s. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-systems-energy-task6c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-systems-energy-task6c" data-placeholder="Show your working..."></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-task6', 'Task 6 — Calculus')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-8">Section 8: Exam-Style Questions</h1>
+<p class="notes-p">Next, try real questions: <a href="../exam/index.html#bytopic">past paper questions by topic</a> lists the ones that match this topic.</p>
+<div class="assignment" id="assignment-x1"><div class="assignment-header"><div class="assignment-title">&#x1F4DD; Exam-style question 1 &mdash; Archimedes screw at a weir</div></div><div class="assignment-body"><div class="task-item"><div class="task-q">a) A community generates electricity from an Archimedes screw turbine. Every second, 1100 kg of water falls 3.8 m through the screw. The screw is 79% efficient, and the gearbox and generator together are 94% efficient. Calculate the electrical power produced. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-systems-energy-x1a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-systems-energy-x1a" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">b) The screw runs at full power for 5100 hours in a year. The electricity is sold at 9.5p per kWh, and maintenance costs £4200 a year. The scheme cost £165 000. Calculate the payback time. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-systems-energy-x1b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-systems-energy-x1b" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">c) Explain two reasons, other than cost, why the community might choose this scheme. <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-systems-energy-x1c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-systems-energy-x1c" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">d) Sketch a control diagram for a system that keeps the water level behind the weir constant by adjusting a sluice gate, and explain why proportional control would be better than two-state control. <span class="marks">5</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-systems-energy-x1d"></span></div><div class="answer-box" contenteditable="true" data-key="ah-systems-energy-x1d" data-placeholder="Show your working..." style="min-height:100px;"></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-x1', 'Exam-style question 1 — Archimedes screw at a weir')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<div class="extension-note"><strong>For your project.</strong> Mathematical modelling is worth 15 marks, and it must reach at least the level of Higher Maths. A quadratic that gives a cable size, or an optimum found by differentiation, is exactly the kind of evidence that is needed. Explain what the answer means for your design.</div>
+
+      <hr class="divider">
+      <h1 class="notes-h1" id="section-review">Section 9: Review and Reflect</h1>
+      <p class="notes-p">You have reached the end of the Systems, Energy and Calculations notes. Now turn them into <strong>your own revision notes</strong>: a one-page <strong>aide-memoire</strong>, or a set of <strong>revision cards</strong>.</p>
+      <div class="key-point">Making the notes yourself is what helps you remember. Have a genuine go before you look at the exemplar.</div>
+      <div class="assignment" id="assignment-review">
+        <div class="assignment-header"><div class="assignment-title">&#x1F4DD; Final Task &mdash; Make your own aide-memoire</div></div>
+        <div class="assignment-body">
+          <div class="task-item">
+            <div class="task-q">a) Look back through every section of these notes. On one sheet of A4 or A3 paper (or a set of revision cards), make your own aide-memoire for <strong>Systems, Energy and Calculations</strong>. It should include:</div>
+            <ul class="am-list">
+              <li><strong>written content</strong> &mdash; short key points and keywords in your own words, not whole sentences copied from the notes</li>
+              <li><strong>sketches</strong> &mdash; simple labelled diagrams that show how things work or what they look like</li>
+              <li>every <strong>formula</strong> you need, with the units of each quantity, and a note of which ones are not in the data booklet</li>
+              <li>colour, boxes and arrows to group ideas and show how they link together</li>
+            </ul>
+            <p class="am-cover">Use the section headings as a checklist: Analysing Complex Systems &middot; Energy Audits and Cost Decisions &middot; Efficiency Chains and Combined Formulae &middot; Units, Rounding and Engineering Notation &middot; Simultaneous Equations and Quadratics &middot; Calculus in Engineering.</p>
+          </div>
+          <div class="task-item">
+            <div class="task-q">b) Only once you have made a genuine attempt of your own, click the blurred panel below to see an exemplar aide-memoire. Compare it with yours, then write down anything important you missed and add it to your own version.</div>
+            <button type="button" class="am-thumb" data-src="aide-memoire.html" data-title="Systems, Energy and Calculations" aria-label="Open the exemplar aide-memoire for Systems, Energy and Calculations">
+              <span class="am-thumb-frame" aria-hidden="true"><iframe src="aide-memoire.html?thumb=1" tabindex="-1" loading="lazy" title="Exemplar aide-memoire preview"></iframe></span>
+              <span class="am-thumb-msg"><strong>Exemplar aide-memoire</strong>Made your own first? Click to open the exemplar and compare.<br><span class="am-go">Show the exemplar</span></span>
+            </button>
+            <div class="answer-label">What I missed and will add <span class="saved-indicator" id="ind-ah-systems-energy-aide"></span></div>
+            <div class="answer-box" contenteditable="true" data-key="ah-systems-energy-aide" data-placeholder="Things I missed or got wrong, and will add to my aide-memoire&hellip;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <span class="controls-label">&#x1F4BE; Answers saved automatically in this browser on this device.</span>
+        <button class="ctrl-btn ctrl-btn-download-all" id="downloadAllBtn" onclick="downloadAllAnswersPDF()">&#x2B07;&#xFE0F; Download ALL my answers (PDF)</button>
+        <button class="ctrl-btn ctrl-btn-print" onclick="window.print()">&#x1F5A8; Print</button>
+        <button class="ctrl-btn ctrl-btn-clear" id="btn-clear-all">&#x1F5D1; Clear all answers</button>
+      </div>
+      <div class="storage-status" id="storage-status">Last saved: never</div>
+      <div class="page-nav" style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:36px 0 8px;">
+        <button class="ctrl-btn ctrl-btn-print" onclick="document.getElementById('top').scrollIntoView({behavior:'smooth'});">&#x2B06;&#xFE0F; Back to top</button>
+        <a href="../project-management/index.html" class="ctrl-btn ctrl-btn-print" style="text-decoration:none; display:inline-flex;">&#x2190; Previous topic</a>
+        <a href="../index.html" class="ctrl-btn ctrl-btn-print" style="text-decoration:none; display:inline-flex;">&#x2302; Main menu</a>
+        <a href="../nodal-analysis/index.html" class="ctrl-btn ctrl-btn-print" style="text-decoration:none; display:inline-flex;">Next topic &#x2192;</a>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+<footer class="footer"><span>Engineering Science Scotland &middot; Aligned to Qualifications Scotland course specifications</span><a href="../../../teacher/login.html">Teacher area</a></footer>
+<script src="../../../js/site.js"></script><script src="../../../js/nav.js"></script>
+<script>document.getElementById("sidebar").innerHTML=buildSidebar("ahtrial","../../../");</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+// ── localStorage saving for all answer boxes and cells ─────────────────────
+const STORAGE_PREFIX = 'ess_answers_';
+function saveValue(k, v) { try { localStorage.setItem(STORAGE_PREFIX + k, v); updateStatusBar(); window._essSaveFail = null; } catch(e) { window._essSaveFail = k; } }
+function loadValue(k) { try { return localStorage.getItem(STORAGE_PREFIX + k) || ''; } catch(e) { return ''; } }
+function updateStatusBar() { const el = document.getElementById('storage-status'); if (el) el.textContent = 'Last saved: ' + new Date().toLocaleTimeString(); }
+function showSaved(key) {
+  const ind = document.getElementById('ind-' + key);
+  if (!ind) return;
+  if (window._essSaveFail === key) { ind.textContent = 'Not saved: browser storage is full. Remove an image, or download your answers as a PDF now.'; ind.style.color = '#b91c1c'; return; }
+  ind.style.color = '';
+  ind.textContent = '\u2713 Saved';
+  setTimeout(() => { ind.textContent = ''; }, 2000);
+}
+function clearAllAnswers() {
+  if (!confirm('Clear all saved answers on this page? This cannot be undone.')) return;
+  document.querySelectorAll('[data-key]').forEach(el => {
+    const k = el.dataset.key;
+    if (k) { try { localStorage.removeItem(STORAGE_PREFIX + k); } catch(e) {} el.innerHTML = ''; }
+  });
+  const el = document.getElementById('storage-status');
+  if (el) el.textContent = 'Answers cleared.';
+}
+function debounce(fn, d) { let t; return function() { clearTimeout(t); const a = arguments, c = this; t = setTimeout(() => fn.apply(c, a), d); }; }
+
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('[data-key]').forEach(box => {
+    const key = box.dataset.key;
+    if (!key) return;
+    const saved = loadValue(key);
+    if (saved) box.innerHTML = saved;
+    const ds = debounce(() => { saveValue(key, box.innerHTML); showSaved(key); }, 800);
+    box.addEventListener('input', ds);
+    box.addEventListener('blur', () => { saveValue(key, box.innerHTML); showSaved(key); });
+  });
+  const clearBtn = document.getElementById('btn-clear-all');
+  if (clearBtn) clearBtn.addEventListener('click', clearAllAnswers);
+});
+
+/* ── PDF export ─────────────────────────────────────────────── */
+function pdfSafe(s) {
+  if (!s) return '';
+  return String(s)
+    .replace(/[\u2018\u2019\u201B\u2032]/g, "'")
+    .replace(/[\u201C\u201D\u201F\u2033]/g, '"')
+    .replace(/[\u2013\u2014\u2212]/g, '-')
+    .replace(/\u2026/g, '...')
+    .replace(/\u00A0/g, ' ')
+    .replace(/\u2713/g, '')
+    .replace(/\u200B/g, '').replace(/\u221A/g, 'sqrt').replace(/\u2248/g, '~').replace(/\u2192/g, '->').replace(/\u03A9/g, 'ohm').replace(/\u03C3/g, 'sigma').replace(/\u03B5/g, 'epsilon').replace(/\u0394/g, 'delta').replace(/\u03C0/g, 'pi')
+    .replace(/[^\x00-\xFF]/g, '');
+}
+
+const PUPIL_NAME_KEY = 'ah-pupil-name';
+function getPupilName() { try { return localStorage.getItem(PUPIL_NAME_KEY) || ''; } catch(e) { return ''; } }
+
+function pdfNewDoc() {
+  const doc = new window.jspdf.jsPDF({ unit: 'pt', format: 'a4' });
+  const state = { margin: 48, pageWidth: doc.internal.pageSize.getWidth(), pageHeight: doc.internal.pageSize.getHeight() };
+  state.usableWidth = state.pageWidth - state.margin * 2;
+  state.y = state.margin;
+  return { doc, state };
+}
+
+function pdfAddHeader(doc, state, taskLabel) {
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(16); doc.setTextColor(15, 90, 68);
+  doc.text('Engineering Science Scotland - Advanced Higher Systems, Energy and Calculations', state.margin, state.y); state.y += 20;
+  doc.setFontSize(14); doc.setTextColor(30, 30, 30);
+  const tLines = doc.splitTextToSize(pdfSafe(taskLabel), state.usableWidth);
+  doc.text(tLines, state.margin, state.y); state.y += tLines.length * 16 + 6;
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(11); doc.setTextColor(90, 90, 90);
+  const pupilName = getPupilName();
+  const todayStr = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  const nameLine = pupilName ? ('Name: ' + pdfSafe(pupilName) + '      Date: ' + todayStr) : ('Name: _________________________________      Date: _______________');
+  doc.text(nameLine, state.margin, state.y); state.y += 20;
+  doc.setDrawColor(200, 200, 200); doc.line(state.margin, state.y, state.pageWidth - state.margin, state.y); state.y += 18;
+}
+
+function pdfEnsureSpace(doc, state, h) { if (state.y + h > state.pageHeight - state.margin) { doc.addPage(); state.y = state.margin; } }
+
+function pdfWriteAnswer(doc, state, el) {
+  const imgs = el.querySelectorAll('img'); const img = imgs.length ? imgs[0] : null;
+  imgs.forEach(function (img) {
+    if (!img.src) return;
+    try {
+      const props = doc.getImageProperties(img.src);
+      const ratio = Math.min(state.usableWidth / props.width, 260 / props.height, 1);
+      const w = props.width * ratio, h = props.height * ratio;
+      pdfEnsureSpace(doc, state, h + 14);
+      doc.addImage(img.src, props.fileType || 'PNG', state.margin, state.y, w, h);
+      state.y += h + 10;
+    } catch (e) {
+      doc.setFont('helvetica', 'italic'); doc.setFontSize(11); doc.setTextColor(160, 60, 60);
+      pdfEnsureSpace(doc, state, 14); doc.text('[Could not embed pasted image - try pasting it again]', state.margin, state.y); state.y += 16;
+    }
+  });
+  let text = pdfSafe(el.innerText.trim());
+  if (img && !text) return;
+  doc.setFontSize(11);
+  if (!text) { doc.setFont('helvetica', 'italic'); doc.setTextColor(160, 160, 160); text = '(no answer entered yet)'; }
+  else { doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40); }
+  const lines = doc.splitTextToSize(text, state.usableWidth);
+  for (let i = 0; i < lines.length; i++) { pdfEnsureSpace(doc, state, 14); doc.text(lines[i], state.margin, state.y); state.y += 14; }
+  state.y += 6;
+}
+
+function pdfRenderPanelItems(doc, state, panel) {
+  const items = panel.querySelectorAll('.task-item');
+  for (let i = 0; i < items.length; i++) {
+    const qEl = items[i].querySelector('.task-q');
+    const qText = qEl ? pdfSafe(qEl.innerText.trim()) : '';
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor(15, 90, 68);
+    const qLines = doc.splitTextToSize(qText, state.usableWidth);
+    pdfEnsureSpace(doc, state, qLines.length * 14 + 6);
+    doc.text(qLines, state.margin, state.y); state.y += qLines.length * 14 + 6;
+    const fields = items[i].querySelectorAll('[data-key]');
+    for (let f = 0; f < fields.length; f++) {
+      const lab = fields[f].dataset.label;
+      if (lab) {
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(10); doc.setTextColor(90, 90, 90);
+        pdfEnsureSpace(doc, state, 28); doc.text(pdfSafe(lab) + ':', state.margin, state.y); state.y += 13;
+      }
+      pdfWriteAnswer(doc, state, fields[f]);
+    }
+    state.y += 6;
+  }
+}
+
+function pdfAddFooters(doc, state) {
+  const n = doc.internal.getNumberOfPages();
+  for (let p = 1; p <= n; p++) {
+    doc.setPage(p); doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(150, 150, 150);
+    doc.text('Page ' + p + ' of ' + n + '  -  engineeringsciencescotland.co.uk', state.margin, state.pageHeight - 24);
+  }
+}
+
+function downloadTaskPDF(panelId, taskLabel) {
+  const panel = document.getElementById(panelId); if (!panel) return;
+  const btn = panel.querySelector('.task-download-btn'); const orig = btn ? btn.innerHTML : '';
+  if (btn) { btn.disabled = true; btn.innerHTML = 'Building PDF&hellip;'; }
+  setTimeout(() => {
+    try {
+      const o = pdfNewDoc();
+      pdfAddHeader(o.doc, o.state, taskLabel);
+      pdfRenderPanelItems(o.doc, o.state, panel);
+      pdfAddFooters(o.doc, o.state);
+      o.doc.save(pdfSafe(taskLabel).replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-') + '.pdf');
+    } catch (err) { console.error(err); alert('Sorry, something went wrong building the PDF. Please try again, or take a screenshot of your answers instead.'); }
+    finally { if (btn) { btn.disabled = false; btn.innerHTML = orig; } }
+  }, 30);
+}
+
+/* Keep this list in sync with the task panels on the page, in page order */
+const ALL_TASK_PANELS = [
+  ["assignment-task1", "Task 1 \u2014 Complex systems"],
+  ["assignment-task2", "Task 2 \u2014 Audits and costs"],
+  ["assignment-task3", "Task 3 \u2014 Efficiency chains"],
+  ["assignment-task4", "Task 4 \u2014 Units and notation"],
+  ["assignment-task5", "Task 5 \u2014 Simultaneous and quadratic equations"],
+  ["assignment-task6", "Task 6 \u2014 Calculus"],
+  ["assignment-x1", "Exam-style question 1 \u2014 Archimedes screw at a weir"]
+];
+
+function downloadAllAnswersPDF() {
+  const btn = document.getElementById('downloadAllBtn'); const orig = btn ? btn.innerHTML : '';
+  if (btn) { btn.disabled = true; btn.innerHTML = 'Building PDF&hellip;'; }
+  setTimeout(() => {
+    try {
+      const o = pdfNewDoc(), doc = o.doc, state = o.state;
+      pdfAddHeader(doc, state, 'Advanced Higher Systems, Energy and Calculations \u2014 All my answers');
+      for (let i = 0; i < ALL_TASK_PANELS.length; i++) {
+        const panel = document.getElementById(ALL_TASK_PANELS[i][0]); if (!panel) continue;
+        pdfEnsureSpace(doc, state, 40);
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(13); doc.setTextColor(194, 65, 12);
+        doc.text(pdfSafe(ALL_TASK_PANELS[i][1]), state.margin, state.y); state.y += 8;
+        doc.setDrawColor(230, 200, 180); doc.line(state.margin, state.y, state.pageWidth - state.margin, state.y); state.y += 16;
+        pdfRenderPanelItems(doc, state, panel); state.y += 10;
+      }
+      pdfAddFooters(doc, state);
+      doc.save('Advanced-Higher-Systems-Energy-and-Calculations-All-My-Answers.pdf');
+    } catch (err) { console.error(err); alert('Sorry, something went wrong building the PDF. Please try again, or take a screenshot of your answers instead.'); }
+    finally { if (btn) { btn.disabled = false; btn.innerHTML = orig; } }
+  }, 30);
+}
+
+/* ── Contents panel ─────────────────────────────────────────── */
+function openToc() { document.getElementById('tocPanel').classList.add('open'); document.getElementById('tocOverlay').classList.add('open'); }
+function closeToc() { document.getElementById('tocPanel').classList.remove('open'); document.getElementById('tocOverlay').classList.remove('open'); }
+
+/* ── My Name ────────────────────────────────────────────────── */
+function updateNameFabLabel() { const l = document.getElementById('nameFabLabel'); if (!l) return; const n = getPupilName(); l.textContent = n ? n : 'My Name'; }
+function openNamePanel() {
+  const input = document.getElementById('nameInput'); if (input) input.value = getPupilName();
+  const msg = document.getElementById('nameSavedMsg'); if (msg) msg.classList.remove('show');
+  document.getElementById('nameOverlay').classList.add('open');
+  if (input) setTimeout(() => input.focus(), 50);
+}
+function closeNamePanel() { document.getElementById('nameOverlay').classList.remove('open'); }
+function closeNameOverlayClick(e) { if (e.target.id === 'nameOverlay') closeNamePanel(); }
+function saveNameInput() {
+  const input = document.getElementById('nameInput'); const name = input ? input.value.trim() : '';
+  try { localStorage.setItem(PUPIL_NAME_KEY, name); } catch(e) {}
+  updateNameFabLabel();
+  const msg = document.getElementById('nameSavedMsg'); if (msg) msg.classList.add('show');
+}
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') { closeToc(); closeNamePanel(); } });
+</script>
+
+<button class="toc-fab" id="tocFab" onclick="openToc()">&#x2630; Contents</button>
+
+<button class="name-fab" id="nameFab" onclick="openNamePanel()"><span class="name-fab-icon">&#x1F464;</span><span id="nameFabLabel">My Name</span></button>
+
+<div class="name-overlay" id="nameOverlay" onclick="closeNameOverlayClick(event)">
+  <div class="name-panel">
+    <button class="name-panel-close" onclick="closeNamePanel()" aria-label="Close">&times;</button>
+    <h3>Your name</h3>
+    <p>Enter your name once and it&rsquo;ll be added to the top of every task&rsquo;s downloaded PDF &mdash; no need to write it in by hand each time.</p>
+    <input type="text" id="nameInput" placeholder="e.g. Jamie Smith" maxlength="60">
+    <button class="name-panel-save" onclick="saveNameInput()">Save name</button>
+    <div class="name-panel-saved-msg" id="nameSavedMsg">&#x2713; Saved &mdash; it&rsquo;ll now appear on your PDFs</div>
+  </div>
+</div>
+
+<div class="toc-overlay" id="tocOverlay" onclick="closeToc()"></div>
+<div class="toc-panel" id="tocPanel">
+  <div class="toc-panel-header">
+    <h3>Contents</h3>
+    <button class="toc-panel-close" onclick="closeToc()" aria-label="Close">&times;</button>
+  </div>
+  <nav class="toc-list" id="tocList">
+    <a href="#section-1" onclick="closeToc()">Section 1: What You Should Already Know</a>
+    <a href="#section-2" onclick="closeToc()">Section 2: Analysing Complex Systems</a>
+    <a href="#section-3" onclick="closeToc()">Section 3: Energy Audits and Cost Decisions</a>
+    <a href="#section-4" onclick="closeToc()">Section 4: Efficiency Chains and Combined Formulae</a>
+    <a href="#section-5" onclick="closeToc()">Section 5: Units, Rounding and Engineering Notation</a>
+    <a href="#section-6" onclick="closeToc()">Section 6: Simultaneous Equations and Quadratics</a>
+    <a href="#section-7" onclick="closeToc()">Section 7: Calculus in Engineering</a>
+    <a href="#section-8" onclick="closeToc()">Section 8: Exam-Style Questions</a>
+    <a href="#section-review" onclick="closeToc()">Section 9: Review and Reflect</a>
+  </nav>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', updateNameFabLabel);
+(function() {
+  const nameInputEl = document.getElementById('nameInput');
+  if (nameInputEl) nameInputEl.addEventListener('keydown', function(e) { if (e.key === 'Enter') saveNameInput(); });
+  const links = Array.prototype.slice.call(document.querySelectorAll('.toc-list a'));
+  const targets = links.map(a => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+  if (!targets.length || !('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      const link = document.querySelector('.toc-list a[href="#' + entry.target.id + '"]');
+      if (link && entry.isIntersecting) { links.forEach(a => a.classList.remove('toc-active')); link.classList.add('toc-active'); }
+    });
+  }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
+  targets.forEach(t => observer.observe(t));
+})();
+</script>
+
+<script>
+// ── Simulator zoom-lock + recentre ─────────────────────────────────────────
+// Trackpads/Magic Mouse send wheel events with ctrlKey=true for a pinch
+// gesture, which browsers treat as a page-zoom request. Blocking that only
+// while the pointer is over an embedded simulator stops the circuit from
+// zooming while the person scrolls the page, without disabling zoom
+// everywhere else. Each simulator also gets a small "Recentre" button that
+// reloads its iframe, which resets any pan/zoom state inside it.
+(function() {
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.sim-wrap').forEach(function(wrap) {
+      wrap.addEventListener('wheel', function(e) {
+        if (e.ctrlKey) e.preventDefault();
+      }, { passive: false });
+    });
+
+    document.querySelectorAll('.sim-embed-header').forEach(function(header) {
+      const iframe = header.closest('.sim-embed-section')?.querySelector('.sim-iframe');
+      if (!iframe) return;
+      const btn = document.createElement('button');
+      btn.className = 'sim-fullscreen-btn';
+      btn.type = 'button';
+      btn.style.background = 'var(--gray-50)';
+      btn.style.color = 'var(--teal-800)';
+      btn.style.border = '1px solid var(--gray-200)';
+      btn.textContent = '⟳ Recentre';
+      btn.addEventListener('click', function() {
+        const src = iframe.getAttribute('src');
+        iframe.setAttribute('src', src);
+      });
+      header.appendChild(btn);
+    });
+  });
+})();
+</script>
+
+
+<script>
+/* Symbol buttons beside calculation answer boxes: click to insert at the cursor */
+(function () {
+  var TITLES = {'Ω':'ohms','°':'degrees','²':'squared','µ':'micro'};
+  function place(box) {
+    var sel = window.getSelection();
+    if (!sel.rangeCount || !box.contains(sel.anchorNode)) {
+      var r = document.createRange(); r.selectNodeContents(box); r.collapse(false); sel.removeAllRanges(); sel.addRange(r);
+    }
+  }
+  function btn(label, title, fn) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'sym-btn'; b.innerHTML = label; b.title = title; b.setAttribute('aria-label', title);
+    b.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    b.addEventListener('click', fn); return b;
+  }
+  document.querySelectorAll('.answer-box[data-symbols]').forEach(function (box) {
+    var toks = box.getAttribute('data-symbols').split('|');
+    var wrap = document.createElement('div'); wrap.className = 'sym-wrap';
+    box.parentNode.insertBefore(wrap, box); wrap.appendChild(box);
+    var bar = document.createElement('div'); bar.className = 'sym-bar' + (toks.length > 4 ? ' two-col' : '');
+    var t = document.createElement('div'); t.className = 'sym-title'; t.textContent = 'Add'; bar.appendChild(t);
+    toks.forEach(function (tok) {
+      var isHtml = tok.indexOf('<') >= 0;
+      var plain = tok.replace(/<[^>]+>/g, '');
+      bar.appendChild(btn(tok, TITLES[tok] || ('add ' + plain), function () {
+        box.focus(); place(box);
+        if (isHtml) document.execCommand('insertHTML', false, tok + '​');
+        else document.execCommand('insertText', false, tok);
+      }));
+    });
+    wrap.appendChild(bar);
+  });
+})();
+</script>
+<script>
+/* Screenshots pasted or dropped into answer boxes: read the image file itself (Safari otherwise inserts an
+   unreadable webkit-fake-url image), shrink it so it fits in browser storage, and warn if an answer cannot be saved. */
+(function () {
+  function shrink(file, cb) {
+    var r = new FileReader();
+    r.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var s = Math.min(1, 1200 / Math.max(img.width, img.height));
+        var c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+        var x = c.getContext('2d'); x.fillStyle = '#ffffff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+        cb(c.toDataURL('image/jpeg', 0.82));
+      };
+      img.onerror = function () { cb(null); };
+      img.src = r.result;
+    };
+    r.onerror = function () { cb(null); };
+    r.readAsDataURL(file);
+  }
+  function add(box, files) {
+    for (var i = 0; i < files.length; i++) {
+      if (files[i] && files[i].type && files[i].type.indexOf('image/') === 0) {
+        shrink(files[i], function (url) {
+          if (!url) return;
+          box.focus();
+          document.execCommand('insertHTML', false, '<img src="' + url + '" alt="Pasted image"><br>');
+          box.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+        return true;
+      }
+    }
+    return false;
+  }
+  document.addEventListener('paste', function (e) {
+    var box = e.target && e.target.closest ? e.target.closest('.answer-box') : null; if (!box || !e.clipboardData) return;
+    var files = [];
+    if (e.clipboardData.files && e.clipboardData.files.length) files = Array.prototype.slice.call(e.clipboardData.files);
+    else Array.prototype.forEach.call(e.clipboardData.items || [], function (it) { if (it.kind === 'file') files.push(it.getAsFile()); });
+    if (files.length && add(box, files)) e.preventDefault();
+  }, true);
+  document.addEventListener('drop', function (e) {
+    var box = e.target && e.target.closest ? e.target.closest('.answer-box') : null; if (!box || !e.dataTransfer) return;
+    if (e.dataTransfer.files && e.dataTransfer.files.length && add(box, e.dataTransfer.files)) e.preventDefault();
+  }, true);
+})();
+</script>
+<script src="../../../js/aide-memoire.js"></script>
+</body>
+</html>

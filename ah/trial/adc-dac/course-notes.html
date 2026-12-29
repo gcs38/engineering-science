@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>A-D and D-A Conversion &mdash; Advanced Higher Course Notes &mdash; Engineering Science Scotland</title>
+  <link rel="stylesheet" href="../../../css/style.css">
+  <style>
+    .notes-wrap { max-width: 860px; margin: 0 auto; padding: 16px 32px 80px; }
+    .back-link { display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--teal-600);text-decoration:none;margin-bottom:6px; }
+    .back-link:hover { color:var(--teal-800); }
+
+    .notes-h1 { font-family:"DM Serif Display",serif; font-size:26px; letter-spacing:-.5px; color:var(--teal-800); margin:32px 0 12px; padding-bottom:8px; border-bottom:2px solid var(--teal-100); scroll-margin-top:100px; }
+    .notes-h2 { font-family:"DM Serif Display",serif; font-size:20px; color:var(--teal-600); margin:24px 0 10px; scroll-margin-top:100px; }
+    .notes-h3 { font-size:15px; font-weight:600; color:var(--gray-900); margin:18px 0 8px; }
+    .notes-p { font-size:14px; color:var(--gray-600); line-height:1.8; margin-bottom:12px; }
+    .notes-p strong { color:var(--gray-900); }
+    .notes-ul, .notes-ol { padding-left:22px; margin-bottom:14px; }
+    .notes-ul li, .notes-ol li { font-size:14px; color:var(--gray-600); line-height:1.7; margin-bottom:5px; }
+
+    .key-point { background:var(--teal-50); border-left:4px solid var(--teal-400); border-radius:0 var(--radius-md) var(--radius-md) 0; padding:12px 16px; margin:14px 0; font-size:14px; color:var(--teal-800); font-weight:500; }
+    .warning { background:#FFF7ED; border-left:4px solid #F97316; border-radius:0 var(--radius-md) var(--radius-md) 0; padding:12px 16px; margin:14px 0; font-size:14px; color:#9A3412; }
+    .spec-note { background:var(--gray-50); border:1px solid var(--gray-200); border-radius:var(--radius-md); padding:10px 14px; margin:10px 0; font-size:12px; color:var(--gray-500); }
+    .spec-note strong { color:var(--gray-900); }
+    .extension-note { background:#faf5ff; border-left:4px solid #8b5cf6; border-radius:0 var(--radius-md) var(--radius-md) 0; padding:12px 16px; margin:14px 0; font-size:13px; color:#5b21b6; }
+
+    /* Component symbol grid */
+    .comp-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:12px; margin:16px auto; justify-items:center; justify-content:center; text-align:center; }
+    .comp-card-sym { background:white; border:1px solid var(--gray-200); border-radius:var(--radius-md); padding:14px 12px 10px; text-align:center; width:100%; }
+    .comp-card-sym svg { display:block; margin:0 auto 8px; }
+    .comp-card-sym .comp-name { font-size:12px; font-weight:700; color:var(--gray-900); }
+    .comp-card-sym .comp-unit { font-size:11px; color:var(--gray-400); margin-top:2px; }
+
+    /* Formula boxes */
+    .formula-box { background:white; border:2px solid var(--teal-100); border-radius:var(--radius-lg); padding:16px 20px; margin:16px 0; text-align:center; }
+    .formula { font-size:18px; font-weight:600; color:var(--teal-800); font-family:monospace; letter-spacing:.02em; }
+    .formula-sub { font-size:12px; color:var(--gray-400); margin-top:6px; }
+    .triangle-box { display:inline-block; background:var(--teal-50); border:2px solid var(--teal-200); border-radius:var(--radius-md); padding:16px 24px; margin:10px 0; }
+    .triangle-top { font-size:20px; font-weight:900; color:var(--teal-800); font-family:monospace; border-bottom:2px solid var(--teal-400); padding-bottom:8px; margin-bottom:8px; text-align:center; }
+    .triangle-bottom { display:flex; gap:0; }
+    .triangle-cell { flex:1; font-size:20px; font-weight:900; color:var(--teal-800); font-family:monospace; text-align:center; padding:0 8px; }
+    .triangle-cell + .triangle-cell { border-left:2px solid var(--teal-400); }
+
+    /* Inline fraction (for any calculation that divides one value by another —
+       used instead of the ÷ symbol or a forward slash, in both formula boxes
+       and inline within worked-example steps) */
+    .frac { display:inline-flex; flex-direction:column; align-items:center; justify-content:center; vertical-align:middle; margin:0 4px; line-height:1.25; font-weight:inherit; }
+    .frac .frac-n { padding:0 4px 2px; border-bottom:1.5px solid currentColor; }
+    .frac .frac-d { padding:2px 4px 0; }
+
+    /* Worked examples */
+    .worked-example { background:var(--gray-50); border:1px solid var(--gray-200); border-radius:var(--radius-lg); padding:18px 20px; margin:16px 0; }
+    .worked-example-title { font-size:13px; font-weight:600; color:var(--teal-600); margin-bottom:10px; text-transform:uppercase; letter-spacing:.5px; }
+    .step { display:flex; gap:12px; margin-bottom:10px; }
+    .step-num { width:24px; height:24px; border-radius:50%; background:var(--teal-400); color:white; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px; }
+    .step-content { font-size:13px; color:var(--gray-600); line-height:1.6; flex:1; }
+    .step-content strong { color:var(--gray-900); }
+
+    /* Tables */
+    .data-table { width:100%; border-collapse:collapse; margin:14px 0 20px; font-size:13px; }
+    .data-table th { background:var(--teal-800); color:white; padding:8px 12px; text-align:left; }
+    .data-table td { padding:8px 12px; border-bottom:1px solid var(--gray-200); color:var(--gray-600); }
+    .data-table tr:nth-child(even) td { background:var(--gray-50); }
+    .data-table td.answer-cell { background:var(--gray-50); min-width:80px; min-height:32px; }
+
+    /* Assignment boxes */
+    .assignment { background:white; border:2px solid var(--teal-400); border-radius:var(--radius-lg); margin:24px 0; overflow:hidden; }
+    .assignment-header { background:var(--teal-400); padding:12px 18px; display:flex; align-items:center; gap:10px; }
+    .assignment-title { font-size:14px; font-weight:700; color:white; }
+    .assignment-body { padding:18px 20px; }
+    .task-item { margin-bottom:16px; padding-bottom:16px; border-bottom:1px solid var(--gray-100); }
+    .task-item:last-child { border-bottom:none; margin-bottom:0; padding-bottom:0; }
+    .task-q { font-size:13px; color:var(--gray-900); margin-bottom:8px; font-weight:500; }
+    .task-q-sub { font-size:13px; color:var(--gray-700); margin:6px 0 6px 16px; }
+    .task-space { background:var(--gray-50); border:1px dashed var(--gray-300); border-radius:var(--radius-sm); min-height:60px; padding:10px; margin-top:6px; font-size:11px; color:var(--gray-400); }
+    .task-space-sm { background:var(--gray-50); border:1px dashed var(--gray-300); border-radius:var(--radius-sm); min-height:36px; padding:8px; margin-top:4px; font-size:11px; color:var(--gray-400); }
+    .extension-task { border:2px solid #8b5cf6; border-radius:var(--radius-lg); margin:16px 0; overflow:hidden; }
+    .extension-header { background:#8b5cf6; padding:8px 14px; }
+    .extension-header-text { font-size:13px; font-weight:700; color:white; }
+    .extension-body { padding:14px 16px; background:#faf5ff; }
+
+    /* Simulator embed */
+    .sim-embed-section { margin:24px 0; }
+    .sim-embed-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; flex-wrap:wrap; gap:8px; }
+    .sim-embed-title { font-size:14px; font-weight:500; color:var(--gray-900); display:flex; align-items:center; gap:8px; }
+    .sim-embed-title span { font-size:18px; }
+    .sim-fullscreen-btn { display:inline-flex; align-items:center; gap:5px; padding:6px 14px; background:var(--teal-800); color:white; border-radius:var(--radius-md); font-size:12px; font-weight:500; text-decoration:none; transition:all var(--transition); border:none; cursor:pointer; }
+    .sim-fullscreen-btn:hover { background:var(--teal-600); }
+    .sim-wrap { border-radius:var(--radius-lg); overflow:hidden; border:2px solid #eab30840; }
+    .sim-iframe { width:100%; height:540px; border:none; display:block; }
+    .sim-credit { font-size:11px; color:var(--gray-400); margin-top:5px; text-align:right; }
+    .sim-instruction { background:#fefce8; border:1px solid #fde047; border-radius:var(--radius-md); padding:10px 14px; margin-bottom:10px; font-size:13px; color:#78350f; }
+
+    .divider { height:2px; background:linear-gradient(to right, var(--teal-100), transparent); margin:32px 0; border:none; }
+
+    /* Circuit diagram SVGs inline */
+    .circuit-figure { background:white; border:1px solid var(--gray-200); border-radius:var(--radius-lg); padding:16px; margin:16px 0; text-align:center; }
+    .circuit-figure figcaption { font-size:12px; color:var(--gray-400); margin-top:8px; font-style:italic; }
+  
+    /* localStorage answer boxes */
+    .answer-box { background:var(--blue-50,#f0f9ff); border:1.5px solid #7dd3fc; border-radius:var(--radius-sm); min-height:60px; padding:10px 12px; margin-top:6px; font-size:13px; color:var(--gray-700); line-height:1.6; cursor:text; outline:none; }
+    .answer-box:empty:before { content:attr(data-placeholder); color:#94a3b8; font-style:italic; pointer-events:none; }
+    .answer-box-sm { min-height:36px; }
+    .answer-box-xs { min-height:28px; }
+    .answer-label { font-size:11px; font-weight:700; color:#0ea5e9; text-transform:uppercase; letter-spacing:.4px; margin-top:8px; margin-bottom:2px; display:flex; align-items:center; gap:8px; }
+    .saved-indicator { font-size:10px; color:#22c55e; font-weight:600; }
+    .controls-bar { display:flex; align-items:center; gap:12px; padding:12px 16px; background:var(--gray-50); border-top:1px solid var(--gray-100); margin-top:24px; border-radius:0 0 var(--radius-lg) var(--radius-lg); }
+    .controls-label { font-size:12px; color:var(--gray-400); flex:1; }
+    .ctrl-btn { padding:6px 14px; border-radius:var(--radius-md); font-size:12px; font-weight:600; border:none; cursor:pointer; }
+    .ctrl-btn-print { background:var(--teal-800); color:white; }
+    .ctrl-btn-clear { background:white; color:#ef4444; border:1.5px solid #fca5a5; }
+    .answer-cell-editable { background:var(--blue-50,#f0f9ff) !important; cursor:text; outline:none; }
+    .answer-cell-editable:empty:before { content:"Click to enter..."; color:#94a3b8; font-style:italic; pointer-events:none; }
+
+    /* ── Added per site-wide handover (26 Sep 2026) ─────────────────────────── */
+    .answer-box img { max-width:100%; height:auto; }
+    .cell-answer { outline:none; background:#f8faff; min-height:36px; }
+    .cell-answer:focus { box-shadow:inset 0 0 0 2px var(--teal-400); background:white; }
+    .data-table tr:nth-child(even) td.cell-answer { background:#f8faff; }
+    .task-download-row { background:var(--gray-50); border-top:1px solid var(--gray-200); padding:9px 20px; text-align:right; }
+    .task-download-btn { display:inline-flex; align-items:center; gap:6px; background:white; border:1.2px solid var(--teal-400); color:var(--teal-800); font-size:10px; font-weight:700; padding:7px 12px; border-radius:999px; cursor:pointer; transition:background .15s; }
+    .task-download-btn:hover { background:var(--teal-50); }
+    .task-download-btn:disabled { opacity:.6; cursor:wait; }
+    /* Specification tables in the challenges */
+    .spec-table { width:100%; border-collapse:collapse; margin:14px 0 20px; font-size:13px; }
+    .spec-table th { background:transparent; padding:8px 6px 8px 0; width:32px; vertical-align:top; }
+    .spec-table td { padding:8px 12px; border-bottom:1px solid var(--gray-200); color:var(--gray-600); vertical-align:top; }
+    .data-badge { display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:50%; background:var(--teal-50); color:var(--teal-800); border:1px solid var(--teal-100); font-size:11px; font-weight:700; }
+    .ctrl-btn-download-all { background:#eef2ff; color:#4338ca; }
+    .ctrl-btn-download-all:hover { background:#e0e7ff; }
+
+    /* Table of contents: floating button + slide-out panel */
+    .toc-fab { position:fixed; right:24px; bottom:76px; z-index:999999; display:flex; align-items:center; justify-content:center; gap:8px; width:120px; box-sizing:border-box; background:#c2410c; color:white; border:none; border-radius:999px; padding:12px 14px; font-size:13px; font-weight:700; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.25); }
+    .toc-fab:hover { background:#9a3412; }
+    .toc-overlay { display:none; position:fixed; inset:0; background:rgba(15,23,42,.45); z-index:999997; }
+    .toc-overlay.open { display:block; }
+    .toc-panel { position:fixed; top:0; right:-340px; width:320px; max-width:85vw; height:100%; background:white; z-index:999998; box-shadow:-8px 0 30px rgba(0,0,0,.2); transition:right .25s ease; display:flex; flex-direction:column; }
+    .toc-panel.open { right:0; }
+    .toc-panel-header { padding:18px 20px 14px; border-bottom:1px solid var(--gray-200); display:flex; align-items:center; justify-content:space-between; }
+    .toc-panel-header h3 { margin:0; font-size:16px; color:var(--teal-800); }
+    .toc-panel-close { background:none; border:none; font-size:22px; line-height:1; color:var(--gray-400); cursor:pointer; padding:4px 6px; }
+    .toc-panel-close:hover { color:var(--gray-700); }
+    .toc-list { overflow-y:auto; padding:8px 0 20px; }
+    .toc-list a { display:block; padding:10px 20px; font-size:14px; color:var(--gray-700); text-decoration:none; border-left:3px solid transparent; }
+    .toc-list a:hover { background:var(--teal-50); color:var(--teal-800); }
+    .toc-list a.toc-active { border-left-color:var(--teal-500,var(--teal-600)); background:var(--teal-50); color:var(--teal-800); font-weight:700; }
+    .toc-list a.toc-sub { padding-left:36px; font-size:13px; color:var(--gray-500); }
+
+    /* Pupil name: floating button + small popup */
+    .name-fab { position:fixed; right:24px; bottom:132px; z-index:999999; display:flex; align-items:center; justify-content:center; gap:8px; width:120px; box-sizing:border-box; background:#4f46e5; color:white; border:none; border-radius:999px; padding:12px 14px; font-size:13px; font-weight:700; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.25); overflow:hidden; }
+    .name-fab-icon { font-size:14px; line-height:1; flex-shrink:0; }
+    #nameFabLabel { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:78px; text-align:left; }
+    .name-fab:hover { background:#3730a3; }
+    .name-overlay { display:none; position:fixed; inset:0; background:rgba(15,23,42,.45); z-index:999997; align-items:center; justify-content:center; padding:20px; }
+    .name-overlay.open { display:flex; }
+    .name-panel { background:white; border-radius:14px; max-width:360px; width:100%; padding:24px 24px 22px; box-shadow:0 20px 60px rgba(0,0,0,.35); position:relative; }
+    .name-panel-close { position:absolute; top:10px; right:12px; background:none; border:none; font-size:22px; line-height:1; color:var(--gray-400); cursor:pointer; padding:4px 6px; }
+    .name-panel-close:hover { color:var(--gray-700); }
+    .name-panel h3 { margin:0 0 8px; font-size:16px; color:#4338ca; }
+    .name-panel p { margin:0 0 14px; font-size:13px; line-height:1.5; color:var(--gray-600); }
+    .name-panel input { width:100%; box-sizing:border-box; padding:10px 12px; border:1.5px solid var(--gray-200); border-radius:8px; font-size:14px; margin-bottom:12px; }
+    .name-panel input:focus { outline:none; border-color:#4338ca; }
+    .name-panel-save { width:100%; background:#4338ca; color:white; border:none; border-radius:8px; padding:10px; font-size:14px; font-weight:700; cursor:pointer; }
+    .name-panel-save:hover { background:#3730a3; }
+    .name-panel-saved-msg { font-size:12px; color:#16a34a; margin-top:8px; text-align:center; display:none; }
+    .name-panel-saved-msg.show { display:block; }
+
+    @media print {
+      .topbar,.sidebar,.footer,.controls-bar,.storage-status,.saved-indicator,.toc-fab,.toc-panel,.toc-overlay,.name-fab,.name-overlay,.task-download-row,.page-nav,.exemplar-thumb,.exemplar-modal { display:none!important; }
+      .layout { display:block!important; }
+      .main { margin:0!important; padding:0!important; }
+      .answer-box { border:1.5px solid #94a3b8!important; background:white!important; }
+      .cell-answer { background:white!important; }
+    }
+    .graph-btn { display:inline-flex; align-items:center; gap:6px; background:#c2410c; color:white; border:none; border-radius:999px; padding:8px 14px; font-size:12.5px; font-weight:700; cursor:pointer; font-family:inherit; }
+    .graph-btn:hover { background:#9a3412; }
+    .sym-wrap { display:flex; gap:8px; align-items:flex-start; }
+    .sym-wrap .answer-box { flex:1; min-width:0; align-self:stretch; }
+    .sym-bar { flex-shrink:0; display:flex; flex-direction:column; gap:4px; align-items:stretch; }
+    .sym-bar.two-col { display:grid; grid-template-columns:1fr 1fr; align-content:start; }
+    .sym-bar.two-col .sym-title { grid-column:1/-1; text-align:center; }
+    .sym-btn sub { font-size:9px; }
+    .sym-title { font-size:9px; font-weight:700; color:var(--teal-600); text-transform:uppercase; letter-spacing:.4px; }
+    .sym-btn { font:inherit; font-size:13px; line-height:1; min-width:30px; height:26px; padding:0 5px; white-space:nowrap; border:1px solid var(--gray-200); border-radius:6px; background:white; color:var(--gray-900); cursor:pointer; }
+    .sym-btn:hover { background:var(--teal-50); border-color:var(--teal-400); }
+    @media (max-width:640px) { .sym-wrap { flex-direction:column; align-items:stretch; } .sym-bar, .sym-bar.two-col { display:flex; flex-direction:row; flex-wrap:wrap; justify-content:flex-end; } }
+    @media print { .sym-bar { display:none!important; } }
+    @media print { .graph-btn { display:none!important; } }
+      /* Pin table */
+    .pin-table { width:100%; border-collapse:collapse; margin:14px 0 20px; font-size:13px; }
+    .pin-table th { background:var(--teal-800); color:white; padding:8px 12px; text-align:left; }
+    .pin-table td { padding:8px 12px; border-bottom:1px solid var(--gray-200); color:var(--gray-600); }
+    .pin-table tr:nth-child(even) td { background:var(--gray-50); }
+    .pin-in { color:#0369a1; font-weight:700; }
+    .pin-out { color:#15803d; font-weight:700; }
+
+    /* Comparison cards */
+    .compare-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:16px 0; }
+    .compare-card { background:white; border:1px solid var(--gray-200); border-radius:10px; overflow:hidden; }
+    .compare-card-header { padding:10px 14px; font-size:13px; font-weight:700; color:white; }
+    .compare-card-body { padding:12px 14px; font-size:13px; color:var(--gray-600); line-height:1.6; }
+    .compare-card-body li { margin-bottom:4px; }
+
+    /* Spec box — for written specifications */
+    .spec-box { background:#f0fdf4; border:2px solid #86efac; border-radius:8px; padding:14px 16px; margin:14px 0; }
+    .spec-box-title { font-size:12px; font-weight:700; color:#15803d; text-transform:uppercase; letter-spacing:.5px; margin-bottom:8px; }
+    .spec-box ol, .spec-box ul { margin:0; padding-left:20px; }
+    .spec-box li { font-size:13px; color:#166534; line-height:1.7; margin-bottom:2px; }
+
+    .code-pair { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:14px 0 6px; }
+    .code-col { min-width:0; }
+    .code-head { font-size:11px; font-weight:700; color:var(--teal-600); text-transform:uppercase; letter-spacing:.5px; margin-bottom:4px; }
+    .code-block { background:#0f172a; color:#e2e8f0; padding:12px 14px; border-radius:8px; font-size:12.5px; line-height:1.55; overflow-x:auto; margin:0; font-family:Consolas,Menlo,'Courier New',monospace; white-space:pre; }
+    .code-block .fault { color:#fca5a5; font-weight:700; text-decoration:underline; }
+    .code-note { font-size:12px; color:var(--gray-500); margin:2px 0 14px; }
+    @media (max-width:700px) { .code-pair { grid-template-columns:1fr; } }
+    .cmd-table td:first-child { font-weight:600; color:var(--gray-900); }
+    .cmd-table code, .notes-p code, .notes-ul code, .task-q code, .key-point code { background:var(--gray-50); border:1px solid var(--gray-200); border-radius:4px; padding:0 4px; font-size:12.5px; }
+    .fig { margin:16px 0 18px; text-align:center; }
+    .fig-cap { font-size:12px; color:var(--gray-500); margin-top:6px; }
+    .fig-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; align-items:end; margin:14px 0; }
+    .beyond { border:2px dashed var(--gray-200); border-radius:12px; padding:14px 18px; margin:22px 0; background:#fcfcfd; }
+    .beyond-title { font-size:12px; font-weight:700; color:#7c3aed; text-transform:uppercase; letter-spacing:.5px; margin-bottom:6px; }
+    .exam-tip { background:#eef2ff; border-left:4px solid #6366f1; border-radius:0 8px 8px 0; padding:12px 16px; margin:14px 0; font-size:14px; color:#3730a3; }
+    .exam-tip strong { color:#312e81; }
+    .marks { float:right; font-weight:700; color:var(--gray-500); font-size:12px; }
+    .ea-lab { background:white; border:2px solid var(--teal-100); border-radius:12px; padding:14px 16px; margin:18px 0; }
+    .ea-head { font-weight:700; color:var(--teal-800); margin-bottom:10px; }
+    .ea-controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:8px 16px; font-size:13px; color:var(--gray-700); }
+    .ea-controls label { display:flex; flex-direction:column; gap:3px; font-weight:600; }
+    .ea-controls input, .ea-controls select { font:inherit; font-weight:400; padding:6px 8px; border:1.5px solid var(--gray-200); border-radius:6px; }
+    .ea-read { font-size:13px; color:var(--teal-800); margin-top:4px; }
+    @media print { .ea-lab { display:none!important; } }
+    .fig-row .fig{margin:6px 0;}
+  
+
+    .sqrt{display:inline-flex;align-items:flex-start;white-space:nowrap}.sqrt-sign{font-size:1.15em;line-height:1}.sqrt-in{border-top:1.6px solid currentColor;padding:1px 2px 0 3px;margin-top:2px;line-height:1.25}
+    .sqrt:has(.frac) .sqrt-sign{font-size:2em;font-weight:300;line-height:1.05}
+    .task-intro{font-size:14px;color:var(--gray-600);line-height:1.7;margin-bottom:14px}
+    .formula .frac{margin:0 6px} .notes-ul a,.notes-ol a,.notes-p a,.key-point a,.task-q a{color:var(--teal-600)}
+    .lab-svg{background:#fff} .ea-controls output{font-weight:700;color:var(--teal-800);font-size:12.5px} .ea-controls input[type=range]{border:0;accent-color:#0f766e}
+    .data-table td svg{margin:0 0 4px!important} .fig svg{height:auto}
+    .notes-p sub,.notes-p sup,.formula sub,.formula sup,.task-q sub,.task-q sup,.step-content sub,.step-content sup,.data-table sub,.data-table sup{line-height:0}
+    .fig .code-block{text-align:left} .data-table a{color:var(--teal-600)} .table-scroll{overflow-x:auto}
+    .ess-model .ans-fig{max-width:560px;margin:8px 0}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../../../index.html" class="logo"><div class="logo-mark"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10h12M10 4v12M4 4l12 12M16 4L4 16" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></div><div class="logo-text"><span class="logo-title">Engineering Science Scotland</span><span class="logo-sub">Resource Hub</span></div></a><div class="level-tabs"><a href="../../../n5/index.html" class="level-tab" data-level="n5">National 5</a><a href="../../../higher/index.html" class="level-tab" data-level="higher">Higher</a><a href="../../../ah/index.html" class="level-tab" data-level="ah">Advanced Higher</a></div><div class="topbar-right"><a href="../../../teacher/login.html" class="teacher-btn"><svg viewBox="0 0 16 16" fill="none"><rect x="3" y="7" width="10" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Teacher area</a></div></nav>
+<div class="layout">
+  <nav class="sidebar" id="sidebar"></nav>
+  <div class="main">
+    <div class="hero" id="top" style="position:relative;">
+      <div style="position:absolute;top:14px;right:20px;font-size:11px;color:#94a3b8;">Last updated: 29 December 2026, 15:59</div>
+      <div class="hero-label">Advanced Higher (trial) &middot; Electronics and Control</div>
+      <h1 class="hero-title">&#x1F522; A-D and D-A Conversion &mdash; Course Notes</h1>
+      <p class="hero-sub">Turning voltages into numbers and numbers into voltages</p>
+      <div class="breadcrumb"><a href="../../../index.html">Home</a> &rsaquo; <a href="../index.html">Advanced Higher (trial)</a> &rsaquo; <a href="index.html">A-D and D-A Conversion</a> &rsaquo; <span>Course notes</span></div>
+    </div>
+    <div class="content">
+    <div class="notes-wrap">
+      <a href="index.html" class="back-link">&larr; Back to A-D and D-A Conversion</a>
+      <div class="key-point"><strong>These notes build on Higher.</strong> At Advanced Higher you are expected to be confident with everything in the <a href="../../../higher/electronics/control/course-notes.html">Higher Programmable Control and Analogue Electronics notes</a>. Section 1 lists what you need, with links back to the right place. If any of it feels unfamiliar, go back to the Higher notes first.</div>
+      <hr class="divider">
+
+<h1 class="notes-h1" id="section-1">Section 1: What You Should Already Know</h1>
+<p class="notes-p">At Higher you used analogue inputs in a control program, where a voltage was read as a number from 0 to 255 (<a href="../../../higher/electronics/control/course-notes.html#section-5">Higher Programmable Control, Section 5</a>). You also used the summing amplifier (<a href="../../../higher/electronics/analogue/course-notes.html#section-13">Higher Analogue Electronics, Section 13</a>) and AND gates (<a href="../../../higher/electronics/digital/course-notes.html#section-2">Higher Digital Electronics, Section 2</a>).</p>
+<div class="key-point"><strong>What is new at Advanced Higher?</strong> You will find out what happens <em>inside</em> the converter, calculate the number it will produce, and choose a converter that is accurate enough and fast enough for the job.</div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-2">Section 2: Bits, States and Values</h1>
+<p class="notes-p">An <strong>analogue</strong> signal can take any value in a range. A <strong>digital</strong> signal is a set of lines, each high (1) or low (0). To store or process an analogue signal, a microcontroller needs an <strong>analogue to digital converter (ADC)</strong>; to produce an analogue output it needs a <strong>digital to analogue converter (DAC)</strong>.</p>
+<figure class="fig"><svg viewBox="0 0 684 106" role="img" aria-label="Block diagram: sensor to ADC to micro- controller to DAC to amplifier and speaker" style="width:100%;max-width:700px;display:block;margin:0 auto;background:#fff;" font-family="Arial,Helvetica,sans-serif"><rect x="20.0" y="30.0" width="100.0" height="46.0" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="70.0" y="57.0" font-size="12" fill="#1e293b" text-anchor="middle">sensor</text><line x1="120.0" y1="53.0" x2="148.8" y2="53.0" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><polygon points="156.0,53.0 147.6,56.3 147.6,49.7" fill="#1e293b"/><rect x="156.0" y="30.0" width="100.0" height="46.0" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="206.0" y="57.0" font-size="12" fill="#1e293b" text-anchor="middle">ADC</text><line x1="256.0" y1="53.0" x2="284.8" y2="53.0" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><polygon points="292.0,53.0 283.6,56.3 283.6,49.7" fill="#1e293b"/><rect x="292.0" y="30.0" width="100.0" height="46.0" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="342.0" y="50.0" font-size="12" fill="#1e293b" text-anchor="middle">micro-</text><text x="342.0" y="64.0" font-size="12" fill="#1e293b" text-anchor="middle">controller</text><line x1="392.0" y1="53.0" x2="420.8" y2="53.0" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><polygon points="428.0,53.0 419.6,56.3 419.6,49.7" fill="#1e293b"/><rect x="428.0" y="30.0" width="100.0" height="46.0" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="478.0" y="57.0" font-size="12" fill="#1e293b" text-anchor="middle">DAC</text><line x1="528.0" y1="53.0" x2="556.8" y2="53.0" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><polygon points="564.0,53.0 555.6,56.3 555.6,49.7" fill="#1e293b"/><rect x="564.0" y="30.0" width="100.0" height="46.0" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="614.0" y="50.0" font-size="12" fill="#1e293b" text-anchor="middle">amplifier</text><text x="614.0" y="64.0" font-size="12" fill="#1e293b" text-anchor="middle">and speaker</text></svg><figcaption class="fig-cap">A digital hearing aid: analogue in, digital processing, analogue out</figcaption></figure>
+<p class="notes-p">The digital lines have binary weightings. The line worth the most is the <strong>most significant bit (MSB)</strong>, and the line worth 1 is the <strong>least significant bit (LSB)</strong>.</p>
+<div style="overflow-x:auto;"><div class="table-scroll"><table class="data-table cmd-table"><tr><th>Bit</th><th>D (MSB)</th><th>C</th><th>B</th><th>A (LSB)</th><th>Decimal</th></tr><tr><td>Weighting</td><td>8</td><td>4</td><td>2</td><td>1</td><td></td></tr><tr><td>1011</td><td>1</td><td>0</td><td>1</td><td>1</td><td>8 + 2 + 1 = 11</td></tr><tr><td>0110</td><td>0</td><td>1</td><td>1</td><td>0</td><td>4 + 2 = 6</td></tr></table></div></div>
+<div class="formula-box"><div class="formula">number of states = 2<sup>n</sup>&emsp;&ensp;largest value = 2<sup>n</sup> − 1</div><div class="formula-sub">for n bits, counting from zero</div></div>
+<div style="overflow-x:auto;"><div class="table-scroll"><table class="data-table cmd-table"><tr><th>Bits, n</th><th>States, 2<sup>n</sup></th><th>Largest value</th><th>Where you meet it</th></tr><tr><td>4</td><td>16</td><td>15</td><td>examples in this topic</td></tr><tr><td>8</td><td>256</td><td>255</td><td>PICAXE readadc; PWM duty in Arduino</td></tr><tr><td>10</td><td>1024</td><td>1023</td><td>Arduino Uno analogRead</td></tr><tr><td>12</td><td>4096</td><td>4095</td><td>many newer microcontrollers</td></tr><tr><td>16</td><td>65 536</td><td>65 535</td><td>audio</td></tr></table></div></div>
+<div class="exam-tip"><strong>Exam tip.</strong> Course reports have found that these numbers are “not secure knowledge”. A 4-bit converter has <strong>16</strong> states but its largest value is <strong>15</strong>, because zero is one of the states.</div>
+<div class="assignment" id="assignment-task1"><div class="assignment-header"><div class="assignment-title">&#x270F;&#xFE0F; Task 1 &mdash; Bits and states</div></div><div class="assignment-body"><div class="task-item"><div class="task-q">a) State the number of states and the largest value for a 6-bit and a 12-bit converter. <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-adc-dac-task1a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-adc-dac-task1a" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">b) Convert to decimal: (i) 1101; (ii) 1010 0110. Convert to 8-bit binary: (iii) 77; (iv) 200. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-adc-dac-task1b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-adc-dac-task1b" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">c) A control system must be able to tell the difference between 500 water levels. Calculate the smallest number of bits its ADC can have. <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-adc-dac-task1c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-adc-dac-task1c" data-placeholder="Show your working..."></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-task1', 'Task 1 — Bits and states')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-3">Section 3: Digital to Analogue Conversion</h1>
+<p class="notes-p">A DAC is a <strong>summing amplifier</strong> in which each input resistor is twice the size of the one before. Each bit then adds twice as much voltage as the bit below it.</p>
+<figure class="fig"><svg viewBox="0 0 620 278" role="img" aria-label="4-bit digital to analogue converter" style="width:100%;max-width:640px;display:block;margin:0 auto;background:#fff;" font-family="Arial,Helvetica,sans-serif"><text x="62.0" y="44.0" font-size="12.5" fill="#1e293b" text-anchor="end" font-weight="700">D (MSB)</text><line x1="68.0" y1="40.0" x2="90.0" y2="40.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="90.0" y1="40.0" x2="127.0" y2="40.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="163.0" y1="40.0" x2="200.0" y2="40.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="127.0" y="32.0" width="36.0" height="16.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="2"/><text x="145.0" y="27.0" font-size="12" fill="#1e293b" text-anchor="middle">10 kΩ</text><text x="62.0" y="86.0" font-size="12.5" fill="#1e293b" text-anchor="end" font-weight="700">C</text><line x1="68.0" y1="82.0" x2="90.0" y2="82.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="90.0" y1="82.0" x2="127.0" y2="82.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="163.0" y1="82.0" x2="200.0" y2="82.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="127.0" y="74.0" width="36.0" height="16.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="2"/><text x="145.0" y="69.0" font-size="12" fill="#1e293b" text-anchor="middle">20 kΩ</text><text x="62.0" y="128.0" font-size="12.5" fill="#1e293b" text-anchor="end" font-weight="700">B</text><line x1="68.0" y1="124.0" x2="90.0" y2="124.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="90.0" y1="124.0" x2="127.0" y2="124.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="163.0" y1="124.0" x2="200.0" y2="124.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="127.0" y="116.0" width="36.0" height="16.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="2"/><text x="145.0" y="111.0" font-size="12" fill="#1e293b" text-anchor="middle">40 kΩ</text><text x="62.0" y="170.0" font-size="12.5" fill="#1e293b" text-anchor="end" font-weight="700">A (LSB)</text><line x1="68.0" y1="166.0" x2="90.0" y2="166.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="90.0" y1="166.0" x2="127.0" y2="166.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="163.0" y1="166.0" x2="200.0" y2="166.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="127.0" y="158.0" width="36.0" height="16.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="2"/><text x="145.0" y="153.0" font-size="12" fill="#1e293b" text-anchor="middle">80 kΩ</text><line x1="200.0" y1="40.0" x2="200.0" y2="166.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><circle cx="200.0" cy="40.0" r="2.6" fill="#1e293b"/><circle cx="200.0" cy="82.0" r="2.6" fill="#1e293b"/><circle cx="200.0" cy="124.0" r="2.6" fill="#1e293b"/><circle cx="200.0" cy="166.0" r="2.6" fill="#1e293b"/><line x1="200.0" y1="103.0" x2="250.0" y2="103.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><circle cx="222.0" cy="103.0" r="3.6" fill="#1e293b"/><polygon points="250.0,88.0 250.0,148.0 310.0,118.0" fill="#fff" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/><text x="260.0" y="108.0" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="700">−</text><text x="260.0" y="138.0" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="700">+</text><line x1="222.0" y1="103.0" x2="222.0" y2="51.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="222.0" y1="51.0" x2="261.0" y2="51.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="297.0" y1="51.0" x2="336.0" y2="51.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="261.0" y="43.0" width="36.0" height="16.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="2"/><text x="279.0" y="37.0" font-size="12.5" fill="#1e293b" text-anchor="middle">8.0 kΩ</text><line x1="336.0" y1="51.0" x2="336.0" y2="118.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><circle cx="336.0" cy="118.0" r="3.6" fill="#1e293b"/><line x1="310.0" y1="118.0" x2="350.0" y2="118.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="250.0" y1="133.0" x2="236.0" y2="133.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="236.0" y1="133.0" x2="236.0" y2="228.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="40.0" y1="228.0" x2="590.0" y2="228.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><text x="34.0" y="232.0" font-size="12" fill="#1e293b" text-anchor="end">0 V</text><line x1="350.0" y1="118.0" x2="372.0" y2="118.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="408.0" y1="118.0" x2="430.0" y2="118.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="372.0" y="110.0" width="36.0" height="16.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="2"/><text x="390.0" y="104.0" font-size="12" fill="#1e293b" text-anchor="middle">10 kΩ</text><line x1="430.0" y1="118.0" x2="470.0" y2="118.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><circle cx="446.0" cy="118.0" r="3.6" fill="#1e293b"/><polygon points="470.0,103.0 470.0,163.0 530.0,133.0" fill="#fff" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/><text x="480.0" y="123.0" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="700">−</text><text x="480.0" y="153.0" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="700">+</text><line x1="446.0" y1="118.0" x2="446.0" y2="66.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="446.0" y1="66.0" x2="483.0" y2="66.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="519.0" y1="66.0" x2="556.0" y2="66.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="483.0" y="58.0" width="36.0" height="16.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="2"/><text x="501.0" y="52.0" font-size="12.5" fill="#1e293b" text-anchor="middle">10 kΩ</text><line x1="556.0" y1="66.0" x2="556.0" y2="133.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><circle cx="556.0" cy="133.0" r="3.6" fill="#1e293b"/><line x1="530.0" y1="133.0" x2="590.0" y2="133.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><text x="594.0" y="123.0" font-size="12.5" fill="#1e293b" text-anchor="end" font-weight="700">V<tspan dy="4" font-size="75%">out</tspan><tspan dy="-4">&#8203;</tspan></text><line x1="470.0" y1="148.0" x2="458.0" y2="148.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="458.0" y1="148.0" x2="458.0" y2="228.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/></svg><figcaption class="fig-cap">4-bit DAC. The summing amplifier is inverting, so a second amplifier with a gain of −1 makes the output positive</figcaption></figure>
+<div class="formula-box"><div class="formula">V<sub>sum</sub> = −R<sub>f</sub>(<span class="frac"><span class="frac-n">V<sub>D</sub></span><span class="frac-d">R</span></span> + <span class="frac"><span class="frac-n">V<sub>C</sub></span><span class="frac-d">2R</span></span> + <span class="frac"><span class="frac-n">V<sub>B</sub></span><span class="frac-d">4R</span></span> + <span class="frac"><span class="frac-n">V<sub>A</sub></span><span class="frac-d">8R</span></span>)</div></div>
+<div class="worked-example"><div class="worked-example-title">Worked example &mdash; a 4-bit DAC</div><p class="notes-p">In the circuit above a high input is 5.0 V and a low input is 0 V. Calculate the output for 0001 and for 1101.</p><div class="step"><div class="step-num">1</div><div class="step-content">For the LSB alone: V<sub>out</sub> = 8.0 × <span class="frac"><span class="frac-n">5.0</span><span class="frac-d">80</span></span> = 0.50 V. This is one <strong>step</strong>.</div></div><div class="step"><div class="step-num">2</div><div class="step-content">For 1101 (decimal 13), bits D, C and A are high: V<sub>out</sub> = 8.0 × (<span class="frac"><span class="frac-n">5.0</span><span class="frac-d">10</span></span> + <span class="frac"><span class="frac-n">5.0</span><span class="frac-d">20</span></span> + <span class="frac"><span class="frac-n">5.0</span><span class="frac-d">80</span></span>) = 8.0 × 0.8125 = <strong>6.5 V</strong></div></div><div class="step"><div class="step-num">3</div><div class="step-content">Shortcut: V<sub>out</sub> = 13 × 0.50 = 6.5 V. The output is always the decimal value times the step.</div></div><div class="step"><div class="step-num">4</div><div class="step-content">The largest output is 15 × 0.50 = 7.5 V, so the supply must be greater than this.</div></div></div>
+<div class="exam-tip"><strong>Exam tip.</strong> The <strong>LSB</strong> goes to the <strong>largest</strong> resistor, because it must add the smallest voltage. Many answers lose a mark by not saying this clearly. Many also forget the second, inverting, amplifier when a positive output is needed.</div>
+<div class="sim-embed-section"><div class="sim-embed-header"><div class="sim-embed-title"><span>&#x26A1;</span> NoResistance Simulator &mdash; a 4-bit DAC</div><a href="../../../simulators/ahe-dac.html?edit" target="_blank" class="sim-fullscreen-btn">&#x270F;&#xFE0F; Open in editor</a></div>
+<div class="sim-instruction">The four switches are the bits, with the MSB at the top. <strong>Click the switches</strong> to enter a number, predict the output voltage, and then check the meter. Try counting up from 0000 to 1111.</div><div class="sim-wrap"><iframe class="sim-iframe" style="height:auto; aspect-ratio:1.9; max-height:640px;" title="NoResistance Simulator" src="../../../simulators/ahe-dac.html" loading="lazy"></iframe></div><div class="sim-ver" style="font-size:10px;line-height:1.3;color:#94a3b8;margin-top:4px;text-align:right;">NoResistanceSim V1.7</div></div>
+<div class="assignment" id="assignment-task2"><div class="assignment-header"><div class="assignment-title">&#x270F;&#xFE0F; Task 2 &mdash; DAC calculations</div></div><div class="assignment-body"><div class="task-item"><div class="task-q">a) For the DAC in the worked example, calculate the output for 0110 and for 1010. <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-adc-dac-task2a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-adc-dac-task2a" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">b) A 4-bit DAC is needed with a step of 0.20 V, using 5.0 V logic and R<sub>f</sub> = 12 kΩ. Calculate the four input resistors. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-adc-dac-task2b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-adc-dac-task2b" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">c) A 3-bit DAC uses 3.3 V logic, with input resistors of 10 kΩ, 20 kΩ and 40 kΩ. The largest output must be 10 V. Calculate R<sub>f</sub> and the size of one step. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-adc-dac-task2c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-adc-dac-task2c" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">d) A student builds the DAC with the LSB connected to the smallest resistor and the MSB to the largest. Describe what happens to the output as the input counts 0000, 0001, 0010, 0011. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-adc-dac-task2d"></span></div><div class="answer-box" contenteditable="true" data-key="ah-adc-dac-task2d" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">e) The output of a DAC is meant to be a smooth sine wave. Suggest two changes that would make it smoother. <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-adc-dac-task2e"></span></div><div class="answer-box" contenteditable="true" data-key="ah-adc-dac-task2e" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">f) A 3-bit DAC has input resistors of 12 kΩ (D<sub>2</sub>, the MSB), 24 kΩ and 48 kΩ, and a feedback resistor of 9.6 kΩ. It has no inverting stage. Its inputs are 5.0 V or 0 V, and the op-amp saturates at ±13 V. By mistake the student fits a 96 kΩ feedback resistor. Calculate the output with the <strong>correct</strong> resistor for 111, and with the <strong>wrong</strong> resistor for 001 and for 010. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-adc-dac-task2f"></span></div><div class="answer-box" contenteditable="true" data-key="ah-adc-dac-task2f" data-placeholder="Show your working..." style="min-height:100px;"></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-task2', 'Task 2 — DAC calculations')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-4">Section 4: How an ADC Works</h1>
+<p class="notes-p">A <strong>counter-ramp ADC</strong> finds the right number by trying each one in turn. It contains a DAC.</p>
+<figure class="fig"><svg viewBox="0 0 560 250" role="img" aria-label="Counter-ramp analogue to digital converter" style="width:100%;max-width:560px;display:block;margin:0 auto;background:#fff;" font-family="Arial,Helvetica,sans-serif"><rect x="20.0" y="28.0" width="74.0" height="34.0" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="57.0" y="50.0" font-size="12.5" fill="#1e293b" text-anchor="middle">clock</text><line x1="94.0" y1="45.0" x2="150.0" y2="45.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><path d="M 150 36 L 174 36 A 17 17 0 0 1 174 70 L 150 70 Z" fill="#fff" stroke="#1e293b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="120.0" y1="61.0" x2="150.0" y2="61.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="191.0" y1="53.0" x2="228.8" y2="53.0" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><polygon points="236.0,53.0 227.6,56.3 227.6,49.7" fill="#1e293b"/><text x="212.0" y="44.0" font-size="11" fill="#64748b" text-anchor="middle">pulses</text><rect x="236.0" y="28.0" width="100.0" height="52.0" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="286.0" y="50.0" font-size="12.5" fill="#1e293b" text-anchor="middle">binary</text><text x="286.0" y="65.0" font-size="12.5" fill="#1e293b" text-anchor="middle">counter</text><rect x="400.0" y="28.0" width="100.0" height="52.0" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="450.0" y="50.0" font-size="12.5" fill="#1e293b" text-anchor="middle">D-A</text><text x="450.0" y="65.0" font-size="12.5" fill="#1e293b" text-anchor="middle">converter</text><line x1="336.0" y1="34.0" x2="400.0" y2="34.0" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round"/><line x1="346.0" y1="34.0" x2="346.0" y2="14.0" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round"/><circle cx="346.0" cy="34.0" r="2.4" fill="#1e293b"/><text x="346.0" y="10.0" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="700">D</text><line x1="336.0" y1="47.0" x2="400.0" y2="47.0" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round"/><line x1="359.0" y1="47.0" x2="359.0" y2="14.0" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round"/><circle cx="359.0" cy="47.0" r="2.4" fill="#1e293b"/><text x="359.0" y="10.0" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="700">C</text><line x1="336.0" y1="60.0" x2="400.0" y2="60.0" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round"/><line x1="372.0" y1="60.0" x2="372.0" y2="14.0" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round"/><circle cx="372.0" cy="60.0" r="2.4" fill="#1e293b"/><text x="372.0" y="10.0" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="700">B</text><line x1="336.0" y1="73.0" x2="400.0" y2="73.0" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round"/><line x1="385.0" y1="73.0" x2="385.0" y2="14.0" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round"/><circle cx="385.0" cy="73.0" r="2.4" fill="#1e293b"/><text x="385.0" y="10.0" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="700">A</text><text x="440.0" y="14.0" font-size="11.5" fill="#64748b" text-anchor="middle">digital output</text><line x1="500.0" y1="53.0" x2="530.0" y2="53.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="530.0" y1="53.0" x2="530.0" y2="160.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="530.0" y1="160.0" x2="330.0" y2="160.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><polygon points="330.0,142.0 330.0,208.0 270.0,175.0" fill="#fff" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/><text x="320.0" y="166.0" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="700">−</text><text x="320.0" y="196.0" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="700">+</text><line x1="330.0" y1="190.0" x2="470.0" y2="190.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><text x="476.0" y="194.0" font-size="13" fill="#1e293b" text-anchor="start" font-weight="700">V<tspan dy="4" font-size="75%">in</tspan><tspan dy="-4">&#8203;</tspan></text><text x="440.0" y="152.0" font-size="12.5" fill="#dc2626" text-anchor="middle">V<tspan dy="4" font-size="75%">DAC</tspan><tspan dy="-4">&#8203;</tspan></text><line x1="270.0" y1="175.0" x2="120.0" y2="175.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="120.0" y1="175.0" x2="120.0" y2="61.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><text x="190.0" y="168.0" font-size="11.5" fill="#64748b" text-anchor="middle">high while V<tspan dy="4" font-size="75%">in</tspan><tspan dy="-4">&#8203;</tspan> > V<tspan dy="4" font-size="75%">DAC</tspan><tspan dy="-4">&#8203;</tspan></text><text x="290.0" y="226.0" font-size="11.5" fill="#64748b" text-anchor="middle">comparator</text></svg><figcaption class="fig-cap">Counter-ramp ADC</figcaption></figure>
+<ol class="notes-ol"><li>The counter is reset to zero, so V<sub>DAC</sub> = 0.</li><li>V<sub>in</sub> is greater than V<sub>DAC</sub>, so the output of the comparator is high. The AND gate lets clock pulses through to the counter.</li><li>The counter counts up, and V<sub>DAC</sub> rises one step for each pulse.</li><li>When V<sub>DAC</sub> reaches or passes V<sub>in</sub>, the comparator goes low, the AND gate blocks the clock, and the count stops.</li><li>The number on the counter is the digital value of V<sub>in</sub>. It is read, and the counter is reset for the next conversion.</li></ol>
+<div class="ea-lab" id="lab-adc"><div class="ea-head">&#x1F9EA; Try it: a counter-ramp ADC</div><p class="notes-p" style="margin-bottom:8px;">The reference voltage is 5.0 V. Increase the number of bits: the error falls, but look at the conversion time.</p><div class="ea-controls"><label><span>V<sub>in</sub></span><span style="font-weight:400"><input type="range" data-c="vin" min="0" max="5" step="0.01" value="3.2" style="width:100%;padding:0;"><output data-o="vin" data-u=" V"></output></span></label><label><span>Bits</span><span style="font-weight:400"><input type="range" data-c="n" min="2" max="8" step="1" value="4" style="width:100%;padding:0;"><output data-o="n" data-u=""></output></span></label><label><span>Clock</span><span style="font-weight:400"><input type="range" data-c="ck" min="1" max="100" step="1" value="10" style="width:100%;padding:0;"><output data-o="ck" data-u=" kHz"></output></span></label></div><svg class="lab-svg" viewBox="0 0 640 260" role="img" aria-label="a counter-ramp ADC" style="width:100%;max-width:640px;display:block;margin:10px auto 4px;font-family:Arial,Helvetica,sans-serif;"></svg><div class="ea-read" aria-live="polite"></div></div>
+<p class="notes-p">Counter-ramp converters are simple but slow: a larger input takes longer to convert. The ADC in most microcontrollers uses <strong>successive approximation</strong> instead. It tests the MSB first, then each smaller bit in turn, keeping a bit only if the total is not too large. This takes just n steps for n bits, and it is exactly the method you use to convert decimal to binary by hand.</p>
+<div class="assignment" id="assignment-task3"><div class="assignment-header"><div class="assignment-title">&#x270F;&#xFE0F; Task 3 &mdash; Inside the ADC</div></div><div class="assignment-body"><div class="task-item"><div class="task-q">a) Explain the purpose of the comparator and of the AND gate in a counter-ramp ADC. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-adc-dac-task3a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-adc-dac-task3a" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">b) An 8-bit counter-ramp ADC has a clock frequency of 50 kHz. Calculate the longest conversion time, and the largest number of conversions per second. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-adc-dac-task3b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-adc-dac-task3b" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">c) Calculate how long an 8-bit successive approximation ADC takes with the same clock, if it needs one clock pulse per bit. <span class="marks">1</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-adc-dac-task3c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-adc-dac-task3c" data-placeholder="Type your answer..."></div></div><div class="task-item"><div class="task-q">d) State what the output of a counter-ramp ADC does if the input is greater than the reference voltage. <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-adc-dac-task3d"></span></div><div class="answer-box" contenteditable="true" data-key="ah-adc-dac-task3d" data-placeholder="Show your working..."></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-task3', 'Task 3 — Inside the ADC')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-5">Section 5: Calculating the Digital Output</h1>
+<p class="notes-p">The <strong>reference voltage</strong> V<sub>ref</sub> is the input that gives the largest digital value (all 1s). Everything else is in proportion:</p>
+<div class="formula-box"><div class="formula">digital value = <span class="frac"><span class="frac-n">V<sub>in</sub></span><span class="frac-d">V<sub>ref</sub></span></span> × (2<sup>n</sup> − 1)</div><div class="formula-sub">a whole number: see below for which way to round</div></div>
+<p class="notes-p">The answer is hardly ever a whole number, so you must decide which way to round:</p>
+<div style="overflow-x:auto;"><div class="table-scroll"><table class="data-table cmd-table"><tr><th>Type of ADC</th><th>Round</th><th>Reason</th></tr><tr><td><strong>Counter-ramp</strong>, as in the data booklet</td><td><strong>up</strong></td><td>The count only stops when the output of the DAC reaches the input, so it stops at the <em>next</em> whole step</td></tr><tr><td>ADC inside a <strong>microcontroller</strong></td><td><strong>down</strong></td><td>It keeps the number of whole steps contained in the input, and integers lose their fraction</td></tr></table></div></div>
+<div class="exam-tip"><strong>Exam tip.</strong> If the question says that the ADC “operates on the same principle as the one in the data booklet”, round <strong>up</strong>. Always write the unrounded value first, because it shows the marker that your method is right. Then convert to binary if a binary word is asked for.</div>
+<div class="worked-example"><div class="worked-example-title">Worked example &mdash; a 10-bit ADC</div><p class="notes-p">A 10-bit counter-ramp ADC has a reference of 3.3 V. Calculate the decimal value and the binary word for an input of 2.05 V, and the input voltage that would give the value 300.</p><div class="step"><div class="step-num">1</div><div class="step-content">Value = <span class="frac"><span class="frac-n">2.05</span><span class="frac-d">3.3</span></span> × 1023 = 635.5, so the count stops at <strong>636</strong></div></div><div class="step"><div class="step-num">2</div><div class="step-content">636 = 512 + 64 + 32 + 16 + 8 + 4, so the binary word is <strong>1001111100</strong></div></div><div class="step"><div class="step-num">3</div><div class="step-content">For the reverse: V<sub>in</sub> = <span class="frac"><span class="frac-n">300</span><span class="frac-d">1023</span></span> × 3.3 = 0.967742… V = <strong>0.97 V</strong></div></div></div>
+<div class="assignment" id="assignment-task4"><div class="assignment-header"><div class="assignment-title">&#x270F;&#xFE0F; Task 4 &mdash; ADC calculations</div></div><div class="assignment-body"><div class="task-item"><div class="task-q">a) An 8-bit ADC has a reference voltage of 2.55 V. Calculate the binary word for inputs of 1.50 V and 0.90 V. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-adc-dac-task4a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-adc-dac-task4a" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">b) A 10-bit counter-ramp ADC has a reference of 5.0 V. Calculate the decimal value for an input of 1.37 V. <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-adc-dac-task4b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-adc-dac-task4b" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">c) The same ADC gives a value of 846. Calculate the input voltage. <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-adc-dac-task4c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-adc-dac-task4c" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">d) An 8-bit ADC with a reference of 1.8 V reads 1010 0000. Calculate the input voltage. <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-adc-dac-task4d"></span></div><div class="answer-box" contenteditable="true" data-key="ah-adc-dac-task4d" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">e) A temperature sensor gives 10 mV per °C, starting from 0 V at 0 °C. It is read by the 10-bit ADC of a microcontroller with a 5.0 V reference. Calculate the value at 37 °C, and the smallest change of temperature that the system can detect. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-adc-dac-task4e"></span></div><div class="answer-box" contenteditable="true" data-key="ah-adc-dac-task4e" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">f) A 12-bit counter-ramp ADC has a peak input of 4.096 V. Calculate its resolution in millivolts, and the binary word for an input of 1.60 V. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-adc-dac-task4f"></span></div><div class="answer-box" contenteditable="true" data-key="ah-adc-dac-task4f" data-placeholder="Show your working..." style="min-height:100px;"></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-task4', 'Task 4 — ADC calculations')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-6">Section 6: Resolution, Speed and Linearity</h1>
+<div style="overflow-x:auto;"><div class="table-scroll"><table class="data-table cmd-table"><tr><th>Property</th><th>Meaning</th><th>How to improve it</th><th>What it costs</th></tr><tr><td><strong>Resolution</strong></td><td>The smallest change in voltage that changes the output: <span class="frac"><span class="frac-n">V<sub>ref</sub></span><span class="frac-d">2<sup>n</sup> − 1</span></span></td><td>More bits; or amplify the signal to fill the input range</td><td>A more expensive converter; more data to store; a slower conversion</td></tr><tr><td><strong>Speed</strong> (sample rate)</td><td>How many conversions are made per second</td><td>A faster clock; a faster type of converter; fewer bits</td><td>More data; more power</td></tr><tr><td><strong>Linearity</strong></td><td>Whether every step is the same size, so that the output is truly proportional to the input</td><td>Accurate, matched resistors in the DAC</td><td>Cost: in an 8-bit DAC the largest resistor is 128 times the smallest, and all must be precise</td></tr></table></div></div>
+<div class="fig-row"><figure class="fig"><svg viewBox="0 0 290 180" role="img" aria-label="Graph of V against time" style="width:100%;max-width:290px;display:block;margin:0 auto;background:#fff;" font-family="Arial,Helvetica,sans-serif"><line x1="58.0" y1="140.0" x2="272.0" y2="140.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="51.0" y="144.0" font-size="11" fill="#64748b" text-anchor="end">0</text><line x1="58.0" y1="110.5" x2="272.0" y2="110.5" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="51.0" y="114.5" font-size="11" fill="#64748b" text-anchor="end">2</text><line x1="58.0" y1="81.0" x2="272.0" y2="81.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="51.0" y="85.0" font-size="11" fill="#64748b" text-anchor="end">4</text><line x1="58.0" y1="51.5" x2="272.0" y2="51.5" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="51.0" y="55.5" font-size="11" fill="#64748b" text-anchor="end">6</text><line x1="58.0" y1="22.0" x2="272.0" y2="22.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="51.0" y="26.0" font-size="11" fill="#64748b" text-anchor="end">8</text><line x1="58.0" y1="140.0" x2="272.0" y2="140.0" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/><line x1="58.0" y1="22.0" x2="58.0" y2="140.0" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/><text x="165.0" y="174.0" font-size="12" fill="#1e293b" text-anchor="middle">time</text><text x="14" y="81.0" transform="rotate(-90 14 81.0)" text-anchor="middle" font-size="12" fill="#1e293b">V</text><polyline points="58.0,81.0 58.7,79.5 59.4,78.0 60.1,76.6 60.9,75.1 61.6,73.6 62.3,72.2 63.0,70.7 63.7,69.3 64.4,67.8 65.1,66.4 65.8,65.0 66.6,63.6 67.3,62.3 68.0,60.9 68.7,59.6 69.4,58.3 70.1,57.0 70.8,55.7 71.6,54.5 72.3,53.3 73.0,52.1 73.7,50.9 74.4,49.8 75.1,48.7 75.8,47.6 76.5,46.6 77.3,45.6 78.0,44.6 78.7,43.7 79.4,42.8 80.1,42.0 80.8,41.1 81.5,40.4 82.3,39.6 83.0,38.9 83.7,38.3 84.4,37.7 85.1,37.1 85.8,36.6 86.5,36.1 87.2,35.7 88.0,35.3 88.7,34.9 89.4,34.6 90.1,34.4 90.8,34.2 91.5,34.0 92.2,33.9 93.0,33.8 93.7,33.8 94.4,33.8 95.1,33.9 95.8,34.0 96.5,34.2 97.2,34.4 97.9,34.6 98.7,34.9 99.4,35.3 100.1,35.7 100.8,36.1 101.5,36.6 102.2,37.1 102.9,37.7 103.7,38.3 104.4,38.9 105.1,39.6 105.8,40.4 106.5,41.1 107.2,42.0 107.9,42.8 108.6,43.7 109.4,44.6 110.1,45.6 110.8,46.6 111.5,47.6 112.2,48.7 112.9,49.8 113.6,50.9 114.4,52.1 115.1,53.3 115.8,54.5 116.5,55.7 117.2,57.0 117.9,58.3 118.6,59.6 119.3,60.9 120.1,62.3 120.8,63.6 121.5,65.0 122.2,66.4 122.9,67.8 123.6,69.3 124.3,70.7 125.1,72.2 125.8,73.6 126.5,75.1 127.2,76.6 127.9,78.0 128.6,79.5 129.3,81.0 130.0,82.5 130.8,84.0 131.5,85.4 132.2,86.9 132.9,88.4 133.6,89.8 134.3,91.3 135.0,92.7 135.8,94.2 136.5,95.6 137.2,97.0 137.9,98.4 138.6,99.7 139.3,101.1 140.0,102.4 140.7,103.7 141.5,105.0 142.2,106.3 142.9,107.5 143.6,108.7 144.3,109.9 145.0,111.1 145.7,112.2 146.5,113.3 147.2,114.4 147.9,115.4 148.6,116.4 149.3,117.4 150.0,118.3 150.7,119.2 151.4,120.0 152.2,120.9 152.9,121.6 153.6,122.4 154.3,123.1 155.0,123.7 155.7,124.3 156.4,124.9 157.2,125.4 157.9,125.9 158.6,126.3 159.3,126.7 160.0,127.1 160.7,127.4 161.4,127.6 162.1,127.8 162.9,128.0 163.6,128.1 164.3,128.2 165.0,128.2 165.7,128.2 166.4,128.1 167.1,128.0 167.9,127.8 168.6,127.6 169.3,127.4 170.0,127.1 170.7,126.7 171.4,126.3 172.1,125.9 172.8,125.4 173.6,124.9 174.3,124.3 175.0,123.7 175.7,123.1 176.4,122.4 177.1,121.6 177.8,120.9 178.6,120.0 179.3,119.2 180.0,118.3 180.7,117.4 181.4,116.4 182.1,115.4 182.8,114.4 183.5,113.3 184.3,112.2 185.0,111.1 185.7,109.9 186.4,108.7 187.1,107.5 187.8,106.3 188.5,105.0 189.3,103.7 190.0,102.4 190.7,101.1 191.4,99.7 192.1,98.4 192.8,97.0 193.5,95.6 194.2,94.2 195.0,92.7 195.7,91.3 196.4,89.8 197.1,88.4 197.8,86.9 198.5,85.4 199.2,84.0 200.0,82.5 200.7,81.0 201.4,79.5 202.1,78.0 202.8,76.6 203.5,75.1 204.2,73.6 204.9,72.2 205.7,70.7 206.4,69.3 207.1,67.8 207.8,66.4 208.5,65.0 209.2,63.6 209.9,62.3 210.7,60.9 211.4,59.6 212.1,58.3 212.8,57.0 213.5,55.7 214.2,54.5 214.9,53.3 215.6,52.1 216.4,50.9 217.1,49.8 217.8,48.7 218.5,47.6 219.2,46.6 219.9,45.6 220.6,44.6 221.4,43.7 222.1,42.8 222.8,42.0 223.5,41.1 224.2,40.4 224.9,39.6 225.6,38.9 226.3,38.3 227.1,37.7 227.8,37.1 228.5,36.6 229.2,36.1 229.9,35.7 230.6,35.3 231.3,34.9 232.1,34.6 232.8,34.4 233.5,34.2 234.2,34.0 234.9,33.9 235.6,33.8 236.3,33.8 237.0,33.8 237.8,33.9 238.5,34.0 239.2,34.2 239.9,34.4 240.6,34.6 241.3,34.9 242.0,35.3 242.8,35.7 243.5,36.1 244.2,36.6 244.9,37.1 245.6,37.7 246.3,38.3 247.0,38.9 247.7,39.6 248.5,40.4 249.2,41.1 249.9,42.0 250.6,42.8 251.3,43.7 252.0,44.6 252.7,45.6 253.5,46.6 254.2,47.6 254.9,48.7 255.6,49.8 256.3,50.9 257.0,52.1 257.7,53.3 258.4,54.5 259.2,55.7 259.9,57.0 260.6,58.3 261.3,59.6 262.0,60.9 262.7,62.3 263.4,63.6 264.2,65.0 264.9,66.4 265.6,67.8 266.3,69.3 267.0,70.7 267.7,72.2 268.4,73.6 269.1,75.1 269.9,76.6 270.6,78.0 271.3,79.5 272.0,81.0" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round"/><polyline points="58.0,81.0 58.7,81.0 59.4,81.0 60.1,81.0 60.9,81.0 61.6,81.0 62.3,81.0 63.0,81.0 63.7,81.0 64.4,81.0 65.1,81.0 65.8,81.0 66.6,81.0 67.3,81.0 68.0,81.0 68.7,81.0 69.4,81.0 70.1,81.0 70.8,81.0 71.6,81.0 72.3,81.0 73.0,81.0 73.7,81.0 74.4,81.0 75.1,81.0 75.8,81.0 76.5,81.0 77.3,81.0 78.0,81.0 78.7,81.0 79.4,81.0 80.1,81.0 80.8,81.0 81.5,81.0 82.3,51.5 83.0,51.5 83.7,51.5 84.4,51.5 85.1,51.5 85.8,51.5 86.5,51.5 87.2,51.5 88.0,51.5 88.7,51.5 89.4,51.5 90.1,51.5 90.8,51.5 91.5,51.5 92.2,51.5 93.0,51.5 93.7,51.5 94.4,51.5 95.1,51.5 95.8,51.5 96.5,51.5 97.2,51.5 97.9,51.5 98.7,51.5 99.4,51.5 100.1,51.5 100.8,51.5 101.5,51.5 102.2,51.5 102.9,51.5 103.7,51.5 104.4,51.5 105.1,51.5 105.8,51.5 106.5,51.5 107.2,51.5 107.9,51.5 108.6,51.5 109.4,51.5 110.1,51.5 110.8,51.5 111.5,51.5 112.2,51.5 112.9,51.5 113.6,51.5 114.4,51.5 115.1,51.5 115.8,51.5 116.5,51.5 117.2,51.5 117.9,51.5 118.6,51.5 119.3,51.5 120.1,51.5 120.8,51.5 121.5,51.5 122.2,51.5 122.9,51.5 123.6,51.5 124.3,51.5 125.1,51.5 125.8,51.5 126.5,51.5 127.2,51.5 127.9,51.5 128.6,51.5 129.3,81.0 130.0,81.0 130.8,81.0 131.5,81.0 132.2,81.0 132.9,81.0 133.6,81.0 134.3,81.0 135.0,81.0 135.8,81.0 136.5,81.0 137.2,81.0 137.9,81.0 138.6,81.0 139.3,81.0 140.0,81.0 140.7,81.0 141.5,81.0 142.2,81.0 142.9,81.0 143.6,81.0 144.3,81.0 145.0,81.0 145.7,81.0 146.5,81.0 147.2,81.0 147.9,81.0 148.6,81.0 149.3,81.0 150.0,81.0 150.7,81.0 151.4,81.0 152.2,81.0 152.9,81.0 153.6,125.2 154.3,125.2 155.0,125.2 155.7,125.2 156.4,125.2 157.2,125.2 157.9,125.2 158.6,125.2 159.3,125.2 160.0,125.2 160.7,125.2 161.4,125.2 162.1,125.2 162.9,125.2 163.6,125.2 164.3,125.2 165.0,125.2 165.7,125.2 166.4,125.2 167.1,125.2 167.9,125.2 168.6,125.2 169.3,125.2 170.0,125.2 170.7,125.2 171.4,125.2 172.1,125.2 172.8,125.2 173.6,125.2 174.3,125.2 175.0,125.2 175.7,125.2 176.4,125.2 177.1,125.2 177.8,125.2 178.6,125.2 179.3,125.2 180.0,125.2 180.7,125.2 181.4,125.2 182.1,125.2 182.8,125.2 183.5,125.2 184.3,125.2 185.0,125.2 185.7,125.2 186.4,125.2 187.1,125.2 187.8,125.2 188.5,125.2 189.3,125.2 190.0,125.2 190.7,125.2 191.4,125.2 192.1,125.2 192.8,125.2 193.5,125.2 194.2,125.2 195.0,125.2 195.7,125.2 196.4,125.2 197.1,125.2 197.8,125.2 198.5,125.2 199.2,125.2 200.0,125.2 200.7,95.8 201.4,95.8 202.1,95.8 202.8,95.8 203.5,95.8 204.2,95.8 204.9,95.8 205.7,95.8 206.4,95.8 207.1,95.8 207.8,95.8 208.5,95.8 209.2,95.8 209.9,95.8 210.7,95.8 211.4,95.8 212.1,95.8 212.8,95.8 213.5,95.8 214.2,95.8 214.9,95.8 215.6,95.8 216.4,95.8 217.1,95.8 217.8,95.8 218.5,95.8 219.2,95.8 219.9,95.8 220.6,95.8 221.4,95.8 222.1,95.8 222.8,95.8 223.5,95.8 224.2,95.8 224.9,51.5 225.6,51.5 226.3,51.5 227.1,51.5 227.8,51.5 228.5,51.5 229.2,51.5 229.9,51.5 230.6,51.5 231.3,51.5 232.1,51.5 232.8,51.5 233.5,51.5 234.2,51.5 234.9,51.5 235.6,51.5 236.3,51.5 237.0,51.5 237.8,51.5 238.5,51.5 239.2,51.5 239.9,51.5 240.6,51.5 241.3,51.5 242.0,51.5 242.8,51.5 243.5,51.5 244.2,51.5 244.9,51.5 245.6,51.5 246.3,51.5 247.0,51.5 247.7,51.5 248.5,51.5 249.2,51.5 249.9,51.5 250.6,51.5 251.3,51.5 252.0,51.5 252.7,51.5 253.5,51.5 254.2,51.5 254.9,51.5 255.6,51.5 256.3,51.5 257.0,51.5 257.7,51.5 258.4,51.5 259.2,51.5 259.9,51.5 260.6,51.5 261.3,51.5 262.0,51.5 262.7,51.5 263.4,51.5 264.2,51.5 264.9,51.5 265.6,51.5 266.3,51.5 267.0,51.5 267.7,51.5 268.4,51.5 269.1,51.5 269.9,51.5 270.6,51.5 271.3,51.5 272.0,81.0" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-linejoin="round"/></svg><figcaption class="fig-cap">Low sample rate, low resolution</figcaption></figure><figure class="fig"><svg viewBox="0 0 290 180" role="img" aria-label="Graph of V against time" style="width:100%;max-width:290px;display:block;margin:0 auto;background:#fff;" font-family="Arial,Helvetica,sans-serif"><line x1="58.0" y1="140.0" x2="272.0" y2="140.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="51.0" y="144.0" font-size="11" fill="#64748b" text-anchor="end">0</text><line x1="58.0" y1="110.5" x2="272.0" y2="110.5" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="51.0" y="114.5" font-size="11" fill="#64748b" text-anchor="end">2</text><line x1="58.0" y1="81.0" x2="272.0" y2="81.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="51.0" y="85.0" font-size="11" fill="#64748b" text-anchor="end">4</text><line x1="58.0" y1="51.5" x2="272.0" y2="51.5" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="51.0" y="55.5" font-size="11" fill="#64748b" text-anchor="end">6</text><line x1="58.0" y1="22.0" x2="272.0" y2="22.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="51.0" y="26.0" font-size="11" fill="#64748b" text-anchor="end">8</text><line x1="58.0" y1="140.0" x2="272.0" y2="140.0" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/><line x1="58.0" y1="22.0" x2="58.0" y2="140.0" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/><text x="165.0" y="174.0" font-size="12" fill="#1e293b" text-anchor="middle">time</text><text x="14" y="81.0" transform="rotate(-90 14 81.0)" text-anchor="middle" font-size="12" fill="#1e293b">V</text><polyline points="58.0,81.0 58.7,79.5 59.4,78.0 60.1,76.6 60.9,75.1 61.6,73.6 62.3,72.2 63.0,70.7 63.7,69.3 64.4,67.8 65.1,66.4 65.8,65.0 66.6,63.6 67.3,62.3 68.0,60.9 68.7,59.6 69.4,58.3 70.1,57.0 70.8,55.7 71.6,54.5 72.3,53.3 73.0,52.1 73.7,50.9 74.4,49.8 75.1,48.7 75.8,47.6 76.5,46.6 77.3,45.6 78.0,44.6 78.7,43.7 79.4,42.8 80.1,42.0 80.8,41.1 81.5,40.4 82.3,39.6 83.0,38.9 83.7,38.3 84.4,37.7 85.1,37.1 85.8,36.6 86.5,36.1 87.2,35.7 88.0,35.3 88.7,34.9 89.4,34.6 90.1,34.4 90.8,34.2 91.5,34.0 92.2,33.9 93.0,33.8 93.7,33.8 94.4,33.8 95.1,33.9 95.8,34.0 96.5,34.2 97.2,34.4 97.9,34.6 98.7,34.9 99.4,35.3 100.1,35.7 100.8,36.1 101.5,36.6 102.2,37.1 102.9,37.7 103.7,38.3 104.4,38.9 105.1,39.6 105.8,40.4 106.5,41.1 107.2,42.0 107.9,42.8 108.6,43.7 109.4,44.6 110.1,45.6 110.8,46.6 111.5,47.6 112.2,48.7 112.9,49.8 113.6,50.9 114.4,52.1 115.1,53.3 115.8,54.5 116.5,55.7 117.2,57.0 117.9,58.3 118.6,59.6 119.3,60.9 120.1,62.3 120.8,63.6 121.5,65.0 122.2,66.4 122.9,67.8 123.6,69.3 124.3,70.7 125.1,72.2 125.8,73.6 126.5,75.1 127.2,76.6 127.9,78.0 128.6,79.5 129.3,81.0 130.0,82.5 130.8,84.0 131.5,85.4 132.2,86.9 132.9,88.4 133.6,89.8 134.3,91.3 135.0,92.7 135.8,94.2 136.5,95.6 137.2,97.0 137.9,98.4 138.6,99.7 139.3,101.1 140.0,102.4 140.7,103.7 141.5,105.0 142.2,106.3 142.9,107.5 143.6,108.7 144.3,109.9 145.0,111.1 145.7,112.2 146.5,113.3 147.2,114.4 147.9,115.4 148.6,116.4 149.3,117.4 150.0,118.3 150.7,119.2 151.4,120.0 152.2,120.9 152.9,121.6 153.6,122.4 154.3,123.1 155.0,123.7 155.7,124.3 156.4,124.9 157.2,125.4 157.9,125.9 158.6,126.3 159.3,126.7 160.0,127.1 160.7,127.4 161.4,127.6 162.1,127.8 162.9,128.0 163.6,128.1 164.3,128.2 165.0,128.2 165.7,128.2 166.4,128.1 167.1,128.0 167.9,127.8 168.6,127.6 169.3,127.4 170.0,127.1 170.7,126.7 171.4,126.3 172.1,125.9 172.8,125.4 173.6,124.9 174.3,124.3 175.0,123.7 175.7,123.1 176.4,122.4 177.1,121.6 177.8,120.9 178.6,120.0 179.3,119.2 180.0,118.3 180.7,117.4 181.4,116.4 182.1,115.4 182.8,114.4 183.5,113.3 184.3,112.2 185.0,111.1 185.7,109.9 186.4,108.7 187.1,107.5 187.8,106.3 188.5,105.0 189.3,103.7 190.0,102.4 190.7,101.1 191.4,99.7 192.1,98.4 192.8,97.0 193.5,95.6 194.2,94.2 195.0,92.7 195.7,91.3 196.4,89.8 197.1,88.4 197.8,86.9 198.5,85.4 199.2,84.0 200.0,82.5 200.7,81.0 201.4,79.5 202.1,78.0 202.8,76.6 203.5,75.1 204.2,73.6 204.9,72.2 205.7,70.7 206.4,69.3 207.1,67.8 207.8,66.4 208.5,65.0 209.2,63.6 209.9,62.3 210.7,60.9 211.4,59.6 212.1,58.3 212.8,57.0 213.5,55.7 214.2,54.5 214.9,53.3 215.6,52.1 216.4,50.9 217.1,49.8 217.8,48.7 218.5,47.6 219.2,46.6 219.9,45.6 220.6,44.6 221.4,43.7 222.1,42.8 222.8,42.0 223.5,41.1 224.2,40.4 224.9,39.6 225.6,38.9 226.3,38.3 227.1,37.7 227.8,37.1 228.5,36.6 229.2,36.1 229.9,35.7 230.6,35.3 231.3,34.9 232.1,34.6 232.8,34.4 233.5,34.2 234.2,34.0 234.9,33.9 235.6,33.8 236.3,33.8 237.0,33.8 237.8,33.9 238.5,34.0 239.2,34.2 239.9,34.4 240.6,34.6 241.3,34.9 242.0,35.3 242.8,35.7 243.5,36.1 244.2,36.6 244.9,37.1 245.6,37.7 246.3,38.3 247.0,38.9 247.7,39.6 248.5,40.4 249.2,41.1 249.9,42.0 250.6,42.8 251.3,43.7 252.0,44.6 252.7,45.6 253.5,46.6 254.2,47.6 254.9,48.7 255.6,49.8 256.3,50.9 257.0,52.1 257.7,53.3 258.4,54.5 259.2,55.7 259.9,57.0 260.6,58.3 261.3,59.6 262.0,60.9 262.7,62.3 263.4,63.6 264.2,65.0 264.9,66.4 265.6,67.8 266.3,69.3 267.0,70.7 267.7,72.2 268.4,73.6 269.1,75.1 269.9,76.6 270.6,78.0 271.3,79.5 272.0,81.0" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round"/><polyline points="58.0,81.0 58.7,81.0 59.4,81.0 60.1,81.0 60.9,81.0 61.6,81.0 62.3,81.0 63.0,81.0 63.7,81.0 64.4,81.0 65.1,81.0 65.8,81.0 66.6,81.0 67.3,81.0 68.0,81.0 68.7,66.2 69.4,66.2 70.1,66.2 70.8,66.2 71.6,66.2 72.3,66.2 73.0,66.2 73.7,66.2 74.4,51.5 75.1,51.5 75.8,51.5 76.5,51.5 77.3,51.5 78.0,51.5 78.7,51.5 79.4,51.5 80.1,51.5 80.8,51.5 81.5,51.5 82.3,51.5 83.0,51.5 83.7,51.5 84.4,51.5 85.1,51.5 85.8,51.5 86.5,51.5 87.2,51.5 88.0,51.5 88.7,51.5 89.4,51.5 90.1,36.8 90.8,36.8 91.5,36.8 92.2,36.8 93.0,36.8 93.7,36.8 94.4,36.8 95.1,36.8 95.8,36.8 96.5,36.8 97.2,36.8 97.9,36.8 98.7,36.8 99.4,36.8 100.1,36.8 100.8,36.8 101.5,36.8 102.2,36.8 102.9,36.8 103.7,36.8 104.4,36.8 105.1,36.8 105.8,36.8 106.5,51.5 107.2,51.5 107.9,51.5 108.6,51.5 109.4,51.5 110.1,51.5 110.8,51.5 111.5,51.5 112.2,51.5 112.9,51.5 113.6,51.5 114.4,51.5 115.1,51.5 115.8,51.5 116.5,51.5 117.2,66.2 117.9,66.2 118.6,66.2 119.3,66.2 120.1,66.2 120.8,66.2 121.5,66.2 122.2,81.0 122.9,81.0 123.6,81.0 124.3,81.0 125.1,81.0 125.8,81.0 126.5,81.0 127.2,81.0 127.9,81.0 128.6,81.0 129.3,81.0 130.0,81.0 130.8,81.0 131.5,81.0 132.2,81.0 132.9,95.8 133.6,95.8 134.3,95.8 135.0,95.8 135.8,95.8 136.5,95.8 137.2,95.8 137.9,95.8 138.6,110.5 139.3,110.5 140.0,110.5 140.7,110.5 141.5,110.5 142.2,110.5 142.9,110.5 143.6,110.5 144.3,110.5 145.0,110.5 145.7,110.5 146.5,110.5 147.2,110.5 147.9,110.5 148.6,110.5 149.3,125.2 150.0,125.2 150.7,125.2 151.4,125.2 152.2,125.2 152.9,125.2 153.6,125.2 154.3,125.2 155.0,125.2 155.7,125.2 156.4,125.2 157.2,125.2 157.9,125.2 158.6,125.2 159.3,125.2 160.0,140.0 160.7,140.0 161.4,140.0 162.1,140.0 162.9,140.0 163.6,140.0 164.3,140.0 165.0,140.0 165.7,140.0 166.4,140.0 167.1,140.0 167.9,140.0 168.6,140.0 169.3,140.0 170.0,140.0 170.7,140.0 171.4,140.0 172.1,140.0 172.8,140.0 173.6,140.0 174.3,140.0 175.0,140.0 175.7,125.2 176.4,125.2 177.1,125.2 177.8,125.2 178.6,125.2 179.3,125.2 180.0,125.2 180.7,125.2 181.4,125.2 182.1,125.2 182.8,125.2 183.5,125.2 184.3,125.2 185.0,125.2 185.7,125.2 186.4,110.5 187.1,110.5 187.8,110.5 188.5,110.5 189.3,110.5 190.0,110.5 190.7,110.5 191.4,110.5 192.1,110.5 192.8,110.5 193.5,110.5 194.2,110.5 195.0,110.5 195.7,110.5 196.4,110.5 197.1,95.8 197.8,95.8 198.5,95.8 199.2,95.8 200.0,95.8 200.7,95.8 201.4,95.8 202.1,95.8 202.8,81.0 203.5,81.0 204.2,81.0 204.9,81.0 205.7,81.0 206.4,81.0 207.1,81.0 207.8,81.0 208.5,81.0 209.2,81.0 209.9,81.0 210.7,81.0 211.4,81.0 212.1,81.0 212.8,81.0 213.5,66.2 214.2,66.2 214.9,66.2 215.6,66.2 216.4,66.2 217.1,66.2 217.8,66.2 218.5,51.5 219.2,51.5 219.9,51.5 220.6,51.5 221.4,51.5 222.1,51.5 222.8,51.5 223.5,51.5 224.2,51.5 224.9,51.5 225.6,51.5 226.3,51.5 227.1,51.5 227.8,51.5 228.5,51.5 229.2,36.8 229.9,36.8 230.6,36.8 231.3,36.8 232.1,36.8 232.8,36.8 233.5,36.8 234.2,36.8 234.9,36.8 235.6,36.8 236.3,36.8 237.0,36.8 237.8,36.8 238.5,36.8 239.2,36.8 239.9,36.8 240.6,36.8 241.3,36.8 242.0,36.8 242.8,36.8 243.5,36.8 244.2,36.8 244.9,36.8 245.6,51.5 246.3,51.5 247.0,51.5 247.7,51.5 248.5,51.5 249.2,51.5 249.9,51.5 250.6,51.5 251.3,51.5 252.0,51.5 252.7,51.5 253.5,51.5 254.2,51.5 254.9,51.5 255.6,51.5 256.3,51.5 257.0,51.5 257.7,51.5 258.4,51.5 259.2,51.5 259.9,51.5 260.6,51.5 261.3,66.2 262.0,66.2 262.7,66.2 263.4,66.2 264.2,66.2 264.9,66.2 265.6,66.2 266.3,66.2 267.0,81.0 267.7,81.0 268.4,81.0 269.1,81.0 269.9,81.0 270.6,81.0 271.3,81.0 272.0,81.0" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-linejoin="round"/></svg><figcaption class="fig-cap">High sample rate, low resolution</figcaption></figure><figure class="fig"><svg viewBox="0 0 290 180" role="img" aria-label="Graph of V against time" style="width:100%;max-width:290px;display:block;margin:0 auto;background:#fff;" font-family="Arial,Helvetica,sans-serif"><line x1="58.0" y1="140.0" x2="272.0" y2="140.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="51.0" y="144.0" font-size="11" fill="#64748b" text-anchor="end">0</text><line x1="58.0" y1="110.5" x2="272.0" y2="110.5" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="51.0" y="114.5" font-size="11" fill="#64748b" text-anchor="end">2</text><line x1="58.0" y1="81.0" x2="272.0" y2="81.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="51.0" y="85.0" font-size="11" fill="#64748b" text-anchor="end">4</text><line x1="58.0" y1="51.5" x2="272.0" y2="51.5" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="51.0" y="55.5" font-size="11" fill="#64748b" text-anchor="end">6</text><line x1="58.0" y1="22.0" x2="272.0" y2="22.0" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/><text x="51.0" y="26.0" font-size="11" fill="#64748b" text-anchor="end">8</text><line x1="58.0" y1="140.0" x2="272.0" y2="140.0" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/><line x1="58.0" y1="22.0" x2="58.0" y2="140.0" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/><text x="165.0" y="174.0" font-size="12" fill="#1e293b" text-anchor="middle">time</text><text x="14" y="81.0" transform="rotate(-90 14 81.0)" text-anchor="middle" font-size="12" fill="#1e293b">V</text><polyline points="58.0,81.0 58.7,79.5 59.4,78.0 60.1,76.6 60.9,75.1 61.6,73.6 62.3,72.2 63.0,70.7 63.7,69.3 64.4,67.8 65.1,66.4 65.8,65.0 66.6,63.6 67.3,62.3 68.0,60.9 68.7,59.6 69.4,58.3 70.1,57.0 70.8,55.7 71.6,54.5 72.3,53.3 73.0,52.1 73.7,50.9 74.4,49.8 75.1,48.7 75.8,47.6 76.5,46.6 77.3,45.6 78.0,44.6 78.7,43.7 79.4,42.8 80.1,42.0 80.8,41.1 81.5,40.4 82.3,39.6 83.0,38.9 83.7,38.3 84.4,37.7 85.1,37.1 85.8,36.6 86.5,36.1 87.2,35.7 88.0,35.3 88.7,34.9 89.4,34.6 90.1,34.4 90.8,34.2 91.5,34.0 92.2,33.9 93.0,33.8 93.7,33.8 94.4,33.8 95.1,33.9 95.8,34.0 96.5,34.2 97.2,34.4 97.9,34.6 98.7,34.9 99.4,35.3 100.1,35.7 100.8,36.1 101.5,36.6 102.2,37.1 102.9,37.7 103.7,38.3 104.4,38.9 105.1,39.6 105.8,40.4 106.5,41.1 107.2,42.0 107.9,42.8 108.6,43.7 109.4,44.6 110.1,45.6 110.8,46.6 111.5,47.6 112.2,48.7 112.9,49.8 113.6,50.9 114.4,52.1 115.1,53.3 115.8,54.5 116.5,55.7 117.2,57.0 117.9,58.3 118.6,59.6 119.3,60.9 120.1,62.3 120.8,63.6 121.5,65.0 122.2,66.4 122.9,67.8 123.6,69.3 124.3,70.7 125.1,72.2 125.8,73.6 126.5,75.1 127.2,76.6 127.9,78.0 128.6,79.5 129.3,81.0 130.0,82.5 130.8,84.0 131.5,85.4 132.2,86.9 132.9,88.4 133.6,89.8 134.3,91.3 135.0,92.7 135.8,94.2 136.5,95.6 137.2,97.0 137.9,98.4 138.6,99.7 139.3,101.1 140.0,102.4 140.7,103.7 141.5,105.0 142.2,106.3 142.9,107.5 143.6,108.7 144.3,109.9 145.0,111.1 145.7,112.2 146.5,113.3 147.2,114.4 147.9,115.4 148.6,116.4 149.3,117.4 150.0,118.3 150.7,119.2 151.4,120.0 152.2,120.9 152.9,121.6 153.6,122.4 154.3,123.1 155.0,123.7 155.7,124.3 156.4,124.9 157.2,125.4 157.9,125.9 158.6,126.3 159.3,126.7 160.0,127.1 160.7,127.4 161.4,127.6 162.1,127.8 162.9,128.0 163.6,128.1 164.3,128.2 165.0,128.2 165.7,128.2 166.4,128.1 167.1,128.0 167.9,127.8 168.6,127.6 169.3,127.4 170.0,127.1 170.7,126.7 171.4,126.3 172.1,125.9 172.8,125.4 173.6,124.9 174.3,124.3 175.0,123.7 175.7,123.1 176.4,122.4 177.1,121.6 177.8,120.9 178.6,120.0 179.3,119.2 180.0,118.3 180.7,117.4 181.4,116.4 182.1,115.4 182.8,114.4 183.5,113.3 184.3,112.2 185.0,111.1 185.7,109.9 186.4,108.7 187.1,107.5 187.8,106.3 188.5,105.0 189.3,103.7 190.0,102.4 190.7,101.1 191.4,99.7 192.1,98.4 192.8,97.0 193.5,95.6 194.2,94.2 195.0,92.7 195.7,91.3 196.4,89.8 197.1,88.4 197.8,86.9 198.5,85.4 199.2,84.0 200.0,82.5 200.7,81.0 201.4,79.5 202.1,78.0 202.8,76.6 203.5,75.1 204.2,73.6 204.9,72.2 205.7,70.7 206.4,69.3 207.1,67.8 207.8,66.4 208.5,65.0 209.2,63.6 209.9,62.3 210.7,60.9 211.4,59.6 212.1,58.3 212.8,57.0 213.5,55.7 214.2,54.5 214.9,53.3 215.6,52.1 216.4,50.9 217.1,49.8 217.8,48.7 218.5,47.6 219.2,46.6 219.9,45.6 220.6,44.6 221.4,43.7 222.1,42.8 222.8,42.0 223.5,41.1 224.2,40.4 224.9,39.6 225.6,38.9 226.3,38.3 227.1,37.7 227.8,37.1 228.5,36.6 229.2,36.1 229.9,35.7 230.6,35.3 231.3,34.9 232.1,34.6 232.8,34.4 233.5,34.2 234.2,34.0 234.9,33.9 235.6,33.8 236.3,33.8 237.0,33.8 237.8,33.9 238.5,34.0 239.2,34.2 239.9,34.4 240.6,34.6 241.3,34.9 242.0,35.3 242.8,35.7 243.5,36.1 244.2,36.6 244.9,37.1 245.6,37.7 246.3,38.3 247.0,38.9 247.7,39.6 248.5,40.4 249.2,41.1 249.9,42.0 250.6,42.8 251.3,43.7 252.0,44.6 252.7,45.6 253.5,46.6 254.2,47.6 254.9,48.7 255.6,49.8 256.3,50.9 257.0,52.1 257.7,53.3 258.4,54.5 259.2,55.7 259.9,57.0 260.6,58.3 261.3,59.6 262.0,60.9 262.7,62.3 263.4,63.6 264.2,65.0 264.9,66.4 265.6,67.8 266.3,69.3 267.0,70.7 267.7,72.2 268.4,73.6 269.1,75.1 269.9,76.6 270.6,78.0 271.3,79.5 272.0,81.0" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round"/><polyline points="58.0,81.0 58.7,81.0 59.4,81.0 60.1,81.0 60.9,81.0 61.6,81.0 62.3,81.0 63.0,81.0 63.7,73.6 64.4,73.6 65.1,73.6 65.8,73.6 66.6,73.6 67.3,73.6 68.0,73.6 68.7,62.6 69.4,62.6 70.1,62.6 70.8,62.6 71.6,62.6 72.3,62.6 73.0,62.6 73.7,62.6 74.4,51.5 75.1,51.5 75.8,51.5 76.5,51.5 77.3,51.5 78.0,51.5 78.7,51.5 79.4,44.1 80.1,44.1 80.8,44.1 81.5,44.1 82.3,44.1 83.0,44.1 83.7,44.1 84.4,44.1 85.1,40.4 85.8,40.4 86.5,40.4 87.2,40.4 88.0,40.4 88.7,40.4 89.4,40.4 90.1,36.8 90.8,36.8 91.5,36.8 92.2,36.8 93.0,36.8 93.7,36.8 94.4,36.8 95.1,36.8 95.8,36.8 96.5,36.8 97.2,36.8 97.9,36.8 98.7,36.8 99.4,36.8 100.1,36.8 100.8,36.8 101.5,36.8 102.2,36.8 102.9,36.8 103.7,36.8 104.4,36.8 105.1,36.8 105.8,36.8 106.5,44.1 107.2,44.1 107.9,44.1 108.6,44.1 109.4,44.1 110.1,44.1 110.8,44.1 111.5,47.8 112.2,47.8 112.9,47.8 113.6,47.8 114.4,47.8 115.1,47.8 115.8,47.8 116.5,47.8 117.2,58.9 117.9,58.9 118.6,58.9 119.3,58.9 120.1,58.9 120.8,58.9 121.5,58.9 122.2,69.9 122.9,69.9 123.6,69.9 124.3,69.9 125.1,69.9 125.8,69.9 126.5,69.9 127.2,69.9 127.9,77.3 128.6,77.3 129.3,77.3 130.0,77.3 130.8,77.3 131.5,77.3 132.2,77.3 132.9,92.1 133.6,92.1 134.3,92.1 135.0,92.1 135.8,92.1 136.5,92.1 137.2,92.1 137.9,92.1 138.6,99.4 139.3,99.4 140.0,99.4 140.7,99.4 141.5,99.4 142.2,99.4 142.9,99.4 143.6,110.5 144.3,110.5 145.0,110.5 145.7,110.5 146.5,110.5 147.2,110.5 147.9,110.5 148.6,110.5 149.3,117.9 150.0,117.9 150.7,117.9 151.4,117.9 152.2,117.9 152.9,117.9 153.6,117.9 154.3,125.2 155.0,125.2 155.7,125.2 156.4,125.2 157.2,125.2 157.9,125.2 158.6,125.2 159.3,125.2 160.0,128.9 160.7,128.9 161.4,128.9 162.1,128.9 162.9,128.9 163.6,128.9 164.3,128.9 165.0,128.9 165.7,128.9 166.4,128.9 167.1,128.9 167.9,128.9 168.6,128.9 169.3,128.9 170.0,128.9 170.7,128.9 171.4,128.9 172.1,128.9 172.8,128.9 173.6,128.9 174.3,128.9 175.0,128.9 175.7,125.2 176.4,125.2 177.1,125.2 177.8,125.2 178.6,125.2 179.3,125.2 180.0,125.2 180.7,125.2 181.4,117.9 182.1,117.9 182.8,117.9 183.5,117.9 184.3,117.9 185.0,117.9 185.7,117.9 186.4,110.5 187.1,110.5 187.8,110.5 188.5,110.5 189.3,110.5 190.0,110.5 190.7,110.5 191.4,110.5 192.1,99.4 192.8,99.4 193.5,99.4 194.2,99.4 195.0,99.4 195.7,99.4 196.4,99.4 197.1,92.1 197.8,92.1 198.5,92.1 199.2,92.1 200.0,92.1 200.7,92.1 201.4,92.1 202.1,92.1 202.8,77.3 203.5,77.3 204.2,77.3 204.9,77.3 205.7,77.3 206.4,77.3 207.1,77.3 207.8,69.9 208.5,69.9 209.2,69.9 209.9,69.9 210.7,69.9 211.4,69.9 212.1,69.9 212.8,69.9 213.5,58.9 214.2,58.9 214.9,58.9 215.6,58.9 216.4,58.9 217.1,58.9 217.8,58.9 218.5,47.8 219.2,47.8 219.9,47.8 220.6,47.8 221.4,47.8 222.1,47.8 222.8,47.8 223.5,47.8 224.2,44.1 224.9,44.1 225.6,44.1 226.3,44.1 227.1,44.1 227.8,44.1 228.5,44.1 229.2,36.8 229.9,36.8 230.6,36.8 231.3,36.8 232.1,36.8 232.8,36.8 233.5,36.8 234.2,36.8 234.9,36.8 235.6,36.8 236.3,36.8 237.0,36.8 237.8,36.8 238.5,36.8 239.2,36.8 239.9,36.8 240.6,36.8 241.3,36.8 242.0,36.8 242.8,36.8 243.5,36.8 244.2,36.8 244.9,36.8 245.6,40.4 246.3,40.4 247.0,40.4 247.7,40.4 248.5,40.4 249.2,40.4 249.9,40.4 250.6,44.1 251.3,44.1 252.0,44.1 252.7,44.1 253.5,44.1 254.2,44.1 254.9,44.1 255.6,44.1 256.3,51.5 257.0,51.5 257.7,51.5 258.4,51.5 259.2,51.5 259.9,51.5 260.6,51.5 261.3,62.6 262.0,62.6 262.7,62.6 263.4,62.6 264.2,62.6 264.9,62.6 265.6,62.6 266.3,62.6 267.0,73.6 267.7,73.6 268.4,73.6 269.1,73.6 269.9,73.6 270.6,73.6 271.3,73.6 272.0,81.0" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-linejoin="round"/></svg><figcaption class="fig-cap">High sample rate, high resolution</figcaption></figure></div>
+<p class="notes-p">If the sample rate is too low, fast changes are missed completely. A signal must be sampled at more than twice its highest frequency, and preferably ten times.</p>
+<div class="assignment" id="assignment-task5"><div class="assignment-header"><div class="assignment-title">&#x270F;&#xFE0F; Task 5 &mdash; Choosing a converter</div></div><div class="assignment-body"><div class="task-item"><div class="task-q">a) Calculate the resolution of an 8-bit and of a 12-bit ADC, each with a 5.0 V reference. <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-adc-dac-task5a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-adc-dac-task5a" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">b) A load cell in a grain silo gives 0 to 40 mV. It is connected straight to a 10-bit ADC with a 5.0 V reference. Calculate how many different values the ADC can give, and explain why this is unsatisfactory. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-adc-dac-task5b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-adc-dac-task5b" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">c) A sound engineer notices that a digital recording of a fiddle sounds rough and has lost its highest notes. Describe two changes to the system that would help, and explain the effect of each. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-adc-dac-task5c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-adc-dac-task5c" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">d) Discuss whether a 16-bit ADC would be a good choice for a room thermostat. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-adc-dac-task5d"></span></div><div class="answer-box" contenteditable="true" data-key="ah-adc-dac-task5d" data-placeholder="Show your working..."></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-task5', 'Task 5 — Choosing a converter')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-7">Section 7: Signal Conditioning</h1>
+<p class="notes-p">An ADC works best when the signal just fills its input range. <strong>Signal conditioning</strong> changes the sensor’s signal to fit. There are three common jobs:</p>
+<div style="overflow-x:auto;"><div class="table-scroll"><table class="data-table cmd-table"><tr><th>Problem</th><th>Solution</th></tr><tr><td>The signal is too <strong>large</strong> for the ADC</td><td>Reduce it: an inverting amplifier with a gain less than 1 (followed by a second, with a gain of −1), or a voltage divider and follower</td></tr><tr><td>The signal is too <strong>small</strong></td><td>Amplify it: a non-inverting amplifier</td></tr><tr><td>The signal does not start at <strong>zero</strong>, or goes negative</td><td>Shift it: a difference or summing amplifier</td></tr></table></div></div>
+<div class="worked-example"><div class="worked-example-title">Worked example &mdash; shifting and scaling</div><p class="notes-p">A pressure sensor gives 1.0 V at zero depth and 1.8 V at maximum depth. The ADC has a range of 0 to 2.5 V. Design a conditioning circuit.</p><figure class="fig"><svg viewBox="0 0 564 106" role="img" aria-label="Block diagram: pressure sensor to difference amplifier to ADC to micro- controller" style="width:100%;max-width:620px;display:block;margin:0 auto;background:#fff;" font-family="Arial,Helvetica,sans-serif"><rect x="20.0" y="30.0" width="104.0" height="46.0" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="72.0" y="50.0" font-size="12" fill="#1e293b" text-anchor="middle">pressure</text><text x="72.0" y="64.0" font-size="12" fill="#1e293b" text-anchor="middle">sensor</text><line x1="124.0" y1="53.0" x2="152.8" y2="53.0" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><polygon points="160.0,53.0 151.6,56.3 151.6,49.7" fill="#1e293b"/><rect x="160.0" y="30.0" width="104.0" height="46.0" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="212.0" y="50.0" font-size="12" fill="#1e293b" text-anchor="middle">difference</text><text x="212.0" y="64.0" font-size="12" fill="#1e293b" text-anchor="middle">amplifier</text><line x1="264.0" y1="53.0" x2="292.8" y2="53.0" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><polygon points="300.0,53.0 291.6,56.3 291.6,49.7" fill="#1e293b"/><rect x="300.0" y="30.0" width="104.0" height="46.0" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="352.0" y="57.0" font-size="12" fill="#1e293b" text-anchor="middle">ADC</text><line x1="404.0" y1="53.0" x2="432.8" y2="53.0" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><polygon points="440.0,53.0 431.6,56.3 431.6,49.7" fill="#1e293b"/><rect x="440.0" y="30.0" width="104.0" height="46.0" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="492.0" y="50.0" font-size="12" fill="#1e293b" text-anchor="middle">micro-</text><text x="492.0" y="64.0" font-size="12" fill="#1e293b" text-anchor="middle">controller</text></svg></figure><div class="step"><div class="step-num">1</div><div class="step-content">The output must be 0 V when V<sub>sensor</sub> = 1.0 V, so subtract 1.0 V: use a <strong>difference amplifier</strong> with V<sub>1</sub> = 1.0 V (from a voltage divider and follower) and V<sub>2</sub> = V<sub>sensor</sub>.</div></div><div class="step"><div class="step-num">2</div><div class="step-content">Gain = <span class="frac"><span class="frac-n">change in output</span><span class="frac-d">change in input</span></span> = <span class="frac"><span class="frac-n">2.5 − 0</span><span class="frac-d">1.8 − 1.0</span></span> = 3.125</div></div><div class="step"><div class="step-num">3</div><div class="step-content"><span class="frac"><span class="frac-n">R<sub>f</sub></span><span class="frac-d">R<sub>i</sub></span></span> = 3.125, so choose R<sub>i</sub> = 16 kΩ and R<sub>f</sub> = 50 kΩ (two of each).</div></div><div class="step"><div class="step-num">4</div><div class="step-content">Check: at 1.8 V, V<sub>o</sub> = 3.125 × (1.8 − 1.0) = 2.5 V</div></div></div>
+<div class="assignment" id="assignment-task6"><div class="assignment-header"><div class="assignment-title">&#x270F;&#xFE0F; Task 6 &mdash; Signal conditioning</div></div><div class="assignment-body"><div class="task-item"><div class="task-q">a) An ADC has a reference of 1.8 V. The signal from a microphone amplifier varies from 0 V to 6.0 V. Design a circuit based on op-amps to match them. Show the resistor values. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-adc-dac-task6a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-adc-dac-task6a" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">b) The ADC in part a) is 8-bit. Calculate the binary word when the signal from the microphone amplifier is 4.8 V. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-adc-dac-task6b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-adc-dac-task6b" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">c) A flow sensor in a district heating pipe gives 0.40 V at zero flow and 2.4 V at maximum flow. The ADC has a 5.0 V reference. Calculate the gain and the reference voltage for a difference amplifier, and choose resistors. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-adc-dac-task6c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-adc-dac-task6c" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">d) A vibration sensor gives −1.0 V to +1.0 V. Explain why this cannot be connected directly to the ADC of a microcontroller, and describe a circuit that shifts it to 0 to 5.0 V. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-adc-dac-task6d"></span></div><div class="answer-box" contenteditable="true" data-key="ah-adc-dac-task6d" data-placeholder="Show your working..." style="min-height:100px;"></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-task6', 'Task 6 — Signal conditioning')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-8">Section 8: Exam-Style Questions</h1>
+<p class="notes-p">Next, try real questions: <a href="../exam/index.html#bytopic">past paper questions by topic</a> lists the ones that match this topic.</p>
+<div class="assignment" id="assignment-x1"><div class="assignment-header"><div class="assignment-title">&#x1F4DD; Exam-style question 1 &mdash; Weighing seaweed</div></div><div class="assignment-body"><div class="task-item"><div class="task-q">a) A platform for weighing harvested seaweed uses a load sensor that gives 0.50 mV per kg. The largest load is 800 kg. Calculate the gain needed so that this load gives 5.0 V at the input of the ADC. <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-adc-dac-x1a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-adc-dac-x1a" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">b) The empty crate has a mass of 60 kg. The output must be 0 V with only the crate on the platform, and 5.0 V at 800 kg in total. Calculate the new gain, and describe the circuit. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-adc-dac-x1b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-adc-dac-x1b" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">c) The ADC is a 4-bit counter-ramp type with an internal DAC. The largest digital value represents 5.0 V. The counter outputs are 5.0 V or 0 V and the feedback resistor is 60 kΩ. Calculate the four input resistors of the DAC. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-adc-dac-x1c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-adc-dac-x1c" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">d) Calculate the digital output, in binary, for a total load of 500 kg, using the circuit in part b). <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-adc-dac-x1d"></span></div><div class="answer-box" contenteditable="true" data-key="ah-adc-dac-x1d" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">e) Calculate the resolution of the system in kilograms, and explain whether it is suitable for selling seaweed by weight. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-adc-dac-x1e"></span></div><div class="answer-box" contenteditable="true" data-key="ah-adc-dac-x1e" data-placeholder="Show your working..."></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-x1', 'Exam-style question 1 — Weighing seaweed')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-9">Section 9: Design Challenges</h1>
+<h2 class="notes-h2" id="dc1">Challenge 1 &mdash; Build your own ADC</h2>
+<div class="assignment" id="assignment-x2"><div class="assignment-header"><div class="assignment-title">&#x1F3D7;&#xFE0F; Challenge 1 &mdash; Build your own ADC</div></div><div class="assignment-body"><div class="task-intro">Build a 4-bit counter-ramp ADC from logic ICs, op-amps and resistors, or simulate it.</div><div class="task-item"><div class="task-q">a) Design the DAC and test it by itself. Record the output for all 16 inputs, and plot a graph of output against input to check its linearity.</div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-adc-dac-x2a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-adc-dac-x2a" data-placeholder="Type your answer..."></div></div><div class="task-item"><div class="task-q">b) Add the counter, comparator and AND gate. Explain how you reset the counter between conversions.</div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-adc-dac-x2b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-adc-dac-x2b" data-placeholder="Type your answer..."></div></div><div class="task-item"><div class="task-q">c) Test the ADC with at least eight input voltages. Compare the measured output with the calculated value each time.</div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-adc-dac-x2c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-adc-dac-x2c" data-placeholder="Type your answer..."></div></div><div class="task-item"><div class="task-q">d) Evaluate your ADC: resolution, speed and linearity, with numbers for each.</div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-adc-dac-x2d"></span></div><div class="answer-box" contenteditable="true" data-key="ah-adc-dac-x2d" data-placeholder="Type your answer..."></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-x2', 'Challenge 1 — Build your own ADC')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<div class="extension-note"><strong>For your project.</strong> If your project reads a sensor, show the calculation of the digital value at the smallest and largest input, and use those numbers in your program. It links your electronics to your code, and gives you “realistic, fully justified numerical values”.</div>
+
+      <hr class="divider">
+      <h1 class="notes-h1" id="section-review">Section 10: Review and Reflect</h1>
+      <p class="notes-p">You have reached the end of the A-D and D-A Conversion notes. Now turn them into <strong>your own revision notes</strong>: a one-page <strong>aide-memoire</strong>, or a set of <strong>revision cards</strong>.</p>
+      <div class="key-point">Making the notes yourself is what helps you remember. Have a genuine go before you look at the exemplar.</div>
+      <div class="assignment" id="assignment-review">
+        <div class="assignment-header"><div class="assignment-title">&#x1F4DD; Final Task &mdash; Make your own aide-memoire</div></div>
+        <div class="assignment-body">
+          <div class="task-item">
+            <div class="task-q">a) Look back through every section of these notes. On one sheet of A4 or A3 paper (or a set of revision cards), make your own aide-memoire for <strong>A-D and D-A Conversion</strong>. It should include:</div>
+            <ul class="am-list">
+              <li><strong>written content</strong> &mdash; short key points and keywords in your own words, not whole sentences copied from the notes</li>
+              <li><strong>sketches</strong> &mdash; simple labelled diagrams that show how things work or what they look like</li>
+              <li>every <strong>formula</strong> you need, with the units of each quantity, and a note of which ones are not in the data booklet</li>
+              <li>colour, boxes and arrows to group ideas and show how they link together</li>
+            </ul>
+            <p class="am-cover">Use the section headings as a checklist: Bits, States and Values &middot; Digital to Analogue Conversion &middot; How an ADC Works &middot; Calculating the Digital Output &middot; Resolution, Speed and Linearity &middot; Signal Conditioning.</p>
+          </div>
+          <div class="task-item">
+            <div class="task-q">b) Only once you have made a genuine attempt of your own, click the blurred panel below to see an exemplar aide-memoire. Compare it with yours, then write down anything important you missed and add it to your own version.</div>
+            <button type="button" class="am-thumb" data-src="aide-memoire.html" data-title="A-D and D-A Conversion" aria-label="Open the exemplar aide-memoire for A-D and D-A Conversion">
+              <span class="am-thumb-frame" aria-hidden="true"><iframe src="aide-memoire.html?thumb=1" tabindex="-1" loading="lazy" title="Exemplar aide-memoire preview"></iframe></span>
+              <span class="am-thumb-msg"><strong>Exemplar aide-memoire</strong>Made your own first? Click to open the exemplar and compare.<br><span class="am-go">Show the exemplar</span></span>
+            </button>
+            <div class="answer-label">What I missed and will add <span class="saved-indicator" id="ind-ah-adc-dac-aide"></span></div>
+            <div class="answer-box" contenteditable="true" data-key="ah-adc-dac-aide" data-placeholder="Things I missed or got wrong, and will add to my aide-memoire&hellip;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <span class="controls-label">&#x1F4BE; Answers saved automatically in this browser on this device.</span>
+        <button class="ctrl-btn ctrl-btn-download-all" id="downloadAllBtn" onclick="downloadAllAnswersPDF()">&#x2B07;&#xFE0F; Download ALL my answers (PDF)</button>
+        <button class="ctrl-btn ctrl-btn-print" onclick="window.print()">&#x1F5A8; Print</button>
+        <button class="ctrl-btn ctrl-btn-clear" id="btn-clear-all">&#x1F5D1; Clear all answers</button>
+      </div>
+      <div class="storage-status" id="storage-status">Last saved: never</div>
+      <div class="page-nav" style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:36px 0 8px;">
+        <button class="ctrl-btn ctrl-btn-print" onclick="document.getElementById('top').scrollIntoView({behavior:'smooth'});">&#x2B06;&#xFE0F; Back to top</button>
+        <a href="../op-amps-oscillators/index.html" class="ctrl-btn ctrl-btn-print" style="text-decoration:none; display:inline-flex;">&#x2190; Previous topic</a>
+        <a href="../index.html" class="ctrl-btn ctrl-btn-print" style="text-decoration:none; display:inline-flex;">&#x2302; Main menu</a>
+        <a href="../programmable-control/index.html" class="ctrl-btn ctrl-btn-print" style="text-decoration:none; display:inline-flex;">Next topic &#x2192;</a>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+<footer class="footer"><span>Engineering Science Scotland &middot; Aligned to Qualifications Scotland course specifications</span><a href="../../../teacher/login.html">Teacher area</a></footer>
+<script src="../../../js/site.js"></script><script src="../../../js/nav.js"></script>
+<script>document.getElementById("sidebar").innerHTML=buildSidebar("ahtrial","../../../");</script>
+<script>
+/* "Try it" labs: small models that redraw when a control is moved */
+window.ESS_S={
+  t:function(x,y,s,sz,c,a,b){return '<text x="'+x+'" y="'+y+'" font-size="'+(sz||13)+'" fill="'+(c||'#1e293b')+'" text-anchor="'+(a||'middle')+'"'+(b?' font-weight="700"':'')+'>'+s+'</text>'},
+  line:function(a,b,c,d,col,w,da){return '<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+(col||'#1e293b')+'" stroke-width="'+(w||2)+'"'+(da?' stroke-dasharray="'+da+'"':'')+' stroke-linecap="round"/>'},
+  dot:function(x,y,r,c){return '<circle cx="'+x+'" cy="'+y+'" r="'+(r||4)+'" fill="'+(c||'#1e293b')+'"/>'},
+  arrow:function(x1,y1,x2,y2,c,w){var L=Math.hypot(x2-x1,y2-y1);if(L<1)return '';w=w||2;var a=Math.atan2(y2-y1,x2-x1),h=Math.min(6+2.2*w,L),k=.42,bx=x2-h*.8*Math.cos(a),by=y2-h*.8*Math.sin(a);
+    return this.line(x1,y1,bx,by,c,w)+'<polygon points="'+x2+','+y2+' '+(x2-h*Math.cos(a-k))+','+(y2-h*Math.sin(a-k))+' '+(x2-h*Math.cos(a+k))+','+(y2-h*Math.sin(a+k))+'" fill="'+(c||'#1e293b')+'"/>'},
+  axes:function(x,y,w,h,x0,x1,y0,y1,xl,yl,xt,yt){var S=this,X=function(v){return x+(v-x0)/(x1-x0)*w},Y=function(v){return y+h-(v-y0)/(y1-y0)*h},f=function(v){return String(v).replace('-','\u2212')},g='';
+    (yt||[]).forEach(function(v){g+=S.line(x,Y(v),x+w,Y(v),'#e2e8f0',1)+S.t(x-7,Y(v)+4,f(v),11,'#475569','end')});
+    (xt||[]).forEach(function(v){g+=S.line(X(v),y,X(v),y+h,'#f1f5f9',1)+S.t(X(v),y+h+15,f(v),11,'#475569')});
+    var zy=(y0<0&&y1>0)?Y(0):y+h;g+=S.line(x,y,x,y+h,'#1e293b',1.6)+S.line(x,zy,x+w,zy,'#1e293b',1.6);
+    if(xl)g+=S.t(x+w/2,y+h+31,xl,12);if(yl)g+='<text transform="rotate(-90 '+Math.max(13,x-40)+' '+(y+h/2)+')" x="'+Math.max(13,x-40)+'" y="'+(y+h/2)+'" font-size="12" text-anchor="middle" fill="#1e293b">'+yl+'</text>';
+    return {g:g,X:X,Y:Y,line:function(p,c,wd,da){return '<polyline points="'+p.map(function(q){return X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1)}).join(' ')+'" fill="none" stroke="'+(c||'#2563eb')+'" stroke-width="'+(wd||2.4)+'" stroke-linejoin="round"'+(da?' stroke-dasharray="'+da+'"':'')+'/>'}}}
+};
+window.essLab=function(id,fn){var box=document.getElementById('lab-'+id);if(!box)return;var svg=box.querySelector('.lab-svg'),read=box.querySelector('.ea-read');
+  function go(){var v={};box.querySelectorAll('[data-c]').forEach(function(c){v[c.dataset.c]=+c.value;var o=box.querySelector('[data-o="'+c.dataset.c+'"]');if(o)o.textContent=c.value.replace('-','\u2212')+(o.dataset.u||'')});var r=fn(v,window.ESS_S);svg.innerHTML=r[0];read.innerHTML=r[1]}
+  box.addEventListener('input',go);box.addEventListener('change',go);go()};
+
+essLab("adc",function(v,S){
+var N=Math.pow(2,v.n),st=5/(N-1),k=Math.min(N-1,Math.ceil(v.vin/st-1e-9)),h='',a=S.axes(50,12,570,210,0,N,0,5.4,'clock pulses','V',[0,N/4,N/2,3*N/4,N],[0,1,2,3,4,5]);h+=a.g;var p=[[0,0]];
+for(var i=1;i<=k;i++){p.push([i,(i-1)*st],[i,i*st])}p.push([N,p[p.length-1][1]]);h+=a.line([[0,v.vin],[N,v.vin]],'#dc2626',2,'6 4')+a.line(p,'#0f766e',2.2)+S.t(616,a.Y(v.vin)-6,'Vin',12,'#dc2626','end',1);
+var b=k.toString(2);while(b.length<v.n)b='0'+b;
+return [h,'Output: <strong>'+b+'</strong> = '+k+' of '+(N-1)+'. One step = '+(st*1000).toFixed(st<.1?1:0)+' mV, so the digital value represents '+(k*st).toFixed(3)+' V (error '+((k*st-v.vin)*1000).toFixed(0)+' mV). This conversion takes '+(k/v.ck).toFixed(2)+' ms; the slowest takes '+(N/v.ck).toFixed(2)+' ms.']
+});</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+// ── localStorage saving for all answer boxes and cells ─────────────────────
+const STORAGE_PREFIX = 'ess_answers_';
+function saveValue(k, v) { try { localStorage.setItem(STORAGE_PREFIX + k, v); updateStatusBar(); window._essSaveFail = null; } catch(e) { window._essSaveFail = k; } }
+function loadValue(k) { try { return localStorage.getItem(STORAGE_PREFIX + k) || ''; } catch(e) { return ''; } }
+function updateStatusBar() { const el = document.getElementById('storage-status'); if (el) el.textContent = 'Last saved: ' + new Date().toLocaleTimeString(); }
+function showSaved(key) {
+  const ind = document.getElementById('ind-' + key);
+  if (!ind) return;
+  if (window._essSaveFail === key) { ind.textContent = 'Not saved: browser storage is full. Remove an image, or download your answers as a PDF now.'; ind.style.color = '#b91c1c'; return; }
+  ind.style.color = '';
+  ind.textContent = '\u2713 Saved';
+  setTimeout(() => { ind.textContent = ''; }, 2000);
+}
+function clearAllAnswers() {
+  if (!confirm('Clear all saved answers on this page? This cannot be undone.')) return;
+  document.querySelectorAll('[data-key]').forEach(el => {
+    const k = el.dataset.key;
+    if (k) { try { localStorage.removeItem(STORAGE_PREFIX + k); } catch(e) {} el.innerHTML = ''; }
+  });
+  const el = document.getElementById('storage-status');
+  if (el) el.textContent = 'Answers cleared.';
+}
+function debounce(fn, d) { let t; return function() { clearTimeout(t); const a = arguments, c = this; t = setTimeout(() => fn.apply(c, a), d); }; }
+
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('[data-key]').forEach(box => {
+    const key = box.dataset.key;
+    if (!key) return;
+    const saved = loadValue(key);
+    if (saved) box.innerHTML = saved;
+    const ds = debounce(() => { saveValue(key, box.innerHTML); showSaved(key); }, 800);
+    box.addEventListener('input', ds);
+    box.addEventListener('blur', () => { saveValue(key, box.innerHTML); showSaved(key); });
+  });
+  const clearBtn = document.getElementById('btn-clear-all');
+  if (clearBtn) clearBtn.addEventListener('click', clearAllAnswers);
+});
+
+/* ── PDF export ─────────────────────────────────────────────── */
+function pdfSafe(s) {
+  if (!s) return '';
+  return String(s)
+    .replace(/[\u2018\u2019\u201B\u2032]/g, "'")
+    .replace(/[\u201C\u201D\u201F\u2033]/g, '"')
+    .replace(/[\u2013\u2014\u2212]/g, '-')
+    .replace(/\u2026/g, '...')
+    .replace(/\u00A0/g, ' ')
+    .replace(/\u2713/g, '')
+    .replace(/\u200B/g, '').replace(/\u221A/g, 'sqrt').replace(/\u2248/g, '~').replace(/\u2192/g, '->').replace(/\u03A9/g, 'ohm').replace(/\u03C3/g, 'sigma').replace(/\u03B5/g, 'epsilon').replace(/\u0394/g, 'delta').replace(/\u03C0/g, 'pi')
+    .replace(/[^\x00-\xFF]/g, '');
+}
+
+const PUPIL_NAME_KEY = 'ah-pupil-name';
+function getPupilName() { try { return localStorage.getItem(PUPIL_NAME_KEY) || ''; } catch(e) { return ''; } }
+
+function pdfNewDoc() {
+  const doc = new window.jspdf.jsPDF({ unit: 'pt', format: 'a4' });
+  const state = { margin: 48, pageWidth: doc.internal.pageSize.getWidth(), pageHeight: doc.internal.pageSize.getHeight() };
+  state.usableWidth = state.pageWidth - state.margin * 2;
+  state.y = state.margin;
+  return { doc, state };
+}
+
+function pdfAddHeader(doc, state, taskLabel) {
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(16); doc.setTextColor(15, 90, 68);
+  doc.text('Engineering Science Scotland - Advanced Higher A-D and D-A Conversion', state.margin, state.y); state.y += 20;
+  doc.setFontSize(14); doc.setTextColor(30, 30, 30);
+  const tLines = doc.splitTextToSize(pdfSafe(taskLabel), state.usableWidth);
+  doc.text(tLines, state.margin, state.y); state.y += tLines.length * 16 + 6;
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(11); doc.setTextColor(90, 90, 90);
+  const pupilName = getPupilName();
+  const todayStr = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  const nameLine = pupilName ? ('Name: ' + pdfSafe(pupilName) + '      Date: ' + todayStr) : ('Name: _________________________________      Date: _______________');
+  doc.text(nameLine, state.margin, state.y); state.y += 20;
+  doc.setDrawColor(200, 200, 200); doc.line(state.margin, state.y, state.pageWidth - state.margin, state.y); state.y += 18;
+}
+
+function pdfEnsureSpace(doc, state, h) { if (state.y + h > state.pageHeight - state.margin) { doc.addPage(); state.y = state.margin; } }
+
+function pdfWriteAnswer(doc, state, el) {
+  const imgs = el.querySelectorAll('img'); const img = imgs.length ? imgs[0] : null;
+  imgs.forEach(function (img) {
+    if (!img.src) return;
+    try {
+      const props = doc.getImageProperties(img.src);
+      const ratio = Math.min(state.usableWidth / props.width, 260 / props.height, 1);
+      const w = props.width * ratio, h = props.height * ratio;
+      pdfEnsureSpace(doc, state, h + 14);
+      doc.addImage(img.src, props.fileType || 'PNG', state.margin, state.y, w, h);
+      state.y += h + 10;
+    } catch (e) {
+      doc.setFont('helvetica', 'italic'); doc.setFontSize(11); doc.setTextColor(160, 60, 60);
+      pdfEnsureSpace(doc, state, 14); doc.text('[Could not embed pasted image - try pasting it again]', state.margin, state.y); state.y += 16;
+    }
+  });
+  let text = pdfSafe(el.innerText.trim());
+  if (img && !text) return;
+  doc.setFontSize(11);
+  if (!text) { doc.setFont('helvetica', 'italic'); doc.setTextColor(160, 160, 160); text = '(no answer entered yet)'; }
+  else { doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40); }
+  const lines = doc.splitTextToSize(text, state.usableWidth);
+  for (let i = 0; i < lines.length; i++) { pdfEnsureSpace(doc, state, 14); doc.text(lines[i], state.margin, state.y); state.y += 14; }
+  state.y += 6;
+}
+
+function pdfRenderPanelItems(doc, state, panel) {
+  const items = panel.querySelectorAll('.task-item');
+  for (let i = 0; i < items.length; i++) {
+    const qEl = items[i].querySelector('.task-q');
+    const qText = qEl ? pdfSafe(qEl.innerText.trim()) : '';
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor(15, 90, 68);
+    const qLines = doc.splitTextToSize(qText, state.usableWidth);
+    pdfEnsureSpace(doc, state, qLines.length * 14 + 6);
+    doc.text(qLines, state.margin, state.y); state.y += qLines.length * 14 + 6;
+    const fields = items[i].querySelectorAll('[data-key]');
+    for (let f = 0; f < fields.length; f++) {
+      const lab = fields[f].dataset.label;
+      if (lab) {
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(10); doc.setTextColor(90, 90, 90);
+        pdfEnsureSpace(doc, state, 28); doc.text(pdfSafe(lab) + ':', state.margin, state.y); state.y += 13;
+      }
+      pdfWriteAnswer(doc, state, fields[f]);
+    }
+    state.y += 6;
+  }
+}
+
+function pdfAddFooters(doc, state) {
+  const n = doc.internal.getNumberOfPages();
+  for (let p = 1; p <= n; p++) {
+    doc.setPage(p); doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(150, 150, 150);
+    doc.text('Page ' + p + ' of ' + n + '  -  engineeringsciencescotland.co.uk', state.margin, state.pageHeight - 24);
+  }
+}
+
+function downloadTaskPDF(panelId, taskLabel) {
+  const panel = document.getElementById(panelId); if (!panel) return;
+  const btn = panel.querySelector('.task-download-btn'); const orig = btn ? btn.innerHTML : '';
+  if (btn) { btn.disabled = true; btn.innerHTML = 'Building PDF&hellip;'; }
+  setTimeout(() => {
+    try {
+      const o = pdfNewDoc();
+      pdfAddHeader(o.doc, o.state, taskLabel);
+      pdfRenderPanelItems(o.doc, o.state, panel);
+      pdfAddFooters(o.doc, o.state);
+      o.doc.save(pdfSafe(taskLabel).replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-') + '.pdf');
+    } catch (err) { console.error(err); alert('Sorry, something went wrong building the PDF. Please try again, or take a screenshot of your answers instead.'); }
+    finally { if (btn) { btn.disabled = false; btn.innerHTML = orig; } }
+  }, 30);
+}
+
+/* Keep this list in sync with the task panels on the page, in page order */
+const ALL_TASK_PANELS = [
+  ["assignment-task1", "Task 1 \u2014 Bits and states"],
+  ["assignment-task2", "Task 2 \u2014 DAC calculations"],
+  ["assignment-task3", "Task 3 \u2014 Inside the ADC"],
+  ["assignment-task4", "Task 4 \u2014 ADC calculations"],
+  ["assignment-task5", "Task 5 \u2014 Choosing a converter"],
+  ["assignment-task6", "Task 6 \u2014 Signal conditioning"],
+  ["assignment-x1", "Exam-style question 1 \u2014 Weighing seaweed"],
+  ["assignment-x2", "Challenge 1 \u2014 Build your own ADC"]
+];
+
+function downloadAllAnswersPDF() {
+  const btn = document.getElementById('downloadAllBtn'); const orig = btn ? btn.innerHTML : '';
+  if (btn) { btn.disabled = true; btn.innerHTML = 'Building PDF&hellip;'; }
+  setTimeout(() => {
+    try {
+      const o = pdfNewDoc(), doc = o.doc, state = o.state;
+      pdfAddHeader(doc, state, 'Advanced Higher A-D and D-A Conversion \u2014 All my answers');
+      for (let i = 0; i < ALL_TASK_PANELS.length; i++) {
+        const panel = document.getElementById(ALL_TASK_PANELS[i][0]); if (!panel) continue;
+        pdfEnsureSpace(doc, state, 40);
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(13); doc.setTextColor(194, 65, 12);
+        doc.text(pdfSafe(ALL_TASK_PANELS[i][1]), state.margin, state.y); state.y += 8;
+        doc.setDrawColor(230, 200, 180); doc.line(state.margin, state.y, state.pageWidth - state.margin, state.y); state.y += 16;
+        pdfRenderPanelItems(doc, state, panel); state.y += 10;
+      }
+      pdfAddFooters(doc, state);
+      doc.save('Advanced-Higher-A-D-and-D-A-Conversion-All-My-Answers.pdf');
+    } catch (err) { console.error(err); alert('Sorry, something went wrong building the PDF. Please try again, or take a screenshot of your answers instead.'); }
+    finally { if (btn) { btn.disabled = false; btn.innerHTML = orig; } }
+  }, 30);
+}
+
+/* ── Contents panel ─────────────────────────────────────────── */
+function openToc() { document.getElementById('tocPanel').classList.add('open'); document.getElementById('tocOverlay').classList.add('open'); }
+function closeToc() { document.getElementById('tocPanel').classList.remove('open'); document.getElementById('tocOverlay').classList.remove('open'); }
+
+/* ── My Name ────────────────────────────────────────────────── */
+function updateNameFabLabel() { const l = document.getElementById('nameFabLabel'); if (!l) return; const n = getPupilName(); l.textContent = n ? n : 'My Name'; }
+function openNamePanel() {
+  const input = document.getElementById('nameInput'); if (input) input.value = getPupilName();
+  const msg = document.getElementById('nameSavedMsg'); if (msg) msg.classList.remove('show');
+  document.getElementById('nameOverlay').classList.add('open');
+  if (input) setTimeout(() => input.focus(), 50);
+}
+function closeNamePanel() { document.getElementById('nameOverlay').classList.remove('open'); }
+function closeNameOverlayClick(e) { if (e.target.id === 'nameOverlay') closeNamePanel(); }
+function saveNameInput() {
+  const input = document.getElementById('nameInput'); const name = input ? input.value.trim() : '';
+  try { localStorage.setItem(PUPIL_NAME_KEY, name); } catch(e) {}
+  updateNameFabLabel();
+  const msg = document.getElementById('nameSavedMsg'); if (msg) msg.classList.add('show');
+}
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') { closeToc(); closeNamePanel(); } });
+</script>
+
+<button class="toc-fab" id="tocFab" onclick="openToc()">&#x2630; Contents</button>
+
+<button class="name-fab" id="nameFab" onclick="openNamePanel()"><span class="name-fab-icon">&#x1F464;</span><span id="nameFabLabel">My Name</span></button>
+
+<div class="name-overlay" id="nameOverlay" onclick="closeNameOverlayClick(event)">
+  <div class="name-panel">
+    <button class="name-panel-close" onclick="closeNamePanel()" aria-label="Close">&times;</button>
+    <h3>Your name</h3>
+    <p>Enter your name once and it&rsquo;ll be added to the top of every task&rsquo;s downloaded PDF &mdash; no need to write it in by hand each time.</p>
+    <input type="text" id="nameInput" placeholder="e.g. Jamie Smith" maxlength="60">
+    <button class="name-panel-save" onclick="saveNameInput()">Save name</button>
+    <div class="name-panel-saved-msg" id="nameSavedMsg">&#x2713; Saved &mdash; it&rsquo;ll now appear on your PDFs</div>
+  </div>
+</div>
+
+<div class="toc-overlay" id="tocOverlay" onclick="closeToc()"></div>
+<div class="toc-panel" id="tocPanel">
+  <div class="toc-panel-header">
+    <h3>Contents</h3>
+    <button class="toc-panel-close" onclick="closeToc()" aria-label="Close">&times;</button>
+  </div>
+  <nav class="toc-list" id="tocList">
+    <a href="#section-1" onclick="closeToc()">Section 1: What You Should Already Know</a>
+    <a href="#section-2" onclick="closeToc()">Section 2: Bits, States and Values</a>
+    <a href="#section-3" onclick="closeToc()">Section 3: Digital to Analogue Conversion</a>
+    <a href="#section-4" onclick="closeToc()">Section 4: How an ADC Works</a>
+    <a href="#section-5" onclick="closeToc()">Section 5: Calculating the Digital Output</a>
+    <a href="#section-6" onclick="closeToc()">Section 6: Resolution, Speed and Linearity</a>
+    <a href="#section-7" onclick="closeToc()">Section 7: Signal Conditioning</a>
+    <a href="#section-8" onclick="closeToc()">Section 8: Exam-Style Questions</a>
+    <a href="#section-9" onclick="closeToc()">Section 9: Design Challenges</a>
+    <a href="#dc1" class="toc-sub" onclick="closeToc()">Challenge 1 &mdash; Build your own ADC</a>
+    <a href="#section-review" onclick="closeToc()">Section 10: Review and Reflect</a>
+  </nav>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', updateNameFabLabel);
+(function() {
+  const nameInputEl = document.getElementById('nameInput');
+  if (nameInputEl) nameInputEl.addEventListener('keydown', function(e) { if (e.key === 'Enter') saveNameInput(); });
+  const links = Array.prototype.slice.call(document.querySelectorAll('.toc-list a'));
+  const targets = links.map(a => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+  if (!targets.length || !('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      const link = document.querySelector('.toc-list a[href="#' + entry.target.id + '"]');
+      if (link && entry.isIntersecting) { links.forEach(a => a.classList.remove('toc-active')); link.classList.add('toc-active'); }
+    });
+  }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
+  targets.forEach(t => observer.observe(t));
+})();
+</script>
+
+<script>
+// ── Simulator zoom-lock + recentre ─────────────────────────────────────────
+// Trackpads/Magic Mouse send wheel events with ctrlKey=true for a pinch
+// gesture, which browsers treat as a page-zoom request. Blocking that only
+// while the pointer is over an embedded simulator stops the circuit from
+// zooming while the person scrolls the page, without disabling zoom
+// everywhere else. Each simulator also gets a small "Recentre" button that
+// reloads its iframe, which resets any pan/zoom state inside it.
+(function() {
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.sim-wrap').forEach(function(wrap) {
+      wrap.addEventListener('wheel', function(e) {
+        if (e.ctrlKey) e.preventDefault();
+      }, { passive: false });
+    });
+
+    document.querySelectorAll('.sim-embed-header').forEach(function(header) {
+      const iframe = header.closest('.sim-embed-section')?.querySelector('.sim-iframe');
+      if (!iframe) return;
+      const btn = document.createElement('button');
+      btn.className = 'sim-fullscreen-btn';
+      btn.type = 'button';
+      btn.style.background = 'var(--gray-50)';
+      btn.style.color = 'var(--teal-800)';
+      btn.style.border = '1px solid var(--gray-200)';
+      btn.textContent = '⟳ Recentre';
+      btn.addEventListener('click', function() {
+        const src = iframe.getAttribute('src');
+        iframe.setAttribute('src', src);
+      });
+      header.appendChild(btn);
+    });
+  });
+})();
+</script>
+
+
+<script>
+/* Symbol buttons beside calculation answer boxes: click to insert at the cursor */
+(function () {
+  var TITLES = {'Ω':'ohms','°':'degrees','²':'squared','µ':'micro'};
+  function place(box) {
+    var sel = window.getSelection();
+    if (!sel.rangeCount || !box.contains(sel.anchorNode)) {
+      var r = document.createRange(); r.selectNodeContents(box); r.collapse(false); sel.removeAllRanges(); sel.addRange(r);
+    }
+  }
+  function btn(label, title, fn) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'sym-btn'; b.innerHTML = label; b.title = title; b.setAttribute('aria-label', title);
+    b.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    b.addEventListener('click', fn); return b;
+  }
+  document.querySelectorAll('.answer-box[data-symbols]').forEach(function (box) {
+    var toks = box.getAttribute('data-symbols').split('|');
+    var wrap = document.createElement('div'); wrap.className = 'sym-wrap';
+    box.parentNode.insertBefore(wrap, box); wrap.appendChild(box);
+    var bar = document.createElement('div'); bar.className = 'sym-bar' + (toks.length > 4 ? ' two-col' : '');
+    var t = document.createElement('div'); t.className = 'sym-title'; t.textContent = 'Add'; bar.appendChild(t);
+    toks.forEach(function (tok) {
+      var isHtml = tok.indexOf('<') >= 0;
+      var plain = tok.replace(/<[^>]+>/g, '');
+      bar.appendChild(btn(tok, TITLES[tok] || ('add ' + plain), function () {
+        box.focus(); place(box);
+        if (isHtml) document.execCommand('insertHTML', false, tok + '​');
+        else document.execCommand('insertText', false, tok);
+      }));
+    });
+    wrap.appendChild(bar);
+  });
+})();
+</script>
+<script>
+/* Screenshots pasted or dropped into answer boxes: read the image file itself (Safari otherwise inserts an
+   unreadable webkit-fake-url image), shrink it so it fits in browser storage, and warn if an answer cannot be saved. */
+(function () {
+  function shrink(file, cb) {
+    var r = new FileReader();
+    r.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var s = Math.min(1, 1200 / Math.max(img.width, img.height));
+        var c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+        var x = c.getContext('2d'); x.fillStyle = '#ffffff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+        cb(c.toDataURL('image/jpeg', 0.82));
+      };
+      img.onerror = function () { cb(null); };
+      img.src = r.result;
+    };
+    r.onerror = function () { cb(null); };
+    r.readAsDataURL(file);
+  }
+  function add(box, files) {
+    for (var i = 0; i < files.length; i++) {
+      if (files[i] && files[i].type && files[i].type.indexOf('image/') === 0) {
+        shrink(files[i], function (url) {
+          if (!url) return;
+          box.focus();
+          document.execCommand('insertHTML', false, '<img src="' + url + '" alt="Pasted image"><br>');
+          box.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+        return true;
+      }
+    }
+    return false;
+  }
+  document.addEventListener('paste', function (e) {
+    var box = e.target && e.target.closest ? e.target.closest('.answer-box') : null; if (!box || !e.clipboardData) return;
+    var files = [];
+    if (e.clipboardData.files && e.clipboardData.files.length) files = Array.prototype.slice.call(e.clipboardData.files);
+    else Array.prototype.forEach.call(e.clipboardData.items || [], function (it) { if (it.kind === 'file') files.push(it.getAsFile()); });
+    if (files.length && add(box, files)) e.preventDefault();
+  }, true);
+  document.addEventListener('drop', function (e) {
+    var box = e.target && e.target.closest ? e.target.closest('.answer-box') : null; if (!box || !e.dataTransfer) return;
+    if (e.dataTransfer.files && e.dataTransfer.files.length && add(box, e.dataTransfer.files)) e.preventDefault();
+  }, true);
+})();
+</script>
+<script src="../../../js/aide-memoire.js"></script>
+</body>
+</html>

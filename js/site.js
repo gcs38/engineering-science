@@ -94,7 +94,20 @@ var RESOURCE_STATUS = {
   'higher-drive-systems':      { notes:'available' },
   'higher-pneumatics':         { notes:'available' },
   'higher-structures-forces':  { notes:'available' },
-  'higher-materials':          { notes:'available' }
+  'higher-materials':          { notes:'available' },
+
+  // ── Advanced Higher trial pages (ah/trial/) ──
+  'ah-project-management': { notes:'available' },
+  'ah-systems-energy': { notes:'available' },
+  'ah-nodal-analysis': { notes:'available' },
+  'ah-transistor-biasing': { notes:'available' },
+  'ah-op-amps-oscillators': { notes:'available' },
+  'ah-adc-dac': { notes:'available' },
+  'ah-programmable-control': { notes:'available' },
+  'ah-power-generation': { notes:'available' },
+  'ah-drive-systems': { notes:'available' },
+  'ah-shear-bending': { notes:'available' },
+  'ah-bending-stress': { notes:'available' }
 };
 
 // Reads the TOPIC variable declared on each index page and sets badges accordingly
@@ -144,6 +157,53 @@ document.addEventListener('DOMContentLoaded', function () {
    ============================================================ */
 
 var TEACHER_DOCS = {
+
+  // ── Advanced Higher trial pages (ah/trial/) ─────────────────
+
+  'ah-project-management': [
+    { key: 'notes_pdf',         status: 'soon',      id: '',                      label: 'Printable course notes \u2014 PDF',           icon: '\uD83D\uDDA8' },
+    { key: 'notes_answers',     status: 'available', id: '', page: 'answers.html',     label: 'Answers to course notes',                   icon: '\u2705' }
+  ],
+  'ah-systems-energy': [
+    { key: 'notes_pdf',         status: 'soon',      id: '',                      label: 'Printable course notes \u2014 PDF',           icon: '\uD83D\uDDA8' },
+    { key: 'notes_answers',     status: 'available', id: '', page: 'answers.html',     label: 'Answers to course notes',                   icon: '\u2705' }
+  ],
+  'ah-nodal-analysis': [
+    { key: 'notes_pdf',         status: 'soon',      id: '',                      label: 'Printable course notes \u2014 PDF',           icon: '\uD83D\uDDA8' },
+    { key: 'notes_answers',     status: 'available', id: '', page: 'answers.html',     label: 'Answers to course notes',                   icon: '\u2705' }
+  ],
+  'ah-transistor-biasing': [
+    { key: 'notes_pdf',         status: 'soon',      id: '',                      label: 'Printable course notes \u2014 PDF',           icon: '\uD83D\uDDA8' },
+    { key: 'notes_answers',     status: 'available', id: '', page: 'answers.html',     label: 'Answers to course notes',                   icon: '\u2705' }
+  ],
+  'ah-op-amps-oscillators': [
+    { key: 'notes_pdf',         status: 'soon',      id: '',                      label: 'Printable course notes \u2014 PDF',           icon: '\uD83D\uDDA8' },
+    { key: 'notes_answers',     status: 'available', id: '', page: 'answers.html',     label: 'Answers to course notes',                   icon: '\u2705' }
+  ],
+  'ah-adc-dac': [
+    { key: 'notes_pdf',         status: 'soon',      id: '',                      label: 'Printable course notes \u2014 PDF',           icon: '\uD83D\uDDA8' },
+    { key: 'notes_answers',     status: 'available', id: '', page: 'answers.html',     label: 'Answers to course notes',                   icon: '\u2705' }
+  ],
+  'ah-programmable-control': [
+    { key: 'notes_pdf',         status: 'soon',      id: '',                      label: 'Printable course notes \u2014 PDF',           icon: '\uD83D\uDDA8' },
+    { key: 'notes_answers',     status: 'available', id: '', page: 'answers.html',     label: 'Answers to course notes',                   icon: '\u2705' }
+  ],
+  'ah-power-generation': [
+    { key: 'notes_pdf',         status: 'soon',      id: '',                      label: 'Printable course notes \u2014 PDF',           icon: '\uD83D\uDDA8' },
+    { key: 'notes_answers',     status: 'available', id: '', page: 'answers.html',     label: 'Answers to course notes',                   icon: '\u2705' }
+  ],
+  'ah-drive-systems': [
+    { key: 'notes_pdf',         status: 'soon',      id: '',                      label: 'Printable course notes \u2014 PDF',           icon: '\uD83D\uDDA8' },
+    { key: 'notes_answers',     status: 'available', id: '', page: 'answers.html',     label: 'Answers to course notes',                   icon: '\u2705' }
+  ],
+  'ah-shear-bending': [
+    { key: 'notes_pdf',         status: 'soon',      id: '',                      label: 'Printable course notes \u2014 PDF',           icon: '\uD83D\uDDA8' },
+    { key: 'notes_answers',     status: 'available', id: '', page: 'answers.html',     label: 'Answers to course notes',                   icon: '\u2705' }
+  ],
+  'ah-bending-stress': [
+    { key: 'notes_pdf',         status: 'soon',      id: '',                      label: 'Printable course notes \u2014 PDF',           icon: '\uD83D\uDDA8' },
+    { key: 'notes_answers',     status: 'available', id: '', page: 'answers.html',     label: 'Answers to course notes',                   icon: '\u2705' }
+  ],
 
   // ── Higher ─────────────────────────────────────────────────
 

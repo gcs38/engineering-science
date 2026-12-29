@@ -2152,6 +2152,29 @@ if (st.sumForcesLeft > st.sumForcesRight) {
  return html;
  }
 
+ /* Restored from NoStressSim V2.4.1 (29 Dec 2026): missing from V2.5, which stopped SOLVE working. */
+ function getNearestAxisAngleDeg(ux, uy) {
+ if (Math.abs(ux) < 1e-5 && Math.abs(uy) < 1e-5) return 0;
+ let v = Math.atan2(uy, ux);
+ let axes = [0, Math.PI/2, Math.PI, -Math.PI/2];
+ let refAngle = axes[0];
+ let minDiff = Infinity;
+ for (let a of axes) {
+ let diff = Math.abs(v - a);
+ if (diff > Math.PI) diff -= 2 * Math.PI;
+ if (diff < -Math.PI) diff += 2 * Math.PI;
+ diff = Math.abs(diff);
+ if (diff < minDiff) {
+ minDiff = diff;
+ refAngle = a;
+ }
+ }
+ let sweep = Math.abs(v - refAngle);
+ if (sweep > Math.PI) sweep -= 2 * Math.PI;
+ if (sweep < -Math.PI) sweep += 2 * Math.PI;
+ return Math.abs(sweep * 180 / Math.PI);
+ }
+
  function solve() {
  if (state.mode === 'node') {
  solveNode();

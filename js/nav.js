@@ -217,7 +217,53 @@ function buildSidebar(level, depth) {
       </div>
     </div>`;
 
-  var map = {n5: n5, higher: higher, ah: ah};
+  // Advanced Higher trial pages (ah/trial/). Reached only from the 'trial' button on the Site development page.
+  var ahtrial = `
+    <div class="sb-group-title">Advanced Higher (trial)</div>
+    <div class="sb-section">
+      <div class="sb-section-btn">
+        <span class="sb-section-title">Project management</span>
+        <button type="button" class="sb-chev-btn" onclick="toggleSection('pm-aht')" aria-label="Show or hide the Project management topics"><span class="sb-chevron open" id="pm-aht-chev">›</span></button>
+      </div>
+      <div class="sb-children open" id="pm-aht-children">
+        <a class="sb-subtopic" href="${d}ah/trial/project-management/index.html">Engineering Project Management</a>
+        <a class="sb-subtopic" href="${d}ah/trial/systems-energy/index.html">Systems, Energy and Calculations</a>
+      </div>
+    </div>
+    <div class="sb-section">
+      <div class="sb-section-btn">
+        <span class="sb-section-title">Electronics &amp; control</span>
+        <button type="button" class="sb-chev-btn" onclick="toggleSection('elec-aht')" aria-label="Show or hide the Electronics &amp; control topics"><span class="sb-chevron open" id="elec-aht-chev">›</span></button>
+      </div>
+      <div class="sb-children open" id="elec-aht-children">
+        <a class="sb-subtopic" href="${d}ah/trial/nodal-analysis/index.html">Nodal Analysis</a>
+        <a class="sb-subtopic" href="${d}ah/trial/transistor-biasing/index.html">Transistor Biasing</a>
+        <a class="sb-subtopic" href="${d}ah/trial/op-amps-oscillators/index.html">Op-Amps and Oscillators</a>
+        <a class="sb-subtopic" href="${d}ah/trial/adc-dac/index.html">A-D and D-A Conversion</a>
+        <a class="sb-subtopic" href="${d}ah/trial/programmable-control/index.html">Programmable Control</a>
+        <a class="sb-subtopic" href="${d}ah/trial/power-generation/index.html">Generation and Transmission</a>
+      </div>
+    </div>
+    <div class="sb-section">
+      <div class="sb-section-btn">
+        <span class="sb-section-title">Mechanisms &amp; structures</span>
+        <button type="button" class="sb-chev-btn" onclick="toggleSection('mech-aht')" aria-label="Show or hide the Mechanisms &amp; structures topics"><span class="sb-chevron open" id="mech-aht-chev">›</span></button>
+      </div>
+      <div class="sb-children open" id="mech-aht-children">
+        <a class="sb-subtopic" href="${d}ah/trial/drive-systems/index.html">Drive Systems</a>
+        <a class="sb-subtopic" href="${d}ah/trial/shear-bending/index.html">Shear Force and Bending Moment</a>
+        <a class="sb-subtopic" href="${d}ah/trial/bending-stress/index.html">Bending Stress and Deflection</a>
+      </div>
+    </div>
+    <div class="sb-group-title">Course Assessment</div>
+    <div class="sb-assess">
+      <a class="sb-subtopic" href="${d}ah/trial/project/index.html">The project</a>
+      <a class="sb-subtopic" href="${d}ah/trial/exam/index.html">The exam</a>
+      <a class="sb-subtopic" href="${d}ah/trial/data-booklet/NAH_Engineering-Science_Data-Booklet.pdf" target="_blank" rel="noopener" title="Qualifications Scotland data booklet, opens as a PDF in a new tab">The data booklet</a>
+      <a class="sb-subtopic sb-tips" href="${d}ah/trial/top-tips/index.html">Top tips</a>
+    </div>`;
+
+  var map = {n5: n5, higher: higher, ah: ah, ahtrial: ahtrial};
   return map[level] || n5;
 }
 

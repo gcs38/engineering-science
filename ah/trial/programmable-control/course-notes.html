@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Programmable Control &mdash; Advanced Higher Course Notes &mdash; Engineering Science Scotland</title>
+  <link rel="stylesheet" href="../../../css/style.css">
+  <style>
+    .notes-wrap { max-width: 860px; margin: 0 auto; padding: 16px 32px 80px; }
+    .back-link { display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--teal-600);text-decoration:none;margin-bottom:6px; }
+    .back-link:hover { color:var(--teal-800); }
+
+    .notes-h1 { font-family:"DM Serif Display",serif; font-size:26px; letter-spacing:-.5px; color:var(--teal-800); margin:32px 0 12px; padding-bottom:8px; border-bottom:2px solid var(--teal-100); scroll-margin-top:100px; }
+    .notes-h2 { font-family:"DM Serif Display",serif; font-size:20px; color:var(--teal-600); margin:24px 0 10px; scroll-margin-top:100px; }
+    .notes-h3 { font-size:15px; font-weight:600; color:var(--gray-900); margin:18px 0 8px; }
+    .notes-p { font-size:14px; color:var(--gray-600); line-height:1.8; margin-bottom:12px; }
+    .notes-p strong { color:var(--gray-900); }
+    .notes-ul, .notes-ol { padding-left:22px; margin-bottom:14px; }
+    .notes-ul li, .notes-ol li { font-size:14px; color:var(--gray-600); line-height:1.7; margin-bottom:5px; }
+
+    .key-point { background:var(--teal-50); border-left:4px solid var(--teal-400); border-radius:0 var(--radius-md) var(--radius-md) 0; padding:12px 16px; margin:14px 0; font-size:14px; color:var(--teal-800); font-weight:500; }
+    .warning { background:#FFF7ED; border-left:4px solid #F97316; border-radius:0 var(--radius-md) var(--radius-md) 0; padding:12px 16px; margin:14px 0; font-size:14px; color:#9A3412; }
+    .spec-note { background:var(--gray-50); border:1px solid var(--gray-200); border-radius:var(--radius-md); padding:10px 14px; margin:10px 0; font-size:12px; color:var(--gray-500); }
+    .spec-note strong { color:var(--gray-900); }
+    .extension-note { background:#faf5ff; border-left:4px solid #8b5cf6; border-radius:0 var(--radius-md) var(--radius-md) 0; padding:12px 16px; margin:14px 0; font-size:13px; color:#5b21b6; }
+
+    /* Component symbol grid */
+    .comp-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:12px; margin:16px auto; justify-items:center; justify-content:center; text-align:center; }
+    .comp-card-sym { background:white; border:1px solid var(--gray-200); border-radius:var(--radius-md); padding:14px 12px 10px; text-align:center; width:100%; }
+    .comp-card-sym svg { display:block; margin:0 auto 8px; }
+    .comp-card-sym .comp-name { font-size:12px; font-weight:700; color:var(--gray-900); }
+    .comp-card-sym .comp-unit { font-size:11px; color:var(--gray-400); margin-top:2px; }
+
+    /* Formula boxes */
+    .formula-box { background:white; border:2px solid var(--teal-100); border-radius:var(--radius-lg); padding:16px 20px; margin:16px 0; text-align:center; }
+    .formula { font-size:18px; font-weight:600; color:var(--teal-800); font-family:monospace; letter-spacing:.02em; }
+    .formula-sub { font-size:12px; color:var(--gray-400); margin-top:6px; }
+    .triangle-box { display:inline-block; background:var(--teal-50); border:2px solid var(--teal-200); border-radius:var(--radius-md); padding:16px 24px; margin:10px 0; }
+    .triangle-top { font-size:20px; font-weight:900; color:var(--teal-800); font-family:monospace; border-bottom:2px solid var(--teal-400); padding-bottom:8px; margin-bottom:8px; text-align:center; }
+    .triangle-bottom { display:flex; gap:0; }
+    .triangle-cell { flex:1; font-size:20px; font-weight:900; color:var(--teal-800); font-family:monospace; text-align:center; padding:0 8px; }
+    .triangle-cell + .triangle-cell { border-left:2px solid var(--teal-400); }
+
+    /* Inline fraction (for any calculation that divides one value by another —
+       used instead of the ÷ symbol or a forward slash, in both formula boxes
+       and inline within worked-example steps) */
+    .frac { display:inline-flex; flex-direction:column; align-items:center; justify-content:center; vertical-align:middle; margin:0 4px; line-height:1.25; font-weight:inherit; }
+    .frac .frac-n { padding:0 4px 2px; border-bottom:1.5px solid currentColor; }
+    .frac .frac-d { padding:2px 4px 0; }
+
+    /* Worked examples */
+    .worked-example { background:var(--gray-50); border:1px solid var(--gray-200); border-radius:var(--radius-lg); padding:18px 20px; margin:16px 0; }
+    .worked-example-title { font-size:13px; font-weight:600; color:var(--teal-600); margin-bottom:10px; text-transform:uppercase; letter-spacing:.5px; }
+    .step { display:flex; gap:12px; margin-bottom:10px; }
+    .step-num { width:24px; height:24px; border-radius:50%; background:var(--teal-400); color:white; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px; }
+    .step-content { font-size:13px; color:var(--gray-600); line-height:1.6; flex:1; }
+    .step-content strong { color:var(--gray-900); }
+
+    /* Tables */
+    .data-table { width:100%; border-collapse:collapse; margin:14px 0 20px; font-size:13px; }
+    .data-table th { background:var(--teal-800); color:white; padding:8px 12px; text-align:left; }
+    .data-table td { padding:8px 12px; border-bottom:1px solid var(--gray-200); color:var(--gray-600); }
+    .data-table tr:nth-child(even) td { background:var(--gray-50); }
+    .data-table td.answer-cell { background:var(--gray-50); min-width:80px; min-height:32px; }
+
+    /* Assignment boxes */
+    .assignment { background:white; border:2px solid var(--teal-400); border-radius:var(--radius-lg); margin:24px 0; overflow:hidden; }
+    .assignment-header { background:var(--teal-400); padding:12px 18px; display:flex; align-items:center; gap:10px; }
+    .assignment-title { font-size:14px; font-weight:700; color:white; }
+    .assignment-body { padding:18px 20px; }
+    .task-item { margin-bottom:16px; padding-bottom:16px; border-bottom:1px solid var(--gray-100); }
+    .task-item:last-child { border-bottom:none; margin-bottom:0; padding-bottom:0; }
+    .task-q { font-size:13px; color:var(--gray-900); margin-bottom:8px; font-weight:500; }
+    .task-q-sub { font-size:13px; color:var(--gray-700); margin:6px 0 6px 16px; }
+    .task-space { background:var(--gray-50); border:1px dashed var(--gray-300); border-radius:var(--radius-sm); min-height:60px; padding:10px; margin-top:6px; font-size:11px; color:var(--gray-400); }
+    .task-space-sm { background:var(--gray-50); border:1px dashed var(--gray-300); border-radius:var(--radius-sm); min-height:36px; padding:8px; margin-top:4px; font-size:11px; color:var(--gray-400); }
+    .extension-task { border:2px solid #8b5cf6; border-radius:var(--radius-lg); margin:16px 0; overflow:hidden; }
+    .extension-header { background:#8b5cf6; padding:8px 14px; }
+    .extension-header-text { font-size:13px; font-weight:700; color:white; }
+    .extension-body { padding:14px 16px; background:#faf5ff; }
+
+    /* Simulator embed */
+    .sim-embed-section { margin:24px 0; }
+    .sim-embed-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; flex-wrap:wrap; gap:8px; }
+    .sim-embed-title { font-size:14px; font-weight:500; color:var(--gray-900); display:flex; align-items:center; gap:8px; }
+    .sim-embed-title span { font-size:18px; }
+    .sim-fullscreen-btn { display:inline-flex; align-items:center; gap:5px; padding:6px 14px; background:var(--teal-800); color:white; border-radius:var(--radius-md); font-size:12px; font-weight:500; text-decoration:none; transition:all var(--transition); border:none; cursor:pointer; }
+    .sim-fullscreen-btn:hover { background:var(--teal-600); }
+    .sim-wrap { border-radius:var(--radius-lg); overflow:hidden; border:2px solid #eab30840; }
+    .sim-iframe { width:100%; height:540px; border:none; display:block; }
+    .sim-credit { font-size:11px; color:var(--gray-400); margin-top:5px; text-align:right; }
+    .sim-instruction { background:#fefce8; border:1px solid #fde047; border-radius:var(--radius-md); padding:10px 14px; margin-bottom:10px; font-size:13px; color:#78350f; }
+
+    .divider { height:2px; background:linear-gradient(to right, var(--teal-100), transparent); margin:32px 0; border:none; }
+
+    /* Circuit diagram SVGs inline */
+    .circuit-figure { background:white; border:1px solid var(--gray-200); border-radius:var(--radius-lg); padding:16px; margin:16px 0; text-align:center; }
+    .circuit-figure figcaption { font-size:12px; color:var(--gray-400); margin-top:8px; font-style:italic; }
+  
+    /* localStorage answer boxes */
+    .answer-box { background:var(--blue-50,#f0f9ff); border:1.5px solid #7dd3fc; border-radius:var(--radius-sm); min-height:60px; padding:10px 12px; margin-top:6px; font-size:13px; color:var(--gray-700); line-height:1.6; cursor:text; outline:none; }
+    .answer-box:empty:before { content:attr(data-placeholder); color:#94a3b8; font-style:italic; pointer-events:none; }
+    .answer-box-sm { min-height:36px; }
+    .answer-box-xs { min-height:28px; }
+    .answer-label { font-size:11px; font-weight:700; color:#0ea5e9; text-transform:uppercase; letter-spacing:.4px; margin-top:8px; margin-bottom:2px; display:flex; align-items:center; gap:8px; }
+    .saved-indicator { font-size:10px; color:#22c55e; font-weight:600; }
+    .controls-bar { display:flex; align-items:center; gap:12px; padding:12px 16px; background:var(--gray-50); border-top:1px solid var(--gray-100); margin-top:24px; border-radius:0 0 var(--radius-lg) var(--radius-lg); }
+    .controls-label { font-size:12px; color:var(--gray-400); flex:1; }
+    .ctrl-btn { padding:6px 14px; border-radius:var(--radius-md); font-size:12px; font-weight:600; border:none; cursor:pointer; }
+    .ctrl-btn-print { background:var(--teal-800); color:white; }
+    .ctrl-btn-clear { background:white; color:#ef4444; border:1.5px solid #fca5a5; }
+    .answer-cell-editable { background:var(--blue-50,#f0f9ff) !important; cursor:text; outline:none; }
+    .answer-cell-editable:empty:before { content:"Click to enter..."; color:#94a3b8; font-style:italic; pointer-events:none; }
+
+    /* ── Added per site-wide handover (26 Sep 2026) ─────────────────────────── */
+    .answer-box img { max-width:100%; height:auto; }
+    .cell-answer { outline:none; background:#f8faff; min-height:36px; }
+    .cell-answer:focus { box-shadow:inset 0 0 0 2px var(--teal-400); background:white; }
+    .data-table tr:nth-child(even) td.cell-answer { background:#f8faff; }
+    .task-download-row { background:var(--gray-50); border-top:1px solid var(--gray-200); padding:9px 20px; text-align:right; }
+    .task-download-btn { display:inline-flex; align-items:center; gap:6px; background:white; border:1.2px solid var(--teal-400); color:var(--teal-800); font-size:10px; font-weight:700; padding:7px 12px; border-radius:999px; cursor:pointer; transition:background .15s; }
+    .task-download-btn:hover { background:var(--teal-50); }
+    .task-download-btn:disabled { opacity:.6; cursor:wait; }
+    /* Specification tables in the challenges */
+    .spec-table { width:100%; border-collapse:collapse; margin:14px 0 20px; font-size:13px; }
+    .spec-table th { background:transparent; padding:8px 6px 8px 0; width:32px; vertical-align:top; }
+    .spec-table td { padding:8px 12px; border-bottom:1px solid var(--gray-200); color:var(--gray-600); vertical-align:top; }
+    .data-badge { display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:50%; background:var(--teal-50); color:var(--teal-800); border:1px solid var(--teal-100); font-size:11px; font-weight:700; }
+    .ctrl-btn-download-all { background:#eef2ff; color:#4338ca; }
+    .ctrl-btn-download-all:hover { background:#e0e7ff; }
+
+    /* Table of contents: floating button + slide-out panel */
+    .toc-fab { position:fixed; right:24px; bottom:76px; z-index:999999; display:flex; align-items:center; justify-content:center; gap:8px; width:120px; box-sizing:border-box; background:#c2410c; color:white; border:none; border-radius:999px; padding:12px 14px; font-size:13px; font-weight:700; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.25); }
+    .toc-fab:hover { background:#9a3412; }
+    .toc-overlay { display:none; position:fixed; inset:0; background:rgba(15,23,42,.45); z-index:999997; }
+    .toc-overlay.open { display:block; }
+    .toc-panel { position:fixed; top:0; right:-340px; width:320px; max-width:85vw; height:100%; background:white; z-index:999998; box-shadow:-8px 0 30px rgba(0,0,0,.2); transition:right .25s ease; display:flex; flex-direction:column; }
+    .toc-panel.open { right:0; }
+    .toc-panel-header { padding:18px 20px 14px; border-bottom:1px solid var(--gray-200); display:flex; align-items:center; justify-content:space-between; }
+    .toc-panel-header h3 { margin:0; font-size:16px; color:var(--teal-800); }
+    .toc-panel-close { background:none; border:none; font-size:22px; line-height:1; color:var(--gray-400); cursor:pointer; padding:4px 6px; }
+    .toc-panel-close:hover { color:var(--gray-700); }
+    .toc-list { overflow-y:auto; padding:8px 0 20px; }
+    .toc-list a { display:block; padding:10px 20px; font-size:14px; color:var(--gray-700); text-decoration:none; border-left:3px solid transparent; }
+    .toc-list a:hover { background:var(--teal-50); color:var(--teal-800); }
+    .toc-list a.toc-active { border-left-color:var(--teal-500,var(--teal-600)); background:var(--teal-50); color:var(--teal-800); font-weight:700; }
+    .toc-list a.toc-sub { padding-left:36px; font-size:13px; color:var(--gray-500); }
+
+    /* Pupil name: floating button + small popup */
+    .name-fab { position:fixed; right:24px; bottom:132px; z-index:999999; display:flex; align-items:center; justify-content:center; gap:8px; width:120px; box-sizing:border-box; background:#4f46e5; color:white; border:none; border-radius:999px; padding:12px 14px; font-size:13px; font-weight:700; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.25); overflow:hidden; }
+    .name-fab-icon { font-size:14px; line-height:1; flex-shrink:0; }
+    #nameFabLabel { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:78px; text-align:left; }
+    .name-fab:hover { background:#3730a3; }
+    .name-overlay { display:none; position:fixed; inset:0; background:rgba(15,23,42,.45); z-index:999997; align-items:center; justify-content:center; padding:20px; }
+    .name-overlay.open { display:flex; }
+    .name-panel { background:white; border-radius:14px; max-width:360px; width:100%; padding:24px 24px 22px; box-shadow:0 20px 60px rgba(0,0,0,.35); position:relative; }
+    .name-panel-close { position:absolute; top:10px; right:12px; background:none; border:none; font-size:22px; line-height:1; color:var(--gray-400); cursor:pointer; padding:4px 6px; }
+    .name-panel-close:hover { color:var(--gray-700); }
+    .name-panel h3 { margin:0 0 8px; font-size:16px; color:#4338ca; }
+    .name-panel p { margin:0 0 14px; font-size:13px; line-height:1.5; color:var(--gray-600); }
+    .name-panel input { width:100%; box-sizing:border-box; padding:10px 12px; border:1.5px solid var(--gray-200); border-radius:8px; font-size:14px; margin-bottom:12px; }
+    .name-panel input:focus { outline:none; border-color:#4338ca; }
+    .name-panel-save { width:100%; background:#4338ca; color:white; border:none; border-radius:8px; padding:10px; font-size:14px; font-weight:700; cursor:pointer; }
+    .name-panel-save:hover { background:#3730a3; }
+    .name-panel-saved-msg { font-size:12px; color:#16a34a; margin-top:8px; text-align:center; display:none; }
+    .name-panel-saved-msg.show { display:block; }
+
+    @media print {
+      .topbar,.sidebar,.footer,.controls-bar,.storage-status,.saved-indicator,.toc-fab,.toc-panel,.toc-overlay,.name-fab,.name-overlay,.task-download-row,.page-nav,.exemplar-thumb,.exemplar-modal { display:none!important; }
+      .layout { display:block!important; }
+      .main { margin:0!important; padding:0!important; }
+      .answer-box { border:1.5px solid #94a3b8!important; background:white!important; }
+      .cell-answer { background:white!important; }
+    }
+    .graph-btn { display:inline-flex; align-items:center; gap:6px; background:#c2410c; color:white; border:none; border-radius:999px; padding:8px 14px; font-size:12.5px; font-weight:700; cursor:pointer; font-family:inherit; }
+    .graph-btn:hover { background:#9a3412; }
+    .sym-wrap { display:flex; gap:8px; align-items:flex-start; }
+    .sym-wrap .answer-box { flex:1; min-width:0; align-self:stretch; }
+    .sym-bar { flex-shrink:0; display:flex; flex-direction:column; gap:4px; align-items:stretch; }
+    .sym-bar.two-col { display:grid; grid-template-columns:1fr 1fr; align-content:start; }
+    .sym-bar.two-col .sym-title { grid-column:1/-1; text-align:center; }
+    .sym-btn sub { font-size:9px; }
+    .sym-title { font-size:9px; font-weight:700; color:var(--teal-600); text-transform:uppercase; letter-spacing:.4px; }
+    .sym-btn { font:inherit; font-size:13px; line-height:1; min-width:30px; height:26px; padding:0 5px; white-space:nowrap; border:1px solid var(--gray-200); border-radius:6px; background:white; color:var(--gray-900); cursor:pointer; }
+    .sym-btn:hover { background:var(--teal-50); border-color:var(--teal-400); }
+    @media (max-width:640px) { .sym-wrap { flex-direction:column; align-items:stretch; } .sym-bar, .sym-bar.two-col { display:flex; flex-direction:row; flex-wrap:wrap; justify-content:flex-end; } }
+    @media print { .sym-bar { display:none!important; } }
+    @media print { .graph-btn { display:none!important; } }
+      /* Pin table */
+    .pin-table { width:100%; border-collapse:collapse; margin:14px 0 20px; font-size:13px; }
+    .pin-table th { background:var(--teal-800); color:white; padding:8px 12px; text-align:left; }
+    .pin-table td { padding:8px 12px; border-bottom:1px solid var(--gray-200); color:var(--gray-600); }
+    .pin-table tr:nth-child(even) td { background:var(--gray-50); }
+    .pin-in { color:#0369a1; font-weight:700; }
+    .pin-out { color:#15803d; font-weight:700; }
+
+    /* Comparison cards */
+    .compare-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:16px 0; }
+    .compare-card { background:white; border:1px solid var(--gray-200); border-radius:10px; overflow:hidden; }
+    .compare-card-header { padding:10px 14px; font-size:13px; font-weight:700; color:white; }
+    .compare-card-body { padding:12px 14px; font-size:13px; color:var(--gray-600); line-height:1.6; }
+    .compare-card-body li { margin-bottom:4px; }
+
+    /* Spec box — for written specifications */
+    .spec-box { background:#f0fdf4; border:2px solid #86efac; border-radius:8px; padding:14px 16px; margin:14px 0; }
+    .spec-box-title { font-size:12px; font-weight:700; color:#15803d; text-transform:uppercase; letter-spacing:.5px; margin-bottom:8px; }
+    .spec-box ol, .spec-box ul { margin:0; padding-left:20px; }
+    .spec-box li { font-size:13px; color:#166534; line-height:1.7; margin-bottom:2px; }
+
+    .code-pair { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:14px 0 6px; }
+    .code-col { min-width:0; }
+    .code-head { font-size:11px; font-weight:700; color:var(--teal-600); text-transform:uppercase; letter-spacing:.5px; margin-bottom:4px; }
+    .code-block { background:#0f172a; color:#e2e8f0; padding:12px 14px; border-radius:8px; font-size:12.5px; line-height:1.55; overflow-x:auto; margin:0; font-family:Consolas,Menlo,'Courier New',monospace; white-space:pre; }
+    .code-block .fault { color:#fca5a5; font-weight:700; text-decoration:underline; }
+    .code-note { font-size:12px; color:var(--gray-500); margin:2px 0 14px; }
+    @media (max-width:700px) { .code-pair { grid-template-columns:1fr; } }
+    .cmd-table td:first-child { font-weight:600; color:var(--gray-900); }
+    .cmd-table code, .notes-p code, .notes-ul code, .task-q code, .key-point code { background:var(--gray-50); border:1px solid var(--gray-200); border-radius:4px; padding:0 4px; font-size:12.5px; }
+    .fig { margin:16px 0 18px; text-align:center; }
+    .fig-cap { font-size:12px; color:var(--gray-500); margin-top:6px; }
+    .fig-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; align-items:end; margin:14px 0; }
+    .beyond { border:2px dashed var(--gray-200); border-radius:12px; padding:14px 18px; margin:22px 0; background:#fcfcfd; }
+    .beyond-title { font-size:12px; font-weight:700; color:#7c3aed; text-transform:uppercase; letter-spacing:.5px; margin-bottom:6px; }
+    .exam-tip { background:#eef2ff; border-left:4px solid #6366f1; border-radius:0 8px 8px 0; padding:12px 16px; margin:14px 0; font-size:14px; color:#3730a3; }
+    .exam-tip strong { color:#312e81; }
+    .marks { float:right; font-weight:700; color:var(--gray-500); font-size:12px; }
+    .ea-lab { background:white; border:2px solid var(--teal-100); border-radius:12px; padding:14px 16px; margin:18px 0; }
+    .ea-head { font-weight:700; color:var(--teal-800); margin-bottom:10px; }
+    .ea-controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:8px 16px; font-size:13px; color:var(--gray-700); }
+    .ea-controls label { display:flex; flex-direction:column; gap:3px; font-weight:600; }
+    .ea-controls input, .ea-controls select { font:inherit; font-weight:400; padding:6px 8px; border:1.5px solid var(--gray-200); border-radius:6px; }
+    .ea-read { font-size:13px; color:var(--teal-800); margin-top:4px; }
+    @media print { .ea-lab { display:none!important; } }
+    .fig-row .fig{margin:6px 0;}
+  
+
+    .sqrt{display:inline-flex;align-items:flex-start;white-space:nowrap}.sqrt-sign{font-size:1.15em;line-height:1}.sqrt-in{border-top:1.6px solid currentColor;padding:1px 2px 0 3px;margin-top:2px;line-height:1.25}
+    .sqrt:has(.frac) .sqrt-sign{font-size:2em;font-weight:300;line-height:1.05}
+    .task-intro{font-size:14px;color:var(--gray-600);line-height:1.7;margin-bottom:14px}
+    .formula .frac{margin:0 6px} .notes-ul a,.notes-ol a,.notes-p a,.key-point a,.task-q a{color:var(--teal-600)}
+    .lab-svg{background:#fff} .ea-controls output{font-weight:700;color:var(--teal-800);font-size:12.5px} .ea-controls input[type=range]{border:0;accent-color:#0f766e}
+    .data-table td svg{margin:0 0 4px!important} .fig svg{height:auto}
+    .notes-p sub,.notes-p sup,.formula sub,.formula sup,.task-q sub,.task-q sup,.step-content sub,.step-content sup,.data-table sub,.data-table sup{line-height:0}
+    .fig .code-block{text-align:left} .data-table a{color:var(--teal-600)} .table-scroll{overflow-x:auto}
+    .ess-model .ans-fig{max-width:560px;margin:8px 0}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../../../index.html" class="logo"><div class="logo-mark"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10h12M10 4v12M4 4l12 12M16 4L4 16" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></div><div class="logo-text"><span class="logo-title">Engineering Science Scotland</span><span class="logo-sub">Resource Hub</span></div></a><div class="level-tabs"><a href="../../../n5/index.html" class="level-tab" data-level="n5">National 5</a><a href="../../../higher/index.html" class="level-tab" data-level="higher">Higher</a><a href="../../../ah/index.html" class="level-tab" data-level="ah">Advanced Higher</a></div><div class="topbar-right"><a href="../../../teacher/login.html" class="teacher-btn"><svg viewBox="0 0 16 16" fill="none"><rect x="3" y="7" width="10" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Teacher area</a></div></nav>
+<div class="layout">
+  <nav class="sidebar" id="sidebar"></nav>
+  <div class="main">
+    <div class="hero" id="top" style="position:relative;">
+      <div style="position:absolute;top:14px;right:20px;font-size:11px;color:#94a3b8;">Last updated: 29 December 2026, 15:59</div>
+      <div class="hero-label">Advanced Higher (trial) &middot; Electronics and Control</div>
+      <h1 class="hero-title">&#x1F4BB; Programmable Control &mdash; Course Notes</h1>
+      <p class="hero-sub">Interfacing, sub-procedures, nested loops, PWM, proportional control and debugging</p>
+      <div class="breadcrumb"><a href="../../../index.html">Home</a> &rsaquo; <a href="../index.html">Advanced Higher (trial)</a> &rsaquo; <a href="index.html">Programmable Control</a> &rsaquo; <span>Course notes</span></div>
+    </div>
+    <div class="content">
+    <div class="notes-wrap">
+      <a href="index.html" class="back-link">&larr; Back to Programmable Control</a>
+      <div class="key-point"><strong>These notes build on Higher.</strong> At Advanced Higher you are expected to be confident with everything in the <a href="../../../higher/electronics/control/course-notes.html">Higher Programmable Control notes</a>. Section 1 lists what you need, with links back to the right place. If any of it feels unfamiliar, go back to the Higher notes first.</div>
+      <hr class="divider">
+
+<h1 class="notes-h1" id="section-1">Section 1: What You Should Already Know</h1>
+<p class="notes-p">The <a href="../../../higher/electronics/control/course-notes.html">Higher Programmable Control notes</a> covered flowcharts, reading and correcting code, variables, analogue inputs, PWM and soft starts. Check that you can:</p>
+<ul class="notes-ul"><li>read a flowchart, and recognise the main commands in Arduino C and PBASIC (<a href="../../../higher/electronics/control/course-notes.html#section-2">Higher Section 2</a>)</li><li>use a variable to count, and use an analogue reading in a decision (<a href="../../../higher/electronics/control/course-notes.html#section-4">Higher Sections 4 and 5</a>)</li><li>explain mark, space and pulse-width modulation (<a href="../../../higher/electronics/control/course-notes.html#section-6">Higher Section 6</a>)</li><li>calculate the number an ADC produces (<a href="../adc-dac/course-notes.html">A-D and D-A Conversion</a>)</li></ul>
+<div class="key-point"><strong>What is new at Advanced Higher?</strong> You now <strong>write</strong> programs as well as reading them. Programs have several inputs and outputs, sub-procedures and nested loops, and the arithmetic matters: a program can be logically correct and still fail because a number is too big for its variable.</div>
+<p class="notes-p">Question papers show code in both Arduino C and PBASIC, and you may answer in either, or in any other suitable language. Choose one and learn it properly. Small slips in punctuation do not lose marks if your meaning is clear.</p>
+<div class="exam-tip"><strong>Exam tip.</strong> Course reports say that programming questions are among those most often left blank. If you are stuck, write what each line <em>should</em> do in plain English, in order. Then turn as much as you can into code. Partly correct code earns marks; an empty space does not.</div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-2">Section 2: Interfacing</h1>
+<p class="notes-p">A microcontroller pin can supply only about 20 mA at 5 V. That will light an LED, but it will not run a motor. An <strong>interface</strong> lets a small signal control a larger load, or makes an input signal suitable for the pin.</p>
+<div style="overflow-x:auto;"><div class="table-scroll"><table class="data-table cmd-table"><tr><th>Device</th><th>Connect it with</th><th>Why</th></tr><tr><td>Switch</td><td>A pull-down (or pull-up) resistor</td><td>So that the pin has a definite level when the switch is open</td></tr><tr><td>Analogue sensor</td><td>A voltage divider, with an op-amp circuit if necessary, to an ADC pin</td><td>So that the signal fills the ADC’s range (<a href="../adc-dac/course-notes.html#section-7">signal conditioning</a>)</td></tr><tr><td>LED</td><td>A series resistor</td><td>To limit the current</td></tr><tr><td>DC motor, one direction</td><td>A MOSFET, with a protection diode across the motor</td><td>The gate takes no current; the MOSFET carries the motor’s current and can be pulsed</td></tr><tr><td>DC motor, both directions</td><td>An H-bridge (four transistors) or a motor driver IC</td><td>To reverse the current in the motor</td></tr><tr><td>Heater or pump on the mains</td><td>A relay or a solid-state relay, driven by a transistor</td><td>To keep the mains completely separate from the microcontroller</td></tr><tr><td>Solenoid valve</td><td>A transistor and a protection diode</td><td>The coil needs more current than the pin can supply</td></tr><tr><td>Loudspeaker or meter</td><td>A DAC, or PWM with a filter, followed by an amplifier</td><td>To turn a number into a voltage</td></tr></table></div></div>
+<figure class="fig"><svg viewBox="0 0 430 250" role="img" aria-label="Microcontroller driving a motor through a MOSFET" style="width:100%;max-width:430px;display:block;margin:0 auto;background:#fff;" font-family="Arial,Helvetica,sans-serif"><rect x="20.0" y="60.0" width="90.0" height="120.0" rx="6" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="65.0" y="116.0" font-size="12.5" fill="#1e293b" text-anchor="middle">micro-</text><text x="65.0" y="132.0" font-size="12.5" fill="#1e293b" text-anchor="middle">controller</text><line x1="110.0" y1="130.0" x2="146.0" y2="130.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="146.0" y1="130.0" x2="165.0" y2="130.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="201.0" y1="130.0" x2="220.0" y2="130.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><rect x="165.0" y="122.0" width="36.0" height="16.0" rx="0" fill="#fff" stroke="#1e293b" stroke-width="2"/><text x="183.0" y="116.0" font-size="12.5" fill="#1e293b" text-anchor="middle">R<tspan dy="4" font-size="75%">g</tspan><tspan dy="-4">&#8203;</tspan></text><line x1="220.0" y1="130.0" x2="226.0" y2="130.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><circle cx="260.0" cy="120.0" r="22" fill="#fff" stroke="#1e293b" stroke-width="2"/><line x1="226.0" y1="130.0" x2="247.0" y2="130.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="247.0" y1="109.0" x2="247.0" y2="131.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="253.0" y1="106.0" x2="253.0" y2="114.0" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/><line x1="253.0" y1="116.0" x2="253.0" y2="124.0" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/><line x1="253.0" y1="126.0" x2="253.0" y2="134.0" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/><line x1="253.0" y1="110.0" x2="270.0" y2="110.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="270.0" y1="110.0" x2="270.0" y2="86.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="253.0" y1="130.0" x2="270.0" y2="130.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="270.0" y1="130.0" x2="270.0" y2="154.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="270.0" y1="120.0" x2="258.8" y2="120.0" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round"/><polygon points="254.0,120.0 259.6,117.8 259.6,122.2" fill="#1e293b"/><line x1="270.0" y1="120.0" x2="270.0" y2="130.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="270.0" y1="154.0" x2="270.0" y2="220.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="20.0" y1="220.0" x2="380.0" y2="220.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><text x="14.0" y="236.0" font-size="12" fill="#1e293b" text-anchor="start">0 V</text><circle cx="270.0" cy="50.0" r="18" fill="#fff" stroke="#1e293b" stroke-width="2"/><text x="270.0" y="55.0" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">M</text><line x1="270.0" y1="68.0" x2="270.0" y2="86.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="270.0" y1="32.0" x2="270.0" y2="18.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="150.0" y1="18.0" x2="380.0" y2="18.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><text x="144.0" y="22.0" font-size="12.5" fill="#1e293b" text-anchor="end" font-weight="700">+12 V</text><line x1="270.0" y1="78.0" x2="330.0" y2="78.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="330.0" y1="78.0" x2="330.0" y2="60.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><polygon points="318.0,60.0 342.0,60.0 330.0,40.0" fill="#fff" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/><line x1="318.0" y1="40.0" x2="342.0" y2="40.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><line x1="330.0" y1="40.0" x2="330.0" y2="18.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><text x="350.0" y="54.0" font-size="11.5" fill="#64748b" text-anchor="start">protection</text><text x="350.0" y="67.0" font-size="11.5" fill="#64748b" text-anchor="start">diode</text><circle cx="270.0" cy="78.0" r="3.6" fill="#1e293b"/><circle cx="330.0" cy="18.0" r="3.6" fill="#1e293b"/><circle cx="270.0" cy="18.0" r="3.6" fill="#1e293b"/><circle cx="270.0" cy="220.0" r="3.6" fill="#1e293b"/><line x1="65.0" y1="180.0" x2="65.0" y2="220.0" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/><circle cx="65.0" cy="220.0" r="3.6" fill="#1e293b"/></svg><figcaption class="fig-cap">Driving a motor. When the MOSFET turns off, the motor’s coil tries to keep its current flowing and produces a large voltage; the diode gives the current a safe path</figcaption></figure>
+<div class="assignment" id="assignment-task1"><div class="assignment-header"><div class="assignment-title">&#x270F;&#xFE0F; Task 1 &mdash; Interfacing</div></div><div class="assignment-body"><div class="task-item"><div class="task-q">a) A robot lawnmower has a battery, a drive motor that must run both ways at variable speed, a cutting motor that is only on or off, a bump switch and a moisture sensor (an analogue device). Draw a table listing each device, whether it is an input or an output, whether it is analogue or digital, and the interface it needs. <span class="marks">5</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-programmable-control-task1a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-programmable-control-task1a" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">b) Explain why a relay is a poor choice for the drive motor. <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-programmable-control-task1b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-programmable-control-task1b" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">c) Explain the purpose of the diode connected across a relay coil or motor. <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-programmable-control-task1c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-programmable-control-task1c" data-placeholder="Show your working..."></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-task1', 'Task 1 — Interfacing')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-3">Section 3: Variables and Arithmetic</h1>
+<p class="notes-p">Every variable takes up a fixed space in memory, so it can only hold a certain range of numbers.</p>
+<div style="overflow-x:auto;"><div class="table-scroll"><table class="data-table cmd-table"><tr><th>Type</th><th>Language</th><th>Range</th></tr><tr><td>byte</td><td>both</td><td>0 to 255</td></tr><tr><td>word</td><td>PBASIC</td><td>0 to 65 535 (no negative numbers)</td></tr><tr><td>int</td><td>Arduino Uno</td><td>−32 768 to 32 767</td></tr><tr><td>long</td><td>Arduino Uno</td><td>about ±2 147 million</td></tr></table></div></div>
+<h2 class="notes-h2">Overflow</h2>
+<p class="notes-p">If a result is too big, the number “rolls over”, like the odometer on an old car. A byte holding 250 that has 10 added to it becomes 4, not 260. There is no error message. This applies to <strong>every step</strong> of a calculation, not just to the final answer.</p>
+<div class="worked-example"><div class="worked-example-title">Worked example &mdash; finding an overflow</div><p class="notes-p">An Arduino program calculates a pulse width with <code>mark = reading * 1000 / 255 + 1000;</code> All variables are type int, and reading can be from 0 to 255. Explain the fault, and correct it.</p><div class="step"><div class="step-num">1</div><div class="step-content">Work through the largest case: reading = 255. The multiplication is done first: 255 × 1000 = 255 000.</div></div><div class="step"><div class="step-num">2</div><div class="step-content">The largest int is 32 767, so this overflows and the answer is meaningless. It goes wrong as soon as reading is more than 32.</div></div><div class="step"><div class="step-num">3</div><div class="step-content"><strong>Correction 1:</strong> use smaller numbers. 255 × 100 = 25 500 fits: calculate <code>mark = reading * 100 / 255 + 100;</code> and then <code>mark = mark * 10;</code></div></div><div class="step"><div class="step-num">4</div><div class="step-content"><strong>Correction 2:</strong> make the variables type long.</div></div></div>
+<h2 class="notes-h2">Whole-number division</h2>
+<p class="notes-p">Integer division throws away the remainder: 7 / 2 gives 3. So <strong>multiply before you divide</strong>, as long as the multiplication does not overflow. With reading = 100, <code>reading * 100 / 255</code> gives 39, but <code>reading / 255 * 100</code> gives 0.</p>
+<p class="notes-p">In PBASIC there are no brackets and no order of operations: calculations are carried out strictly <strong>from left to right</strong>. So <code>let x = 2 + 3 * 4</code> gives 20, not 14.</p>
+<h2 class="notes-h2">Scaling a reading</h2>
+<div class="formula-box"><div class="formula">output = <span class="frac"><span class="frac-n">(reading − in<sub>min</sub>) × out range</span><span class="frac-d">in range</span></span> + out<sub>min</sub></div><div class="formula-sub">the same as finding a point on a straight line</div></div>
+<h2 class="notes-h2">Sequences made with whole numbers</h2>
+<p class="notes-p">A loop often multiplies a variable by a fraction again and again, to make it grow faster and faster. Work out each value <strong>exactly as the program does</strong>: multiply, divide, throw away the fraction, and use the result for the next pass.</p>
+<div class="worked-example"><div class="worked-example-title">Worked example &mdash; growth that starts, and growth that does not</div><p class="notes-p">A program starts with x = 3 and repeats the line x = x * 7 / 5. Find the first six new values. Then explain what happens if the line is changed to x = x * 6 / 5.</p><div class="step"><div class="step-num">1</div><div class="step-content">x * 7 / 5: 21 / 5 = 4; 28 / 5 = 5; 35 / 5 = 7; 49 / 5 = 9; 63 / 5 = 12; 84 / 5 = 16</div></div><div class="step"><div class="step-num">2</div><div class="step-content">The values are <strong>4, 5, 7, 9, 12, 16</strong>: small steps at first, then larger ones.</div></div><div class="step"><div class="step-num">3</div><div class="step-content">x * 6 / 5: 18 / 5 = 3.6, which is stored as <strong>3</strong>.</div></div><div class="step"><div class="step-num">4</div><div class="step-content">The value never changes, so the variable is <strong>stuck</strong> at 3. The program needs a larger starting value or a larger fraction.</div></div></div>
+<div class="assignment" id="assignment-task2"><div class="assignment-header"><div class="assignment-title">&#x270F;&#xFE0F; Task 2 &mdash; Variables and arithmetic</div></div><div class="assignment-body"><div class="task-item"><div class="task-q">a) State the value stored after each line: (i) a byte holds 200, then 100 is added; (ii) in Arduino C, int x = 17 / 4; (iii) in PBASIC, let x = 10 + 6 / 2; (iv) a byte holds 0, then 1 is subtracted. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-programmable-control-task2a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-programmable-control-task2a" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">b) An Arduino reads a 10-bit value (0 to 1023) and must convert it to a percentage. A student writes int p = r * 100 / 1023; Explain why this fails, and write a line that works. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-programmable-control-task2b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-programmable-control-task2b" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">c) A rotary potentiometer gives 0 to 255 for angles from 0° to 270°. Calculate the readings for 45° and for 200°. <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-programmable-control-task2c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-programmable-control-task2c" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">d) A reading of 40 to 220 must be scaled to a motor duty of 0 to 100. Write a line of code to do this, and check that it cannot overflow a 16-bit variable. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-programmable-control-task2d"></span></div><div class="answer-box" contenteditable="true" data-key="ah-programmable-control-task2d" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">e) A soft-start program begins with x = 6 and repeats the line x = x * 14 / 10 while x is less than 25. After that it repeats x = x + 15. Write down the first eight new values of x. State what would happen if the line were x = x * 11 / 10. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-programmable-control-task2e"></span></div><div class="answer-box" contenteditable="true" data-key="ah-programmable-control-task2e" data-placeholder="Show your working..." style="min-height:100px;"></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-task2', 'Task 2 — Variables and arithmetic')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-4">Section 4: Branching and Loops</h1>
+<div style="overflow-x:auto;"><div class="table-scroll"><table class="data-table cmd-table"><tr><th>Construct</th><th>Arduino C</th><th>PBASIC</th><th>Use it when</th></tr><tr><td>Decision with several outcomes</td><td><code>if … else if … else</code></td><td><code>if … elseif … else … endif</code></td><td>a value falls into one of several bands</td></tr><tr><td>Fixed loop</td><td><code>for (int i = 1; i &lt;= 10; i++) { }</code></td><td><code>for b1 = 1 to 10 … next b1</code></td><td>you know how many times to repeat</td></tr><tr><td>Conditional loop</td><td><code>while (digitalRead(2) == LOW) { }</code></td><td><code>do … loop while pinC.0 = 0</code></td><td>you are waiting for something to happen</td></tr><tr><td>Continuous loop</td><td><code>void loop() { }</code></td><td><code>main: … goto main</code></td><td>the system must run for ever</td></tr></table></div></div>
+<p class="notes-p">In an <code>else if</code> chain the conditions are tested <strong>from the top</strong>, and only the first true one is carried out. So put them in order. If you test “greater than 50” first, a value of 200 never reaches a later test for “greater than 150”.</p>
+<h2 class="notes-h2">Nested loops</h2>
+<p class="notes-p">A <strong>nested loop</strong> is a loop inside another loop. The inner loop runs completely for each single pass of the outer loop. A flashing warning that gives five short flashes, waits, and repeats this four times needs two loops:</p>
+<div class="code-pair"><div class="code-col"><div class="code-head">Arduino C</div><pre class="code-block">for (int group = 1; group &lt;= 4; group++) {
+  for (int flash = 1; flash &lt;= 5; flash++) {
+    digitalWrite(7, HIGH);
+    delay(200);
+    digitalWrite(7, LOW);
+    delay(200);
+  }
+  delay(2000);
+}</pre></div><div class="code-col"><div class="code-head">PBASIC</div><pre class="code-block">for b0 = 1 to 4
+  for b1 = 1 to 5
+    high B.7
+    pause 200
+    low B.7
+    pause 200
+  next b1
+  pause 2000
+next b0</pre></div></div>
+<p class="notes-p">Total time: 4 × (5 × 0.4 + 2.0) = 16 s. Work this out for every nested loop you write: it is a quick check that the structure is right.</p>
+<h2 class="notes-h2">Trace tables</h2>
+<p class="notes-p">To find out what a program does, follow it line by line and write down the value of each variable every time it changes. This is slow, but it always works, and it is the best way to answer “state the output of this program”.</p>
+<div class="worked-example"><div class="worked-example-title">Worked example &mdash; tracing a nested loop with a changing limit</div><p class="notes-p">Trace this code and state how many pulses are sent to pin 3.</p><figure class="fig"><pre class="code-block">int n = 6;
+for (int a = 1; a &lt;= 3; a++) {
+  for (int b = 1; b &lt;= n; b++) {
+    pulse(3);
+  }
+  n = n - 2;
+}</pre></figure><div class="step"><div class="step-num">1</div><div class="step-content">a = 1: n = 6, so the inner loop sends 6 pulses. Then n becomes 4.</div></div><div class="step"><div class="step-num">2</div><div class="step-content">a = 2: n = 4, so 4 more pulses. Then n becomes 2.</div></div><div class="step"><div class="step-num">3</div><div class="step-content">a = 3: n = 2, so 2 more pulses. Then n becomes 0.</div></div><div class="step"><div class="step-num">4</div><div class="step-content">Total = 6 + 4 + 2 = <strong>12 pulses</strong>. The groups get shorter, because n is reduced in the <em>outer</em> loop.</div></div></div>
+<div class="assignment" id="assignment-task3"><div class="assignment-header"><div class="assignment-title">&#x270F;&#xFE0F; Task 3 &mdash; Loops and branching</div></div><div class="assignment-body"><div class="task-item"><div class="task-q">a) A bridge warning system reads wind speed as a number from 0 to 255 on analogue pin 0. Below 50 there is no warning. From 50 to 99, the “High winds” sign (pin 5) is on. From 100 to 200 it flashes. Above 200, the “High winds” sign flashes and the “Bridge closed” sign (pin 7) is on. Write the program. <span class="marks">6</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-programmable-control-task3a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-programmable-control-task3a" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">b) A fencing machine must drill 8 holes. For each hole it drives forward for 10 s (pin 7), flashes a lamp 10 times with 0.2 s on and 0.2 s off (pin 0), and then lowers the drill (pin 2) until a limit switch on pin 9 goes high. Write the program, using a nested loop. <span class="marks">6</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-programmable-control-task3b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-programmable-control-task3b" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">c) Trace this code, and state every value sent to the output. <span class="marks">3</span></div><figure class="fig"><pre class="code-block">int v = 100;
+for (int i = 1; i &lt;= 4; i++) {
+  analogWrite(3, v);
+  if (v &lt; 60) {
+    v = v + 50;
+  } else {
+    v = v - 30;
+  }
+}</pre></figure><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-programmable-control-task3c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-programmable-control-task3c" data-placeholder="Show your working..."></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-task3', 'Task 3 — Loops and branching')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-5">Section 5: Sub-Procedures</h1>
+<p class="notes-p">A <strong>sub-procedure</strong> (a function in Arduino C) is a named block of code that can be used from anywhere in the program. When it finishes, the program carries on from where it left off. Sub-procedures:</p>
+<ul class="notes-ul"><li>avoid repeating the same code, which saves memory</li><li>let you test each part separately</li><li>make the main program short and easy to read</li><li>can be re-used in other programs</li></ul>
+<p class="notes-p">A sub-procedure is more useful if you can give it a value. In Arduino C the value goes in brackets as a <strong>parameter</strong>; in PBASIC you store it in a variable before the <code>gosub</code>.</p>
+<div class="code-pair"><div class="code-col"><div class="code-head">Arduino C</div><pre class="code-block">void loop() {
+  launch(5);
+  delay(4000);
+  launch(5);
+  while (true) { }     // stop here
+}
+
+void launch(int balls) {
+  for (int i = 1; i &lt;= balls; i++) {
+    digitalWrite(4, HIGH);
+    delay(300);
+    digitalWrite(4, LOW);
+    delay(700);
+  }
+}</pre></div><div class="code-col"><div class="code-head">PBASIC</div><pre class="code-block">main:
+  let b1 = 5
+  gosub launch
+  pause 4000
+  gosub launch
+  end
+
+launch:
+  for b2 = 1 to b1
+    high B.4
+    pause 300
+    low B.4
+    pause 700
+  next b2
+  return</pre></div></div><div class="code-note">A tennis-ball launcher fires 5 balls, waits 4 s, and fires 5 more. In PBASIC, the “end” matters: without it the program would run on into the sub-procedure.</div>
+<div class="assignment" id="assignment-task4"><div class="assignment-header"><div class="assignment-title">&#x270F;&#xFE0F; Task 4 &mdash; Sub-procedures</div></div><div class="assignment-body"><div class="task-item"><div class="task-q">a) The tennis launcher is changed so that switch A (Arduino pin 8, PICAXE C.0) gives two groups of 5 balls with 4 s between them, and switch B (pin 9, C.1) gives two groups of 10 balls with 3 s between them. Write the main program, using the launch sub-procedure above. <span class="marks">5</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-programmable-control-task4a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-programmable-control-task4a" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">b) Write a sub-procedure that reads an analogue sensor 8 times, 5 ms apart, and calculates the average. Explain why this is useful. <span class="marks">5</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-programmable-control-task4b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-programmable-control-task4b" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">c) Give two reasons why a team of engineers writing a large program would divide it into sub-procedures. <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-programmable-control-task4c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-programmable-control-task4c" data-placeholder="Show your working..."></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-task4', 'Task 4 — Sub-procedures')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-6">Section 6: Pulses, Duty Cycle and PWM</h1>
+<figure class="fig"><svg viewBox="0 0 360 110" role="img" aria-label="Pulse train" style="width:100%;max-width:360px;display:block;margin:0 auto;background:#fff;" font-family="Arial,Helvetica,sans-serif"><polyline points="20.0,80.0 20.0,80.0 20.0,24.0 52.0,24.0 52.0,80.0 126.7,80.0 126.7,80.0 126.7,24.0 158.7,24.0 158.7,80.0 233.3,80.0 233.3,80.0 233.3,24.0 265.3,24.0 265.3,80.0 340.0,80.0" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round"/><line x1="20.0" y1="86.0" x2="20.0" y2="98.0" stroke="#64748b" stroke-width="1" stroke-linecap="round"/><line x1="52.0" y1="86.0" x2="52.0" y2="98.0" stroke="#64748b" stroke-width="1" stroke-linecap="round"/><line x1="25.6" y1="92.0" x2="46.4" y2="92.0" stroke="#64748b" stroke-width="1.2" stroke-linecap="round"/><polygon points="52.0,92.0 45.5,94.6 45.5,89.4" fill="#64748b"/><polygon points="20.0,92.0 26.5,89.4 26.5,94.6" fill="#64748b"/><text x="36.0" y="108.0" font-size="12" fill="#1e293b" text-anchor="middle"></text><text x="36.0" y="18.0" font-size="11" fill="#1e293b" text-anchor="middle">mark</text><text x="89.3" y="70.0" font-size="11" fill="#1e293b" text-anchor="middle">space</text><line x1="25.6" y1="100.0" x2="121.1" y2="100.0" stroke="#64748b" stroke-width="1.2" stroke-linecap="round"/><polygon points="126.7,100.0 120.2,102.6 120.2,97.4" fill="#64748b"/><polygon points="20.0,100.0 26.5,97.4 26.5,102.6" fill="#64748b"/><text x="134.7" y="104.0" font-size="11" fill="#1e293b" text-anchor="start">period T</text></svg><figcaption class="fig-cap">Mark, space and period</figcaption></figure>
+<div class="formula-box"><div class="formula">T = mark + space&emsp;&ensp;f = <span class="frac"><span class="frac-n">1</span><span class="frac-d">T</span></span>&emsp;&ensp;duty cycle = <span class="frac"><span class="frac-n">mark</span><span class="frac-d">T</span></span> × 100%</div></div>
+<p class="notes-p">The average voltage supplied to a motor is the duty cycle multiplied by the supply voltage. A duty cycle of 30% on a 12 V supply gives an average of 3.6 V. At Higher you met <strong>mark to space ratio</strong>: 30% duty is a ratio of 3:7.</p>
+<h2 class="notes-h2">Two ways to make pulses</h2>
+<ul class="notes-ul"><li><strong>In software</strong>, with delays. This works on any pin and gives exact pulse widths, but the program can do nothing else while it waits.</li><li><strong>In hardware</strong>, with <code>analogWrite(pin, duty)</code> (duty 0 to 255) or <code>pwmout pin, period, duty</code>. The pulses continue by themselves while the program does other jobs.</li></ul>
+<p class="notes-p">Servo motors need a pulse of an exact width, repeated 50 times a second. A mark of 1.0 ms turns the shaft to 0°, 1.5 ms to 90° and 2.0 ms to 180°.</p>
+<div class="code-pair"><div class="code-col"><div class="code-head">Arduino C</div><pre class="code-block">// one 50 Hz pulse; mark is 1000 to 2000
+void servoPulse(int mark) {
+  digitalWrite(3, HIGH);
+  delayMicroseconds(mark);
+  digitalWrite(3, LOW);
+  delay(18);
+  delayMicroseconds(2000 - mark);
+}</pre></div><div class="code-col"><div class="code-head">PBASIC</div><pre class="code-block">&#x27; one 50 Hz pulse; mark is in w1
+servopulse:
+  high B.3
+  pausemicro w1
+  low B.3
+  pause 18
+  let w2 = 2000 - w1
+  pausemicro w2
+  return</pre></div></div><div class="code-note">“pausemicro” is the name used in exam papers. The space is split in two because these commands cannot wait longer than 16 383 μs.</div>
+<p class="notes-p">Check the period: mark + 18 000 + (2000 − mark) = 20 000 μs = 20 ms. The mark changes, but the period does not.</p>
+<div class="sim-embed-section"><div class="sim-embed-header"><div class="sim-embed-title"><span>&#x26A1;</span> NoSyntax Simulator &mdash; build and run a control program</div><a href="../../../simulators/control.html" target="_blank" class="sim-fullscreen-btn">&#x270F;&#xFE0F; Open in editor</a></div>
+<div class="sim-instruction">Build a flowchart for the servo pulse, or for one of the tasks below. Run it slowly, and watch the output pins change. The simulator also shows the matching program code, which you can compare with your own.</div><div class="sim-wrap"><iframe class="sim-iframe" style="height:auto; aspect-ratio:1.45; max-height:640px;" title="NoSyntax Simulator" src="../../../simulators/control.html" loading="lazy"></iframe></div><div class="sim-ver" style="font-size:10px;line-height:1.3;color:#94a3b8;margin-top:4px;text-align:right;">NoSyntaxSim V2.2</div></div>
+<h2 class="notes-h2">Measuring speed with pulses</h2>
+<p class="notes-p">A slotted disc and a sensor give a stream of pulses. There are two ways to turn them into a speed:</p>
+<div style="overflow-x:auto;"><div class="table-scroll"><table class="data-table cmd-table"><tr><th>Method</th><th>Calculation</th><th>Best for</th></tr><tr><td><strong>Count</strong> the pulses in a fixed time</td><td>revs = <span class="frac"><span class="frac-n">pulses</span><span class="frac-d">slots</span></span>; then divide by the time</td><td>High speeds, or many slots</td></tr><tr><td><strong>Time</strong> one pulse, or one turn</td><td>revs sec<sup>−1</sup> = <span class="frac"><span class="frac-n">1</span><span class="frac-d">time for one turn</span></span></td><td>Low speeds, or few slots</td></tr></table></div></div>
+<p class="notes-p"><strong>Counting has an error of ±1 pulse</strong>, because timing may start just before or just after an edge. If only 10 pulses are counted, that is an error of 10%. Counting for longer, or using more slots, reduces it.</p>
+<p class="notes-p"><strong>Timing uses a command</strong> such as <code>pulseIn(pin, HIGH)</code> (in μs) or <code>pulsin pin, 1, w1</code> (in units of 10 μs). The program then divides a fixed number by the result. Remember that whole-number division gives <strong>0</strong> if the bottom line is larger than the top line, so a very slow speed is reported as zero.</p>
+<div class="worked-example"><div class="worked-example-title">Worked example &mdash; a speed display</div><p class="notes-p">A disc with 24 slots is fixed to a water wheel. A program counts pulses for 5.0 s. Calculate the speed for a count of 30, the largest percentage error at this speed, and the counting time needed to reduce the error to 2%.</p><div class="step"><div class="step-num">1</div><div class="step-content">30 pulses in 5.0 s is 6.0 pulses each second, or <span class="frac"><span class="frac-n">6.0</span><span class="frac-d">24</span></span> = 0.25 revs sec<sup>−1</sup> = <strong>15 revs min<sup>−1</sup></strong></div></div><div class="step"><div class="step-num">2</div><div class="step-content">The count could be wrong by 1: <span class="frac"><span class="frac-n">1</span><span class="frac-d">30</span></span> × 100 = <strong>3.3%</strong></div></div><div class="step"><div class="step-num">3</div><div class="step-content">For 2%, one pulse must be 2% of the count, so the count must be 50.</div></div><div class="step"><div class="step-num">4</div><div class="step-content">Time = <span class="frac"><span class="frac-n">50</span><span class="frac-d">6.0</span></span> = 8.33333… s: count for at least <strong>8.4 s</strong>, rounded up</div></div></div>
+<h2 class="notes-h2">Wave shapes from a table</h2>
+<p class="notes-p">To make a sine wave, a program can send a different PWM duty at regular intervals, using values stored in a <strong>table</strong> (an array). The period of the wave = number of values × delay between them, so a longer delay gives a <strong>lower</strong> frequency. Reading a stored value is faster and always takes the same time; calculating each value during the loop takes longer, and distorts the wave.</p>
+<div class="assignment" id="assignment-task5"><div class="assignment-header"><div class="assignment-title">&#x270F;&#xFE0F; Task 5 &mdash; PWM</div></div><div class="assignment-body"><div class="task-item"><div class="task-q">a) A pulse has a mark of 2.4 ms and a space of 5.6 ms. Calculate the period, the frequency and the duty cycle. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-programmable-control-task5a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-programmable-control-task5a" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">b) A pump needs an average of 7.5 V from a 24 V supply at 200 Hz. Calculate the duty cycle, the mark and the space. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-programmable-control-task5b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-programmable-control-task5b" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">c) Calculate the servo pulse width for an angle of 60°, and write a line of Arduino C that calculates the mark for any angle from 0° to 180° without an overflow. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-programmable-control-task5c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-programmable-control-task5c" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">d) Write a program that soft-starts a motor on pin 5: the duty rises from 0 to 255 in equal steps over 5 s, stays at full speed for 20 s, and then falls to 0 over 2.5 s. <span class="marks">5</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-programmable-control-task5d"></span></div><div class="answer-box" contenteditable="true" data-key="ah-programmable-control-task5d" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">e) An anemometer with 4 magnets turns at 90 revs min<sup>−1</sup>. A program counts the pulses for 3 s. Calculate the count and its largest percentage error. Describe two changes that would reduce the error. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-programmable-control-task5e"></span></div><div class="answer-box" contenteditable="true" data-key="ah-programmable-control-task5e" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">f) A sensor on a wheel gives one HIGH pulse, lasting for half a turn, in every turn. The program contains speed = 500000 / length; where length is the time of the pulse in microseconds. Explain the number 500000. Calculate speed when the wheel turns at 8 revs sec<sup>−1</sup>, and explain the result when it turns at 0.8 revs sec<sup>−1</sup>. <span class="marks">5</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-programmable-control-task5f"></span></div><div class="answer-box" contenteditable="true" data-key="ah-programmable-control-task5f" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">g) A MOSFET switches 4.0 A and 24 V at a frequency of 20 kHz. Its turn-on time is 30 ns and its turn-off time is 40 ns. The power lost in switching is P = ½fVI(t<sub>on</sub> + t<sub>off</sub>). While it conducts, the average loss is P = DI<sup>2</sup>R, with R = 0.050 Ω and a duty cycle of 65%. Calculate the total power loss, and state how the switching loss changes if the frequency is halved. <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-programmable-control-task5g"></span></div><div class="answer-box" contenteditable="true" data-key="ah-programmable-control-task5g" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">h) A program makes a wave from a table of 16 duty values, with a delay of 1250 μs after each. Calculate the frequency of the wave, and the delay needed for 80 Hz. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-programmable-control-task5h"></span></div><div class="answer-box" contenteditable="true" data-key="ah-programmable-control-task5h" data-placeholder="Show your working..."></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-task5', 'Task 5 — PWM')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-7">Section 7: Proportional Control</h1>
+<p class="notes-p">In <strong>proportional control</strong> the output depends on the size of the error (<a href="../../../higher/contexts/systems-approach/course-notes.html#section-7">Higher Systems Approach, Section 7</a>). In a program:</p>
+<div class="formula-box"><div class="formula">error = set value − actual value&emsp;&ensp;output = gain × error</div></div>
+<p class="notes-p">Two practical problems must be dealt with in the code:</p>
+<ul class="notes-ul"><li><strong>The error may be negative.</strong> A PBASIC word or byte cannot hold a negative number, so 20 − 25 becomes 65 531. Test which value is larger <em>before</em> you subtract.</li><li><strong>The output has limits.</strong> A duty cannot be less than 0 or more than 255, so gain × error must be <strong>clamped</strong> (held) within that range.</li></ul>
+<p class="notes-p">This program holds a kiln at a set temperature. With a gain of 4, the heater is fully on until the error falls to 64, and then its power falls steadily as the temperature approaches the set value.</p>
+<div class="code-pair"><div class="code-col"><div class="code-head">Arduino C</div><pre class="code-block">const int gain = 4;
+void loop() {
+  int setT  = analogRead(A0) / 4;
+  int temp  = analogRead(A1) / 4;
+  int error = setT - temp;
+  int duty  = gain * error;
+  if (duty &lt; 0)   duty = 0;
+  if (duty &gt; 255) duty = 255;
+  analogWrite(5, duty);
+  delay(100);
+}</pre></div><div class="code-col"><div class="code-head">PBASIC</div><pre class="code-block">symbol gain = 4
+main:
+  readadc 0, b0      &#x27; set value
+  readadc 1, b1      &#x27; temperature
+  if b1 &gt;= b0 then
+    let w1 = 0
+  else
+    let w1 = b0 - b1 * gain
+    if w1 &gt; 255 then
+      let w1 = 255
+    endif
+  endif
+  pwmduty C.5, w1
+  pause 100
+  goto main</pre></div></div><div class="code-note">In PBASIC, “pwmout C.5, 63, 0” is needed once at the start of the program to set up the PWM signal.</div>
+<div class="ea-lab" id="lab-prop"><div class="ea-head">&#x1F9EA; Try it: two-state or proportional control?</div><p class="notes-p" style="margin-bottom:8px;">A small oven is set to 60 °C. A low gain leaves the temperature below the set value. A high gain gets closer, but combined with sensor lag it makes the oven oscillate.</p><div class="ea-controls"><label><span>Control</span><select data-c="mode"><option value="0">Proportional</option><option value="1">Two-state</option></select></label><label><span>Gain (duty per °C)</span><span style="font-weight:400"><input type="range" data-c="g" min="1" max="60" step="1" value="8" style="width:100%;padding:0;"><output data-o="g" data-u=""></output></span></label><label><span>Sensor lag</span><span style="font-weight:400"><input type="range" data-c="lag" min="0" max="12" step="1" value="3" style="width:100%;padding:0;"><output data-o="lag" data-u=" s"></output></span></label></div><svg class="lab-svg" viewBox="0 0 640 280" role="img" aria-label="two-state or proportional control?" style="width:100%;max-width:640px;display:block;margin:10px auto 4px;font-family:Arial,Helvetica,sans-serif;"></svg><div class="ea-read" aria-live="polite"></div></div>
+<p class="notes-p">Notice that proportional control never quite reaches the set value: if the error were zero the heater would be off, and the oven would cool. A larger gain makes this <strong>offset</strong> smaller, but if the gain is too large the system overshoots and <strong>hunts</strong>. Choosing the gain is a compromise.</p>
+<div class="assignment" id="assignment-task6"><div class="assignment-header"><div class="assignment-title">&#x270F;&#xFE0F; Task 6 &mdash; Proportional control</div></div><div class="assignment-body"><div class="task-item"><div class="task-q">a) In the kiln program the set value is 180. Calculate the duty when the temperature reading is: (i) 60; (ii) 150; (iii) 185. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-programmable-control-task6a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-programmable-control-task6a" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">b) A drone must hover at a set height. The set height is read from analogue pin 0 and the actual height from pin 1. When the error is zero the motors need a duty of 140 to support the weight of the drone. Write a proportional control program with a gain of 3. <span class="marks">6</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-programmable-control-task6b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-programmable-control-task6b" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">c) During testing the drone bobs up and down without settling. Suggest the cause, and a change to the program. <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-programmable-control-task6c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-programmable-control-task6c" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">d) Explain why the set value of 140 is needed in the drone program, but no such number was needed in the kiln program. <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-programmable-control-task6d"></span></div><div class="answer-box" contenteditable="true" data-key="ah-programmable-control-task6d" data-placeholder="Show your working..."></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-task6', 'Task 6 — Proportional control')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-8">Section 8: Bitwise Logic</h1>
+<p class="notes-p"><strong>Bitwise</strong> operations apply a logic gate to each pair of bits in two numbers. You already know the truth tables (<a href="../../../higher/electronics/digital/course-notes.html#section-2">Higher Digital Electronics</a>); the only new idea is doing eight of them at once.</p>
+<div style="overflow-x:auto;"><div class="table-scroll"><table class="data-table cmd-table"><tr><th>Operation</th><th>Arduino C</th><th>Example</th><th>Used to</th></tr><tr><td>AND</td><td><code>a &amp; b</code></td><td>1101 0110 AND 0000 1111 = 0000 0110</td><td>keep some bits and clear the rest (a <strong>mask</strong>)</td></tr><tr><td>OR</td><td><code>a | b</code></td><td>1101 0110 OR 0000 1000 = 1101 1110</td><td>set a bit without changing the others</td></tr><tr><td>XOR</td><td><code>a ^ b</code></td><td>1101 0110 XOR 1111 0000 = 0010 0110</td><td>invert chosen bits; find where two numbers differ</td></tr></table></div></div>
+<p class="notes-p">This is useful because a whole port (eight pins) can be read or written in one instruction. To find out whether bit 4 of a port is high, AND the port with 0001 0000 and check whether the result is zero.</p>
+<div class="assignment" id="assignment-task7"><div class="assignment-header"><div class="assignment-title">&#x270F;&#xFE0F; Task 7 &mdash; Bitwise logic</div></div><div class="assignment-body"><div class="task-item"><div class="task-q">a) Calculate, in binary: (i) 1011 0101 AND 0011 1100; (ii) 1011 0101 OR 0000 0011; (iii) 1011 0101 XOR 1111 1111. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-programmable-control-task7a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-programmable-control-task7a" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">b) Eight door sensors in a museum are read as one byte, with a 1 for each open door. The night guard’s door is bit 2. Write a line of code that ignores this door, and a condition that is true if any other door is open. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-programmable-control-task7b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-programmable-control-task7b" data-placeholder="Show your working..."></div></div><div class="task-item"><div class="task-q">c) The byte that controls eight lamps is 0110 1001. Explain how XOR can be used to change only lamp 0 and lamp 7, and state the new byte. <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-programmable-control-task7c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-programmable-control-task7c" data-placeholder="Show your working..."></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-task7', 'Task 7 — Bitwise logic')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-9">Section 9: Finding and Fixing Errors</h1>
+<p class="notes-p">“Explain why the program does not work, and correct it” is a common question. Work through this checklist:</p>
+<ul class="notes-ul"><li><strong>Starting values.</strong> What is in each variable before the loop begins?</li><li><strong>Conditions.</strong> Is the test the right way round (&lt; or &gt;)? Does it include the end value?</li><li><strong>Order.</strong> Is an earlier <code>if</code> catching values meant for a later one?</li><li><strong>Range.</strong> Can any step of the arithmetic overflow, or go below zero?</li><li><strong>Place.</strong> Is a line inside the loop when it should be outside, or the other way round?</li><li><strong>Outputs.</strong> Is everything that is switched on also switched off?</li></ul>
+<div class="worked-example"><div class="worked-example-title">Worked example &mdash; a program that never works</div><p class="notes-p">This code should find the lowest battery voltage recorded in 60 readings, but it always prints 0.</p><figure class="fig"><pre class="code-block">int low = 0;
+for (int i = 1; i &lt;= 60; i++) {
+  int v = analogRead(A0);
+  if (v &lt; low) low = v;
+  delay(1000);
+}
+Serial.println(low);</pre></figure><div class="step"><div class="step-num">1</div><div class="step-content"><strong>Starting value:</strong> low begins at 0. A reading can never be less than 0, so the condition is never true and low never changes.</div></div><div class="step"><div class="step-num">2</div><div class="step-content"><strong>Correction:</strong> start with a value at least as large as any reading: <code>int low = 1023;</code> (or take the first reading as the starting value).</div></div><div class="step"><div class="step-num">3</div><div class="step-content"><strong>Second check:</strong> the comparison v &lt; low is the right way round for a minimum. For a <em>maximum</em> you would start at 0 and use v &gt; high.</div></div><div class="step"><div class="step-num">4</div><div class="step-content">To gain full marks you must say <strong>why</strong> the line fails, as well as giving the correction.</div></div></div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-10">Section 10: Exam-Style Questions</h1>
+<p class="notes-p">Next, try real questions: <a href="../exam/index.html#bytopic">past paper questions by topic</a> lists the ones that match this topic.</p>
+<div class="assignment" id="assignment-x1"><div class="assignment-header"><div class="assignment-title">&#x1F4DD; Exam-style question 1 &mdash; Whisky cask washer</div></div><div class="assignment-body"><div class="task-item"><div class="task-q">a) A machine washes whisky casks. A program should read the water temperature every second for three minutes, and record how many readings were above 70 and the highest reading. Identify and explain the <strong>three</strong> errors in the program. <span class="marks">6</span></div><figure class="fig"><div class="code-pair"><div class="code-col"><div class="code-head">Arduino C</div><pre class="code-block">int highest = 0;
+int hot;
+for (int i = 1; i &lt;= 160; i++) {
+  hot = 0;
+  int t = analogRead(A0) / 4;
+  if (t &gt; 70) hot = hot + 1;
+  if (t &lt; highest) highest = t;
+  delay(1000);
+}</pre></div><div class="code-col"><div class="code-head">PBASIC</div><pre class="code-block">let highest = 0
+for i = 1 to 160
+  let hot = 0
+  readadc 0, t
+  if t &gt; 70 then
+    let hot = hot + 1
+  endif
+  if t &lt; highest then
+    let highest = t
+  endif
+  pause 1000
+next i</pre></div></div></figure><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-programmable-control-x1a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-programmable-control-x1a" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">b) The cask is turned by a motor on pin 5. Trace the code and state the duty in each pass of the outer loop, and the total running time. <span class="marks">4</span></div><figure class="fig"><pre class="code-block">int duty = 250;
+for (int a = 1; a &lt;= 5; a++) {
+  for (int b = 1; b &lt;= 20; b++) {
+    analogWrite(5, duty);
+    delay(100);
+  }
+  duty = duty - 40;
+}</pre></figure><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-programmable-control-x1b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-programmable-control-x1b" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">c) A spray arm is moved by a servo that needs a mark of 1.0 ms to 2.0 ms at 50 Hz. The arm angle is held in the int variable <code>pos</code>, from 0 to 255. Explain the two faults in these lines: <code>mark = pos * 1000 / 255 + 1000;</code> and <code>delayMicroseconds(20000 - mark);</code> <span class="marks">4</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-programmable-control-x1c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-programmable-control-x1c" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">d) Write a sub-procedure that keeps the arm within the range 30 to 210, whatever value is in pos. <span class="marks">3</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-programmable-control-x1d"></span></div><div class="answer-box" contenteditable="true" data-key="ah-programmable-control-x1d" data-placeholder="Show your working..."></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-x1', 'Exam-style question 1 — Whisky cask washer')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<div class="assignment" id="assignment-x2"><div class="assignment-header"><div class="assignment-title">&#x1F4DD; Exam-style question 2 &mdash; Traction control on an electric tractor</div></div><div class="assignment-body"><div class="task-item"><div class="task-q">a) Each rear wheel has a speed sensor. A pre-written sub-procedure <code>readspeed</code> stores the speeds in <code>leftspeed</code> and <code>rightspeed</code>. If the difference is more than 10, the faster wheel must be braked by a PWM signal with a duty of 6 times the difference, up to 255. The brakes are on pin 5 (left) and pin 6 (right). Write the main program. <span class="marks">7</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-programmable-control-x2a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-programmable-control-x2a" data-placeholder="Show your working..." style="min-height:100px;"></div></div><div class="task-item"><div class="task-q">b) Explain why the program ignores differences of 10 or less. <span class="marks">2</span></div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-programmable-control-x2b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-programmable-control-x2b" data-placeholder="Show your working..."></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-x2', 'Exam-style question 2 — Traction control on an electric tractor')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<hr class="divider">
+<h1 class="notes-h1" id="section-11">Section 11: Design Challenges</h1>
+<h2 class="notes-h2" id="dc1">Challenge 1 &mdash; A digital audio amplifier</h2>
+<div class="assignment" id="assignment-x3"><div class="assignment-header"><div class="assignment-title">&#x1F3D7;&#xFE0F; Challenge 1 &mdash; A digital audio amplifier</div></div><div class="assignment-body"><div class="task-intro">A microcontroller reads an audio signal and a volume control, multiplies them together, and sends the result to a DAC.</div><div class="task-item"><div class="task-q">a) Plan the arithmetic. The audio reading and the volume reading are both 0 to 255, and the output must be 0 to 255. Choose a calculation that does not overflow a 16-bit variable, and justify it.</div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-programmable-control-x3a"></span></div><div class="answer-box" contenteditable="true" data-key="ah-programmable-control-x3a" data-placeholder="Type your answer..."></div></div><div class="task-item"><div class="task-q">b) Write the program, using a sub-procedure for the output.</div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-programmable-control-x3b"></span></div><div class="answer-box" contenteditable="true" data-key="ah-programmable-control-x3b" data-placeholder="Type your answer..."></div></div><div class="task-item"><div class="task-q">c) Estimate the sample rate of your program, and explain its effect on the highest note that can be reproduced.</div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-programmable-control-x3c"></span></div><div class="answer-box" contenteditable="true" data-key="ah-programmable-control-x3c" data-placeholder="Type your answer..."></div></div><div class="task-item"><div class="task-q">d) Test the program in a simulator or on hardware. Compare the input with the output for three volume settings.</div><div class="answer-label">Answer <span class="saved-indicator" id="ind-ah-programmable-control-x3d"></span></div><div class="answer-box" contenteditable="true" data-key="ah-programmable-control-x3d" data-placeholder="Type your answer..."></div></div></div><div class="task-download-row"><button class="task-download-btn" onclick="downloadTaskPDF('assignment-x3', 'Challenge 1 — A digital audio amplifier')">&#x2B07;&#xFE0F; Download my answers (PDF)</button></div></div>
+<div class="extension-note"><strong>For your project.</strong> Complex control programs count as mathematical modelling. Include a flowchart, commented code, a trace table or test log, and the calculations behind every constant in the program.</div>
+
+      <hr class="divider">
+      <h1 class="notes-h1" id="section-review">Section 12: Review and Reflect</h1>
+      <p class="notes-p">You have reached the end of the Programmable Control notes. Now turn them into <strong>your own revision notes</strong>: a one-page <strong>aide-memoire</strong>, or a set of <strong>revision cards</strong>.</p>
+      <div class="key-point">Making the notes yourself is what helps you remember. Have a genuine go before you look at the exemplar.</div>
+      <div class="assignment" id="assignment-review">
+        <div class="assignment-header"><div class="assignment-title">&#x1F4DD; Final Task &mdash; Make your own aide-memoire</div></div>
+        <div class="assignment-body">
+          <div class="task-item">
+            <div class="task-q">a) Look back through every section of these notes. On one sheet of A4 or A3 paper (or a set of revision cards), make your own aide-memoire for <strong>Programmable Control</strong>. It should include:</div>
+            <ul class="am-list">
+              <li><strong>written content</strong> &mdash; short key points and keywords in your own words, not whole sentences copied from the notes</li>
+              <li><strong>sketches</strong> &mdash; simple labelled diagrams that show how things work or what they look like</li>
+              <li>every <strong>formula</strong> you need, with the units of each quantity, and a note of which ones are not in the data booklet</li>
+              <li>colour, boxes and arrows to group ideas and show how they link together</li>
+            </ul>
+            <p class="am-cover">Use the section headings as a checklist: Interfacing &middot; Variables and Arithmetic &middot; Branching and Loops &middot; Sub-Procedures &middot; Pulses, Duty Cycle and PWM &middot; Proportional Control &middot; Bitwise Logic &middot; Finding and Fixing Errors.</p>
+          </div>
+          <div class="task-item">
+            <div class="task-q">b) Only once you have made a genuine attempt of your own, click the blurred panel below to see an exemplar aide-memoire. Compare it with yours, then write down anything important you missed and add it to your own version.</div>
+            <button type="button" class="am-thumb" data-src="aide-memoire.html" data-title="Programmable Control" aria-label="Open the exemplar aide-memoire for Programmable Control">
+              <span class="am-thumb-frame" aria-hidden="true"><iframe src="aide-memoire.html?thumb=1" tabindex="-1" loading="lazy" title="Exemplar aide-memoire preview"></iframe></span>
+              <span class="am-thumb-msg"><strong>Exemplar aide-memoire</strong>Made your own first? Click to open the exemplar and compare.<br><span class="am-go">Show the exemplar</span></span>
+            </button>
+            <div class="answer-label">What I missed and will add <span class="saved-indicator" id="ind-ah-programmable-control-aide"></span></div>
+            <div class="answer-box" contenteditable="true" data-key="ah-programmable-control-aide" data-placeholder="Things I missed or got wrong, and will add to my aide-memoire&hellip;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <span class="controls-label">&#x1F4BE; Answers saved automatically in this browser on this device.</span>
+        <button class="ctrl-btn ctrl-btn-download-all" id="downloadAllBtn" onclick="downloadAllAnswersPDF()">&#x2B07;&#xFE0F; Download ALL my answers (PDF)</button>
+        <button class="ctrl-btn ctrl-btn-print" onclick="window.print()">&#x1F5A8; Print</button>
+        <button class="ctrl-btn ctrl-btn-clear" id="btn-clear-all">&#x1F5D1; Clear all answers</button>
+      </div>
+      <div class="storage-status" id="storage-status">Last saved: never</div>
+      <div class="page-nav" style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:36px 0 8px;">
+        <button class="ctrl-btn ctrl-btn-print" onclick="document.getElementById('top').scrollIntoView({behavior:'smooth'});">&#x2B06;&#xFE0F; Back to top</button>
+        <a href="../adc-dac/index.html" class="ctrl-btn ctrl-btn-print" style="text-decoration:none; display:inline-flex;">&#x2190; Previous topic</a>
+        <a href="../index.html" class="ctrl-btn ctrl-btn-print" style="text-decoration:none; display:inline-flex;">&#x2302; Main menu</a>
+        <a href="../power-generation/index.html" class="ctrl-btn ctrl-btn-print" style="text-decoration:none; display:inline-flex;">Next topic &#x2192;</a>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+<footer class="footer"><span>Engineering Science Scotland &middot; Aligned to Qualifications Scotland course specifications</span><a href="../../../teacher/login.html">Teacher area</a></footer>
+<script src="../../../js/site.js"></script><script src="../../../js/nav.js"></script>
+<script>document.getElementById("sidebar").innerHTML=buildSidebar("ahtrial","../../../");</script>
+<script>
+/* "Try it" labs: small models that redraw when a control is moved */
+window.ESS_S={
+  t:function(x,y,s,sz,c,a,b){return '<text x="'+x+'" y="'+y+'" font-size="'+(sz||13)+'" fill="'+(c||'#1e293b')+'" text-anchor="'+(a||'middle')+'"'+(b?' font-weight="700"':'')+'>'+s+'</text>'},
+  line:function(a,b,c,d,col,w,da){return '<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+(col||'#1e293b')+'" stroke-width="'+(w||2)+'"'+(da?' stroke-dasharray="'+da+'"':'')+' stroke-linecap="round"/>'},
+  dot:function(x,y,r,c){return '<circle cx="'+x+'" cy="'+y+'" r="'+(r||4)+'" fill="'+(c||'#1e293b')+'"/>'},
+  arrow:function(x1,y1,x2,y2,c,w){var L=Math.hypot(x2-x1,y2-y1);if(L<1)return '';w=w||2;var a=Math.atan2(y2-y1,x2-x1),h=Math.min(6+2.2*w,L),k=.42,bx=x2-h*.8*Math.cos(a),by=y2-h*.8*Math.sin(a);
+    return this.line(x1,y1,bx,by,c,w)+'<polygon points="'+x2+','+y2+' '+(x2-h*Math.cos(a-k))+','+(y2-h*Math.sin(a-k))+' '+(x2-h*Math.cos(a+k))+','+(y2-h*Math.sin(a+k))+'" fill="'+(c||'#1e293b')+'"/>'},
+  axes:function(x,y,w,h,x0,x1,y0,y1,xl,yl,xt,yt){var S=this,X=function(v){return x+(v-x0)/(x1-x0)*w},Y=function(v){return y+h-(v-y0)/(y1-y0)*h},f=function(v){return String(v).replace('-','\u2212')},g='';
+    (yt||[]).forEach(function(v){g+=S.line(x,Y(v),x+w,Y(v),'#e2e8f0',1)+S.t(x-7,Y(v)+4,f(v),11,'#475569','end')});
+    (xt||[]).forEach(function(v){g+=S.line(X(v),y,X(v),y+h,'#f1f5f9',1)+S.t(X(v),y+h+15,f(v),11,'#475569')});
+    var zy=(y0<0&&y1>0)?Y(0):y+h;g+=S.line(x,y,x,y+h,'#1e293b',1.6)+S.line(x,zy,x+w,zy,'#1e293b',1.6);
+    if(xl)g+=S.t(x+w/2,y+h+31,xl,12);if(yl)g+='<text transform="rotate(-90 '+Math.max(13,x-40)+' '+(y+h/2)+')" x="'+Math.max(13,x-40)+'" y="'+(y+h/2)+'" font-size="12" text-anchor="middle" fill="#1e293b">'+yl+'</text>';
+    return {g:g,X:X,Y:Y,line:function(p,c,wd,da){return '<polyline points="'+p.map(function(q){return X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1)}).join(' ')+'" fill="none" stroke="'+(c||'#2563eb')+'" stroke-width="'+(wd||2.4)+'" stroke-linejoin="round"'+(da?' stroke-dasharray="'+da+'"':'')+'/>'}}}
+};
+window.essLab=function(id,fn){var box=document.getElementById('lab-'+id);if(!box)return;var svg=box.querySelector('.lab-svg'),read=box.querySelector('.ea-read');
+  function go(){var v={};box.querySelectorAll('[data-c]').forEach(function(c){v[c.dataset.c]=+c.value;var o=box.querySelector('[data-o="'+c.dataset.c+'"]');if(o)o.textContent=c.value.replace('-','\u2212')+(o.dataset.u||'')});var r=fn(v,window.ESS_S);svg.innerHTML=r[0];read.innerHTML=r[1]}
+  box.addEventListener('input',go);box.addEventListener('change',go);go()};
+
+essLab("prop",function(v,S){
+var T=15,set=60,p=[],pw=[],hist=[],h='',mx=0;for(var i=0;i<=600;i++){hist.push(T);var ms=hist[Math.max(0,i-Math.round(v.lag))],e=set-ms,d=v.mode==1?(e>0?255:0):Math.max(0,Math.min(255,v.g*e));if(i%2==0){p.push([i,T]);pw.push([i,d/255*30])}T+=(d/255*1.6-(T-15)*.012);if(i>60)mx=Math.max(mx,T)}
+var a=S.axes(50,12,570,230,0,600,0,90,'time (s)','°C',[0,100,200,300,400,500,600],[0,15,30,45,60,75,90]);h+=a.g+a.line([[0,60],[600,60]],'#64748b',1.6,'6 4')+a.line(pw,'#f59e0b',1.4)+a.line(p,'#dc2626',2.6)+S.t(616,a.Y(60)-6,'set value',11,'#64748b','end')+S.t(616,a.Y(0)-44,'heater power',11,'#b45309','end');
+var l=p.slice(-100).map(function(q){return q[1]}),hi=Math.max.apply(null,l),lo=Math.min.apply(null,l);
+return [h,'Highest temperature '+mx.toFixed(1)+' °C. At the end it is '+((hi-lo)<.3?'steady at <strong>'+lo.toFixed(1)+' °C</strong> ('+(60-lo).toFixed(1)+' °C below the set value).':'swinging between <strong>'+lo.toFixed(1)+' and '+hi.toFixed(1)+' °C</strong>.')]
+});</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+// ── localStorage saving for all answer boxes and cells ─────────────────────
+const STORAGE_PREFIX = 'ess_answers_';
+function saveValue(k, v) { try { localStorage.setItem(STORAGE_PREFIX + k, v); updateStatusBar(); window._essSaveFail = null; } catch(e) { window._essSaveFail = k; } }
+function loadValue(k) { try { return localStorage.getItem(STORAGE_PREFIX + k) || ''; } catch(e) { return ''; } }
+function updateStatusBar() { const el = document.getElementById('storage-status'); if (el) el.textContent = 'Last saved: ' + new Date().toLocaleTimeString(); }
+function showSaved(key) {
+  const ind = document.getElementById('ind-' + key);
+  if (!ind) return;
+  if (window._essSaveFail === key) { ind.textContent = 'Not saved: browser storage is full. Remove an image, or download your answers as a PDF now.'; ind.style.color = '#b91c1c'; return; }
+  ind.style.color = '';
+  ind.textContent = '\u2713 Saved';
+  setTimeout(() => { ind.textContent = ''; }, 2000);
+}
+function clearAllAnswers() {
+  if (!confirm('Clear all saved answers on this page? This cannot be undone.')) return;
+  document.querySelectorAll('[data-key]').forEach(el => {
+    const k = el.dataset.key;
+    if (k) { try { localStorage.removeItem(STORAGE_PREFIX + k); } catch(e) {} el.innerHTML = ''; }
+  });
+  const el = document.getElementById('storage-status');
+  if (el) el.textContent = 'Answers cleared.';
+}
+function debounce(fn, d) { let t; return function() { clearTimeout(t); const a = arguments, c = this; t = setTimeout(() => fn.apply(c, a), d); }; }
+
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('[data-key]').forEach(box => {
+    const key = box.dataset.key;
+    if (!key) return;
+    const saved = loadValue(key);
+    if (saved) box.innerHTML = saved;
+    const ds = debounce(() => { saveValue(key, box.innerHTML); showSaved(key); }, 800);
+    box.addEventListener('input', ds);
+    box.addEventListener('blur', () => { saveValue(key, box.innerHTML); showSaved(key); });
+  });
+  const clearBtn = document.getElementById('btn-clear-all');
+  if (clearBtn) clearBtn.addEventListener('click', clearAllAnswers);
+});
+
+/* ── PDF export ─────────────────────────────────────────────── */
+function pdfSafe(s) {
+  if (!s) return '';
+  return String(s)
+    .replace(/[\u2018\u2019\u201B\u2032]/g, "'")
+    .replace(/[\u201C\u201D\u201F\u2033]/g, '"')
+    .replace(/[\u2013\u2014\u2212]/g, '-')
+    .replace(/\u2026/g, '...')
+    .replace(/\u00A0/g, ' ')
+    .replace(/\u2713/g, '')
+    .replace(/\u200B/g, '').replace(/\u221A/g, 'sqrt').replace(/\u2248/g, '~').replace(/\u2192/g, '->').replace(/\u03A9/g, 'ohm').replace(/\u03C3/g, 'sigma').replace(/\u03B5/g, 'epsilon').replace(/\u0394/g, 'delta').replace(/\u03C0/g, 'pi')
+    .replace(/[^\x00-\xFF]/g, '');
+}
+
+const PUPIL_NAME_KEY = 'ah-pupil-name';
+function getPupilName() { try { return localStorage.getItem(PUPIL_NAME_KEY) || ''; } catch(e) { return ''; } }
+
+function pdfNewDoc() {
+  const doc = new window.jspdf.jsPDF({ unit: 'pt', format: 'a4' });
+  const state = { margin: 48, pageWidth: doc.internal.pageSize.getWidth(), pageHeight: doc.internal.pageSize.getHeight() };
+  state.usableWidth = state.pageWidth - state.margin * 2;
+  state.y = state.margin;
+  return { doc, state };
+}
+
+function pdfAddHeader(doc, state, taskLabel) {
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(16); doc.setTextColor(15, 90, 68);
+  doc.text('Engineering Science Scotland - Advanced Higher Programmable Control', state.margin, state.y); state.y += 20;
+  doc.setFontSize(14); doc.setTextColor(30, 30, 30);
+  const tLines = doc.splitTextToSize(pdfSafe(taskLabel), state.usableWidth);
+  doc.text(tLines, state.margin, state.y); state.y += tLines.length * 16 + 6;
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(11); doc.setTextColor(90, 90, 90);
+  const pupilName = getPupilName();
+  const todayStr = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  const nameLine = pupilName ? ('Name: ' + pdfSafe(pupilName) + '      Date: ' + todayStr) : ('Name: _________________________________      Date: _______________');
+  doc.text(nameLine, state.margin, state.y); state.y += 20;
+  doc.setDrawColor(200, 200, 200); doc.line(state.margin, state.y, state.pageWidth - state.margin, state.y); state.y += 18;
+}
+
+function pdfEnsureSpace(doc, state, h) { if (state.y + h > state.pageHeight - state.margin) { doc.addPage(); state.y = state.margin; } }
+
+function pdfWriteAnswer(doc, state, el) {
+  const imgs = el.querySelectorAll('img'); const img = imgs.length ? imgs[0] : null;
+  imgs.forEach(function (img) {
+    if (!img.src) return;
+    try {
+      const props = doc.getImageProperties(img.src);
+      const ratio = Math.min(state.usableWidth / props.width, 260 / props.height, 1);
+      const w = props.width * ratio, h = props.height * ratio;
+      pdfEnsureSpace(doc, state, h + 14);
+      doc.addImage(img.src, props.fileType || 'PNG', state.margin, state.y, w, h);
+      state.y += h + 10;
+    } catch (e) {
+      doc.setFont('helvetica', 'italic'); doc.setFontSize(11); doc.setTextColor(160, 60, 60);
+      pdfEnsureSpace(doc, state, 14); doc.text('[Could not embed pasted image - try pasting it again]', state.margin, state.y); state.y += 16;
+    }
+  });
+  let text = pdfSafe(el.innerText.trim());
+  if (img && !text) return;
+  doc.setFontSize(11);
+  if (!text) { doc.setFont('helvetica', 'italic'); doc.setTextColor(160, 160, 160); text = '(no answer entered yet)'; }
+  else { doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40); }
+  const lines = doc.splitTextToSize(text, state.usableWidth);
+  for (let i = 0; i < lines.length; i++) { pdfEnsureSpace(doc, state, 14); doc.text(lines[i], state.margin, state.y); state.y += 14; }
+  state.y += 6;
+}
+
+function pdfRenderPanelItems(doc, state, panel) {
+  const items = panel.querySelectorAll('.task-item');
+  for (let i = 0; i < items.length; i++) {
+    const qEl = items[i].querySelector('.task-q');
+    const qText = qEl ? pdfSafe(qEl.innerText.trim()) : '';
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor(15, 90, 68);
+    const qLines = doc.splitTextToSize(qText, state.usableWidth);
+    pdfEnsureSpace(doc, state, qLines.length * 14 + 6);
+    doc.text(qLines, state.margin, state.y); state.y += qLines.length * 14 + 6;
+    const fields = items[i].querySelectorAll('[data-key]');
+    for (let f = 0; f < fields.length; f++) {
+      const lab = fields[f].dataset.label;
+      if (lab) {
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(10); doc.setTextColor(90, 90, 90);
+        pdfEnsureSpace(doc, state, 28); doc.text(pdfSafe(lab) + ':', state.margin, state.y); state.y += 13;
+      }
+      pdfWriteAnswer(doc, state, fields[f]);
+    }
+    state.y += 6;
+  }
+}
+
+function pdfAddFooters(doc, state) {
+  const n = doc.internal.getNumberOfPages();
+  for (let p = 1; p <= n; p++) {
+    doc.setPage(p); doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(150, 150, 150);
+    doc.text('Page ' + p + ' of ' + n + '  -  engineeringsciencescotland.co.uk', state.margin, state.pageHeight - 24);
+  }
+}
+
+function downloadTaskPDF(panelId, taskLabel) {
+  const panel = document.getElementById(panelId); if (!panel) return;
+  const btn = panel.querySelector('.task-download-btn'); const orig = btn ? btn.innerHTML : '';
+  if (btn) { btn.disabled = true; btn.innerHTML = 'Building PDF&hellip;'; }
+  setTimeout(() => {
+    try {
+      const o = pdfNewDoc();
+      pdfAddHeader(o.doc, o.state, taskLabel);
+      pdfRenderPanelItems(o.doc, o.state, panel);
+      pdfAddFooters(o.doc, o.state);
+      o.doc.save(pdfSafe(taskLabel).replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-') + '.pdf');
+    } catch (err) { console.error(err); alert('Sorry, something went wrong building the PDF. Please try again, or take a screenshot of your answers instead.'); }
+    finally { if (btn) { btn.disabled = false; btn.innerHTML = orig; } }
+  }, 30);
+}
+
+/* Keep this list in sync with the task panels on the page, in page order */
+const ALL_TASK_PANELS = [
+  ["assignment-task1", "Task 1 \u2014 Interfacing"],
+  ["assignment-task2", "Task 2 \u2014 Variables and arithmetic"],
+  ["assignment-task3", "Task 3 \u2014 Loops and branching"],
+  ["assignment-task4", "Task 4 \u2014 Sub-procedures"],
+  ["assignment-task5", "Task 5 \u2014 PWM"],
+  ["assignment-task6", "Task 6 \u2014 Proportional control"],
+  ["assignment-task7", "Task 7 \u2014 Bitwise logic"],
+  ["assignment-x1", "Exam-style question 1 \u2014 Whisky cask washer"],
+  ["assignment-x2", "Exam-style question 2 \u2014 Traction control on an electric tractor"],
+  ["assignment-x3", "Challenge 1 \u2014 A digital audio amplifier"]
+];
+
+function downloadAllAnswersPDF() {
+  const btn = document.getElementById('downloadAllBtn'); const orig = btn ? btn.innerHTML : '';
+  if (btn) { btn.disabled = true; btn.innerHTML = 'Building PDF&hellip;'; }
+  setTimeout(() => {
+    try {
+      const o = pdfNewDoc(), doc = o.doc, state = o.state;
+      pdfAddHeader(doc, state, 'Advanced Higher Programmable Control \u2014 All my answers');
+      for (let i = 0; i < ALL_TASK_PANELS.length; i++) {
+        const panel = document.getElementById(ALL_TASK_PANELS[i][0]); if (!panel) continue;
+        pdfEnsureSpace(doc, state, 40);
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(13); doc.setTextColor(194, 65, 12);
+        doc.text(pdfSafe(ALL_TASK_PANELS[i][1]), state.margin, state.y); state.y += 8;
+        doc.setDrawColor(230, 200, 180); doc.line(state.margin, state.y, state.pageWidth - state.margin, state.y); state.y += 16;
+        pdfRenderPanelItems(doc, state, panel); state.y += 10;
+      }
+      pdfAddFooters(doc, state);
+      doc.save('Advanced-Higher-Programmable-Control-All-My-Answers.pdf');
+    } catch (err) { console.error(err); alert('Sorry, something went wrong building the PDF. Please try again, or take a screenshot of your answers instead.'); }
+    finally { if (btn) { btn.disabled = false; btn.innerHTML = orig; } }
+  }, 30);
+}
+
+/* ── Contents panel ─────────────────────────────────────────── */
+function openToc() { document.getElementById('tocPanel').classList.add('open'); document.getElementById('tocOverlay').classList.add('open'); }
+function closeToc() { document.getElementById('tocPanel').classList.remove('open'); document.getElementById('tocOverlay').classList.remove('open'); }
+
+/* ── My Name ────────────────────────────────────────────────── */
+function updateNameFabLabel() { const l = document.getElementById('nameFabLabel'); if (!l) return; const n = getPupilName(); l.textContent = n ? n : 'My Name'; }
+function openNamePanel() {
+  const input = document.getElementById('nameInput'); if (input) input.value = getPupilName();
+  const msg = document.getElementById('nameSavedMsg'); if (msg) msg.classList.remove('show');
+  document.getElementById('nameOverlay').classList.add('open');
+  if (input) setTimeout(() => input.focus(), 50);
+}
+function closeNamePanel() { document.getElementById('nameOverlay').classList.remove('open'); }
+function closeNameOverlayClick(e) { if (e.target.id === 'nameOverlay') closeNamePanel(); }
+function saveNameInput() {
+  const input = document.getElementById('nameInput'); const name = input ? input.value.trim() : '';
+  try { localStorage.setItem(PUPIL_NAME_KEY, name); } catch(e) {}
+  updateNameFabLabel();
+  const msg = document.getElementById('nameSavedMsg'); if (msg) msg.classList.add('show');
+}
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') { closeToc(); closeNamePanel(); } });
+</script>
+
+<button class="toc-fab" id="tocFab" onclick="openToc()">&#x2630; Contents</button>
+
+<button class="name-fab" id="nameFab" onclick="openNamePanel()"><span class="name-fab-icon">&#x1F464;</span><span id="nameFabLabel">My Name</span></button>
+
+<div class="name-overlay" id="nameOverlay" onclick="closeNameOverlayClick(event)">
+  <div class="name-panel">
+    <button class="name-panel-close" onclick="closeNamePanel()" aria-label="Close">&times;</button>
+    <h3>Your name</h3>
+    <p>Enter your name once and it&rsquo;ll be added to the top of every task&rsquo;s downloaded PDF &mdash; no need to write it in by hand each time.</p>
+    <input type="text" id="nameInput" placeholder="e.g. Jamie Smith" maxlength="60">
+    <button class="name-panel-save" onclick="saveNameInput()">Save name</button>
+    <div class="name-panel-saved-msg" id="nameSavedMsg">&#x2713; Saved &mdash; it&rsquo;ll now appear on your PDFs</div>
+  </div>
+</div>
+
+<div class="toc-overlay" id="tocOverlay" onclick="closeToc()"></div>
+<div class="toc-panel" id="tocPanel">
+  <div class="toc-panel-header">
+    <h3>Contents</h3>
+    <button class="toc-panel-close" onclick="closeToc()" aria-label="Close">&times;</button>
+  </div>
+  <nav class="toc-list" id="tocList">
+    <a href="#section-1" onclick="closeToc()">Section 1: What You Should Already Know</a>
+    <a href="#section-2" onclick="closeToc()">Section 2: Interfacing</a>
+    <a href="#section-3" onclick="closeToc()">Section 3: Variables and Arithmetic</a>
+    <a href="#section-4" onclick="closeToc()">Section 4: Branching and Loops</a>
+    <a href="#section-5" onclick="closeToc()">Section 5: Sub-Procedures</a>
+    <a href="#section-6" onclick="closeToc()">Section 6: Pulses, Duty Cycle and PWM</a>
+    <a href="#section-7" onclick="closeToc()">Section 7: Proportional Control</a>
+    <a href="#section-8" onclick="closeToc()">Section 8: Bitwise Logic</a>
+    <a href="#section-9" onclick="closeToc()">Section 9: Finding and Fixing Errors</a>
+    <a href="#section-10" onclick="closeToc()">Section 10: Exam-Style Questions</a>
+    <a href="#section-11" onclick="closeToc()">Section 11: Design Challenges</a>
+    <a href="#dc1" class="toc-sub" onclick="closeToc()">Challenge 1 &mdash; A digital audio amplifier</a>
+    <a href="#section-review" onclick="closeToc()">Section 12: Review and Reflect</a>
+  </nav>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', updateNameFabLabel);
+(function() {
+  const nameInputEl = document.getElementById('nameInput');
+  if (nameInputEl) nameInputEl.addEventListener('keydown', function(e) { if (e.key === 'Enter') saveNameInput(); });
+  const links = Array.prototype.slice.call(document.querySelectorAll('.toc-list a'));
+  const targets = links.map(a => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+  if (!targets.length || !('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      const link = document.querySelector('.toc-list a[href="#' + entry.target.id + '"]');
+      if (link && entry.isIntersecting) { links.forEach(a => a.classList.remove('toc-active')); link.classList.add('toc-active'); }
+    });
+  }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
+  targets.forEach(t => observer.observe(t));
+})();
+</script>
+
+<script>
+// ── Simulator zoom-lock + recentre ─────────────────────────────────────────
+// Trackpads/Magic Mouse send wheel events with ctrlKey=true for a pinch
+// gesture, which browsers treat as a page-zoom request. Blocking that only
+// while the pointer is over an embedded simulator stops the circuit from
+// zooming while the person scrolls the page, without disabling zoom
+// everywhere else. Each simulator also gets a small "Recentre" button that
+// reloads its iframe, which resets any pan/zoom state inside it.
+(function() {
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.sim-wrap').forEach(function(wrap) {
+      wrap.addEventListener('wheel', function(e) {
+        if (e.ctrlKey) e.preventDefault();
+      }, { passive: false });
+    });
+
+    document.querySelectorAll('.sim-embed-header').forEach(function(header) {
+      const iframe = header.closest('.sim-embed-section')?.querySelector('.sim-iframe');
+      if (!iframe) return;
+      const btn = document.createElement('button');
+      btn.className = 'sim-fullscreen-btn';
+      btn.type = 'button';
+      btn.style.background = 'var(--gray-50)';
+      btn.style.color = 'var(--teal-800)';
+      btn.style.border = '1px solid var(--gray-200)';
+      btn.textContent = '⟳ Recentre';
+      btn.addEventListener('click', function() {
+        const src = iframe.getAttribute('src');
+        iframe.setAttribute('src', src);
+      });
+      header.appendChild(btn);
+    });
+  });
+})();
+</script>
+
+
+<script>
+/* Symbol buttons beside calculation answer boxes: click to insert at the cursor */
+(function () {
+  var TITLES = {'Ω':'ohms','°':'degrees','²':'squared','µ':'micro'};
+  function place(box) {
+    var sel = window.getSelection();
+    if (!sel.rangeCount || !box.contains(sel.anchorNode)) {
+      var r = document.createRange(); r.selectNodeContents(box); r.collapse(false); sel.removeAllRanges(); sel.addRange(r);
+    }
+  }
+  function btn(label, title, fn) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'sym-btn'; b.innerHTML = label; b.title = title; b.setAttribute('aria-label', title);
+    b.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    b.addEventListener('click', fn); return b;
+  }
+  document.querySelectorAll('.answer-box[data-symbols]').forEach(function (box) {
+    var toks = box.getAttribute('data-symbols').split('|');
+    var wrap = document.createElement('div'); wrap.className = 'sym-wrap';
+    box.parentNode.insertBefore(wrap, box); wrap.appendChild(box);
+    var bar = document.createElement('div'); bar.className = 'sym-bar' + (toks.length > 4 ? ' two-col' : '');
+    var t = document.createElement('div'); t.className = 'sym-title'; t.textContent = 'Add'; bar.appendChild(t);
+    toks.forEach(function (tok) {
+      var isHtml = tok.indexOf('<') >= 0;
+      var plain = tok.replace(/<[^>]+>/g, '');
+      bar.appendChild(btn(tok, TITLES[tok] || ('add ' + plain), function () {
+        box.focus(); place(box);
+        if (isHtml) document.execCommand('insertHTML', false, tok + '​');
+        else document.execCommand('insertText', false, tok);
+      }));
+    });
+    wrap.appendChild(bar);
+  });
+})();
+</script>
+<script>
+/* Screenshots pasted or dropped into answer boxes: read the image file itself (Safari otherwise inserts an
+   unreadable webkit-fake-url image), shrink it so it fits in browser storage, and warn if an answer cannot be saved. */
+(function () {
+  function shrink(file, cb) {
+    var r = new FileReader();
+    r.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var s = Math.min(1, 1200 / Math.max(img.width, img.height));
+        var c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+        var x = c.getContext('2d'); x.fillStyle = '#ffffff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+        cb(c.toDataURL('image/jpeg', 0.82));
+      };
+      img.onerror = function () { cb(null); };
+      img.src = r.result;
+    };
+    r.onerror = function () { cb(null); };
+    r.readAsDataURL(file);
+  }
+  function add(box, files) {
+    for (var i = 0; i < files.length; i++) {
+      if (files[i] && files[i].type && files[i].type.indexOf('image/') === 0) {
+        shrink(files[i], function (url) {
+          if (!url) return;
+          box.focus();
+          document.execCommand('insertHTML', false, '<img src="' + url + '" alt="Pasted image"><br>');
+          box.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+        return true;
+      }
+    }
+    return false;
+  }
+  document.addEventListener('paste', function (e) {
+    var box = e.target && e.target.closest ? e.target.closest('.answer-box') : null; if (!box || !e.clipboardData) return;
+    var files = [];
+    if (e.clipboardData.files && e.clipboardData.files.length) files = Array.prototype.slice.call(e.clipboardData.files);
+    else Array.prototype.forEach.call(e.clipboardData.items || [], function (it) { if (it.kind === 'file') files.push(it.getAsFile()); });
+    if (files.length && add(box, files)) e.preventDefault();
+  }, true);
+  document.addEventListener('drop', function (e) {
+    var box = e.target && e.target.closest ? e.target.closest('.answer-box') : null; if (!box || !e.dataTransfer) return;
+    if (e.dataTransfer.files && e.dataTransfer.files.length && add(box, e.dataTransfer.files)) e.preventDefault();
+  }, true);
+})();
+</script>
+<script src="../../../js/aide-memoire.js"></script>
+</body>
+</html>
